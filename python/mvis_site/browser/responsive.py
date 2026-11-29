@@ -17,7 +17,9 @@ MEASURE = r"""
   const video = pick(['.mh-frame', '.mh-video']); const bar = pick(['.mh-bar', '.mh-readout']);
   const cta = pick(['.mh-cta-phone .mh-primary', '.mh-actions .mh-primary', '.mh-primary']);
   const taps = [...document.querySelectorAll('.mh a, .mh button, .mh summary')].filter(vis)
-                 .map(el => ({t: (el.textContent || '').trim().slice(0, 24), h: el.getBoundingClientRect().height}));
+                 // a link that wraps has one box per line: its tap height is the shortest of them
+                 .map(el => ({t: (el.textContent || '').trim().slice(0, 24), h: Math.min(...[...el.getClientRects()].map(r => r.height)),
+                              inline: !!el.closest('.mh-credit')}));
   // content edges (box minus padding) of the hero text, the recording chips, the body bands and the footer row
   const inner = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el);
                           return [r.left + parseFloat(s.paddingLeft), r.right - parseFloat(s.paddingRight)]; };

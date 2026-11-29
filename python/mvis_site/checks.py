@@ -164,6 +164,7 @@ def maker_heights_problem(heights) -> list[str]:
 
 # --- homepage layout (responsive_check) ------------------------------------------------------------------------
 TAP_MIN_PX, CTA_MIN_PX = 40, 44  # phone hero: every tap target, and the primary call to action
+INLINE_TAP_MIN_PX = 24  # links inside the credit sentence: WCAG 2.5.8 size; their lines are 26 px apart, so targets never overlap
 VIDEO_MIN_PHONE, VIDEO_MIN = 0.40, 0.30  # hero video width over the content width (viewport width if not measured)
 DEVICES = [  # name, class, viewport, dpr, mobile
     ("iphone-se", "phone", (375, 553), 2, True),
@@ -212,7 +213,7 @@ def evaluate(cls, m):
     else:
         res["fold"] = bool(m.get("bar")) and m["bar"]["bottom"] <= vh + 1
     if cls == "phone":
-        small = [t for t in m["taps"] if t["h"] < TAP_MIN_PX]
+        small = [t for t in m["taps"] if t["h"] < (INLINE_TAP_MIN_PX if t.get("inline") else TAP_MIN_PX)]
         res["taps"] = not small and bool(m.get("cta")) and m["cta"]["h"] >= CTA_MIN_PX
         if small:
             res["taps_small"] = small[:6]
