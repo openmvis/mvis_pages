@@ -62,6 +62,21 @@ import HomeDevices from './HomeDevices.astro';
   </section>
 
   <section class="mhs-band">
+    <h2>New: a 360° camera with back-to-back fisheye lenses</h2>
+    <div class="mhs-x6">
+      <div>
+        <p class="mhs-lede">A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.</p>
+        <p class="mhs-lede">The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.</p>
+        <p class="mhs-lede"><a href="/devices/insta360-x6/">Device page</a> · <a href="/why/image-edge/">Why the image edge matters</a></p>
+      </div>
+      <figure>
+        <video src="/media/sensors/insta360-x6/demo0.mp4" poster="/media/sensors/insta360-x6/demo0.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Everything except the board is blurred.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mhs-band">
     <h2>What the graph estimates</h2>
     <div class="mhs-state">
       <table>
@@ -210,6 +225,12 @@ import HomeDevices from './HomeDevices.astro';
   }
   .mhs code { font-family: var(--mhs-mono); font-size: 0.88em; }
   .mhs-band { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--sl-color-hairline); }
+  .mhs-x6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .mhs-x6 figure { margin: 16px 0 0; }
+  .mhs-x6 video { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .mhs-x6 figcaption { font-size: 13px; color: var(--sl-color-gray-3); margin-top: 8px; }
+  .mhs-x6 a { color: var(--sl-color-accent); text-underline-offset: 3px; }
+  @media (max-width: 800px) { .mhs-x6 { grid-template-columns: minmax(0, 1fr); } }
   .mhs-band:first-child { border-top: 0; padding-top: clamp(20px, 2.5vw, 32px); }
   .mhs h2 { margin: 0; color: var(--sl-color-white); text-wrap: balance; font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
   .mhs-prose { max-width: 38rem; }
