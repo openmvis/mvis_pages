@@ -136,6 +136,42 @@ The sign convention matters.
 A positive `td` means the camera stamps run early: the image was captured later than its stamp says.
 `mvis apply-calib` re-stamps each message as stamp + `td`.
 
+## Names in files, config and code
+
+Result files, configs and the Python API spell quantities as plain names.
+Page text uses the symbol; a name in `code` is what you type or read in a file.
+
+| Name | Symbol | Quantity |
+|---|---|---|
+| `fx`, `fy`, `cx`, `cy` | $f_u,\ f_v,\ c_u,\ c_v$ | focal lengths and principal point, px |
+| `k1` … `k4` | $k_1 \dots k_4$ | distortion coefficients ([Camera model](/concepts/camera-model/)) |
+| `xi`, `alpha` | $\xi,\ \alpha$ | unified and double-sphere model parameters |
+| `T_CtoI` | ${}^{I}_{C}\mathbf{T}$ | camera extrinsics |
+| `T_cam_imu` | ${}^{C}_{I}\mathbf{T}$ | the same transform in Kalibr's direction |
+| `p_CinI_mm` | ${}^{I}\mathbf{p}_{C}$ | camera position in $\{I\}$ (the lever arm), mm |
+| `T_IstoI`, `p_IsinI_m` | ${}^{I}_{I_s}\mathbf{T},\ {}^{I}\mathbf{p}_{I_s}$ | auxiliary IMU extrinsics and position |
+| `T_BinW`, `T_ItoW(t)` | ${}^{G}_{B}\mathbf{T},\ {}^{G}_{I}\mathbf{T}(t)$ | board pose, trajectory |
+| `td`, `td_ms` | $t_d$ | camera–IMU (or IMU–IMU) time offset, s or ms |
+| `t_ga`, `t_ga_ms` | $t_{ga}$ | gyro–accel time offset, s or ms |
+| `Dw`, `Da`, `Tg` | $\mathbf{D}_w,\ \mathbf{D}_a,\ \mathbf{T}_g$ | IMU correction matrices |
+| `R_wtoI`, `U_w` | ${}^{I}_{w}\mathbf{R},\ \mathbf{U}_w$ | the split $\mathbf{D}_w = {}^{I}_{w}\mathbf{R}\,\mathbf{U}_w$ ([IMU model](/concepts/imu-model/)) |
+| `Dw_scale`, `Dw_diag` | $\operatorname{diag}(\mathbf{U}_w),\ \operatorname{diag}(\mathbf{D}_w)$ | gyro scale; read the scale from `Dw_scale` |
+| `t_imu`, `w_m`, `a_m` | $t_I,\ \boldsymbol{\omega}_m,\ \mathbf{a}_m$ | IMU samples in the Python API |
+| `imu_chi2_dof`, `cam_chi2_dof` | $\chi^2/\text{dof}$ | cost per degree of freedom of the IMU or camera factors |
+
+## Results and statistics
+
+The results pages compare tools over many recordings:
+
+| Symbol | Meaning |
+|---|---|
+| $\sigma$ | standard deviation over the recordings; $1\sigma$ is one standard deviation |
+| $\Delta$ | difference between two tools' medians, e.g. $\Delta f_u$ or $\Delta t_d$ |
+| $\lVert {}^{I}\mathbf{p}_{I_s} \rVert$ | length of a translation, e.g. an auxiliary IMU's distance to the base IMU |
+| $\chi^2/\text{dof}$ | cost per degree of freedom; near 1 when the noise model fits |
+
+Units that contain powers or roots are written as math too: $\mathrm{m/s^2}$, $\mathrm{rad/s/\sqrt{Hz}}$.
+
 ## Conventions worth stating once
 
 - **Quaternions:** result files store rotations as matrices and log(R)
