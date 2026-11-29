@@ -45,32 +45,32 @@ The camera–IMU HTML report uses the same thresholds for its badges.
 
 | Check | `id` | Pass | Warn | Fail |
 |---|---|---|---|---|
-| Reprojection median | `reproj.median` | ≤ 1.41 px | ≤ 2.83 px | above |
-| Reprojection P95 | `reproj.p95` | ≤ 2.83 px | ≤ 5.66 px | above |
-| Reprojection RMS (when no median) | `reproj.rms` | ≤ 1.41 px | ≤ 2.83 px | above |
-| Camera and IMU fit, χ²/dof | `fit.cam_chi2_dof`, `fit.imu_chi2_dof`, `fit.aux_imu_chi2_dof` | ≤ 1.5 | ≤ 3.0 | above |
-| Focal length | `intr.focal_positive` | fx, fy > 0 | — | otherwise |
-| Focal aspect | `intr.focal_aspect` | \|fx/fy − 1\| ≤ 0.02 | above | — |
+| Reprojection median | `reproj.median` | $\le 1.41$ px | $\le 2.83$ px | above |
+| Reprojection P95 | `reproj.p95` | $\le 2.83$ px | $\le 5.66$ px | above |
+| Reprojection RMS (when no median) | `reproj.rms` | $\le 1.41$ px | $\le 2.83$ px | above |
+| Camera and IMU fit, $\chi^2/\text{dof}$ | `fit.cam_chi2_dof`, `fit.imu_chi2_dof`, `fit.aux_imu_chi2_dof` | $\le 1.5$ | $\le 3.0$ | above |
+| Focal length | `intr.focal_positive` | $f_u,\ f_v > 0$ | — | otherwise |
+| Focal aspect | `intr.focal_aspect` | $\lvert f_u/f_v - 1\rvert \le 0.02$ | above | — |
 | Principal point | `intr.principal_point` | within 10 % of the image size from the centre | further | — |
 | Distortion | `intr.distortion_finite` | finite | — | not finite |
 | Reprojection present | `reproj.missing` | every camera has errors | — | a camera has none |
 | Cameras in the result | `result.cameras` | at least one | — | none |
-| Corner observations per camera (camera-only) | `data.observations` | ≥ 500 | fewer | — |
-| IMU scale (camera–IMU) | `imu.dw_scale`, `imu.da_scale` | \|diagonal − 1\| ≤ 0.05 | above | — |
-| Camera–IMU time offset | `time.td` | \|td\| ≤ 50 ms | above | — |
+| Corner observations per camera (camera-only) | `data.observations` | $\ge 500$ | fewer | — |
+| IMU scale (camera–IMU) | `imu.dw_scale`, `imu.da_scale` | $\lvert \text{diagonal} - 1\rvert \le 0.05$ | above | — |
+| Camera–IMU time offset | `time.td` | $\lvert t_d\rvert \le 50$ ms | above | — |
 | Solver status | `solve.ok` | `true` | — | `false` |
 | Iterations | `solve.converged` | below `max_iterations` | hit the cap | — |
 | Solver step | `solve.lm_step` | took at least one step | took no step | took no step and failed |
-| Lever against `reference:` | `ref.lever` | ≤ 10 mm | above | — |
-| Baseline against `reference:` | `ref.baseline` | ≤ 5 mm | above | — |
+| Lever against `reference:` | `ref.lever` | $\le 10$ mm | above | — |
+| Baseline against `reference:` | `ref.baseline` | $\le 5$ mm | above | — |
 
 Notes:
 
 - **Pixel units:** the reprojection thresholds are on the length of each corner's 2D error,
-  as Kalibr reports it. They are per-axis limits times √2: 1 and 2 px for the median and RMS, 2 and 4 px for the P95.
-- **χ²/dof:** the solve's cost per degree of freedom. Near 1 means the noise settings match the data.
+  as Kalibr reports it. They are per-axis limits times $\sqrt{2}$: 1 and 2 px for the median and RMS, 2 and 4 px for the P95.
+- **$\chi^2/\text{dof}$:** the solve's cost per degree of freedom. Near 1 means the noise settings match the data.
 - **Warnings can be real:** a raw consumer IMU can have a scale error above 5 %, and a USB camera
-  a `td` above 50 ms. Confirm them across recordings.
+  a $t_d$ above 50 ms. Confirm them across recordings.
 - **`ok: true`** from the solver only means it finished and passed its own gates. `verdict` never
   counts it as proof of a good fit.
 
@@ -91,9 +91,9 @@ PASS needs every one of these on the corrected bag:
 | Quantity | Expected after correction | Tolerance |
 |---|---|---|
 | `Dw`, `Da` diagonals | 1 | within 0.01 |
-| Gyroscope and accelerometer bias | 0 | below 0.02 (rad/s, m/s²) |
+| Gyroscope and accelerometer bias | 0 | below 0.02 (rad/s, $\mathrm{m/s^2}$) |
 | Lever and stereo baseline | unchanged | within 2 mm |
-| `td` | 0 | above 2 ms is a warning only, because `td` can be weakly observable |
+| $t_d$ | 0 | above 2 ms is a warning only, because $t_d$ can be weakly observable |
 
 The IMU terms must collapse to identity and zero while the geometry stays the same.
 See [Round-trip validation](/guides/roundtrip/).
@@ -134,7 +134,7 @@ The [leaderboard](/benchmark/results/) and each dataset's eval page use these nu
 | Lever arm | mm | Camera position in the base IMU frame, or auxiliary IMU position |
 | Rotation | rad | log(R) rotation vector of an extrinsic |
 | Stereo baseline | mm | Distance between two cameras |
-| `td`, `t_ga` | ms | Camera–IMU and gyro-to-accelerometer time offsets |
+| $t_d$, $t_{ga}$ | ms | Camera–IMU and gyro-to-accelerometer time offsets |
 | Solved | n of N | Recordings a tool solved |
 
 The benchmark datasets have no ground truth.
