@@ -225,11 +225,11 @@ correct raw readings with each one: [IMU model](/concepts/imu-model/).
 
 ### Which sign does `td` have?
 
-**Answer:** `td` is the camera–IMU time offset. An image stamped $t_\text{cam}$
-sees the IMU pose at $t_\text{cam} + t_d$.
+**Answer:** `td` is the camera–IMU time offset. An image stamped $t_C$
+sees the IMU pose at $t_C + t_d$.
 
 - **Kalibr:** `timeshift_cam_imu` uses the same sign
-  ($t_\text{imu} = t_\text{cam} + \text{shift}$), so compare the two values as
+  ($t_I = t_C + \text{shift}$), so compare the two values as
   they are.
 - **Basalt:** the same sign as well.
 - **Aux IMUs:** their `td` is relative to the base IMU, with the same sign as
@@ -242,7 +242,7 @@ accelerometer. MVIS estimates it in every camera–IMU run
 (`solve.estimate_t_ga: true`).
 
 - **Meaning:** the accelerometer sample stamped $t$ was taken at
-  $t - t_\text{ga}$; the gyroscope defines the IMU clock.
+  $t - t_{ga}$; the gyroscope defines the IMU clock.
 - **Why it matters:** some drivers merge a slower accelerometer into the gyro
   stream by interpolation. The Intel T265 is one: its 62.5 Hz accelerometer is
   resampled to 200 Hz. Without `t_ga`, that delay goes into `td`.
