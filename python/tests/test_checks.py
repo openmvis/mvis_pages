@@ -187,6 +187,22 @@ def test_evaluate_phone_and_laptop():
     assert C.evaluate("desktop", _m(bar=None, video=None))["fold"] is False
 
 
+def test_edge_problems_name_the_blocks_off_the_shared_width():
+    """Live page on 2026-11-28 at 1920 px: hero and chips at 80-1840, bands at 280-1640, footer 272-1648."""
+    same = {"hero text": [240, 816], "chips": [240, 1680], "first band": [240.4, 1680], "devices": [240, 1680], "footer": [240, 1680.6]}
+    assert C.edge_problems(same) == []
+    before = {"hero text": [80, 656], "chips": [80, 1840], "first band": [280, 1640], "devices": [280, 1640], "footer": [272, 1648]}
+    assert C.edge_problems(before) == ["left edges differ: hero text 80, chips 80, first band 280, devices 280, footer 272",
+                                       "right edges differ: chips 1840, first band 1640, devices 1640, footer 1648"]
+    assert C.edge_problems({"chips": [0, 1]}) == ["no hero text, first band, devices, footer on the page"]
+    r = C.evaluate("desktop", _m(edges=before))
+    assert r["edges"] is False and len(r["edges_off"]) == 2
+    assert C.device_failure("d", r).startswith("d: edges")
+    # 2560 px window, 1440 px content: a 609 px loop is 24 % of the window and 42 % of the content
+    wide = {k: [560, 2000] for k in ("hero text", "chips", "first band", "devices", "footer")}
+    assert C.evaluate("desktop", _m(vw=2560, edges=wide, video={"bottom": 400, "w": 609, "h": 1}))["video"] is True
+
+
 def test_device_matrix_covers_each_class():
     assert {d[1] for d in C.DEVICES} == {"phone", "phone-land", "tablet", "laptop", "desktop"}
 

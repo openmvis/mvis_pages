@@ -25,6 +25,19 @@
   :root[data-has-toc] { --sl-content-width: 48rem; }
 }
 
+/* Homepage: one width from the hero to the footer (site-format plan, user 2026-11-28: 1440 px).
+ * HomeHero, HomeSections and the footer all place their content with --home-side, so their edges agree at
+ * every window width; phones get the gutter alone. Plain :root (only homepage parts read them), so a browser
+ * without :has still gets the margins. */
+:root {
+  --home-max: 1440px;
+  --home-gutter: clamp(16px, 3.5vw, 48px);
+  --home-side: max(var(--home-gutter), calc((100vw - var(--home-max)) / 2));
+}
+/* full-bleed box (like the hero), content inset by --home-side */
+:root:has(.mh) .mvis-footer { width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: var(--home-side); box-sizing: border-box; }
+:root:has(.mh) .mvis-footer-row { max-width: none; }
+
 /* Light theme: Starlight's greys, our accent */
 :root[data-theme='light'] {
   --sl-color-accent-low: #e3ecf8;
