@@ -103,7 +103,7 @@ What the sensors report, and the terms we build from those readings:
 | $\mathbf{a}_m$ | measured specific force (raw accel reading) |
 | ${}^{I}\boldsymbol{\omega}$ | true angular velocity of $\{I\}$, expressed in $\{I\}$ |
 | ${}^{I}\mathbf{a}$ | true specific force in $\{I\}$: ${}^{I}\mathbf{a} = {}^{I}_{G}\mathbf{R}\,({}^{G}\mathbf{a}_I - {}^{G}\mathbf{g})$ |
-| ${}^{G}\mathbf{g}$ | gravity in $\{G\}$, $[0\ 0\ {-g}]^\top$ m/s²; $g$ from `gravity:` or `site:`, 9.81 by default |
+| ${}^{G}\mathbf{g}$ | gravity in $\{G\}$, $[0\ 0\ {-g}]^\top\ \mathrm{m/s^2}$; $g$ from `gravity:` or `site:`, 9.81 by default |
 | $\mathbf{n}_g,\ \mathbf{n}_a$ | gyro / accel white noise (densities `sigma_g`, `sigma_a`) |
 | $\mathbf{n}_{bg},\ \mathbf{n}_{ba}$ | bias random-walk noise (densities `sigma_bg`, `sigma_ba`) |
 | $\mathbf{z}_{i,m}$ | pixel observation of board corner $m$ in camera $i$ |
@@ -132,9 +132,9 @@ t_I = t_C + t_{d,i} + \eta(v)\, t_{r,i}
 $$
 
 The sign convention matters.
-`td` is **added to** the sensor's own stamp to reach base-IMU time.
-A positive `td` means the camera stamps run early: the image was captured later than its stamp says.
-`mvis apply-calib` re-stamps each message as stamp + `td`.
+$t_d$ is **added to** the sensor's own stamp to reach base-IMU time.
+A positive $t_d$ means the camera stamps run early: the image was captured later than its stamp says.
+`mvis apply-calib` re-stamps each message as stamp + $t_d$.
 
 ## Names in files, config and code
 

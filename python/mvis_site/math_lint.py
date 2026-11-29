@@ -16,7 +16,7 @@ SKIP_PREFIX = ("katex", "sidebar", "sl-hidden", "expressive-code", "sr-only", "p
 SKIP_CLASS = {"mh"}
 
 # Timing symbols written as code mean the quantity outside the Reference pages, and outside the first column of a
-# table headed Key or Field, where they are keys (rule 2). Written as plain prose text, result-field names are wrong too.
+# table headed Key, Field or Name, where they are keys (rule 2). Written as plain prose text, result-field names are wrong too.
 SYMBOL_CODE = {"t_ga", "td", "t_d", "t_r"}  # not `tr`: also a corner name (top-right)
 SYMBOL_TEXT = SYMBOL_CODE | {"b_g", "b_a", "T_CtoI", "T_cam_imu", "p_CinI"}
 REFERENCE = ("/reference/",)  # keys are explained there, so code names may stay
@@ -66,11 +66,11 @@ class _Text(HTMLParser):
 
     def handle_data(self, data):
         if self.tables and not self.tables[-1][1] and any(t == "th" for t, _ in self.stack) and data.strip():
-            self.tables[-1][:2] = [data.strip() in ("Key", "Field"), True]  # first header cell names the table
+            self.tables[-1][:2] = [data.strip() in ("Key", "Field", "Name"), True]  # first header cell names the table
         if not self.skip and data.strip():
             code = any(t == "code" for t, _ in self.stack)
             if code and self.tables and self.tables[-1][0] and self.tables[-1][2] == 0:
-                return  # a key in the first column of a Key/Field table (rule 2)
+                return  # a key in the first column of a Key/Field/Name table (rule 2)
             self.chunks.append((data, code))
 
 

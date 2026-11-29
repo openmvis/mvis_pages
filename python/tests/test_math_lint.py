@@ -32,6 +32,7 @@ def test_keys_in_a_key_table_stay_code():
              "<tr><td><code>t_ga</code></td><td>offset, <code>td</code> too</td></tr></tbody></table>")
     assert kinds(table) == {"symbol as code": 1}  # the key column is fine, prose in the next column is not
     assert kinds(table.replace("Key", "Value")) == {"symbol as code": 2}
+    assert kinds(table.replace("Key", "Name")) == {"symbol as code": 1}
     assert kinds("<p>moves td by 1 ms; see --no-td</p>") == {"symbol as text": 1}
 
 
