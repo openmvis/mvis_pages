@@ -150,4 +150,4 @@ def test_committed_catalog_matches_the_plan_totals():
     camera and its IMU, chips not published)."""
     pub = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))
     c = C.catalog(pub, DATASETS, "/devices/", "/r/")["counts"]
-    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (48, 11, 20, 4)
+    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (50, 13, 21, 5)

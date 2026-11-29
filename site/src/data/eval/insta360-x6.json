@@ -1,0 +1,957 @@
+{
+ "slug": "insta360-x6",
+ "id": "x6",
+ "label": "Insta360 X6",
+ "title": "Insta360 X6: one fisheye lens + IMU",
+ "ours": true,
+ "licence": "CC BY 4.0",
+ "intro": "Our own Insta360 X6, a consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU. Twelve hand-held recordings at 3840×3840 in front of an AprilGrid on a monitor, with the board taken from the image centre out to the image edge: six with the board at the front lens, six at the back lens. Each recording is solved as one lens + IMU. A one-off MVIS study, not part of the leaderboard batch or the regression suite.",
+ "chips": [
+  "2 rolling-shutter fisheye lenses, solved one at a time",
+  "1 IMU, about 1 kHz",
+  "12 recordings",
+  "MVIS only"
+ ],
+ "links": {
+  "sensor": "/devices/insta360-x6/"
+ },
+ "reading": [
+  "<b>One lens per recording.</b> Each recording holds only the lens that faces the board, so this page gives no lens-to-lens transform. The two lens positions are both in the frame of the one built-in IMU; the distance between them from the medians is about 30.5 mm.",
+  "<b>The board reaches the image edge.</b> In every recording the board goes from the lens axis out to about 95° from it. Recordings with the board only near the axis put the lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge.",
+  "<b>Rolling shutter.</b> The readout time is estimated in each solve and repeats to about 0.1 ms.",
+  "<b>Recorded for size.</b> These solves read grey bags at 15 Hz, JPEG quality 95, blurred outside the board. The 12 recordings are not on the Hub yet; two later recordings with both lenses are, see the device page."
+ ],
+ "no_repeatability": "This study has no repeatability cells: a cell compares how much each tool's estimates scatter, and only MVIS was run here. The spread of each MVIS value is in Parameters by sensor.",
+ "study_note": "Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here.",
+ "study": true,
+ "batch": "2026-11-28",
+ "results_commit": null,
+ "link": "/benchmark/results/insta360-x6/",
+ "has_repeatability": false,
+ "legacy": [],
+ "families": [
+  {
+   "id": "X6f",
+   "title": "Front fisheye lens + IMU",
+   "mode": "cam+imu",
+   "shutter": "rolling",
+   "n": 6,
+   "columns": [
+    {
+     "col": "calyx",
+     "tool": "MVIS",
+     "label": "MVIS"
+    }
+   ],
+   "solved": [
+    {
+     "n": 6,
+     "of": 6,
+     "tool": "MVIS"
+    },
+    {
+     "n": 0,
+     "of": 6,
+     "reason": "not run on this set",
+     "tool": "Kalibr"
+    },
+    {
+     "n": 0,
+     "of": 6,
+     "reason": "not run on this set",
+     "tool": "Basalt"
+    }
+   ],
+   "read_first": "MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right.",
+   "poor": [],
+   "notes": [
+    [
+     "Basalt not run",
+     "Basalt was not run on this set."
+    ],
+    [
+     "Like for like",
+     "One MVIS configuration for all 12 recordings; there is no other tool to match."
+    ],
+    [
+     "Note",
+     "Each recording holds only the lens that faces the board. Intrinsics and the rolling-shutter readout start from an earlier solve of the same unit and are refined."
+    ]
+   ],
+   "records": {},
+   "fit": [
+    {
+     "sensor": "front fisheye",
+     "by_col": {
+      "calyx": "0.453"
+     }
+    }
+   ],
+   "diffs": [],
+   "tally": {},
+   "sensors": [
+    {
+     "id": "x6_front",
+     "label": "front fisheye",
+     "params": [
+      {
+       "key": "fx",
+       "label": "fx",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1039.73,
+        "h": 0.748
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1039.73,
+         "sd": 0.400511,
+         "n": 6,
+         "text": "1039.73",
+         "min": 1039.32,
+         "max": 1040.41
+        }
+       ]
+      },
+      {
+       "key": "fy",
+       "label": "fy",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1039.84,
+        "h": 0.737
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1039.84,
+         "sd": 0.417489,
+         "n": 6,
+         "text": "1039.84",
+         "min": 1039.17,
+         "max": 1040.28
+        }
+       ]
+      },
+      {
+       "key": "cx",
+       "label": "cx",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1924.92,
+        "h": 1.1
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1924.92,
+         "sd": 0.452926,
+         "n": 6,
+         "text": "1924.92",
+         "min": 1924.63,
+         "max": 1925.92
+        }
+       ]
+      },
+      {
+       "key": "cy",
+       "label": "cy",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1920.87,
+        "h": 0.396
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1920.87,
+         "sd": 0.245675,
+         "n": 6,
+         "text": "1920.87",
+         "min": 1920.51,
+         "max": 1921.15
+        }
+       ]
+      },
+      {
+       "key": "dist[0]",
+       "label": "dist k1",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": 0.0923684,
+        "h": 0.00398816
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0923684,
+         "sd": 0.00199119,
+         "n": 6,
+         "text": "0.09237",
+         "min": 0.0887428,
+         "max": 0.0947161
+        }
+       ]
+      },
+      {
+       "key": "dist[1]",
+       "label": "dist k2",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": -0.0243663,
+        "h": 0.00384615
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -0.0243663,
+         "sd": 0.00195865,
+         "n": 6,
+         "text": "−0.02437",
+         "min": -0.0265602,
+         "max": -0.0208698
+        }
+       ]
+      },
+      {
+       "key": "dist[2]",
+       "label": "dist k3",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": 0.00166973,
+        "h": 0.00141251
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.00166973,
+         "sd": 0.00080071,
+         "n": 6,
+         "text": "0.00167",
+         "min": 0.000385634,
+         "max": 0.00246118
+        }
+       ]
+      },
+      {
+       "key": "dist[3]",
+       "label": "dist k4",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": -0.00045214,
+        "h": 0.000186226
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -0.00045214,
+         "sd": 0.000128017,
+         "n": 6,
+         "text": "−0.00045",
+         "min": -0.00061079,
+         "max": -0.000282844
+        }
+       ]
+      },
+      {
+       "key": "td_ms",
+       "label": "time offset td to the IMU",
+       "unit": "ms",
+       "cls": "time",
+       "axis": {
+        "c": -8.35451,
+        "h": 0.07106
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -8.35451,
+         "sd": 0.0321321,
+         "n": 6,
+         "text": "−8.355",
+         "min": -8.38121,
+         "max": -8.28991
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "imu_x6",
+     "label": "built-in IMU",
+     "params": [
+      {
+       "key": "Dw[0,0]",
+       "label": "gyro Dw[0,0] scale x",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 1.00181,
+        "h": 0.000429
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1.00181,
+         "sd": 0.000178288,
+         "n": 6,
+         "text": "1.00181",
+         "min": 1.00142,
+         "max": 1.00193
+        }
+       ]
+      },
+      {
+       "key": "Dw[1,1]",
+       "label": "gyro Dw[1,1] scale y",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.99728,
+        "h": 0.000264
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.99728,
+         "sd": 0.00014473,
+         "n": 6,
+         "text": "0.99728",
+         "min": 0.99704,
+         "max": 0.99749
+        }
+       ]
+      },
+      {
+       "key": "Dw[2,2]",
+       "label": "gyro Dw[2,2] scale z",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 1.00085,
+        "h": 0.000396
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1.00085,
+         "sd": 0.000180665,
+         "n": 6,
+         "text": "1.00085",
+         "min": 1.00049,
+         "max": 1.00101
+        }
+       ]
+      },
+      {
+       "key": "Da[0,0]",
+       "label": "accel Da[0,0] scale x",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.99258,
+        "h": 0.000825
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.99258,
+         "sd": 0.000328618,
+         "n": 6,
+         "text": "0.99258",
+         "min": 0.99241,
+         "max": 0.99333
+        }
+       ]
+      },
+      {
+       "key": "Da[1,1]",
+       "label": "accel Da[1,1] scale y",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.993685,
+        "h": 0.0005005
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.993685,
+         "sd": 0.000308204,
+         "n": 6,
+         "text": "0.99369",
+         "min": 0.99329,
+         "max": 0.99414
+        }
+       ]
+      },
+      {
+       "key": "Da[2,2]",
+       "label": "accel Da[2,2] scale z",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.99196,
+        "h": 0.001023
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.99196,
+         "sd": 0.000389855,
+         "n": 6,
+         "text": "0.99196",
+         "min": 0.99186,
+         "max": 0.99289
+        }
+       ]
+      },
+      {
+       "key": "t_ga_ms",
+       "label": "t_ga gyro−accel",
+       "unit": "ms",
+       "cls": "time",
+       "axis": {
+        "c": 0.5664,
+        "h": 0.01859
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.5664,
+         "sd": 0.0152143,
+         "n": 6,
+         "text": "0.566",
+         "min": 0.5495,
+         "max": 0.583
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "model_terms": [],
+   "has_tga": true,
+   "imu_model": "default"
+  },
+  {
+   "id": "X6b",
+   "title": "Back fisheye lens + IMU",
+   "mode": "cam+imu",
+   "shutter": "rolling",
+   "n": 6,
+   "columns": [
+    {
+     "col": "calyx",
+     "tool": "MVIS",
+     "label": "MVIS"
+    }
+   ],
+   "solved": [
+    {
+     "n": 6,
+     "of": 6,
+     "tool": "MVIS"
+    },
+    {
+     "n": 0,
+     "of": 6,
+     "reason": "not run on this set",
+     "tool": "Kalibr"
+    },
+    {
+     "n": 0,
+     "of": 6,
+     "reason": "not run on this set",
+     "tool": "Basalt"
+    }
+   ],
+   "read_first": "MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right.",
+   "poor": [],
+   "notes": [
+    [
+     "Basalt not run",
+     "Basalt was not run on this set."
+    ],
+    [
+     "Like for like",
+     "One MVIS configuration for all 12 recordings; there is no other tool to match."
+    ],
+    [
+     "Note",
+     "Each recording holds only the lens that faces the board. Intrinsics and the rolling-shutter readout start from an earlier solve of the same unit and are refined."
+    ]
+   ],
+   "records": {},
+   "fit": [
+    {
+     "sensor": "back fisheye",
+     "by_col": {
+      "calyx": "0.560"
+     }
+    }
+   ],
+   "diffs": [],
+   "tally": {},
+   "sensors": [
+    {
+     "id": "x6_back",
+     "label": "back fisheye",
+     "params": [
+      {
+       "key": "fx",
+       "label": "fx",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1039.58,
+        "h": 0.66
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1039.58,
+         "sd": 0.29439,
+         "n": 6,
+         "text": "1039.58",
+         "min": 1038.98,
+         "max": 1039.87
+        }
+       ]
+      },
+      {
+       "key": "fy",
+       "label": "fy",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1039.72,
+        "h": 0.517
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1039.72,
+         "sd": 0.247649,
+         "n": 6,
+         "text": "1039.72",
+         "min": 1039.25,
+         "max": 1039.97
+        }
+       ]
+      },
+      {
+       "key": "cx",
+       "label": "cx",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1921.38,
+        "h": 0.781
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1921.38,
+         "sd": 0.468266,
+         "n": 6,
+         "text": "1921.38",
+         "min": 1920.83,
+         "max": 1922.09
+        }
+       ]
+      },
+      {
+       "key": "cy",
+       "label": "cy",
+       "unit": "px",
+       "cls": "intr",
+       "axis": {
+        "c": 1922.39,
+        "h": 0.561
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1922.39,
+         "sd": 0.337575,
+         "n": 6,
+         "text": "1922.39",
+         "min": 1921.88,
+         "max": 1922.82
+        }
+       ]
+      },
+      {
+       "key": "dist[0]",
+       "label": "dist k1",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": 0.0928933,
+        "h": 0.00241758
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0928933,
+         "sd": 0.00113509,
+         "n": 6,
+         "text": "0.09289",
+         "min": 0.0926529,
+         "max": 0.0950911
+        }
+       ]
+      },
+      {
+       "key": "dist[1]",
+       "label": "dist k2",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": -0.0266519,
+        "h": 0.00276166
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -0.0266519,
+         "sd": 0.00134925,
+         "n": 6,
+         "text": "−0.02665",
+         "min": -0.0291625,
+         "max": -0.0257665
+        }
+       ]
+      },
+      {
+       "key": "dist[2]",
+       "label": "dist k3",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": 0.00295451,
+        "h": 0.00126773
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.00295451,
+         "sd": 0.000664249,
+         "n": 6,
+         "text": "0.00295",
+         "min": 0.00236483,
+         "max": 0.00410699
+        }
+       ]
+      },
+      {
+       "key": "dist[3]",
+       "label": "dist k4",
+       "unit": "",
+       "cls": "dist",
+       "axis": {
+        "c": -0.000667862,
+        "h": 0.000210631
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -0.000667862,
+         "sd": 0.000113896,
+         "n": 6,
+         "text": "−0.00067",
+         "min": -0.000859345,
+         "max": -0.000550308
+        }
+       ]
+      },
+      {
+       "key": "td_ms",
+       "label": "time offset td to the IMU",
+       "unit": "ms",
+       "cls": "time",
+       "axis": {
+        "c": -8.39151,
+        "h": 0.079409
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": -8.39151,
+         "sd": 0.0412371,
+         "n": 6,
+         "text": "−8.392",
+         "min": -8.43505,
+         "max": -8.31932
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "imu_x6",
+     "label": "built-in IMU",
+     "params": [
+      {
+       "key": "Dw[0,0]",
+       "label": "gyro Dw[0,0] scale x",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 1.00154,
+        "h": 0.000242
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1.00154,
+         "sd": 0.00013896,
+         "n": 6,
+         "text": "1.00154",
+         "min": 1.00132,
+         "max": 1.00169
+        }
+       ]
+      },
+      {
+       "key": "Dw[1,1]",
+       "label": "gyro Dw[1,1] scale y",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.997035,
+        "h": 0.0006105
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.997035,
+         "sd": 0.000289327,
+         "n": 6,
+         "text": "0.99704",
+         "min": 0.99673,
+         "max": 0.99759
+        }
+       ]
+      },
+      {
+       "key": "Dw[2,2]",
+       "label": "gyro Dw[2,2] scale z",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 1.00054,
+        "h": 0.000407
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 1.00054,
+         "sd": 0.000177511,
+         "n": 6,
+         "text": "1.00054",
+         "min": 1.00042,
+         "max": 1.00091
+        }
+       ]
+      },
+      {
+       "key": "Da[0,0]",
+       "label": "accel Da[0,0] scale x",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.992705,
+        "h": 0.0003575
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.992705,
+         "sd": 0.000141244,
+         "n": 6,
+         "text": "0.99270",
+         "min": 0.99238,
+         "max": 0.99277
+        }
+       ]
+      },
+      {
+       "key": "Da[1,1]",
+       "label": "accel Da[1,1] scale y",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.993295,
+        "h": 0.0002365
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.993295,
+         "sd": 0.000146151,
+         "n": 6,
+         "text": "0.99330",
+         "min": 0.99311,
+         "max": 0.99351
+        }
+       ]
+      },
+      {
+       "key": "Da[2,2]",
+       "label": "accel Da[2,2] scale z",
+       "unit": "",
+       "cls": "scale",
+       "axis": {
+        "c": 0.992315,
+        "h": 0.0003795
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.992315,
+         "sd": 0.000210016,
+         "n": 6,
+         "text": "0.99231",
+         "min": 0.99197,
+         "max": 0.99253
+        }
+       ]
+      },
+      {
+       "key": "t_ga_ms",
+       "label": "t_ga gyro−accel",
+       "unit": "ms",
+       "cls": "time",
+       "axis": {
+        "c": 0.57625,
+        "h": 0.009845
+       },
+       "lanes": [
+        {
+         "col": "calyx",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.57625,
+         "sd": 0.00514642,
+         "n": 6,
+         "text": "0.576",
+         "min": 0.5673,
+         "max": 0.5809
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "model_terms": [],
+   "has_tga": true,
+   "imu_model": "default"
+  }
+ ],
+ "full_tables": null
+}

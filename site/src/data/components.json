@@ -557,6 +557,25 @@
      "html": "<span class=\"cl imu\" title=\"gyro type in the metadata of a 1-Inch 360 sample video (360 Rumors) · the camera writes its gyro type into every video; the ONE RS firmware supports ICM-20948 and ICM-40609\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>TDK InvenSense</b> <span class=p>ICM-40609</span></span></span>"
     }
    ]
+  },
+  {
+   "slug": "insta360-x6",
+   "title": "Insta360 X6",
+   "name": "X6",
+   "group": "360° cameras",
+   "href": "/devices/insta360-x6/",
+   "cameras": [
+    {
+     "count": 2,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×2</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -710,6 +729,26 @@
      "count": 2,
      "src": "Maker",
      "html": "<span class=\"cl imu\" title=\"Intel T265 datasheet 572522-004\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>Bosch</b> <span class=p>BMI055</span> <span class=x>×2</span></span></span>"
+    }
+   ]
+  },
+  {
+   "slug": "insta360-x6",
+   "name": "Insta360 X6",
+   "ours": true,
+   "href": "/benchmark/results/insta360-x6/",
+   "cameras": [
+    {
+     "device": "Insta360 X6",
+     "count": 2,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×2</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "device": "Insta360 X6",
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
     }
    ]
   },
@@ -919,8 +958,8 @@
  ],
  "counts": {
   "cameras": {
-   "total": 48,
-   "not_known": 11,
+   "total": 50,
+   "not_known": 13,
    "by_maker": {
     "OmniVision": 19,
     "SmartSens": 15,
@@ -928,8 +967,8 @@
    }
   },
   "imus": {
-   "total": 20,
-   "not_known": 4,
+   "total": 21,
+   "not_known": 5,
    "by_maker": {
     "Bosch": 8,
     "TDK InvenSense": 8
@@ -1539,6 +1578,11 @@
     "name": "Index",
     "href": "/devices/valve-index/",
     "count": 2
+   },
+   {
+    "name": "X6",
+    "href": "/devices/insta360-x6/",
+    "count": 2
    }
   ],
   "imus": [
@@ -1560,6 +1604,11 @@
    {
     "name": "XQ20 stereo headset",
     "href": "/devices/xq20/",
+    "count": 1
+   },
+   {
+    "name": "X6",
+    "href": "/devices/insta360-x6/",
     "count": 1
    }
   ]

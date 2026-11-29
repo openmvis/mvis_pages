@@ -236,3 +236,11 @@ def test_try_it_puts_the_box_last():
     assert m.index("## Limits") < m.index("## Dataset") < m.index("## Calibrate it yourself")
     assert "Calibrate it yourself" not in S.mdx("neo", {k: v for k, v in p.items() if k != "try_it"})
 
+
+
+def test_discussion_blocks_are_escaped_and_optional():
+    from mvis_site.sensor_header import discussion_html
+    assert discussion_html({}) == ""
+    h = discussion_html({"discussion": [{"title": "A <b>", "text": ["one & two"], "table": {"head": ["x"], "rows": [["<1>"]]}, "after": ["end"]}]})
+    assert "A &lt;b&gt;" in h and "one &amp; two" in h and "<td>&lt;1&gt;</td>" in h and h.endswith("<p>end</p>")
+    assert h.index("one") < h.index("<table") < h.index("end")

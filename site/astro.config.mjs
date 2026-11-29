@@ -162,6 +162,7 @@ export default defineConfig({
             { label: 't_ga', link: '/why/tga/' },
             { label: 'Board shape', link: '/why/board-shape/' },
             { label: 'Fisheye model (kb4)', link: '/why/kb4/' },
+            { label: 'Image edge', link: '/why/image-edge/' },
             { label: 'Rolling shutter', link: '/why/rolling-shutter/' },
             { label: 'Multi-camera', link: '/why/multi-camera/' },
             { label: 'Multi-IMU', link: '/why/multi-imu/' },

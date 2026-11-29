@@ -1089,6 +1089,8 @@ sensors:
       - "The 7×12 calibration board isn't flat: it bows about 12 mm across its 2.2 m width, the same in both recordings. Treating it as flat moves each lens by up to 10 mm, so the board shape is estimated here; see Board shape."
       - "The organisers publish a Kalibr calibration (EUCM model, IMU intrinsics fixed). It isn't an independent reference: it comes from the same recordings."
       - "The board reaches about 95° from the lens axis, so the outermost part of each 200° image is extrapolated."
+      - "Few corners are near the image edge: 1.3 % (front) and 2.5 % (back) lie beyond 70° from the lens axis, and about 95 % lie within 60°. On another 360° camera, recordings like that put each lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge. We have not tested whether that holds here."
+      - "One joint solve of both lenses with the IMU isn't possible from these recordings: each camera + IMU recording shows the board to one lens (the other sees it in 2 to 5 % of the frames), and the recording with both lenses has no camera motion."
       - "The images are JPEG-compressed, which can shift detected corners slightly."
     header:
       type: "360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU"
@@ -1103,3 +1105,78 @@ sensors:
         baseline: {auto: baseline}
         imu: {v: "6-axis, 1 kHz", tag: dataset, src: "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/main/docs/sensors.md"}
         output: {v: "Video with embedded IMU data; ROS 2 bag in the dataset", tag: dataset, src: "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/main/docs/sensors.md"}
+  insta360-x6:
+    group: panoramic
+    key: insta360-x6
+    title: Insta360 X6
+    description: Consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU, calibrated with MVIS as two lenses + IMU on our own recordings, with the board taken out to the image edge.
+    lead: Consumer 360° camera from Insta360 with two back-to-back fisheye lenses and a built-in IMU at about 1 kHz. We recorded our own unit by hand in front of an AprilGrid on a monitor and took the board from the image centre out to the image edge, on every side of the image. Each tab is one recording solved as both lenses + IMU in one solve; the recording differs in which lens faces the board.
+    card: {name: "X6", maker: Insta360, tags: [Rolling shutter, 2 cameras, 1 kHz IMU]}
+    run_labels: ["Board at the front lens", "Board at the back lens (back lens as base)"]
+    demo:
+      by_variant:
+        - {from: "insta360-x6-front_small", note: "The 3D scene MVIS recovered from the front-lens recording. Everything except the board is blurred."}
+        - {from: "insta360-x6-back_small", note: "The 3D scene MVIS recovered from the back-lens recording. Everything except the board is blurred."}
+    components:   # chips by who made them; no maker = not known
+      cameras:
+        - {count: 2}
+      imus:
+        - {}
+    hardware:
+      - [Maker, "Insta360 (Arashi Vision)", Maker]
+      - [Lenses, "2 fisheye lenses, back to back; the board is seen out to about 95° from the lens axis", Measured]
+      - [Shutter, "Rolling; readout 14.6 ms top to bottom, solved here", Measured]
+      - [Images in these recordings, "2 × 1920×1920 at 30 fps (both lenses in one video file); a second mode gives 2 × 3840×3840", Measured]
+      - [IMU, "6-axis, about 1 kHz, read from the video file", Measured]
+      - [Firmware, "v1.3.59", Measured]
+      - [Readout, "14.56 ms (solved here: 14.6 ms)", File]
+      - [Distance between the lenses, "32.75 mm; back lens in the front lens frame (-0.80, 0.01, -32.74) mm (solved here: 31.4 and 31.9 mm)", File]
+      - [Front lens, "focal length 517.3 px, centre (960.4, 960.9) px at 1920 px (solved here: 518.9 px, (962.2, 961.1))", File]
+      - [Back lens, "focal length 517.1 px, centre (959.8, 960.7) px at 1920 px (solved here: 520.1 px, (960.6, 961.4))", File]
+      - [Field of view, "193° per lens", File]
+    dataset:
+      - [Recordings, "2 recordings with both lenses, 190 s and 165 s, hand-held in front of the board: one with the board facing the front lens, one facing the back lens"]
+      - [Format, "ROS1 bag; grey images at 15 Hz, JPEG quality 95"]
+      - [Board, "AprilGrid 6×6, tag 43.47 mm, spacing 0.3, family t36h11, shown on a monitor"]
+      - [Data, "__HUB:community/insta360-x6/__. Everything except the board is blurred; a detected tag is never blurred."]
+      - [Licence, "__LICENCE:insta360-x6__"]
+    method: "Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags."
+    limits:
+      - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+      - "The gyro-to-accel offset t_ga is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. We have not found the cause."
+      - "The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + ξ, at 1920 px). The maker has not published them and we may read them wrongly."
+      - "Intrinsics here are for the 1920 px mode; at 3840 px they are about twice as large."
+      - "The board is shown on a monitor, so its size on the screen scales every lever arm. The images are JPEG-compressed."
+      - Not affiliated with or endorsed by Insta360.
+    discussion:
+      - title: The two recordings compared
+        text:
+          - "In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. On the second tab cam0 is the back lens and cam1 the front lens."
+          - "The table gives each lens from both recordings. Lever arms are in the IMU frame."
+        table:
+          head: ["Lens", "Recording", "Role", "Lever arm (mm)", "Focal length (px)", "Centre (px)", "Corners"]
+          rows:
+            - ["Front", "Board at the front lens", "base", "(-12.02, -10.77, 16.60)", "518.93", "(962.2, 961.1)", "89,156"]
+            - ["Front", "Board at the back lens", "second", "(-13.33, -10.90, 16.68)", "517.66", "(962.5, 961.0)", "24,704"]
+            - ["Back", "Board at the back lens", "base", "(18.55, -10.84, 16.01)", "520.12", "(960.6, 961.4)", "92,940"]
+            - ["Back", "Board at the front lens", "second", "(19.41, -10.59, 16.09)", "518.25", "(960.2, 961.8)", "38,096"]
+        after:
+          - "Rotations agree within 0.06°, time offsets within 0.03 ms and image centres within 0.5 px. The lever arm along the lens axis and the focal length do not: as the second lens, each lens comes out 0.9 to 1.3 mm further from the IMU, with a focal length 1.3 to 1.9 px lower."
+          - "Distance between the lenses: 31.4 mm and 31.9 mm inside the two joint solves; 30.6 mm when the front lens is taken from the first recording and the back lens from the second, each as base; 30.5 mm from each lens solved alone on twelve earlier recordings; 32.75 mm stored in the video file. Combining two recordings assumes the same IMU frame in both; the IMU values of the two agree. We have not explained the 2 mm to the stored value."
+      - title: When you record your own
+        text:
+          - "Cover the whole field of view: take the board to every side of the image, the bottom included, and to the centre. Two earlier recordings of this unit had no corners in the lowest sixth of the image, so we recorded again for this page. The coverage card of each camera in the calibration process above shows where the corners fell."
+          - "Set the gravity of your own site in the config. These runs use 9.8084 m/s² for Seattle. A wrong gravity value goes into the accelerometer scale by the same ratio."
+    header:
+      type: "360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU"
+      maker: {name: Insta360, url: "https://www.insta360.com/"}
+      links: {product: "https://www.insta360.com/product/insta360-x6", product_label: "Insta360 X6"}
+      image: {kind: photo, file: insta360-x6.jpg, alt: "Insta360 X6 360° camera, screen side", credit: "Photo: Insta360, X6 specs page", url: "https://www.insta360.com/specs/x6"}
+      foot: "Values measured in our own recordings · 2 recordings, both lenses + IMU"
+      key_specs:
+        cameras: {v: "2 × 1920×1920 at 30 fps here; 2 × 3840×3840 in a second mode", tag: measured}
+        shutter: {v: "Rolling, readout 14.6 ms", tag: measured}
+        fov: {auto: fov}
+        baseline: {auto: baseline}
+        imu: {v: "6-axis, about 1 kHz", tag: measured}
+        output: {v: "Video file with embedded IMU data; converted to a ROS1 bag", tag: measured}
