@@ -319,12 +319,12 @@ def check_table(ref: dict, v: dict) -> str:
         dth = 1000 * rot_angle_between(c["rotvec"], f["rotvec"])
         td = f.get("td_ms")
         rows += [f'<tr class=grp><th colspan=4>{e(f["name"])}</th></tr>',
-                 f'<tr><td>Lever mm</td><td>{vec(c["p_CinI_mm"], 2)}</td><td>{vec(f["p_mm"], 2)}</td><td>Δp {num(dp, 2)} mm</td></tr>',
-                 f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td><td>{vec(f["rotvec"], 4)}</td><td>Δθ {num(dth, 2)} mrad</td></tr>',
-                 f'<tr><td>fx px</td><td>{num(c["intr"][0], 2)}</td><td>' + (f'{num(f["fx"], 2)}</td><td>Δfx {num(c["intr"][0] - f["fx"], 2, True)} px</td></tr>' if f.get("fx") is not None else f'{e(ref.get("fx_text", "not given"))}</td><td></td></tr>'),
-                 f'<tr><td>td ms</td><td>{num(c["td_ms"], 3, True)}</td><td>' + (f'{num(td, 3, True)}</td><td>Δtd {num(c["td_ms"] - td, 3, True)} ms</td></tr>' if td is not None else f'{e(ref.get("td_text", "not given"))}</td><td></td></tr>')]
+                 f'<tr><td>Lever mm</td><td>{vec(c["p_CinI_mm"], 2)}</td><td>{vec(f["p_mm"], 2)}</td><td>$\\Delta \\mathbf{{p}}$ {num(dp, 2)} mm</td></tr>',
+                 f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td><td>{vec(f["rotvec"], 4)}</td><td>$\\Delta\\theta$ {num(dth, 2)} mrad</td></tr>',
+                 f'<tr><td>$f_u$ px</td><td>{num(c["intr"][0], 2)}</td><td>' + (f'{num(f["fx"], 2)}</td><td>$\\Delta f_u$ {num(c["intr"][0] - f["fx"], 2, True)} px</td></tr>' if f.get("fx") is not None else f'{e(ref.get("fx_text", "not given"))}</td><td></td></tr>'),
+                 f'<tr><td>$t_d$ ms</td><td>{num(c["td_ms"], 3, True)}</td><td>' + (f'{num(td, 3, True)}</td><td>$\\Delta t_d$ {num(c["td_ms"] - td, 3, True)} ms</td></tr>' if td is not None else f'{e(ref.get("td_text", "not given"))}</td><td></td></tr>')]
     return (f'<div class=scroll><table class=num><thead><tr><th>Value</th><th>MVIS</th><th>{e(ref["label"])}</th><th>Difference</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-            "<p class=note>Δp is the distance between the two lever arms. Δθ = ‖log(R<sub>a</sub><sup>T</sup> R<sub>b</sub>)‖, the angle between the two rotations. "
+            "<p class=note>$\\Delta \\mathbf{p}$ is the distance between the two lever arms. $\\Delta\\theta = \\lVert \\log(\\mathbf{R}_a^\\top \\mathbf{R}_b) \\rVert$, the angle between the two rotations. "
             "A reference, not ground truth: it was solved by another tool on the same kind of data.</p>"
             + "".join(f"<p class=note>{e(n)}</p>" for n in ref.get("notes", [])))
 

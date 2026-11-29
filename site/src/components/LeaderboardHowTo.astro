@@ -1,6 +1,7 @@
 ---
+import { renderMath } from '../scripts/math.js';
 import board from '../data/leaderboard/board.json';
 import '../data/leaderboard/board.css';
 ---
 
-<div class="not-content cb" set:html={board.how_to_read} />
+<div class="not-content cb" set:html={renderMath(board.how_to_read)} />

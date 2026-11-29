@@ -248,9 +248,9 @@ def test_results_table_holds_every_sensor_with_rotation_vectors(world):
 def test_check_table_differences(world):
     th = json.loads(_plan(world).texts[f"{X.EX_DATA}/theirs.json"])["parts"]
     c = th["check"]
-    assert "Δp 1.00 mm" in c and "Δfx +0.50 px" in c and "Δtd +0.500 ms" in c and "fixed at 0" in c and "not given" in c
+    assert r"$\Delta \mathbf{p}$ 1.00 mm" in c and r"$\Delta f_u$ +0.50 px" in c and r"$\Delta t_d$ +0.500 ms" in c and "fixed at 0" in c and "not given" in c
     assert "A reference, not ground truth" in c and "A note." in c and 'href="https://example.org/ref"' in c
-    assert "Other device" not in th["other"] and "Second." in th["other"] and "Δp" in th["other"]
+    assert "Other device" not in th["other"] and "Second." in th["other"] and r"$\Delta \mathbf{p}$" in th["other"]
     w = pub_doc()["examples"]["theirs"]["reference"]
     w["cams"][1]["fx"] = None
     assert ">not given<" in X.check_table({**w, "fx_text": "not given"}, X.collect(world["pub"], world["cfg"])["theirs"]["main"])
