@@ -164,7 +164,7 @@ def maker_heights_problem(heights) -> list[str]:
 
 # --- homepage layout (responsive_check) ------------------------------------------------------------------------
 TAP_MIN_PX, CTA_MIN_PX = 40, 44  # phone hero: every tap target, and the primary call to action
-VIDEO_MIN_PHONE, VIDEO_MIN = 0.40, 0.30  # hero video width over viewport width
+VIDEO_MIN_PHONE, VIDEO_MIN = 0.40, 0.30  # hero video width over the content width (viewport width if not measured)
 DEVICES = [  # name, class, viewport, dpr, mobile
     ("iphone-se", "phone", (375, 553), 2, True),
     ("iphone-13", "phone", (390, 664), 3, True),
@@ -182,6 +182,25 @@ DEVICES = [  # name, class, viewport, dpr, mobile
 # laptop/desktop viewports subtract ~56 px of browser chrome from the nominal screen height
 
 
+EDGE_TOL_PX = 1
+EDGE_LEFT = ("hero text", "chips", "first band", "devices", "footer")  # the hero text has no right edge of its own
+EDGE_RIGHT = ("chips", "first band", "devices", "footer")
+
+
+def edge_problems(edges: dict) -> list[str]:
+    """The homepage keeps one content width from the hero to the footer (site-format plan, 1440 px): the left
+    content edges of the blocks agree within a pixel, and so do the right ones. A block missing from the page fails."""
+    missing = [k for k in EDGE_LEFT if k not in edges]
+    if missing:
+        return [f"no {', '.join(missing)} on the page"]
+    out = []
+    for side, i, keys in (("left", 0, EDGE_LEFT), ("right", 1, EDGE_RIGHT)):
+        xs = {k: round(edges[k][i]) for k in keys}
+        if max(xs.values()) - min(xs.values()) > EDGE_TOL_PX:
+            out.append(f"{side} edges differ: " + ", ".join(f"{k} {x}" for k, x in xs.items()))
+    return out
+
+
 def evaluate(cls, m):
     """Layout verdicts for one device class from the page's measured boxes."""
     res = {}
@@ -197,8 +216,15 @@ def evaluate(cls, m):
         res["taps"] = not small and bool(m.get("cta")) and m["cta"]["h"] >= CTA_MIN_PX
         if small:
             res["taps_small"] = small[:6]
+    if m.get("edges") is not None:
+        off = edge_problems(m["edges"])
+        res["edges"] = not off
+        if off:
+            res["edges_off"] = off
     vmin = VIDEO_MIN_PHONE if cls == "phone" else VIDEO_MIN
-    res["video"] = bool(m.get("video")) and m["video"]["w"] >= vmin * vw
+    # against the content width: since the 1440 px homepage width a 2560 px window has wide empty margins
+    chips = (m.get("edges") or {}).get("chips")
+    res["video"] = bool(m.get("video")) and m["video"]["w"] >= vmin * (chips[1] - chips[0] if chips else vw)
     return res
 
 

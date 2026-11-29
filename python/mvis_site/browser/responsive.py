@@ -18,8 +18,14 @@ MEASURE = r"""
   const cta = pick(['.mh-cta-phone .mh-primary', '.mh-actions .mh-primary', '.mh-primary']);
   const taps = [...document.querySelectorAll('.mh a, .mh button, .mh summary')].filter(vis)
                  .map(el => ({t: (el.textContent || '').trim().slice(0, 24), h: el.getBoundingClientRect().height}));
+  // content edges (box minus padding) of the hero text, the recording chips, the body bands and the footer row
+  const inner = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+                          return [r.left + parseFloat(s.paddingLeft), r.right - parseFloat(s.paddingRight)]; };
+  const edges = {};
+  for (const [k, s] of [['hero text', '.mh-text'], ['chips', '.mh-rigs'], ['first band', '.mhs-split'],
+                        ['devices', '.hd-grid'], ['footer', '.mvis-footer-row']]) { const el = pick([s]); if (el) edges[k] = inner(el); }
   return {
-    vw: innerWidth, vh: innerHeight, scrollW: document.documentElement.scrollWidth,
+    vw: innerWidth, vh: innerHeight, scrollW: document.documentElement.scrollWidth, edges,
     hero: hero && rect(hero), title: title && rect(title), video: video && rect(video),
     bar: bar && rect(bar), cta: cta && rect(cta), taps,
   };

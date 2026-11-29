@@ -202,12 +202,11 @@ import HomeDevices from './HomeDevices.astro';
 </div>
 
 <style is:global>
-  /* Homepage body: wider than the 72rem `wide` pages, close to the full-bleed hero above it. */
-  :root:has(.mhs) { --sl-content-width: 88rem; }
   .mhs {
       --mhs-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     color: var(--sl-color-gray-2);
-    padding-inline: clamp(0px, 3.5vw - 24px, 24px);   /* with Starlight's 24px, lines up with the hero's gutter */
+    /* full-bleed like the hero, content inset by the shared --home-side (custom.css), so the edges match */
+    width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: var(--home-side); box-sizing: border-box;
   }
   .mhs code { font-family: var(--mhs-mono); font-size: 0.88em; }
   .mhs-band { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--sl-color-hairline); }
@@ -268,17 +267,18 @@ import HomeDevices from './HomeDevices.astro';
   .mhs-join { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .mhs-join a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--sl-color-hairline-shade, var(--sl-color-gray-5)); border-radius: 8px; color: var(--sl-color-white); text-decoration: none; font-weight: 600; font-size: 14px; }
   .mhs-join a:hover { border-color: var(--sl-color-accent); color: var(--sl-color-accent); }
-  .mhs-visitors { margin: 0; justify-self: center; width: min(100%, 320px); }
+  .mhs-visitors { margin: 0; justify-self: end; width: min(100%, 320px); }   /* the widget is a fixed-size image: right edge, like the figures above */
   .mhs .mhs-visitors .visitor-map { margin: 0; max-width: none; border-radius: 10px; overflow: hidden; border: 1px solid var(--sl-color-hairline); }
   .mhs-visitors figcaption { font-size: 13px; line-height: 1.4; color: var(--sl-color-gray-3); margin-top: 8px; text-align: center; }
 
-  .mhs, .mhs-split > *, .mhs-cites > * { min-width: 0; max-width: 100%; }
+  .mhs-split > *, .mhs-cites > * { min-width: 0; max-width: 100%; }
   .mhs h2 { border-bottom: 0; padding-bottom: 0; }
   @media (max-width: 1100px) {
     .mhs-gaps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .mhs-split, .mhs-cites { grid-template-columns: minmax(0, 1fr); }
+    .mhs-visitors { justify-self: start; }   /* one column: on the text edge */
   }
   @media (max-width: 640px) {
     .mhs-band { padding-block: 24px; }
