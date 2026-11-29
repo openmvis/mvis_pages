@@ -9,7 +9,7 @@ Step 4 of the walkthrough. Here you solve the cameras and IMUs in one graph.
 - **You need:** the recording from [step 2](/guides/calibration-motion/) and the camera YAML from
   [step 3](/guides/camera-calibration/).
 - **You get:** `cam_imu.json`, the calibration YAML `cam_imu_calib.yaml` and an HTML report.
-- **Check:** read the report's summary and the `t_ga` of each IMU (section 5), then run the
+- **Check:** read the report's summary and the $t_{ga}$ of each IMU (section 5), then run the
   [round trip](/guides/roundtrip/) of step 8.
 
 The running example is recording 01 of our VI-Rig with 4 IMUs and 4 cameras
@@ -21,9 +21,9 @@ The running example is recording 01 of our VI-Rig with 4 IMUs and 4 cameras
 The solve estimates, all at once:
 
 - **Extrinsics:** where each camera and IMU sits relative to the base IMU (lever arm and rotation).
-- **Time offset `td`:** the clock delay of each camera and each aux IMU to the base IMU.
+- **Time offset $t_d$:** the clock delay of each camera and each aux IMU to the base IMU.
 - **IMU intrinsics:** scale and misalignment of each gyroscope (`Dw`) and accelerometer (`Da`).
-- **`t_ga`:** the delay between an IMU's own gyroscope and accelerometer samples.
+- **$t_{ga}$:** the delay between an IMU's own gyroscope and accelerometer samples.
 - **Camera intrinsics:** refined from the step 3 result, not held fixed.
 - **Biases** of every gyroscope and accelerometer.
 
@@ -115,7 +115,7 @@ output:
 
 What the highlighted lines do:
 
-- **`gravity`: the local gravity, in m/s².** MVIS holds the gravity magnitude fixed in the solve, so the
+- **`gravity`: the local gravity, in $\mathrm{m/s^2}$.** MVIS holds the gravity magnitude fixed in the solve, so the
   accelerometer scale `Da` takes up any error in it. Set the value where you recorded: the
   [Local gravity](/reference/local-gravity/) page has a calculator and a table of cities from Singapore to London.
   The report then says the value was set in the config; from MVIS 0.4.1 it also names the place in the comment.
@@ -123,19 +123,19 @@ What the highlighted lines do:
   Or give the place with `site:`, for example
   `site: {latitude_deg: 39.68, altitude_m: 40, name: "Newark, Delaware"}`. MVIS computes the WGS84 normal gravity
   from `latitude_deg` (negative south of the equator) and `altitude_m`, and the report names the site. You can give
-  both keys if they agree within 0.01 m/s².
+  both keys if they agree within 0.01 $\mathrm{m/s^2}$.
 
-  With neither, MVIS uses 9.81 m/s² and warns in the run log; near the equator `Da` then reads up to 0.3 % high.
+  With neither, MVIS uses 9.81 $\mathrm{m/s^2}$ and warns in the run log; near the equator `Da` then reads up to 0.3 % high.
   At Newark the difference is only −0.09 %.
 - **`input`:** a ROS1 bag. The first `imu_topics` entry (`/imu/data`, the Xsens) is the **base IMU**. Every other sensor is solved relative to it.
 - **`window_mode: motion`:** MVIS uses the `segment_length` seconds (here 80 s) with the most IMU motion.
 - **`board.heights_file` + `estimate.board_points: true`:** solve the board shape too, starting from a measured shape. [`board_shape_4imus_4cams.yaml`](https://github.com/openmvis/openmvis/blob/main/examples/regression/mvis_elp/board_shape_4imus_4cams.yaml) ships with MVIS in `examples/regression/mvis_elp/`. Our board is not flat; a flat solve shifts the gyro scale and the lever arm ([why](/why/board-shape/)).
 - **`solve.corner_subsample`:** not set, so every corner of every tag enters the solve (the cam-IMU default, `all`). `two_anti` (two opposite corners per tag) is faster, but the board shape then gets only 72 of the 144 corners.
-- **`solve.estimate_t_ga: true`, `sigma_t_ga: 0.01`:** solve `t_ga` for each IMU. Keep this on ([why](#t_ga-gyroaccel-offset-on-by-default)).
+- **`solve.estimate_t_ga: true`, `sigma_t_ga: 0.01`:** solve $t_{ga}$ for each IMU. Keep this on ([why](#t_ga-gyroaccel-offset-on-by-default)).
 - **`solve.vision_pose: imu`:** moves the pose to each corner's capture time with the raw base-IMU samples. It is the default.
 - **`sigma_g`, `sigma_a`, `sigma_bg`, `sigma_ba`:** gyro and accel noise, and their bias random walk.
-- **`estimate.camera`:** intrinsics free, `td` and extrinsics solved.
-- **`estimate.imu`:** IMU intrinsics `dw_da` with the `calyx` model (see section 3), plus extrinsics and `td` of the aux IMUs.
+- **`estimate.camera`:** intrinsics free, $t_d$ and extrinsics solved.
+- **`estimate.imu`:** IMU intrinsics `dw_da` with the `calyx` model (see section 3), plus extrinsics and $t_d$ of the aux IMUs.
 
 The other lines belong to later steps:
 
@@ -199,23 +199,23 @@ are on the [example page](/benchmark/examples/virig-4imus-4cams/#solved-rig).
 **The report.** Every run writes `cam_imu_report.html` next to `cam_imu.json`.
 It has these sections:
 
-- **Summary:** status, the gravity used and where it came from (the config value, or the site and its city), reprojection median and P95, χ²/dof of the camera and
-  IMU terms with a grade each, and the base IMU's `t_ga`. χ²/dof near 1 means
+- **Summary:** status, the gravity used and where it came from (the config value, or the site and its city), reprojection median and P95, $\chi^2/\text{dof}$ of the camera and
+  IMU terms with a grade each, and the base IMU's $t_{ga}$. $\chi^2/\text{dof}$ near 1 means
   the residuals match the noise you set; well below 1 (0.13 here) means the
   noise settings are conservative.
 - **3D Geometry:** the solved rig path around the board as a player, and the
   rig to scale.
 - **Cameras:** per camera, intrinsics, distortion, lever arm and rotation
-  (log(R), rad) with their σ, `td`, readout time, and the corner accounting
+  (log(R), rad) with their $\sigma$, $t_d$, readout time, and the corner accounting
   (corners used, past the lens fold, dropped as outliers).
 - **Board Shape:** the solved corner heights as a table and a map, with the
-  median σ of a height. Shown because `estimate.board_points` is on.
+  median $\sigma$ of a height. Shown because `estimate.board_points` is on.
 - **Reprojection Analysis:** error by frame, by tag and over the board, per
   camera.
 - **Motion & Excitation:** the angular velocity of the solved path, which shows
-  how well the motion constrains the lever arms and `td`.
+  how well the motion constrains the lever arms and $t_d$.
 - **Base IMU, Aux IMUs, IMU Residuals:** biases and their drift, `Dw`, `Da`,
-  `Tg` and `t_ga` of each IMU; each aux IMU's pose and `td` relative to the
+  `Tg` and $t_{ga}$ of each IMU; each aux IMU's pose and $t_d$ relative to the
   base IMU. The block is titled "IMU intrinsics (full)" whatever level you
   solve; with `dw_da`, as here, `Tg` stays at zero. With the `calyx` model the
   report also splits `Dw` as R · U: a misalignment rotation R (as log(R)) times
@@ -236,7 +236,7 @@ names are cut down to file names:
 |---|---|
 | Reprojection median, all cameras | 0.24 px (rms 0.51, p95 0.68) |
 | cam0–cam1 baseline (T265 pair) | 63.7 mm |
-| cam0 `td` | −5.39 ms |
+| cam0 $t_d$ | −5.39 ms |
 | cam0 lever arm | 131.0 mm |
 | Board shape | 9.2 mm peak to peak, 2.2 mm RMS (144 of 144 corners seen) |
 
@@ -255,9 +255,9 @@ names are cut down to file names:
 | `Dw` (gyro) | 0.99849 | 0.99786 | 1.00076 |
 | `Da` (accel) | 0.99917 | 0.99609 | 1.00053 |
 
-**`t_ga` per IMU:**
+**$t_{ga}$ per IMU:**
 
-| IMU | `t_ga` ms |
+| IMU | $t_{ga}$ ms |
 |---|---|
 | Xsens (base) | −0.82 ± 0.02 |
 | GX3-25 | +0.10 ± 0.02 |
@@ -265,16 +265,16 @@ names are cut down to file names:
 | T265 IMU | −6.74 ± 0.02 |
 
 - **Rotations** are in `cam_imu.json` as log(R) rotation vectors in rad.
-- **The T265 IMU** has by far the largest `t_ga`. The other three stay under 1 ms.
+- **The T265 IMU** has by far the largest $t_{ga}$. The other three stay under 1 ms.
 
 **Over 15 recordings** ([results page](/benchmark/results/virig-4imus-4cams/),
 the "ELP RS stereo + two IMUs (IMUs only)" rows). These runs use a different
 setup: the ELP pair only, the T265 IMU as base IMU, the Xsens as aux IMU, and
 the Kalibr IMU model. So they are not the same quantities as the tables above;
-the Xsens `t_ga`, for example, is −0.47 ms there against −0.82 ms here. sd is
+the Xsens $t_{ga}$, for example, is −0.47 ms there against −0.82 ms here. sd is
 the standard deviation over the 15 recordings.
 
-| IMU | `Da` diagonal x / y / z, median | `t_ga` ms, median |
+| IMU | `Da` diagonal x / y / z, median | $t_{ga}$ ms, median |
 |---|---|---|
 | T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.697 (sd 0.135) |
 | Xsens | 0.99997 / 0.99932 / 1.00093 | −0.466 (sd 0.237) |
@@ -291,14 +291,14 @@ solve keeps. It **defaults to 30 Hz**; our config does not set it. In our tests
 on several rigs:
 
 - **Fast motion:** at low rates the states undersample the motion. The
-  reprojection error, lever arm and `td` drift, and settle around 30 Hz.
+  reprojection error, lever arm and $t_d$ drift, and settle around 30 Hz.
 - **Slow, smooth motion:** the rate does not matter.
 - **Not affected either way:** stereo baseline, IMU intrinsics and biases.
 
 So:
 
 - **Leave it at 30** unless your motion is slow and you want the speed.
-- **Check it first** if `td` or the lever arm look wrong on a fast-moving rig.
+- **Check it first** if $t_d$ or the lever arm look wrong on a fast-moving rig.
 
 ## Batch: many recordings from one config
 
@@ -321,9 +321,9 @@ input:
 The spread of extrinsics and intrinsics across recordings tells you far more
 about accuracy than any single run's residual.
 
-## `t_ga`: gyro–accel offset (on by default)
+## $t_{ga}$: gyro–accel offset (on by default)
 
-`t_ga` is each IMU's *internal* delay between its gyroscope and its
+$t_{ga}$ is each IMU's *internal* delay between its gyroscope and its
 accelerometer. MVIS solves it by default, and our config sets it:
 
 ```yaml title="virig_4imus_4cams_cam_imu.yaml"
@@ -332,25 +332,25 @@ solve:
 ```
 
 A driver that resamples the accelerometer to the gyro rate adds a timing
-offset. Without `t_ga`, that offset leaks into `td`.
+offset. Without $t_{ga}$, that offset leaks into $t_d$.
 
 The T265 is the clearest case:
 
 - **IMU:** Bosch BMI055, 62.5 Hz accel interpolated to 200 Hz.
-- **Measured:** `t_ga` −6.74 ms on recording 01 with the Xsens as base, and −6.697 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
-- **Not a pure shift:** the delay changes with the motion, so one `t_ga` is a compromise.
+- **Measured:** $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.697 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
+- **Not a pure shift:** the delay changes with the motion, so one $t_{ga}$ is a compromise.
 
 Details in [IMU model](/concepts/imu-model/). Why it matters, with real numbers:
-[Why calibrate t_ga](/why/tga/).
+[Why calibrate $t_{ga}$](/why/tga/).
 
 ## Awkward IMUs
 
-For an accelerometer you cannot trust, there are two options: `t_ga` (above),
+For an accelerometer you cannot trust, there are two options: $t_{ga}$ (above),
 or calibrate the IMU from its gyro alone.
 
 **Gyro-only:** calibrate an aux IMU from its gyro alone.
 
-- **Solved:** extrinsic rotation, `td`, `Dw`, gyro bias.
+- **Solved:** extrinsic rotation, $t_d$, `Dw`, gyro bias.
 - **Pinned:** lever arm, `Da`, `Tg`.
 
 ```yaml title="virig_4imus_4cams_cam_imu.yaml"
@@ -362,7 +362,7 @@ input:
 
 - **Order:** entries match `imu_topics` by order.
 - **Not on the base IMU:** the base needs its accelerometer for gravity and metric scale.
-- **Gyro-only or `t_ga`:** both target the same failure. When to prefer which:
+- **Gyro-only or $t_{ga}$:** both target the same failure. When to prefer which:
   [IMU model](/concepts/imu-model/#gyro-only-auxiliaries).
 
 ## Next
@@ -376,4 +376,4 @@ input:
   mvis roundtrip -c virig_4imus_4cams_cam_imu.yaml
   ```
 
-- **Why it matters:** [Why calibrate the IMU](/why/imu/) and [Why calibrate t_ga](/why/tga/).
+- **Why it matters:** [Why calibrate the IMU](/why/imu/) and [Why calibrate $t_{ga}$](/why/tga/).
