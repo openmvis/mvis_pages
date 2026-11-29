@@ -220,6 +220,11 @@ const cycleLabel = `Cycling through ${countWords[rigs.length] ?? rigs.length} re
     .mh-links a:hover { color: var(--mh-accent); }
     .mh-bar { padding: 10px var(--mh-gutter) 4px; border-top: 0; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .mh-chip { min-height: 40px; }
+    /* credit links sit in a sentence that wraps to 2-4 lines on some recordings: inline padding (no layout change)
+       makes each link a ~25 px tap target (WCAG 2.5.8: 24 px), and 26 px lines keep the targets on neighbouring
+       lines from overlapping (user, 2026-11-28) */
+    .mh-credit { line-height: 26px; }
+    .mh-credit a { padding-block: 6px; }
     /* three values in ~358 px: drop the long half of the label and tighten the columns,
        otherwise "REPROJ MEDIAN" and "3 cam · 4 IMU" are cut off by their column */
     .mh-ro { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }

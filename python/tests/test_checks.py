@@ -183,6 +183,10 @@ def test_evaluate_phone_and_laptop():
     r = C.evaluate("phone", _m(scrollW=420, taps=[{"t": "x", "h": 30}], cta=None))
     assert r["overflow"] is False and r["first"] is False and r["taps"] is False and r["taps_small"] == [{"t": "x", "h": 30}]
     assert C.evaluate("tablet", _m(video={"bottom": 400, "w": 100, "h": 1})) == {"overflow": True, "first": True, "video": False}
+    # a link inside the credit sentence needs 24 px, any other tap target 40 px
+    assert C.evaluate("phone", _m(taps=[{"t": "CC BY 4.0", "h": 24, "inline": True}]))["taps"] is True
+    assert C.evaluate("phone", _m(taps=[{"t": "CC BY 4.0", "h": 16.5, "inline": True}]))["taps"] is False
+    assert C.evaluate("phone", _m(taps=[{"t": "Examples", "h": 24}]))["taps"] is False
     assert C.evaluate("laptop", _m()) == {"overflow": True, "fold": True, "video": True}
     assert C.evaluate("desktop", _m(bar=None, video=None))["fold"] is False
 
