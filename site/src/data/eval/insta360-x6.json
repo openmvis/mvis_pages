@@ -13,14 +13,13 @@
   "MVIS only"
  ],
  "links": {
-  "sensor": "/devices/insta360-x6/",
-  "hub": "https://huggingface.co/datasets/calibench-vi/datasets/tree/main/insta360-x6"
+  "sensor": "/devices/insta360-x6/"
  },
  "reading": [
   "<b>One lens per recording.</b> Each recording holds only the lens that faces the board, so this page gives no lens-to-lens transform. The two lens positions are both in the frame of the one built-in IMU; the distance between them from the medians is about 30.5 mm.",
   "<b>The board reaches the image edge.</b> In every recording the board goes from the lens axis out to about 95° from it. Recordings with the board only near the axis put the lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge.",
   "<b>Rolling shutter.</b> The readout time is estimated in each solve and repeats to about 0.1 ms.",
-  "<b>Recorded for size.</b> The public bags are grey, 15 Hz, JPEG quality 95, blurred outside the board. These solves read those bags."
+  "<b>Recorded for size.</b> These solves read grey bags at 15 Hz, JPEG quality 95, blurred outside the board. The 12 recordings are not on the Hub yet; two later recordings with both lenses are, see the device page."
  ],
  "no_repeatability": "This study has no repeatability cells: a cell compares how much each tool's estimates scatter, and only MVIS was run here. The spread of each MVIS value is in Parameters by sensor.",
  "study_note": "Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here.",

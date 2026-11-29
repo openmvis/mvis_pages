@@ -3,8 +3,8 @@
   python site/scripts/export_why_image_edge.py      # writes site/public/media/why/image-edge.svg
 
 One dot per recording of one 360° camera, each lens solved alone with the IMU (kb4, intrinsics free). "Centre + edge"
-are the 12 published recordings, re-solved from the public bags; "near the axis" are 10 earlier recordings of the same
-unit that are not published. Values: mm from the IMU along the lens's own axis.
+are 12 recordings, solved from their blurred 15 Hz bags (not on the Hub yet); "near the axis" are 10 earlier recordings
+of the same unit. Values: mm from the IMU along the lens's own axis.
 """
 from pathlib import Path
 
