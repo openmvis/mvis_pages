@@ -6,6 +6,7 @@
 // browser for the latitude. Runs in the browser only: nothing is sent anywhere.
 // Without JS the calculator stays hidden and the table below still shows every place.
 import data from '../data/gravity-places.json';
+import M from './M.astro';
 import { biasPercent, fmtPercent } from '../scripts/gravity.js';
 
 const fmtLat = (x: number) => (x < 0 ? `−${Math.abs(x).toFixed(2)}` : x.toFixed(2));
@@ -34,7 +35,7 @@ const fmtLat = (x: number) => (x < 0 ? `−${Math.abs(x).toFixed(2)}` : x.toFixe
       <small>above sea level</small>
     </label>
     <output class="gc-out gc-wide" aria-live="polite">
-      <span class="gc-g"><b data-out="g">–</b> m/s²</span>
+      <span class="gc-g"><b data-out="g">–</b> <M tex={"\\mathrm{m/s^2}"} /></span>
       <span class="gc-bias">At the 9.81 default the accelerometer scale would be off by <b data-out="bias">–</b></span>
       <span class="gc-copy">
         <code data-out="yaml"></code>
@@ -44,7 +45,7 @@ const fmtLat = (x: number) => (x < 0 ? `−${Math.abs(x).toFixed(2)}` : x.toFixe
   </form>
 
   <table class="gc-table">
-    <thead><tr><th>Place</th><th>latitude_deg</th><th>altitude_m</th><th>g [m/s²]</th><th>Bias at 9.81</th></tr></thead>
+    <thead><tr><th>Place</th><th>latitude_deg</th><th>altitude_m</th><th><M tex="g" /> [<M tex={"\\mathrm{m/s^2}"} />]</th><th>Bias at 9.81</th></tr></thead>
     <tbody>
       {data.places.map((p) => (
         <tr>
