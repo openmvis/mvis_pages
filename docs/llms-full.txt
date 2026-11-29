@@ -63,6 +63,14 @@ Guide
 mvis roundtrip applies the calibration to its own data and calibrates again. It reports PASS or FAIL without ground truth, and exits non-zero on FAIL so it can run in CI.
 Guide
 
+## New: a 360° camera with back-to-back fisheye lenses
+
+A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.
+The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.
+Device page · Why the image edge matters
+
+The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Everything except the board is blurred.
+
 ## What the graph estimates
 
 Quantity | Symbol | Per | Unit | Notes |
