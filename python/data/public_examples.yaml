@@ -352,7 +352,7 @@ examples:
         - {name: cam0, p_mm: [7.51, 24.05, 5.77], rotvec: [-1.74703, 1.79371, -0.73472], fx: 275.46, td_ms: -14.849}
         - {name: cam1, p_mm: [6.71, -55.87, 4.23], rotvec: [-1.74172, 1.78018, -0.72332], fx: 274.46, td_ms: -14.951}
       notes:
-        - "Kalibr held the intrinsics fixed at UZH's camera-only calibration; MVIS refines them, which explains most of the Δfx."
+        - "Kalibr held the intrinsics fixed at UZH's camera-only calibration; MVIS refines them, which explains most of the $\\Delta f_u$."
         - "On this bag the shipped Kalibr lever is about 9 mm from our own Kalibr run with the same IMU weights and camera seed; MVIS is within 2.4 mm of that run. In rotation the three differ by about 5 mrad."
     reproduce:
       batch: "MVIS 0.4.1, solve of 2026-11-26"

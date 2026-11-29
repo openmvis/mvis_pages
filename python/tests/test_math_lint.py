@@ -1,0 +1,61 @@
+"""The non-LaTeX math lint (mvis_site.math_lint) and the $ pairing of every HTML string the export writes."""
+import json
+import re
+
+from mvis_site import DATA, SITE
+from mvis_site.math_lint import lowered, page_problems, ratchet_problems
+
+
+def kinds(html, route="/guides/x/"):
+    return dict(page_problems(html, route))
+
+
+def test_prose_math_outside_katex_is_a_problem():
+    assert kinds("<main><p>1σ spread, ‖p‖ in m/s², χ² ≤ 3, √Hz</p></main>") == {
+        "greek": 2, "norm": 2, "power": 2, "compare": 1, "root": 1}
+    assert kinds("<p>fit t_ga first</p>") == {"symbol as text": 1}
+
+
+def test_katex_code_keys_title_and_hero_are_fine():
+    assert kinds('<p><span class="katex"><span>σ</span></span> and <code>estimate_t_ga</code> and t_ga_ms</p>') == {}
+    assert kinds("<h1>The σ page</h1><nav>Δ</nav><pre>t_ga ‖</pre>") == {}
+    assert kinds('<section class="mh"><dd>σ 0.3</dd></section>') == {}
+
+
+def test_symbol_in_code_is_a_problem_outside_reference():
+    assert kinds("<p><code>t_ga</code></p>") == {"symbol as code": 1}
+    assert kinds("<p><code>t_ga</code></p>", "/reference/configuration/") == {}
+
+
+def test_ratchet_fails_on_a_rise_and_only_lowers():
+    assert ratchet_problems({"/a/": 3, "/b/": 1}, {"/a/": 3}) == ["/b/: 1 non-LaTeX math, allowed 0"]
+    assert ratchet_problems({"/a/": 4}, {"/a/": 3}) and not ratchet_problems({"/a/": 2}, {"/a/": 3})
+    assert lowered({"/a/": 2, "/c/": 5}, {"/a/": 3, "/b/": 4}) == {"/a/": 2}
+
+
+def test_ratchet_file_is_sorted_counts():
+    r = json.loads((DATA / "math_ratchet.json").read_text(encoding="utf-8"))
+    assert r and all(k.startswith("/") and k.endswith("/") and isinstance(v, int) and v > 0 for k, v in r.items())
+    assert list(r) == sorted(r)
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+def test_every_dollar_in_exported_html_is_paired():
+    """renderMath (site/src/scripts/math.js) fails the build on an unpaired $; this names the file first."""
+    bad = []
+    for f in sorted((SITE / "src/data").rglob("*.json")):
+        for s in _strings(json.loads(f.read_text(encoding="utf-8"))):
+            prose = re.sub(r"<(code|pre)\b.*?</\1>", "", s, flags=re.S).replace("\\$", "")
+            if prose.count("$") % 2:
+                bad.append(f"{f.name}: {s[:80]}")
+    assert bad == []
