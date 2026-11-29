@@ -128,7 +128,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-20 devices from 15 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+21 devices from 15 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - ALG Tech AVS111C-Y stereo
@@ -144,6 +144,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - Tujian CyperStereo
 - HP Reverb G2
 - Insta360 ONE RS 1-Inch 360
+- Insta360 X6
 - Intel RealSense T265
 - RealSense D435i
 - RealSense D455
@@ -309,7 +310,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-11-26.
+- Last change: 2026-11-29.
 
 ### Hosted recordings
 
@@ -326,6 +327,7 @@ Monado SLAM, MGC (converted) | CC BY 4.0; the owner's licence | Collabora, Monad
 Monado SLAM, MOC (converted) | CC BY 4.0; the owner's licence | Collabora, Monado SLAM Datasets | upstream |
 TUM-VIE frame cameras (converted) | CC BY 4.0; the owner's licence | TUM | upstream |
 calibench-vi/community |
+Insta360 X6, our own recordings | CC BY 4.0 | OpenMVIS | 2026-11-29 |
 GI Ego1 | CC BY 4.0 | GiLabs | 2026-11-25 |
 GI EGO1GS | CC BY 4.0 | GiLabs | 2026-11-25 |
 Intel RealSense T265 | CC BY 4.0; the recording is the VI-Rig one in calibench-vi/datasets | OpenMVIS | 2026-11-25 |
@@ -1472,7 +1474,7 @@ its uncertainty.
 - About 60 s long. 50 s also works.
 
 - Fill the frame. Cover the image out to its corners. The lens distortion is only pinned down where the
-board was seen.
+board was seen. On a wide lens this matters most; see Wide lenses.
 
 - Vary distance and angle. Move in and out, and turn the rig about every axis.
 
@@ -1591,6 +1593,29 @@ time offsets and the IMU scales stay loose.
 accelerometer scales, or the whole camera–IMU rotation, cannot be found.
 
 - The board always in the centre: the image edges are never seen, so the distortion stays loose.
+
+## Wide lenses: take the board to the image edge
+
+On a fisheye lens, a recording with the board only near the image centre gives a wrong calibration that looks
+fine.
+
+- What goes wrong: the lens position along its own axis and the focal length trade against each other. On
+a dual-fisheye 360° camera, recordings with 95 % of the corners within 52° of the lens axis put each lens 2 to
+3 mm too far in, with the focal length 0.6 to 0.8 % too long.
+
+- You get no warning: the solve converges, the recordings repeat, and the reprojection error is smaller
+than in the correct solves.
+
+- What to do: in the same recording, take the board from the image centre out to the image edge, on all
+sides. Turn the camera until the board is cut off by the edge of the image, then come back.
+
+- How to check: look at the coverage picture after the solve. Corners should reach the edge of the lens’s
+image circle. Then compare two recordings with different coverage, not two repeats of the same motion.
+
+- Two lenses back to back: record each lens with the board in front of it. A lens that sees the board only
+at its edge is not well calibrated by that recording.
+
+The measurements are on Why take the board to the image edge.
 
 ## How we judged it
 
@@ -5014,6 +5039,8 @@ T12 cam0 + cam1 + IMU camera + IMU · global shutter · 4 recordings Solved 4 4 
 
 VI-Rig 5 IMUs + 4 cams separate study · batch 2026-11-02 Separate study (batch 2026-11-02), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here. Results page
 
+Insta360 X6 separate study · batch 2026-11-28 Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here. Results page
+
 Monado MIC separate study · batch 2026-11-27 Outside the leaderboard batch, so no row here. MVIS and the camera-only Kalibr and Basalt solves: 2026-11-27. Camera + IMU Kalibr and Basalt: October 2026. Results page
 
 Monado MOC separate study · batch 2026-11-27 Outside the leaderboard batch, so no row here. MVIS and the camera-only Kalibr and Basalt solves: 2026-11-27. Camera + IMU Kalibr and Basalt: October 2026. Results page
@@ -6846,6 +6873,170 @@ MVIS 0.00813 ± 0.0039 (7)
 
 baseline to t265 B fisheye 1 mm axis 63.1 ± 0.364
 MVIS 63.080 ± 0.2 (7)
+
+Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
+median. Min and max come from the per-recording values behind each record's median; only these two numbers are
+published, not the values. Rotations are not shown: the records do not hold them yet.
+
+
+---
+
+# Insta360 X6: one fisheye lens + IMU results: MVIS only | OpenMVIS
+
+URL: https://openmvis.com/benchmark/results/insta360-x6/
+
+Our own Insta360 X6, a consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU. Twelve hand-held recordings at 3840×3840 in front of an AprilGrid on a monitor, with the board taken from the image centre out to the image edge: six with the board at the front lens, six at the back lens. Each recording is solved as one lens + IMU. A one-off MVIS study, not part of the leaderboard batch or the regression suite.
+our data 2 rolling-shutter fisheye lenses, solved one at a time 1 IMU, about 1 kHz 12 recordings MVIS only
+Separate study · batch 2026-11-28 · not part of the leaderboard batch
+Device wiki: the device
+
+Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
+it is right, and a difference shows that two tools disagree, not which one is wrong. We made every run ourselves; only MVIS was run on this set.
+
+X6f · camera + IMU X6b · camera + IMU
+
+## Notes
+
+- One lens per recording. Each recording holds only the lens that faces the board, so this page gives no lens-to-lens transform. The two lens positions are both in the frame of the one built-in IMU; the distance between them from the medians is about 30.5 mm.
+- The board reaches the image edge. In every recording the board goes from the lens axis out to about 95° from it. Recordings with the board only near the axis put the lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge.
+- Rolling shutter. The readout time is estimated in each solve and repeats to about 0.1 ms.
+- Recorded for size. These solves read grey bags at 15 Hz, JPEG quality 95, blurred outside the board. The 12 recordings are not on the Hub yet; two later recordings with both lenses are, see the device page.
+
+## X6f · camera + IMU
+
+Front fisheye lens + IMU · 6 recordings
+Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right.
+
+### Coverage
+
+- MVIS 6 of 6
+- Kalibr 0 of 6 not run on this set
+- Basalt 0 of 6 not run on this set
+MVIS here uses its default IMU model; no other tool ran on this set.
+Fit: reprojection median, px (fit of each tool's own model, not accuracy)
+Camera | MVIS |
+front fisheye | 0.453 |
+
+### Parameters by sensor
+
+2 sensors, 16 parameter charts (each tool's spread; click to fold)
+front fisheyebuilt-in IMU fx px axis 1040 ± 0.748
+MVIS 1039.73 ± 0.4 (6)
+
+fy px axis 1040 ± 0.737
+MVIS 1039.84 ± 0.42 (6)
+
+cx px axis 1920 ± 1.1
+MVIS 1924.92 ± 0.45 (6)
+
+cy px axis 1920 ± 0.396
+MVIS 1920.87 ± 0.25 (6)
+
+dist k1 axis 0.0924 ± 0.00399
+MVIS 0.09237 ± 0.002 (6)
+
+dist k2 axis −0.0244 ± 0.00385
+MVIS −0.02437 ± 0.002 (6)
+
+dist k3 axis 0.00167 ± 0.00141
+MVIS 0.00167 ± 0.0008 (6)
+
+dist k4 axis −0.000452 ± 0.000186
+MVIS −0.00045 ± 0.00013 (6)
+
+time offset td to the IMU ms axis −8.35 ± 0.0711
+MVIS −8.355 ± 0.032 (6)
+
+gyro Dw[0,0] scale x axis 1 ± 0.000429
+MVIS 1.00181 ± 0.00018 (6)
+
+gyro Dw[1,1] scale y axis 0.997 ± 0.000264
+MVIS 0.99728 ± 0.00014 (6)
+
+gyro Dw[2,2] scale z axis 1 ± 0.000396
+MVIS 1.00085 ± 0.00018 (6)
+
+accel Da[0,0] scale x axis 0.993 ± 0.000825
+MVIS 0.99258 ± 0.00033 (6)
+
+accel Da[1,1] scale y axis 0.994 ± 0.0005
+MVIS 0.99369 ± 0.00031 (6)
+
+accel Da[2,2] scale z axis 0.992 ± 0.00102
+MVIS 0.99196 ± 0.00039 (6)
+
+t_ga gyro−accel ms axis 0.566 ± 0.0186
+MVIS 0.566 ± 0.015 (6)
+
+Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
+median. Min and max come from the per-recording values behind each record's median; only these two numbers are
+published, not the values. Rotations are not shown: the records do not hold them yet.
+
+## X6b · camera + IMU
+
+Back fisheye lens + IMU · 6 recordings
+Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right.
+
+### Coverage
+
+- MVIS 6 of 6
+- Kalibr 0 of 6 not run on this set
+- Basalt 0 of 6 not run on this set
+MVIS here uses its default IMU model; no other tool ran on this set.
+Fit: reprojection median, px (fit of each tool's own model, not accuracy)
+Camera | MVIS |
+back fisheye | 0.560 |
+
+### Parameters by sensor
+
+2 sensors, 16 parameter charts (each tool's spread; click to fold)
+back fisheyebuilt-in IMU fx px axis 1040 ± 0.66
+MVIS 1039.58 ± 0.29 (6)
+
+fy px axis 1040 ± 0.517
+MVIS 1039.72 ± 0.25 (6)
+
+cx px axis 1920 ± 0.781
+MVIS 1921.38 ± 0.47 (6)
+
+cy px axis 1920 ± 0.561
+MVIS 1922.39 ± 0.34 (6)
+
+dist k1 axis 0.0929 ± 0.00242
+MVIS 0.09289 ± 0.0011 (6)
+
+dist k2 axis −0.0267 ± 0.00276
+MVIS −0.02665 ± 0.0013 (6)
+
+dist k3 axis 0.00295 ± 0.00127
+MVIS 0.00295 ± 0.00066 (6)
+
+dist k4 axis −0.000668 ± 0.000211
+MVIS −0.00067 ± 0.00011 (6)
+
+time offset td to the IMU ms axis −8.39 ± 0.0794
+MVIS −8.392 ± 0.041 (6)
+
+gyro Dw[0,0] scale x axis 1 ± 0.000242
+MVIS 1.00154 ± 0.00014 (6)
+
+gyro Dw[1,1] scale y axis 0.997 ± 0.000611
+MVIS 0.99704 ± 0.00029 (6)
+
+gyro Dw[2,2] scale z axis 1 ± 0.000407
+MVIS 1.00054 ± 0.00018 (6)
+
+accel Da[0,0] scale x axis 0.993 ± 0.000358
+MVIS 0.99270 ± 0.00014 (6)
+
+accel Da[1,1] scale y axis 0.993 ± 0.000237
+MVIS 0.99330 ± 0.00015 (6)
+
+accel Da[2,2] scale z axis 0.992 ± 0.00038
+MVIS 0.99231 ± 0.00021 (6)
+
+t_ga gyro−accel ms axis 0.576 ± 0.00984
+MVIS 0.576 ± 0.0051 (6)
 
 Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
 median. Min and max come from the per-recording values behind each record's median; only these two numbers are
@@ -11025,6 +11216,8 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras
 
 - Insta360 ONE RS 1-Inch 360 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Sony IMX283 ×2 TDK InvenSense ICM-40609 Rolling shutter 2 cameras 1 kHz IMU
 
+- Insta360 X6 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 1 kHz IMU
+
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
 
@@ -14478,6 +14671,8 @@ t_ga ms | −0.36 ± 0.07 |
 - The 7×12 calibration board isn't flat: it bows about 12 mm across its 2.2 m width, the same in both recordings. Treating it as flat moves each lens by up to 10 mm, so the board shape is estimated here; see Board shape.
 - The organisers publish a Kalibr calibration (EUCM model, IMU intrinsics fixed). It isn't an independent reference: it comes from the same recordings.
 - The board reaches about 95° from the lens axis, so the outermost part of each 200° image is extrapolated.
+- Few corners are near the image edge: 1.3 % (front) and 2.5 % (back) lie beyond 70° from the lens axis, and about 95 % lie within 60°. On another 360° camera, recordings like that put each lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge. We have not tested whether that holds here.
+- One joint solve of both lenses with the IMU isn't possible from these recordings: each camera + IMU recording shows the board to one lens (the other sees it in 2 to 5 % of the frames), and the recording with both lenses has no camera motion.
 - The images are JPEG-compressed, which can shift detected corners slightly.
 
 ## Specifications
@@ -14512,6 +14707,231 @@ Configs and results | Calibench-VI community, insta360-one-rs-1inch-360/ (access
 Data | Hilti-Trimble SLAM Challenge 2026: camera_calibration |
 
 AprilGrid 7 × 12, 2212 × 1275 mm. Standard pattern, to scale
+
+
+---
+
+# Insta360 X6 camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/insta360-x6/
+
+## Demo and values
+
+Consumer 360° camera from Insta360 with two back-to-back fisheye lenses and a built-in IMU at about 1 kHz. We recorded our own unit by hand in front of an AprilGrid on a monitor and took the board from the image centre out to the image edge, on every side of the image. Each tab is one recording solved as both lenses + IMU in one solve; the recording differs in which lens faces the board.
+The 3D scene MVIS recovered from the front-lens recording. Everything except the board is blurred.
+
+The 3D scene MVIS recovered from the back-lens recording. Everything except the board is blurred.
+
+Reprojection median 0.27 px
+cam0–cam1 baseline 31.4 mm
+cam0 td, first row −8.34 ms −1.06 ms at mid-frame
+cam0 lever arm 23.2 mm
+
+Reprojection median 0.20 px
+cam0–cam1 baseline 31.9 mm
+cam0 td, first row −8.37 ms −1.10 ms at mid-frame
+cam0 lever arm 26.8 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. td is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | td (ms) | Field of view |
+cam0 | −12.0, −10.8, +16.6 | 23.2 | [+0.009, −1.567, −0.004] | −8.34 | 199° × 199° |
+cam1 | +19.4, −10.6, +16.1 | 27.3 | [−0.002, +1.572, +0.006] | −8.37 | 199° × 200° |
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | td (ms) | Field of view |
+cam0 | +18.6, −10.8, +16.0 | 26.8 | [−0.001, +1.572, +0.006] | −8.37 | 199° × 199° |
+cam1 | −13.3, −10.9, +16.7 | 24.0 | [+0.010, −1.567, −0.004] | −8.38 | 199° × 200° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+### The two recordings compared
+
+In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. On the second tab cam0 is the back lens and cam1 the front lens.
+The table gives each lens from both recordings. Lever arms are in the IMU frame.
+Lens | Recording | Role | Lever arm (mm) | Focal length (px) | Centre (px) | Corners |
+Front | Board at the front lens | base | (-12.02, -10.77, 16.60) | 518.93 | (962.2, 961.1) | 89,156 |
+Front | Board at the back lens | second | (-13.33, -10.90, 16.68) | 517.66 | (962.5, 961.0) | 24,704 |
+Back | Board at the back lens | base | (18.55, -10.84, 16.01) | 520.12 | (960.6, 961.4) | 92,940 |
+Back | Board at the front lens | second | (19.41, -10.59, 16.09) | 518.25 | (960.2, 961.8) | 38,096 |
+
+Rotations agree within 0.06°, time offsets within 0.03 ms and image centres within 0.5 px. The lever arm along the lens axis and the focal length do not: as the second lens, each lens comes out 0.9 to 1.3 mm further from the IMU, with a focal length 1.3 to 1.9 px lower.
+Distance between the lenses: 31.4 mm and 31.9 mm inside the two joint solves; 30.6 mm when the front lens is taken from the first recording and the back lens from the second, each as base; 30.5 mm from each lens solved alone on twelve earlier recordings; 32.75 mm stored in the video file. Combining two recordings assumes the same IMU frame in both; the IMU values of the two agree. We have not explained the 2 mm to the stored value.
+
+### When you record your own
+
+Cover the whole field of view: take the board to every side of the image, the bottom included, and to the centre. Two earlier recordings of this unit had no corners in the lowest sixth of the image, so we recorded again for this page. The coverage card of each camera in the calibration process above shows where the corners fell.
+Set the gravity of your own site in the config. These runs use 9.8084 m/s² for Seattle. A wrong gravity value goes into the accelerometer scale by the same ratio.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: 199° × 199°, corners reach 106° from the axis · cam1: 199° × 200°, corners reach 103° from the axis
+
+Calibrated field of view, horizontal × vertical. cam0: 199° × 199°, corners reach 105° from the axis · cam1: 199° × 200°, corners reach 104° from the axis
+
+cam0 cam1
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset t_ga +2.93 ms Gyro–accel time offset t_ga +2.93 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. t_ga, the time offset between the gyroscope and accelerometer channels: +2.93 ± 0.00 ms.
+Gyro scale x+0.12 %
+Gyro scale y−0.25 %
+Gyro scale z−0.00 %
+Accel scale x−0.18 %
+Accel scale y−0.18 %
+Accel scale z−0.23 %
+−8 %0+8 %
+
+Each bar shows a scale as its deviation from 1. IMU model: calyx. t_ga, the time offset between the gyroscope and accelerometer channels: +2.93 ± 0.01 ms.
+Gyro scale x+0.10 %
+Gyro scale y−0.25 %
+Gyro scale z−0.02 %
+Accel scale x−0.16 %
+Accel scale y−0.15 %
+Accel scale z−0.21 %
+−8 %0+8 %
+
+Timing cam0 td, first row −8.34 ms cam0 td, first row −8.37 ms
+The time offsets, to scale. td is the camera–IMU time offset, with t_imu = t_cam + td. For a rolling-shutter camera td is the time of the first image row; the middle row is td + readout / 2, which is what a global-shutter calibration reports.
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 519.00 |
+fy px | 518.85 |
+cx px | 962.22 |
+cy px | 961.09 |
+k1 | 0.09307 |
+k2 | −0.02480 |
+k3 | 0.00193 |
+k4 | −0.00051 |
+Lever x mm | −12.02 |
+Lever y mm | −10.77 |
+Lever z mm | +16.60 |
+log(R) rad | [+0.0092, −1.5671, −0.0041] |
+td ms | −8.344 |
+Reprojection px | 0.527 |
+Readout ms | +14.56 |
+cam1 |
+fx px | 518.36 |
+fy px | 518.14 |
+cx px | 960.21 |
+cy px | 961.82 |
+k1 | 0.09086 |
+k2 | −0.02218 |
+k3 | 0.00060 |
+k4 | −0.00029 |
+Lever x mm | +19.41 |
+Lever y mm | −10.59 |
+Lever z mm | +16.09 |
+log(R) rad | [−0.0017, +1.5719, +0.0059] |
+td ms | −8.366 |
+Reprojection px | 0.605 |
+Readout ms | +14.55 |
+IMU |
+t_ga ms | +2.93 ± 0.00 |
+
+Parameter | MVIS |
+cam0 |
+fx px | 520.15 |
+fy px | 520.09 |
+cx px | 960.57 |
+cy px | 961.39 |
+k1 | 0.09229 |
+k2 | −0.02562 |
+k3 | 0.00213 |
+k4 | −0.00051 |
+Lever x mm | +18.55 |
+Lever y mm | −10.84 |
+Lever z mm | +16.01 |
+log(R) rad | [−0.0013, +1.5720, +0.0063] |
+td ms | −8.365 |
+Reprojection px | 0.393 |
+Readout ms | +14.53 |
+cam1 |
+fx px | 517.75 |
+fy px | 517.57 |
+cx px | 962.47 |
+cy px | 961.04 |
+k1 | 0.09024 |
+k2 | −0.02212 |
+k3 | 0.00091 |
+k4 | −0.00036 |
+Lever x mm | −13.33 |
+Lever y mm | −10.90 |
+Lever z mm | +16.68 |
+log(R) rad | [+0.0103, −1.5673, −0.0041] |
+td ms | −8.376 |
+Reprojection px | 0.499 |
+Readout ms | +14.60 |
+IMU |
+t_ga ms | +2.93 ± 0.01 |
+
+## Limits
+
+- One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+- The gyro-to-accel offset t_ga is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. We have not found the cause.
+- The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + ξ, at 1920 px). The maker has not published them and we may read them wrongly.
+- Intrinsics here are for the 1920 px mode; at 3840 px they are about twice as large.
+- The board is shown on a monitor, so its size on the screen scales every lever arm. The images are JPEG-compressed.
+- Not affiliated with or endorsed by Insta360.
+
+## Specifications
+
+Published by the maker |
+Maker | Insta360 (Arashi Vision) |
+Stored in the video file by the camera |
+Readout | 14.56 ms (solved here: 14.6 ms) |
+Distance between the lenses | 32.75 mm; back lens in the front lens frame (-0.80, 0.01, -32.74) mm (solved here: 31.4 and 31.9 mm) |
+Front lens | focal length 517.3 px, centre (960.4, 960.9) px at 1920 px (solved here: 518.9 px, (962.2, 961.1)) |
+Back lens | focal length 517.1 px, centre (959.8, 960.7) px at 1920 px (solved here: 520.1 px, (960.6, 961.4)) |
+Field of view | 193° per lens |
+Measured in these recordings |
+Lenses | 2 fisheye lenses, back to back; the board is seen out to about 95° from the lens axis |
+Shutter | Rolling; readout 14.6 ms top to bottom, solved here |
+Images in these recordings | 2 × 1920×1920 at 30 fps (both lenses in one video file); a second mode gives 2 × 3840×3840 |
+IMU | 6-axis, about 1 kHz, read from the video file |
+Firmware | v1.3.59 |
+Calibrated field of view | cam0 199° × 199° · cam1 199° × 200° |
+
+## How it was run
+
+- Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags.
+
+## Dataset
+
+Recordings | 2 recordings with both lenses, 190 s and 165 s, hand-held in front of the board: one with the board facing the front lens, one facing the back lens |
+Format | ROS1 bag; grey images at 15 Hz, JPEG quality 95 |
+Board | AprilGrid 6×6, tag 43.47 mm, spacing 0.3, family t36h11, shown on a monitor |
+Data | Calibench-VI community, insta360-x6/ (access by automatic approval). Everything except the board is blurred; a detected tag is never blurred. |
+Licence | see License |
+
+AprilGrid 6 × 6, 326 × 326 mm. Standard pattern, to scale
 
 
 ---
@@ -20078,18 +20498,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-20 devices calibrated
-48 + 20 cameras + IMUs on them
+21 devices calibrated
+50 + 21 cameras + IMUs on them
 5 chip makers named
-15 / 68 parts not known
+18 / 71 parts not known
 
-Image sensors 37 of 48 cameras named, on the devices below
+Image sensors 37 of 50 cameras named, on the devices below
 
-OmniVision 19 SmartSens 15 Sony 3 not known 11
+OmniVision 19 SmartSens 15 Sony 3 not known 13
 
-IMU chips 16 of 20 IMUs named, on the devices below
+IMU chips 16 of 21 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 8 not known 4
+Bosch 8 TDK InvenSense 8 not known 5
 
 ### OmniVision
 
@@ -20157,13 +20577,13 @@ IMU chips · 8 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 11 cameras on 6 devices
-Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2
+Image sensors · 13 cameras on 7 devices
+Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2
 
 ### Not known
 
-IMU chips · 4 IMUs on 4 devices
-Astra S56 Stereo module GI EGO1GS XQ20 stereo headset
+IMU chips · 5 IMUs on 5 devices
+Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6
 Tracking modules
 Device | Image sensor | IMU chip |
 Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
@@ -20237,8 +20657,11 @@ Device | Image sensor | IMU chip |
 Insta360 ONE RS 1-Inch 360 Edition 2 cameras · 1 IMU | Sony IMX283 ×2 ONE RS firmware (IMX283 dual sensor driver) · the firmware names the driver, not the lens; the 1-Inch 360 is the only ONE RS lens with two 1-inch sensors
 | TDK InvenSense ICM-40609 gyro type in the metadata of a 1-Inch 360 sample video (360 Rumors) · the camera writes its gyro type into every video; the ONE RS firmware supports ICM-20948 and ICM-40609
 |
+Insta360 X6 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
 
-9 evaluations. A part used in several evaluations is counted in each; the tiles above count devices only.
+10 evaluations. A part used in several evaluations is counted in each; the tiles above count devices only.
 Our rig: VI-Rig
 
 ### VI-Rig 4 IMUs + 3 cams
@@ -20282,6 +20705,17 @@ IMUs
 - MicroStrain 3DM-GX3-25 chip not known
 - MicroStrain 3DM-GX3-35 chip not known
 - Bosch BMI055 ×2 RealSense T265 A and B
+
+### Insta360 X6
+
+Results
+2 cameras, 1 IMU
+cameras
+
+- Camera not known ×2 Insta360 X6
+IMUs
+
+- IMU not known Insta360 X6
 
 Other datasets
 
@@ -20438,3 +20872,127 @@ Seattle | 47.61 | 50 | 9.8084 | +0.02 % |
 Munich | 48.14 | 520 | 9.8074 | +0.03 % |
 Paris | 48.86 | 35 | 9.8096 | 0.00 % |
 London | 51.51 | 15 | 9.8120 | −0.02 % |
+
+
+---
+
+# Why take the board to the image edge | OpenMVIS
+
+URL: https://openmvis.com/why/image-edge/
+
+This page shows what board coverage does to a real fisheye calibration. You need no setup.
+Data: our recordings of an Insta360 X6, a 360° camera with two back-to-back fisheye
+lenses and one IMU.
+
+The answer first:
+
+- Near the axis only, the lens moves: with the board kept near the lens axis, each lens lands 1.7 to 2.7 mm
+too far in along its own axis, and its focal length comes out 0.6 to 0.8 % too long.
+
+- The fit looks better, not worse: the median reprojection error is smaller in the biased solves.
+
+- No warning: the solves converge and repeat among themselves.
+
+- The fix is in the recording: take the board from the image centre out to the image edge. Then both
+lenses give the same focal length and a lens position that repeats to about 0.2 mm.
+
+How to record it: Calibration motion.
+
+## The setup
+
+- Lens axis: the direction the lens looks along. A corner’s field angle is its angle from that axis.
+
+- Lens position: where the lens sits relative to the IMU. Here we look at its part along the lens axis.
+
+- Camera: two fisheye lenses, 3840×3840 each, rolling shutter, one built-in IMU.
+
+- Solve: one lens + IMU per recording. Kannala-Brandt fisheye model (kb4), intrinsics and rolling-shutter
+readout free.
+
+- Two kinds of recording:
+
+Recordings | Where the board was seen |
+Near the axis only (5 per lens) | 95 % of the corners within 52° of the lens axis |
+Centre + edge (6 per lens) | from the axis out to about 95°; 11 to 13 % of the corners beyond 70° |
+
+## 1. Near the axis only, each lens lands too far in
+
+Each dot is one recording; the bar is the mean.
+
+| Front lens, near the axis | Front lens, centre + edge | Back lens, near the axis | Back lens, centre + edge |
+Position along the lens axis (mm) | 9.92 (sd 0.42) | 11.62 (sd 0.18) | 16.23 (sd 0.55) | 18.92 (sd 0.15) |
+Focal length (px) | 1045.9 (sd 0.7) | 1039.7 (sd 0.4) | 1047.6 (sd 1.4) | 1039.6 (sd 0.3) |
+Median reprojection error (px) | 0.31–0.38 | 0.39–0.51 | 0.30–0.35 | 0.47–0.65 |
+
+- The lens moves along its axis: 1.7 mm (front) and 2.7 mm (back) closer to the IMU with the board near the
+axis only.
+
+- The focal length moves with it: +0.6 % and +0.8 %.
+
+- The two lenses disagree near the axis and agree with the edge: 1045.9 against 1047.6 px, then 1039.7
+against 1039.6 px. Both lenses are of the same type.
+
+- The spread drops: from about 0.5 mm to under 0.2 mm.
+
+## 2. Why the solver cannot tell
+
+- Near the axis, two things look the same: moving the lens a few millimetres along its axis and changing the
+focal length by a fraction of a percent both scale the board in the image. With corners only near the axis,
+the solve can trade one for the other.
+
+- Towards the edge they differ: at a large field angle, a shift along the axis moves a corner sideways in
+the image in a way the focal length cannot copy. Corners there separate the two.
+
+- Within one recording the lens does not move: we solved one centre + edge recording three times, with only
+the corners at 0–25°, at 25–70° and at 70–100°, and the lens model held fixed. The lens position stayed
+within 0.5 mm. The shift comes from the lens model being loose, not from the edge corners being bad.
+
+## 3. The reprojection error does not show it
+
+- The biased solves fit better: 0.30–0.38 px against 0.39–0.65 px. Corners near the image edge are harder
+to detect, so a recording that goes there has a larger error and a better calibration.
+
+- Repeating the recording does not show it either: five recordings near the axis agree with each other to
+about 0.5 mm, around the wrong value.
+
+- What does show it: a second recording with different coverage. If the lens position or the focal length
+moves by more than the spread, the coverage was not enough.
+
+Conclusion:
+
+- Take the board to the image edge on a wide lens, in the same recording as the centre.
+
+- Do not judge by the reprojection error alone.
+
+- Check with different coverage, not with a repeat of the same motion.
+
+## Limits
+
+- One unit, one board, one room. There is no independent reference: “too far in” means against the
+centre + edge solves, which agree with each other, not against a measured truth.
+- These recordings are not on the Hub yet. The numbers are ours. Two later recordings of the same
+unit, with both lenses, are published on the device page.
+- Two lenses in one solve is weaker for the second lens. MVIS uses a frame of the second lens only
+when the base lens sees the board in the same frame, so the second lens sees the board only near its edge.
+This page uses one lens per solve for that reason.
+- One lens type. The size of the shift on other lenses is not measured here. The reasoning holds
+for any wide lens.
+- Who ran it: we recorded and solved everything.
+
+## Data
+
+- Recordings: Insta360 X6, 12 centre + edge recordings, not on the Hub yet.
+
+- Centre + edge values: the results page, batch 2026-11-28.
+
+- Near-axis values: 10 earlier recordings of the same unit, not on the Hub.
+
+- Not affiliated with or endorsed by Insta360.
+
+## Related
+
+- Calibration motion
+
+- Why kb4 for fisheye
+
+- Camera model
