@@ -48,9 +48,9 @@ Where few or no corners pass 90°, the two models give the same calibration:
 
 | Data | Solves | kb4 − equidistant |
 |---|---|---|
-| Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 ≤ $1.9\times10^{-6}$ px, intrinsics ≤ $7.8\times10^{-7}$ px |
-| Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation ≤ $1.0\times10^{-11}$ rad, lever ≤ $1.9\times10^{-9}$ mm, `td` ≤ $1.5\times10^{-10}$ ms |
-| TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation ≤ $2.2\times10^{-13}$ rad |
+| Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 $\le 1.9\times10^{-6}$ px, intrinsics $\le 7.8\times10^{-7}$ px |
+| Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation $\le 1.0\times10^{-11}$ rad, lever $\le 1.9\times10^{-9}$ mm, $t_d$ $\le 1.5\times10^{-10}$ ms |
+| TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation $\le 2.2\times10^{-13}$ rad |
 | TUM-Fisheye, 4 lenses, 12 recordings; largest corner 58–89° by TUM's calibration | 24 pairs, one and all corners | same `fx` to 0.01 px |
 
 - **Older results:** published T265 results solved with `equidistant` hold for `kb4` too.
@@ -172,4 +172,4 @@ MVIS `197549a`, 2026-11-04, not repeated on the section 2 code.
 - [Camera model](/concepts/camera-model/)
 - [Camera calibration: choose a fisheye model](/guides/camera-calibration/#3-choose-a-fisheye-model-for-the-t265)
 - [Why calibrate the board shape](/why/board-shape/)
-- [Why calibrate t_ga](/why/tga/)
+- [Why calibrate $t_{ga}$](/why/tga/)

@@ -12,7 +12,7 @@ Data: every number comes from the [VI-Rig 4 IMUs + 4 cams](/datasets/virig-4imus
 
 - **Sub-mm extrinsics:** solving all cameras in one graph gives camera-to-camera extrinsics that repeat to a
   fraction of a millimetre over 15 recordings.
-- **One `td` per camera:** each camera gets its own camera–IMU time offset `td`. The two camera pairs on this
+- **One $t_d$ per camera:** each camera gets its own camera–IMU time offset $t_d$. The two camera pairs on this
   rig are about 116–118 ms apart.
 - **Not every rig bundles:** solve a global-shutter camera and an unsynchronised rolling-shutter camera one by one
   in the camera-only step.
@@ -34,7 +34,7 @@ The **lever** is the translation between a camera and the IMU.
 [Example run](/benchmark/examples/virig-4imus-4cams/) on recording 01: all 4 cameras and 4 IMUs in one camera–IMU
 solve.
 
-| Camera | `td` (ms) |
+| Camera | $t_d$ (ms) |
 |---|---|
 | T265 left (cam0) | −5.41 |
 | T265 right (cam1) | −7.47 |
@@ -43,8 +43,8 @@ solve.
 
 - **Pairs agree inside:** the two offsets of each pair are close.
 - **Pairs disagree:** the ELP pair sits about 116–118 ms behind the T265 pair.
-- **One shared offset fails:** one `td` for the whole rig would be wrong by over 100 ms for one pair. Give each
-  camera its own `td`.
+- **One shared offset fails:** one $t_d$ for the whole rig would be wrong by over 100 ms for one pair. Give each
+  camera its own $t_d$.
 
 ## 2. Extrinsics repeat to a fraction of a millimetre
 
@@ -86,7 +86,7 @@ Joint is not always better:
 
   One mono solve per camera gave 0.43 px and 0.1 ms readout scatter.
 - **What we do:** solve each such camera on its own in the camera-only step, then join them in the camera–IMU
-  solve, which gives the extrinsics and each camera's `td`.
+  solve, which gives the extrinsics and each camera's $t_d$.
 - **Synced pairs are fine:** hardware-synced, same-shutter pairs such as ELP left + right work as a joint camera-only
   solve.
 - **A bad camera can pull a solve:** in an older test, adding ELP left as a global-shutter camera to a Kalibr T265
@@ -96,7 +96,7 @@ Joint is not always better:
 
 **Conclusion:**
 
-- **Own offset:** give each camera its own `td`.
+- **Own offset:** give each camera its own $t_d$.
 - **Bundle what shares a clock and a shutter:** solve hybrid cameras one by one in the camera-only step and join
   them in the camera–IMU solve.
 - **Check residuals:** one bad camera can pull the joint result.

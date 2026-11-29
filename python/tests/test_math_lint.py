@@ -3,7 +3,7 @@ import json
 import re
 
 from mvis_site import DATA, SITE
-from mvis_site.math_lint import lowered, page_problems, ratchet_problems
+from mvis_site.math_lint import heading_problems, lowered, page_problems, ratchet_problems
 
 
 def kinds(html, route="/guides/x/"):
@@ -25,6 +25,20 @@ def test_katex_code_keys_title_and_hero_are_fine():
 def test_symbol_in_code_is_a_problem_outside_reference():
     assert kinds("<p><code>t_ga</code></p>") == {"symbol as code": 1}
     assert kinds("<p><code>t_ga</code></p>", "/reference/configuration/") == {}
+
+
+def test_keys_in_a_key_table_stay_code():
+    table = ("<table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody>"
+             "<tr><td><code>t_ga</code></td><td>offset, <code>td</code> too</td></tr></tbody></table>")
+    assert kinds(table) == {"symbol as code": 1}  # the key column is fine, prose in the next column is not
+    assert kinds(table.replace("Key", "Value")) == {"symbol as code": 2}
+    assert kinds("<p>moves td by 1 ms; see --no-td</p>") == {"symbol as text": 1}
+
+
+def test_katex_in_an_anchor_or_the_contents_list_is_a_problem():
+    assert heading_problems('<h2 id="5-without-t_ga-a-round-trip"></h2><starlight-toc><a>t_ga</a></starlight-toc>') == []
+    assert heading_problems('<h2 id="without-tgat_{ga}tga"></h2>') == ["anchor 'without-tgat_{ga}tga'"]
+    assert heading_problems('<starlight-toc><a>t\u200bga</a></starlight-toc>') == ["KaTeX in the contents list"]
 
 
 def test_ratchet_fails_on_a_rise_and_only_lowers():

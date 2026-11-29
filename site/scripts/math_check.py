@@ -18,7 +18,7 @@ ap.add_argument("docs", nargs="?", default=str(_lib.REPO / "docs"), help="built 
 ap.add_argument("--lower", action="store_true", help="write the ratchet at the new, lower counts")
 a = ap.parse_args()
 now, allowed = math_lint.site_counts(a.docs), math_lint.load(RATCHET)
-problems = math_lint.ratchet_problems(now, allowed)
+problems = math_lint.ratchet_problems(now, allowed) + math_lint.site_heading_problems(a.docs)
 if a.lower and not problems:
     new = math_lint.lowered(now, allowed)
     RATCHET.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8")

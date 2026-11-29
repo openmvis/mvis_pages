@@ -3,6 +3,7 @@
 // device, shared axes. Data from src/data/tga/tga.json (export_tga.py). Rendered at build time; colours from the
 // tool tokens. Lines and end labels carry the meaning, so colour is never the only cue.
 import data from '../data/tga/tga.json';
+import M from './M.astro';
 
 const W = 380, H = 312, L = 40, R = 104, T = 24, B = 34;
 const lim = 50;
@@ -66,8 +67,8 @@ const aria = panels.map((p) => `${p.d.label}: Kalibr td slope ${p.d.slope.kalibr
       </svg>
     ))}
   </div>
-  <figcaption>Accel delayed by τ. MVIS puts it in t_ga (solid blue) and keeps td flat (dashed); Kalibr and Basalt have
-    no t_ga, so their td takes a steady share of τ.</figcaption>
+  <figcaption>Accel delayed by <M tex={"\\tau"} />. MVIS puts it in <M tex="t_{ga}" /> (solid blue) and keeps <M tex="t_d" /> flat
+    (dashed); Kalibr and Basalt have no <M tex="t_{ga}" />, so their <M tex="t_d" /> takes a steady share of <M tex={"\\tau"} />.</figcaption>
 </figure>
 
 <style>

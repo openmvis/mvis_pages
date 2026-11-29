@@ -4,6 +4,7 @@
 //   which="shift"  real t_ga on the raw bag and what a tool without t_ga does to td: share x t_ga
 // td is one value per tool, as in the sweep figure: MVIS cam0, Kalibr the mean of its cameras, Basalt its rig offset.
 import data from '../data/tga/tga.json';
+import M from './M.astro';
 
 interface Props { which: 'zero' | 'shift' }
 const { which } = Astro.props;
@@ -27,7 +28,7 @@ const scaleErr = (d: any, k: string) => Math.max(...d.scale_pct[k][i0(d)].map(Ma
     <table>
       <thead>
         <tr><th rowspan="2">Tool</th>{devs.map((d) => <th colspan="2">{d.label}</th>)}</tr>
-        <tr>{devs.map(() => <><th>td (ms)</th><th>scale error (%)</th></>)}</tr>
+        <tr>{devs.map(() => <><th><M tex="t_d" /> (ms)</th><th>scale error (%)</th></>)}</tr>
       </thead>
       <tbody>
         {tools.map(([name, k]) => (
@@ -42,7 +43,7 @@ const scaleErr = (d: any, k: string) => Math.max(...d.scale_pct[k][i0(d)].map(Ma
   <>
     <table>
       <thead>
-        <tr><th>Device</th><th>t_ga on the raw bag (MVIS)</th><th>Kalibr: share → td moved</th><th>Basalt: share → td moved</th></tr>
+        <tr><th>Device</th><th><M tex="t_{ga}" /> on the raw bag (MVIS)</th><th>Kalibr: share → <M tex="t_d" /> moved</th><th>Basalt: share → <M tex="t_d" /> moved</th></tr>
       </thead>
       <tbody>
         {devs.map((d) => (
@@ -55,7 +56,7 @@ const scaleErr = (d: any, k: string) => Math.max(...d.scale_pct[k][i0(d)].map(Ma
         ))}
       </tbody>
     </table>
-    <p class="fig-note">On the raw bags, Kalibr's td really differs from MVIS's by about this much
+    <p class="fig-note">On the raw bags, Kalibr's <M tex="t_d" /> really differs from MVIS's by about this much
       ({f(D.looper.gap.kalibr[0])} ms on Looper, {f(D.t265.gap.kalibr[0])} ms on the T265).</p>
   </>
 )}

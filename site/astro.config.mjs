@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeMathHeadings from './src/plugins/rehype-math-headings.mjs';
 import { readFileSync } from 'node:fs';
 
 // Written by site/scripts/export_sensors.py (python/mvis_site) with the Device wiki overview, so both list devices in one order.
@@ -41,7 +42,7 @@ export default defineConfig({
 
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [rehypeKatex, rehypeMathHeadings],
   },
 
   // Redirects — design plan §3.2 (O7).

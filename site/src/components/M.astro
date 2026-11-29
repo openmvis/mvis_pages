@@ -1,6 +1,7 @@
 ---
 // A formula in an Astro component: <M tex="t_{ga}" /> inline, <M tex="…" display /> as a block. Rendered at build
 // time by KaTeX (src/scripts/math.js), so no script reaches the browser. In .mdx write $…$ instead.
+// A backslash needs a JS string: tex={"\\tau"}. In tex="\tau" Astro reads \t as a tab.
 import { renderTex } from '../scripts/math.js';
 
 interface Props { tex: string; display?: boolean }
