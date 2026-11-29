@@ -28,12 +28,12 @@ from the repository root.
 | Tier | Command | What it runs | Time | When |
 |---|---|---|---|---|
 | Unit | `scripts/test.sh unit` | every test except the slow and integration ones | about 4 min | while coding |
-| Solver | `scripts/test.sh solver` | five real solves: a simulated camera–IMU solve, the `t_ga` term end to end, two checks on one digital twin, and a check that the fast linearised [IMU factor](/concepts/camera-imu-math/) matches the exact one | about 1 min | with unit; CI runs it |
+| Solver | `scripts/test.sh solver` | five real solves: a simulated camera–IMU solve, the $t_{ga}$ term end to end, two checks on one digital twin, and a check that the fast linearised [IMU factor](/concepts/camera-imu-math/) matches the exact one | about 1 min | with unit; CI runs it |
 | Integration | `scripts/test.sh integration` | digital twins, and a simulated camera whose frames are stamped by polling the sensor clock, through the full solver | about 3 min | before you commit a solver change |
 | Full | `scripts/test.sh full` | everything in `tests/` | about 20 min | before a merge |
 
-- **`t_ga`:** the time offset between the gyroscope and the accelerometer of one
-  IMU. See [Why t_ga](/why/tga/).
+- **$t_{ga}$:** the time offset between the gyroscope and the accelerometer of one
+  IMU. See [Why $t_{ga}$](/why/tga/).
 - **Times** are approximate and depend on your machine.
 - **What `scripts/test.sh` does:** it pins the linear-algebra library (BLAS) to
   one thread, so results repeat. It tests the `src/` of this checkout, not an
@@ -79,16 +79,16 @@ solves twins of two real stereo camera–IMU recordings, without images:
 
 | Twin | Covers |
 |---|---|
-| `twin_gs` | global-shutter cameras, 470 Hz IMU, `t_ga` +5.3 ms |
-| `twin_rs` | [rolling-shutter](/why/rolling-shutter/) cameras with negative readout (rows read bottom to top), 200 Hz IMU, `t_ga` −7.4 ms |
+| `twin_gs` | global-shutter cameras, 470 Hz IMU, $t_{ga}$ +5.3 ms |
+| `twin_rs` | [rolling-shutter](/why/rolling-shutter/) cameras with negative readout (rows read bottom to top), 200 Hz IMU, $t_{ga}$ −7.4 ms |
 
 How a twin works:
 
 - **The truth:** a real solve, moved by a fixed random step so that no real
   device calibration ships in the test files. Focal length moves by up to 1 %,
   the principal point by 4 px, other intrinsics by 5 %, the extrinsic rotation by
-  10 mrad and the lever arm by 5 mm per axis, `td` (the time offset between the
-  camera and IMU clocks) by 1 ms and `t_ga` by 0.5 ms.
+  10 mrad and the lever arm by 5 mm per axis, $t_d$ (the time offset between the
+  camera and IMU clocks) by 1 ms and $t_{ga}$ by 0.5 ms.
 - **What it keeps:** the real frame times, corner ids, IMU timestamps and solve
   settings.
 - **The precise check:** the solve without noise. Any error left there is bias

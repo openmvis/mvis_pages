@@ -129,7 +129,7 @@ mvis cam-imu -c examples/configs/tga_mvis/tga_mti_01.yaml
   point `camera_input.path` at its `_calib.yaml`.
 - **Solved:** camera–IMU extrinsics and time offsets, IMU-to-IMU extrinsics
   and time offsets, the IMU intrinsics `Dw` and `Da` in the `calyx`
-  convention, the biases, and each IMU's gyro–accel offset `t_ga`.
+  convention, the biases, and each IMU's gyro–accel offset $t_{ga}$.
 - **Window:** `window_mode: motion` picks the 80 s with the most motion.
 - **Gravity:** for your own data, set the local gravity where you recorded as the first
   line of the config, for example `gravity: 9.8013   # m/s², Newark, Delaware`; the
@@ -155,7 +155,7 @@ Open the HTML files in a browser.
   pattern.
 - **Camera–IMU report:** start with the summary grades, then the 3D rig view:
   each camera and IMU should sit where it sits on the real rig. Then read each
-  camera's lever arm and `td`, and each IMU's intrinsics.
+  camera's lever arm and $t_d$, and each IMU's intrinsics.
 - **A grade for both:** `mvis verdict` reads a result and prints GREEN, YELLOW
   or RED with the reasons:
 

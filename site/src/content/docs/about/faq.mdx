@@ -19,7 +19,7 @@ the reason.
   the import and the command are `mvis`. It calibrates cameras (intrinsics,
   distortion, extrinsics, time offsets, rolling-shutter readout) and cameras
   with one or more IMUs (extrinsics, time offsets, IMU intrinsics, biases and
-  `t_ga`).
+  $t_{ga}$).
 - **Calibench-VI:** our datasets and results on
   [Hugging Face](https://huggingface.co/calibench-vi).
 
@@ -74,7 +74,7 @@ off: [Why calibrate IMUs together](/why/multi-imu/).
 - **Kalibr:** mature and widely used. If it already works on your rig, there is
   no need to switch.
 - **MVIS:** adds what Kalibr and Basalt do not cover: the gyro–accel offset
-  `t_ga`, the board shape, rolling-shutter readout in the camera–IMU solve, a
+  $t_{ga}$, the board shape, rolling-shutter readout in the camera–IMU solve, a
   gyro-only mode per auxiliary IMU, corrected-bag export (`mvis apply-calib`)
   and a PASS/FAIL round-trip check (`mvis roundtrip`). It needs no ROS.
 - **Basalt:** a C++ build with no ROS, for one IMU per run.
@@ -209,7 +209,7 @@ equations: [Camera model](/concepts/camera-model/).
 
 The convention sets how the IMU intrinsics are written down, not how well they
 fit. We calibrated TUM-VI (4 raw recordings) and Monado MIC (8 recordings) with
-each of the three. The reprojection error, lever arm, baseline, `td` and the
+each of the three. The reprojection error, lever arm, baseline, $t_d$ and the
 corrected readings agreed across conventions; only the way the matrices are
 laid out differs.
 
@@ -223,21 +223,21 @@ All three can add `Tg`, the gyro's sensitivity to linear acceleration. Set the
 convention with `estimate.imu.model` or `solve.imu_intrinsics_model`. How to
 correct raw readings with each one: [IMU model](/concepts/imu-model/).
 
-### Which sign does `td` have?
+### Which sign does $t_d$ have?
 
-**Answer:** `td` is the camera–IMU time offset. An image stamped $t_C$
+**Answer:** $t_d$ is the camera–IMU time offset. An image stamped $t_C$
 sees the IMU pose at $t_C + t_d$.
 
 - **Kalibr:** `timeshift_cam_imu` uses the same sign
   ($t_I = t_C + \text{shift}$), so compare the two values as
   they are.
 - **Basalt:** the same sign as well.
-- **Aux IMUs:** their `td` is relative to the base IMU, with the same sign as
+- **Aux IMUs:** their $t_d$ is relative to the base IMU, with the same sign as
   Kalibr's per-IMU `time_offset`.
 
-### What is `t_ga`, and why is it on by default?
+### What is $t_{ga}$, and why is it on by default?
 
-**Answer:** `t_ga` is the time offset between an IMU's gyroscope and its
+**Answer:** $t_{ga}$ is the time offset between an IMU's gyroscope and its
 accelerometer. MVIS estimates it in every camera–IMU run
 (`solve.estimate_t_ga: true`).
 
@@ -245,12 +245,12 @@ accelerometer. MVIS estimates it in every camera–IMU run
   $t - t_{ga}$; the gyroscope defines the IMU clock.
 - **Why it matters:** some drivers merge a slower accelerometer into the gyro
   stream by interpolation. The Intel T265 is one: its 62.5 Hz accelerometer is
-  resampled to 200 Hz. Without `t_ga`, that delay goes into `td`.
+  resampled to 200 Hz. Without $t_{ga}$, that delay goes into $t_d$.
 - **Correcting it:** `mvis apply-calib` shifts the accelerometer channel by
-  `t_ga`; `--no-t-ga` turns that step off.
+  $t_{ga}$; `--no-t-ga` turns that step off.
 
-Kalibr and Basalt have no `t_ga`. That is why the MVIS `td` can differ from
-theirs on the same recording. See [Why calibrate t_ga](/why/tga/).
+Kalibr and Basalt have no $t_{ga}$. That is why the MVIS $t_d$ can differ from
+theirs on the same recording. See [Why calibrate $t_{ga}$](/why/tga/).
 
 ### Should I estimate the board shape?
 
@@ -377,19 +377,19 @@ only.) Common causes:
 
 See [Round-trip validation](/guides/roundtrip/#when-it-fails).
 
-### `td` or the lever arm look wrong on a fast-moving rig
+### $t_d$ or the lever arm look wrong on a fast-moving rig
 
 **Answer:** keep `state_hz` at its default, 30 Hz.
 
 `state_hz` is how many pose states per second the camera–IMU solve places along
-the trajectory. Below 30 Hz, reprojection, lever arm and `td` get worse on fast
+the trajectory. Below 30 Hz, reprojection, lever arm and $t_d$ get worse on fast
 motion. Slow, gentle recordings barely notice.
 
 ### One IMU's accelerometer is unreliable
 
 **Answer:** set `gyro_only: true` for that IMU under `input.imus`.
 
-MVIS then calibrates that IMU from its gyroscope alone: rotation, `td`, gyro
+MVIS then calibrates that IMU from its gyroscope alone: rotation, $t_d$, gyro
 scale (`Dw`) and gyro bias. Its lever arm, `Da` and `Tg` stay fixed. This works
 for auxiliary IMUs only; the base IMU needs its accelerometer for gravity and
 metric scale.
@@ -411,7 +411,7 @@ See [Degeneracy](/concepts/degeneracy/).
    the same device. Compare like with like.
 2. **Transform direction and sensor numbering:** MVIS stores `T_cam_imu` like
    Kalibr; check which camera and IMU each value belongs to.
-3. **`t_ga`:** Kalibr has none, so `td` can differ on IMUs with a gyro–accel
+3. **$t_{ga}$:** Kalibr has none, so $t_d$ can differ on IMUs with a gyro–accel
    offset.
 4. **Board shape:** Kalibr holds the board flat. With
    `estimate.board_points: true`, MVIS does not, and that alone moves the focal

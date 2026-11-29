@@ -15,16 +15,16 @@ known.
 A **digital twin** is a simulated copy of your recording:
 
 - **The truth** is your real solve: calibration, board pose and shape, biases and trajectory. A small
-  seeded perturbation then moves the camera intrinsics, the camera and aux-IMU extrinsics, each `td` and
-  each `t_ga`, by up to 1 % focal, 4 px principal point, 5 % of each distortion coefficient, 10 mrad per
-  rotation axis, 5 mm per lever axis, 1 ms `td` and 0.5 ms `t_ga`. Readout, IMU intrinsics, biases,
+  seeded perturbation then moves the camera intrinsics, the camera and aux-IMU extrinsics, each $t_d$ and
+  each $t_{ga}$, by up to 1 % focal, 4 px principal point, 5 % of each distortion coefficient, 10 mrad per
+  rotation axis, 5 mm per lever axis, 1 ms $t_d$ and 0.5 ms $t_{ga}$. Readout, IMU intrinsics, biases,
   gravity, board and trajectory stay as solved. The perturbation makes the solve recover values it was not
   given, and keeps your real calibration out of a twin you save or share. `perturb_seed=None` in `capture` keeps the real
   solve as it is.
 - **The timing** is real: MVIS keeps the real frame times, the corner ids seen in each frame and the IMU
   stamps.
 - **The data** is new: MVIS regenerates the corners and the IMU readings from the truth, with rolling shutter
-  and `t_ga` (the time offset between the gyroscope and the accelerometer).
+  and $t_{ga}$ (the time offset between the gyroscope and the accelerometer).
 - **The solve** is the real pipeline, run again on the new data.
 
 So any gap between the result and the truth comes from the solver, not from the recording.
@@ -65,10 +65,10 @@ estimator, not the recording.
 
 Each solve returns, per sensor:
 
-- **Cameras:** lever arm (mm), rotation as a log(R) vector (mrad), `td` (the camera–IMU time offset, ms),
+- **Cameras:** lever arm (mm), rotation as a log(R) vector (mrad), $t_d$ (the camera–IMU time offset, ms),
   readout (ms), focal length (px).
-- **Base IMU:** `t_ga` (ms), gyroscope and accelerometer scale (%).
-- **Each aux IMU:** lever, rotation, `td`, `t_ga` and scales.
+- **Base IMU:** $t_{ga}$ (ms), gyroscope and accelerometer scale (%).
+- **Each aux IMU:** lever, rotation, $t_d$, $t_{ga}$ and scales.
 - **Board:** rms height error (mm), when the board shape is estimated.
 
 Read the two kinds of run side by side:
@@ -110,7 +110,7 @@ This video twin is simpler than the `twin` module of section 1:
 
 - **Truth:** the real solve as it is, with no perturbation: trajectory, board, every camera and IMU.
 - **Cameras:** all four at 30 Hz, each seeing every tag in its view, with 0.5 px corner noise.
-- **IMUs:** 200 Hz, with a fixed noise model (gyroscope 1.7e-4 rad/s/√Hz, accelerometer 3e-3 m/s²/√Hz).
+- **IMUs:** 200 Hz, with a fixed noise model (gyroscope 1.7e-4 $\mathrm{rad/s/\sqrt{Hz}}$, accelerometer 3e-3 $\mathrm{m/s^2/\sqrt{Hz}}$).
 
 So its corners are cleaner than the real ones. On real data the per-frame RMS jumps when the board is
 blurred or far away.
@@ -138,7 +138,7 @@ We built a `twin` module twin of the ELP-pair camera–IMU run on
 - **Cameras:** ELP left and right, rolling shutter.
 - **IMUs:** the T265 IMU as base, the Xsens as aux IMU.
 - **Settings:** as in the "ELP RS stereo + two IMUs" run on the
-  [results page](/benchmark/results/virig-4imus-4cams/): camera intrinsics free, `t_ga` on, board shape on.
+  [results page](/benchmark/results/virig-4imus-4cams/): camera intrinsics free, $t_{ga}$ on, board shape on.
 
 Errors against the truth (estimate minus truth). For lever and rotation the table gives the length of the 3D
 error; for a scale, the largest of its three axis errors.
@@ -147,24 +147,24 @@ error; for a scale, the largest of its three axis errors.
 |---|---|---|
 | Camera lever | 0.094 mm | 0.44 mm |
 | Camera rotation | 0.177 mrad | 0.32 mrad |
-| Camera `td` | 0.007 ms | 0.024 ms |
+| Camera $t_d$ | 0.007 ms | 0.024 ms |
 | Camera readout | 0.003 ms | 0.017 ms |
 | Camera focal length | 0.009 px | 0.096 px |
-| Base `t_ga` | 0.015 ms | 0.053 ms |
+| Base $t_{ga}$ | 0.015 ms | 0.053 ms |
 | Base gyroscope scale | 0.011 % | 0.108 % |
 | Base accelerometer scale | 0.013 % | 0.033 % |
 | Board height rms | 0.23 mm | 0.23 mm |
 | Aux lever | 0.164 mm | 0.20 mm |
 | Aux rotation | 0.245 mrad | 0.58 mrad |
-| Aux `td` | 0.007 ms | 0.036 ms |
+| Aux $t_d$ | 0.007 ms | 0.036 ms |
 
 The camera rows are ELP left; ELP right is close. What it shows:
 
 - **The solver converges to the truth.** Without noise every error is a fraction of a mm, mrad or ms, and the
   scales land within 0.02 %. This is the check that matters.
 - **Noise sets the limit, and it matches real data.** With noise, the gyroscope scale lands within 0.11 %,
-  `t_ga` within 0.05 ms and the ELP readout within 0.02 ms. That is no larger than the real spread over the 15
-  recordings, which also vary the motion: T265 gyroscope scale sd 0.03–0.13 % per axis, `t_ga` sd 0.13 ms, ELP
+  $t_{ga}$ within 0.05 ms and the ELP readout within 0.02 ms. That is no larger than the real spread over the 15
+  recordings, which also vary the motion: T265 gyroscope scale sd 0.03–0.13 % per axis, $t_{ga}$ sd 0.13 ms, ELP
   readout sd 0.12 ms ([results page](/benchmark/results/virig-4imus-4cams/), "ELP RS stereo + two IMUs").
 - **The board height** keeps about 0.2 mm of error even without noise.
 
@@ -175,8 +175,8 @@ versions. A version fails if a solve fails, takes no step, or an error grows pas
 |---|---|
 | Lever | 0.2 mm |
 | Rotation | 0.2 mrad |
-| `td`, readout | 0.05 ms |
-| `t_ga` | 0.1 ms |
+| $t_d$, readout | 0.05 ms |
+| $t_{ga}$ | 0.1 ms |
 | Gyroscope scale | 0.01 % |
 | Accelerometer scale | 0.02 % |
 | Focal length | 0.2 px |

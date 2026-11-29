@@ -135,7 +135,7 @@ The measurements are on [Why take the board to the image edge](/why/image-edge/)
 The twin is a simulated Looper Insight 9 in front of the board, with realistic corner and IMU noise, motion
 blur and dropped detections.
 
-We solved each motion on 3 noise draws and once without noise. Each solve estimated `t_ga` (the time offset
+We solved each motion on 3 noise draws and once without noise. Each solve estimated $t_{ga}$ (the time offset
 between the gyroscope and the accelerometer) and left the camera intrinsics (focal length, image centre and
 lens distortion) free.
 
@@ -145,7 +145,7 @@ A motion is **good** if, on all 22 parameters:
 - every error stays within its uncertainty;
 - every uncertainty is at most 3 × that of a well-excited 80 s reference motion.
 
-The 22 parameters are the camera–IMU rotation and lever arm, `td` (the camera–IMU time offset), `t_ga`, the
+The 22 parameters are the camera–IMU rotation and lever arm, $t_d$ (the camera–IMU time offset), $t_{ga}$, the
 gyroscope and accelerometer scales, and the camera intrinsics.
 
 To run the same kind of check on your own calibration, see [step 7: digital-twin check](/guides/simulation/).

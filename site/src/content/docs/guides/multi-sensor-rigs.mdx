@@ -7,8 +7,8 @@ pageType: guide
 Step 6 of the walkthrough. Here you add more IMUs to the camera–IMU solve.
 
 - **You need:** the config from [step 4](/guides/camera-imu-calibration/).
-- **You get:** for every aux IMU, its lever arm and rotation to the base IMU, its time offset `td` and its
-  `t_ga`.
+- **You get:** for every aux IMU, its lever arm and rotation to the base IMU, its time offset $t_d$ and its
+  $t_{ga}$.
 - **Check:** compare the numbers across recordings (section 3), and name the base IMU when you quote them.
 
 Two terms:
@@ -40,7 +40,7 @@ input:
 ```
 
 - **Pick a good IMU as the base:** its errors spread to the whole rig.
-- **Say which base you used** when you quote a number. A `td` or a lever means "against this base".
+- **Say which base you used** when you quote a number. A $t_d$ or a lever means "against this base".
 
 :::note[Two bases on this dataset]
 The recording 01 run on this page uses the **Xsens** as base. The 15-recording runs on the
@@ -64,7 +64,7 @@ solve:
 - **`estimate.imu.extrinsics`:** solves each aux IMU's lever and rotation. Default `true`.
 - **`estimate.imu.td`:** solves each aux IMU's time offset to the base. Default `true`.
 - **`false` on either** holds that value at its start value instead.
-- **`solve.estimate_t_ga`:** `t_ga` is the delay between an IMU's accelerometer and its gyroscope. One flag
+- **`solve.estimate_t_ga`:** $t_{ga}$ is the delay between an IMU's accelerometer and its gyroscope. One flag
   covers the base and the aux IMUs. Default `true`.
 - **IMU intrinsics** (scale and misalignment) follow `estimate.imu.intrinsics` for every IMU, base and aux.
   Step 4 sets it to `dw_da`.
@@ -83,12 +83,12 @@ input:
     - {gyro_only: true}    # aux calibrated from its gyroscope alone
 ```
 
-- **What it solves:** rotation, `td`, `Dw` (gyroscope scale and misalignment) and gyroscope bias.
-- **What it holds fixed:** the lever and the accelerometer terms. There is no `t_ga`.
+- **What it solves:** rotation, $t_d$, `Dw` (gyroscope scale and misalignment) and gyroscope bias.
+- **What it holds fixed:** the lever and the accelerometer terms. There is no $t_{ga}$.
 - **Not on the base:** the base always needs its accelerometer. MVIS stops with an error if you set it there.
 
-The running example does not need it: all four IMUs run in full mode. When to prefer it over `t_ga`:
-[`t_ga` in step 4](/guides/camera-imu-calibration/#t_ga-gyroaccel-offset-on-by-default) and
+The running example does not need it: all four IMUs run in full mode. When to prefer it over $t_{ga}$:
+[$t_{ga}$ in step 4](/guides/camera-imu-calibration/#t_ga-gyroaccel-offset-on-by-default) and
 [IMU model](/concepts/imu-model/#gyro-only-auxiliaries).
 
 ### Speed
@@ -115,7 +115,7 @@ mvis cam-imu -c virig_4imus_4cams_cam_imu.yaml
 Recording 01, Xsens base. The values are from the [example run](/benchmark/examples/virig-4imus-4cams/)
 ("Solved rig"):
 
-| IMU | `td` to base (ms) | `t_ga` (ms) | lever (mm) | rotation log(R) (rad) |
+| IMU | $t_d$ to base (ms) | $t_{ga}$ (ms) | lever (mm) | rotation log(R) (rad) |
 |---|---|---|---|---|
 | Xsens (base) | 0 | −0.82 ± 0.02 | 0 | 0 |
 | GX3-25 | −0.69 | +0.10 ± 0.02 | [−122.8, −45.3, −3.1] | [+2.2502, +2.1849, −0.0279] |
@@ -124,8 +124,8 @@ Recording 01, Xsens base. The values are from the [example run](/benchmark/examp
 
 - **Frame:** lever and rotation place each IMU in the base IMU frame. The rotation is the log(R) rotation
   vector.
-- **`td` sign:** `t_imu = t_sensor + td`, with `t_imu` on the base clock.
-- **`t_ga`:** the T265 IMU has by far the largest offset (−6.74 ms), the Xsens −0.82 ms. The two MicroStrain
+- **$t_d$ sign:** `t_imu = t_sensor + td`, with `t_imu` on the base clock.
+- **$t_{ga}$:** the T265 IMU has by far the largest offset (−6.74 ms), the Xsens −0.82 ms. The two MicroStrain
   IMUs sit near 0.
 
 **Repeatability over 15 recordings** ("Mixed t265-f1 + ELP-L, aux Xsens" on the results page, **T265 IMU base**,
@@ -133,12 +133,12 @@ Xsens aux), median and sd:
 
 | Xsens to base | MVIS | Kalibr |
 |---|---|---|
-| `td` (ms) | 7.240 (sd 0.146) | 7.260 (sd 0.122) |
-| distance ‖p‖ (mm) | 124.09 (sd 0.32) | 114.10 (sd 2.96) |
+| $t_d$ (ms) | 7.240 (sd 0.146) | 7.260 (sd 0.122) |
+| distance $\lVert\mathbf{p}\rVert$ (mm) | 124.09 (sd 0.32) | 114.10 (sd 2.96) |
 
-- **`td` agrees** with Kalibr to 0.02 ms.
+- **$t_d$ agrees** with Kalibr to 0.02 ms.
 - **Kalibr inputs:** Kalibr got its camera intrinsics and baselines from an MVIS export, and ELP left's stamps
-  were shifted by the MVIS `td` of the same recording before each run. It treats ELP left as global shutter. So its `td`
+  were shifted by the MVIS $t_d$ of the same recording before each run. It treats ELP left as global shutter. So its $t_d$
   and lever are solved given these MVIS inputs, not independently.
 - **The lever does not:** the two tools are 10 mm apart, and Kalibr spreads about 9 × wider.
 - **MVIS column:** MVIS with Kalibr's IMU model, 15 recordings. Kalibr has 14 (recording 8 failed).
@@ -191,7 +191,7 @@ Cameras join the same graph. You set them up in [step 3](/guides/camera-calibrat
 - **`reference_camera`:** the camera the other cameras' extrinsics are expressed against.
 - **`estimate.camera.td: true`** (camera-only): solves a time offset between cameras that are not
   synchronised.
-- **Per-camera `td`:** in the camera–IMU solve every camera gets its own `td` to the base IMU. In recording 01 the T265
+- **Per-camera $t_d$:** in the camera–IMU solve every camera gets its own $t_d$ to the base IMU. In recording 01 the T265
   cameras sit at −5.41 and −7.47 ms, the ELP cameras at −123.25 and −123.30 ms.
 
 Why one joint solve beats separate ones: [Why calibrate cameras together](/why/multi-camera/).

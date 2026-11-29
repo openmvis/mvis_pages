@@ -44,7 +44,7 @@ Released on 2026-11-24 ([PyPI](https://pypi.org/project/pymvis/0.4.0/),
 [Zenodo](https://doi.org/10.5281/zenodo.24522452)). A config that ran on 0.3.0
 runs unchanged: without `gravity:` or `site:` the solve keeps 9.81.
 
-- **Local gravity:** `gravity:` (m/s²) or `site: {latitude_deg, altitude_m}`
+- **Local gravity:** `gravity:` ($\mathrm{m/s^2}$) or `site: {latitude_deg, altitude_m}`
   sets the gravity of a camera–IMU solve. The accelerometer scale absorbs a
   wrong value, so a fixed 9.81 read it 0.23 % high in Shenzhen and up to 0.30 %
   at the equator. The value used, and its site, are in the results, the
@@ -99,9 +99,9 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 - **Camera-only** (`mvis cam`): one or more cameras; intrinsics, distortion,
   extrinsics, camera–camera time offset and rolling-shutter readout (the time
   the sensor takes to read the image row by row).
-- **Camera–IMU** (`mvis cam-imu`): camera–IMU extrinsics, time offset `td`,
+- **Camera–IMU** (`mvis cam-imu`): camera–IMU extrinsics, time offset $t_d$,
   readout, camera intrinsics, IMU intrinsics, biases, the gyro–accel offset
-  `t_ga` (for the base IMU and every auxiliary IMU that is not `gyro_only`),
+  $t_{ga}$ (for the base IMU and every auxiliary IMU that is not `gyro_only`),
   and the extrinsics and time offsets of further IMUs.
 - **Camera models:** eight, usable in both modes and mixed within one rig:
   `radtan`, `equidistant`, `kb4`, `fov`, `double_sphere`, `eucm`, `ucm` and
@@ -130,7 +130,7 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 ### Tools
 
 - **`mvis apply-calib`:** writes a corrected copy of a ROS1 bag: IMU intrinsics
-  and bias removed, streams re-stamped by `td`, accelerometer shifted by `t_ga`,
+  and bias removed, streams re-stamped by $t_d$, accelerometer shifted by $t_{ga}$,
   images optionally undistorted.
 - **`mvis roundtrip`:** calibrates, applies the result, calibrates again, and
   gives a PASS/FAIL report. ROS1 bags only.
@@ -159,7 +159,7 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 ### Why calibrate (2026-11-10 and 2026-11-12)
 
 A section on what each calibrated quantity changes: [IMU](/why/imu/),
-[t_ga](/why/tga/), [board shape](/why/board-shape/),
+[$t_{ga}$](/why/tga/), [board shape](/why/board-shape/),
 [fisheye model (kb4)](/why/kb4/), [rolling shutter](/why/rolling-shutter/),
 [multi-camera](/why/multi-camera/) and [multi-IMU](/why/multi-imu/).
 
