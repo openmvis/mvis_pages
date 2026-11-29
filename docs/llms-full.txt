@@ -98,7 +98,7 @@ Board shape | z_k | corner | mm | Optional, off by default; on for our VI-Rig ru
 
 0.9msmedian camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits t_ga (−1.5 to −1.6 ms here), which Kalibr does not have
 
-Benchmark batch 2026-11-10a. See the Leaderboard and each device's calibration.
+Benchmark batch 2026-11-24a. See the Leaderboard and each device's calibration.
 
 # install (Python 3.11 or 3.12)
 $ pip install "pymvis[apriltag,ros1]"
@@ -198,7 +198,7 @@ pages = {1995--2026},
 doi = {10.1177/02783649241245726}
 }
 
-The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as OpenMVIS leaderboard, batch 2026-11-10a. Dataset entries: Contributors & citation.
+The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as OpenMVIS leaderboard, batch 2026-11-24a. Dataset entries: Contributors & citation.
 
 ## Contribute
 
@@ -506,7 +506,7 @@ url = { https://openmvis.com }
 Results come in dated batches. If you compare against them, name the batch you
 used, so the comparison stays citable after later batches land:
 
-OpenMVIS leaderboard, batch 2026-11-10a, accessed <date>.
+OpenMVIS leaderboard, batch 2026-11-24a, accessed <date>.
 https://openmvis.com/benchmark/results/
 
 The batch shown on the Leaderboard is the current one.
@@ -4495,8 +4495,8 @@ camera–IMU step.
 - Example run, recording 01: readout 16.68 ms for ELP left and 16.73 ms for ELP right. See the
 worked example.
 
-- All 15 recordings, median: with ELP stereo and two IMUs (T8), ELP left reads 16.618 ms (sd 0.122) and ELP right
-16.594 ms (sd 0.111).
+- All 15 recordings, median: with ELP stereo and two IMUs (T8), ELP left reads 16.621 ms (sd 0.121) and ELP right
+16.599 ms (sd 0.108).
 
 - Left and right agree: within 0.05 ms.
 
@@ -4512,7 +4512,7 @@ Older code
 This test ran on October 2026 code, before three later changes: the ELP stamp correction (the image stamps moved
 onto the camera’s own frame clock; see Recordings),
 board-shape estimation and vision_pose: imu. Its absolute errors, about 1 px, are much
-worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-10a). Read the change between the two
+worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-24a). Read the change between the two
 columns, not the values.
 
 Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left td shift (ms) | Readout in the RS run (ms) |
@@ -4537,8 +4537,8 @@ VI-Rig: 4 IMUs + 4 cameras.
 Camera-only (ELP stereo + readout, T2):
 
 Camera | MVIS readout (ms) | Kalibr readout (ms) |
-ELP left | 14.604 (sd 0.404, n = 15) | 16.354 (sd 2.00, n = 15) |
-ELP right | 14.601 (sd 0.404, n = 15) | 17.369 (sd 1.42, n = 13) |
+ELP left | 14.614 (sd 0.404, n = 15) | 16.354 (sd 2.00, n = 15) |
+ELP right | 14.603 (sd 0.404, n = 15) | 17.369 (sd 1.42, n = 13) |
 
 - MVIS repeats 3–5× tighter across recordings than Kalibr’s rolling-shutter model.
 
@@ -4591,12 +4591,12 @@ readout.
 - Recordings: virig-4imus-4cams, all 15 recordings.
 
 - Section 1: the worked example and the
-results page, batch 2026-11-10a.
+results page, batch 2026-11-24a.
 
 - Section 2: a diagnostic on/off run on October 2026 code, before the ELP stamp correction, board-shape
 estimation and vision_pose: imu.
 
-- Section 3: the results page, batch 2026-11-10a. Kalibr was not
+- Section 3: the results page, batch 2026-11-24a. Kalibr was not
 re-run after the ELP stamp correction.
 
 - Citation: please cite the VI-Rig dataset and MVIS.
@@ -4847,7 +4847,7 @@ IMU model, so the IMU terms mean the same in both tools.
 IMU base, Xsens aux):
 
 Xsens vs T265 IMU | MVIS (15 recordings) | Kalibr (14 recordings) |
-td | 7.240 ms (sd 0.146) | 7.260 ms (sd 0.122) |
+td | 7.241 ms (sd 0.146) | 7.260 ms (sd 0.122) |
 distance to base $\lVert\mathbf{p}\rVert$ | 124.09 mm (sd 0.32) | 114.10 mm (sd 2.96) |
 
 - td agrees: the two tools are 0.02 ms apart.
@@ -4955,7 +4955,7 @@ these rigs.
 calibench-vi/datasets.
 
 - Published runs: the results pages and the example run linked in each section. The 4 IMUs + 4 cams and
-4 IMUs + 3 cams rows are batch 2026-11-10a; the 5 IMUs + 4 cams rows are batch 2026-11-02.
+4 IMUs + 3 cams rows are batch 2026-11-24a; the 5 IMUs + 4 cams rows are batch 2026-11-02.
 
 - Camera-set gap study: MVIS main of 2026-11-02; unpublished.
 
@@ -14756,7 +14756,7 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 ## Results
 
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-10a). The
+We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-24a). The
 results page shows every value and its spread.
 
 Run | Recordings solved |
@@ -14779,7 +14779,7 @@ The worked example shows one full run with its config.
 ### Sensor order in the results files
 
 The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-10a/T6.json) and the configs behind them in configs/T6/
+file per tool, batch and run (for example MVIS/2026-11-24a/T6.json) and the configs behind them in configs/T6/
 (camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
 the one the other sensors are referred to.
 
@@ -14960,7 +14960,7 @@ raw ones.
 
 ## Results
 
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-10a). The
+We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-24a). The
 results page shows every value and its spread.
 
 Run | Recordings solved |
@@ -14997,7 +14997,7 @@ See Methodology for how the tools are compared.
 ### Sensor order in the results files
 
 The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-10a/T8.json) and the configs behind them in
+file per tool, batch and run (for example MVIS/2026-11-24a/T8.json) and the configs behind them in
 configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
 other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
 
