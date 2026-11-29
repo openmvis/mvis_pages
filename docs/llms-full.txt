@@ -3643,7 +3643,7 @@ The answer first:
 - Stereo gains less: the median stereo SE3 ATE drops from 8.94 to 7.04 mm, and the 1 s drift improves on 24/24
 recordings.
 
-- Online calibration does not replace it: on the as-published recordings, only stereo with online td ties
+- Online calibration does not replace it: on the as-published recordings, only stereo with online $t_d$ ties
 the corrected recording.
 
 - Online calibration on top adds nothing: on the corrected recordings, leave it off.
@@ -3674,9 +3674,9 @@ Two arms: the two runs of a recording differ only in the input.
 
 - removal of the static bias;
 
-- each camera’s camera–IMU time offset td, by shifting the image stamps;
+- each camera’s camera–IMU time offset $t_d$, by shifting the image stamps;
 
-- the gyro–accel time offset t_ga, by re-interpolating the accelerometer.
+- the gyro–accel time offset $t_{ga}$, by re-interpolating the accelerometer.
 
 - Images: unchanged.
 
@@ -3736,46 +3736,46 @@ Samsung Odyssey+ (4) | 21.29 → 9.96 | 47.51 → 13.67 |
 
 ## 2. Online calibration on the published recordings does not catch up
 
-OpenVINS can estimate some calibration online: one td for all cameras, the IMU intrinsics and the camera–IMU
+OpenVINS can estimate some calibration online: one $t_d$ for all cameras, the IMU intrinsics and the camera–IMU
 extrinsics. Here the corrected recording with nothing online meets the as-published recording with online
 estimation on. SE3 ATE in mm, medians:
 
 Cameras | Online on the as-published recording | Corrected, nothing online | As published + online |
-Stereo | td | 7.04 | 6.80 |
+Stereo | $t_d$ | 7.04 | 6.80 |
 Stereo | IMU intrinsics | 7.04 | 10.74 |
-Stereo | IMU intrinsics + td | 7.04 | 8.19 |
-Stereo | IMU intrinsics + td + extrinsics | 7.04 | 11.62 |
-Mono | td | 9.56 | 18.06 |
+Stereo | IMU intrinsics + $t_d$ | 7.04 | 8.19 |
+Stereo | IMU intrinsics + $t_d$ + extrinsics | 7.04 | 11.62 |
+Mono | $t_d$ | 9.56 | 18.06 |
 Mono | IMU intrinsics | 9.56 | 25.50 |
-Mono | IMU intrinsics + td | 9.56 | 14.57 |
+Mono | IMU intrinsics + $t_d$ | 9.56 | 14.57 |
 
-- Stereo + online td is a tie: corrected better in 14/24, p = 0.2.
+- Stereo + online $t_d$ is a tie: corrected better in 14/24, p = 0.2.
 
 - Every other stereo setting stays behind the corrected recording.
 
 - Mono stays behind at every setting, each in 21/23 recordings.
 
-- t_ga: OpenVINS has no t_ga parameter, so it cannot model this offset. See
-Why calibrate t_ga.
+- $t_{ga}$: OpenVINS has no $t_{ga}$ parameter, so it cannot model this offset. See
+Why calibrate $t_{ga}$.
 
 ## 3. Online calibration on corrected recordings adds nothing
 
-- Stereo + td: 7.04 → 7.33 mm; online is better in only 7/24.
+- Stereo + $t_d$: 7.04 → 7.33 mm; online is better in only 7/24.
 
 - No setting lowers SE3 ATE significantly.
 
 The online values still check MVIS:
 
-- Independent start: online td starts at 0, so the agreement does not lean on MVIS.
+- Independent start: online $t_d$ starts at 0, so the agreement does not lean on MVIS.
 
-- Agreement: camera td in ms, as-published recording, stereo + online td:
+- Agreement: camera $t_d$ in ms, as-published recording, stereo + online $t_d$:
 
-Headset | MVIS td (cam0) | OpenVINS online td |
+Headset | MVIS $t_d$ (cam0) | OpenVINS online $t_d$ |
 Valve Index | −0.19 | −0.22 |
 HP Reverb G2 | −1.33 | −1.12 |
 Samsung Odyssey+ | −1.44 | −1.21 |
 
-- Corrected recording: online td stays near 0, as it should once the offset is removed.
+- Corrected recording: online $t_d$ stays near 0, as it should once the offset is removed.
 
 ## 4. On VI-Rig, the T265 accel scale is off on every axis
 
@@ -3813,7 +3813,7 @@ the best calibration for the as-published data.
 - ”As published” is not raw: the dataset already carries its own Basalt IMU correction.
 - Valve corrected twice: on Valve that correction was applied twice, which leaves an accel scale
 error of about 6 %. Part of the Valve mono gain likely undoes that.
-- One combined gain: the correction fixes IMU intrinsics, bias, td and t_ga together. Their effects
+- One combined gain: the correction fixes IMU intrinsics, bias, $t_d$ and $t_{ga}$ together. Their effects
 were not separated.
 - Too-large trajectories: Reverb G2 and Odyssey+ trajectories come out about 1–2 % too large in
 both arms. The cause is not known.
@@ -3841,7 +3841,7 @@ citation is on the dataset page.
 
 - Camera–IMU calibration
 
-- Why calibrate t_ga
+- Why calibrate $t_{ga}$
 
 - Monado example
 
@@ -3860,44 +3860,44 @@ with the swept recordings on the Hub, calibench-vi/datasets.
 
 The answer first:
 
-- Real IMUs have a t_ga: MVIS measures a few ms on the Looper and on the T265 IMU.
+- Real IMUs have a $t_{ga}$: MVIS measures a few ms on the Looper and on the T265 IMU.
 
-- Tools without it move td: Kalibr and Basalt treat the IMU as one clock, so their td takes a steady
-share of t_ga.
+- Tools without it move $t_d$: Kalibr and Basalt treat the IMU as one clock, so their $t_d$ takes a steady
+share of $t_{ga}$.
 
 - No warning: every run of every tool converged.
 
-- MVIS keeps td flat: it reports the delay as t_ga, and its IMU scales barely change.
+- MVIS keeps $t_d$ flat: it reports the delay as $t_{ga}$, and its IMU scales barely change.
 
-- A corrected dataset needs it: without t_ga, a round trip leaves a camera time error.
+- A corrected dataset needs it: without $t_{ga}$, a round trip leaves a camera time error.
 
-How to turn it on: t_ga in step 4. MVIS fits t_ga by default
+How to turn it on: $t_{ga}$ in step 4. MVIS fits $t_{ga}$ by default
 (solve.estimate_t_ga: true, with a weak 10 ms prior, sigma_t_ga: 0.010), as in these runs.
 
 ## The setup
 
-- t_ga: the time offset between the gyroscope and the accelerometer inside one IMU.
+- $t_{ga}$: the time offset between the gyroscope and the accelerometer inside one IMU.
 
-- td: the time offset between a camera and the IMU.
+- $t_d$: the time offset between a camera and the IMU.
 
-- Who fits what: MVIS fits both. Kalibr and Basalt fit only td.
+- Who fits what: MVIS fits both. Kalibr and Basalt fit only $t_d$.
 
-- The question: what happens to td and the IMU scales when the IMU has a t_ga?
+- The question: what happens to $t_d$ and the IMU scales when the IMU has a $t_{ga}$?
 
-## 1. With t_ga = 0, the three tools agree
+## 1. With $t_{ga}$t_ga = 0, the three tools agree
 
 - Two datasets: Looper Insight 9 (looper_1) and Intel T265 (VI-Rig april_01).
 
-- Prepared so t_ga is 0: MVIS calibrated each raw recording, and we resampled the camera and IMU streams
-with that result. On the new recording, by MVIS’s estimate, td = 0, t_ga = 0 and the IMU scales are 1.
+- Prepared so $t_{ga}$ is 0: MVIS calibrated each raw recording, and we resampled the camera and IMU streams
+with that result. On the new recording, by MVIS’s estimate, $t_d$ = 0, $t_{ga}$ = 0 and the IMU scales are 1.
 
 - Settings: each tool’s usual settings. T265: camera intrinsics pinned. Looper: intrinsics free.
 
-- Result: all three tools read td within 0.3 ms of 0, and the IMU scales within 0.4 % of 1, except Basalt
+- Result: all three tools read $t_d$ within 0.3 ms of 0, and the IMU scales within 0.4 % of 1, except Basalt
 on the T265.
 
 Tool | Looper Insight 9 | Intel T265 |
-td (ms) | scale error (%) | td (ms) | scale error (%) |
+$t_d$ (ms) | scale error (%) | $t_d$ (ms) | scale error (%) |
 MVIS | −0.01 | 0.01 | +0.11 | 0.36 |
 Kalibr | −0.04 | 0.13 | −0.19 | 0.34 |
 Basalt | −0.04 | 0.21 | −0.28 | 1.50 |
@@ -3906,27 +3906,27 @@ Corrected bag, no injected delay. Scale error is the largest |scale − 1| over 
 
 - Basalt on the T265: gyro x and accel z read about 1.2 % and 1.5 % from 1.
 
-- Not caused by t_ga: that offset is there with no delay.
+- Not caused by $t_{ga}$: that offset is there with no delay.
 
-## 2. Without a t_ga, td takes a steady share of the delay
+## 2. Without a $t_{ga}$t_ga, $t_d$td takes a steady share of the delay
 
 - Sweep: we delayed only the accel by $\tau$ = −50, −20, −10, −5, −2, 0, 2, 5, 10, 20 and 50 ms, and left
-everything else unchanged. That is 11 recordings per device; the true t_ga of each is $\tau$.
+everything else unchanged. That is 11 recordings per device; the true $t_{ga}$ of each is $\tau$.
 
 - Run: all three tools on every recording, with the settings above.
 
-- Gravity: MVIS solves the T265 sweep at Newark’s 9.8013 m/s², as the example config sets it (MVIS 0.4.1,
+- Gravity: MVIS solves the T265 sweep at Newark’s 9.8013 $\mathrm{m/s^2}$, as the example config sets it (MVIS 0.4.1,
 2026-11-25); Kalibr and Basalt keep their own default. Against 9.81, this moves MVIS’s accel scale by about
 −0.07 % and nothing else.
 
-Accel delayed by τ. MVIS puts it in t_ga (solid blue) and keeps td flat (dashed); Kalibr and Basalt have
-no t_ga, so their td takes a steady share of τ.
+Accel delayed by $\tau$. MVIS puts it in $t_{ga}$ (solid blue) and keeps $t_d$ flat
+(dashed); Kalibr and Basalt have no $t_{ga}$, so their $t_d$ takes a steady share of $\tau$.
 
-- MVIS: it reports the delay as t_ga, with slope 1.00 on both devices. Its td
+- MVIS: it reports the delay as $t_{ga}$, with slope 1.00 on both devices. Its $t_d$
 stays flat, and its IMU scales change by under 0.01 %.
 
-- Kalibr and Basalt: with no t_ga, their td takes a steady share of $\tau$. A share of
-0.64 means td moves 0.64 ms per 1 ms of t_ga.
+- Kalibr and Basalt: with no $t_{ga}$, their $t_d$ takes a steady share of $\tau$. A share of
+0.64 means $t_d$ moves 0.64 ms per 1 ms of $t_{ga}$.
 
 - The shares: 0.64 for Kalibr and 0.59 for Basalt on the Looper;
 0.30 and 0.28 on the T265.
@@ -3936,36 +3936,36 @@ T265 reaches 0.3 % in accel at ±2 ms.
 
 - No warning: every run of every tool converged.
 
-- Not a bug: with one IMU clock, the best fit puts td somewhere between the gyro and the accel.
+- Not a bug: with one IMU clock, the best fit puts $t_d$ somewhere between the gyro and the accel.
 
 - Where it lands: it depends on the recording, likely on how much the gyro and the accel each drive the fit.
 We have not tested this.
 
-## 3. Real devices have a t_ga
+## 3. Real devices have a $t_{ga}$t_ga
 
-- Measured: on the raw recordings MVIS reads t_ga = −5.03 ms on the Looper and
+- Measured: on the raw recordings MVIS reads $t_{ga}$ = −5.03 ms on the Looper and
 −5.69 ms on the T265.
 
-- The effect: a tool without t_ga moves td by its share of that.
+- The effect: a tool without $t_{ga}$ moves $t_d$ by its share of that.
 
-Device | t_ga on the raw bag (MVIS) | Kalibr: share → td moved | Basalt: share → td moved |
+Device | $t_{ga}$ on the raw bag (MVIS) | Kalibr: share → $t_d$ moved | Basalt: share → $t_d$ moved |
 Looper Insight 9 | −5.03 ± 0.02 ms | 0.64 → −3.21 ms | 0.59 → −2.97 ms |
 Intel T265 | −5.69 ± 0.43 ms | 0.30 → −1.72 ms | 0.28 → −1.60 ms |
 
-On the raw bags, Kalibr's td really differs from MVIS's by about this much
+On the raw bags, Kalibr's $t_d$ really differs from MVIS's by about this much
 (−3.16 ms on Looper, −1.91 ms on the T265).
 
-## 4. On the running example, only the T265 IMU has a large t_ga
+## 4. On the running example, only the T265 IMU has a large $t_{ga}$t_ga
 
 The guides use the VI-Rig recording virig-4imus-4cams. Its four IMUs on one rig
-show t_ga on four devices at once.
+show $t_{ga}$ on four devices at once.
 
-- One run, recording 01: MVIS solved all four cameras and all four IMUs together, with t_ga on, as in
+- One run, recording 01: MVIS solved all four cameras and all four IMUs together, with $t_{ga}$ on, as in
 step 4. The Xsens is the base IMU.
 
-- t_ga per IMU: ± 0.02 ms on each, from the run’s result table.
+- $t_{ga}$ per IMU: ± 0.02 ms on each, from the run’s result table.
 
-IMU | t_ga (ms) |
+IMU | $t_{ga}$ (ms) |
 Xsens MTi-100 (base) | −0.82 |
 MicroStrain GX3-25 | +0.10 |
 MicroStrain GX3-35 | +0.01 |
@@ -3979,37 +3979,37 @@ T265 IMU | −6.74 |
 sd 0.135, in the ELP stereo run (T8). In
 those two runs the T265 IMU is the base IMU.
 
-## 5. Without t_ga, a round trip leaves a td error
+## 5. Without $t_{ga}$t_ga, a round trip leaves a $t_d$td error
 
 This test ran on older MVIS code; the date is in Data.
 
 - Setup: recording 01, T265 cameras and the T265 IMU, camera intrinsics pinned. We ran a
 round trip twice: calibrate, correct the recording, calibrate again. The only change was
-t_ga on or off.
+$t_{ga}$ on or off.
 
 - Both runs pass: the IMU scales and biases go back to 1 and 0.
 
-- With t_ga: the second calibration finds td of −0.03 and −0.04 ms on the two cameras, and t_ga
+- With $t_{ga}$: the second calibration finds $t_d$ of −0.03 and −0.04 ms on the two cameras, and $t_{ga}$
 goes from −6.97 to +0.17 ms.
 
-- Without t_ga: the second calibration finds td = −1.47 ms on both cameras, not 0. This is the
+- Without $t_{ga}$: the second calibration finds $t_d$ = −1.47 ms on both cameras, not 0. This is the
 unmodelled gyro–accel offset, showing up as a camera time error.
 
 Conclusion:
 
-- t_ga matters for camera–IMU calibration: on these two devices, a tool without it moves td by about
+- $t_{ga}$ matters for camera–IMU calibration: on these two devices, a tool without it moves $t_d$ by about
 1.6–3.2 ms.
 
-- It keeps a corrected dataset consistent in time: to use a tool without t_ga, remove the offset first
+- It keeps a corrected dataset consistent in time: to use a tool without $t_{ga}$, remove the offset first
 with corrected-dataset export.
 
 ## Limits
 
 - The test favours MVIS: the zero point is MVIS’s own calibration, and the sweep injects exactly the
 shift MVIS models, a pure accel delay.
-- Raw data: which tool’s td is right on raw data is not tested.
+- Raw data: which tool’s $t_d$ is right on raw data is not tested.
 - Not a pure shift: on the T265 the real offset shrinks with frequency, from −6.8 ms at 2–4 Hz to
-−3.6 ms at 16–22 Hz, less certain above 22 Hz. One t_ga is a
+−3.6 ms at 16–22 Hz, less certain above 22 Hz. One $t_{ga}$ is a
 compromise.
 - One recording per device: each sweep starts from a single recording.
 - Who ran it: we ran all three tools.
@@ -4031,7 +4031,7 @@ provenance.json (sign, $\tau$, crop, sha256 per recording):
 
 ## Related
 
-- IMU model: t_ga
+- IMU model: $t_{ga}$
 
 - Step 4: Camera–IMU calibration
 
@@ -4178,7 +4178,7 @@ on recording 11; the Xsens stays within 0.33 %.
 - Lever: the shape moves ELP left lever z by +9.3 ± 2.7 mm per recording. The lever also repeats better,
 std 1.3 mm against 3.3 mm flat.
 
-- Time offsets: t_ga moves by −0.18 ms and td by under 0.1 ms.
+- Time offsets: $t_{ga}$ moves by −0.18 ms and $t_d$ by under 0.1 ms.
 
 - Start value and corner set: on recordings 3–5 we also solved all 144 corners from a flat start, instead of
 two per tag from the 7.7 mm estimate. The answer is nearly the same: gyro scale within about 0.1 % and lever z
@@ -4278,7 +4278,7 @@ earlier regression rows, not recomputed against the f902d39 shape.
 
 - Camera–IMU calibration
 
-- Why calibrate t_ga
+- Why calibrate $t_{ga}$
 
 - Fisheye model (kb4)
 
@@ -4333,9 +4333,9 @@ kb4 (Kannala–Brandt, as in Basalt) | $\theta = \operatorname{atan2}(\sqrt{x^2+
 Where few or no corners pass 90°, the two models give the same calibration:
 
 Data | Solves | kb4 − equidistant |
-Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 ≤ $1.9\times10^{-6}$ px, intrinsics ≤ $7.8\times10^{-7}$ px |
-Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation ≤ $1.0\times10^{-11}$ rad, lever ≤ $1.9\times10^{-9}$ mm, td ≤ $1.5\times10^{-10}$ ms |
-TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation ≤ $2.2\times10^{-13}$ rad |
+Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 $\le 1.9\times10^{-6}$ px, intrinsics $\le 7.8\times10^{-7}$ px |
+Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation $\le 1.0\times10^{-11}$ rad, lever $\le 1.9\times10^{-9}$ mm, $t_d$ $\le 1.5\times10^{-10}$ ms |
+TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation $\le 2.2\times10^{-13}$ rad |
 TUM-Fisheye, 4 lenses, 12 recordings; largest corner 58–89° by TUM’s calibration | 24 pairs, one and all corners | same fx to 0.01 px |
 
 - Older results: published T265 results solved with equidistant hold for kb4 too.
@@ -4488,7 +4488,7 @@ images are from the Double Sphere paper’s data (Usenko et al., 2018); please c
 
 - Why calibrate the board shape
 
-- Why calibrate t_ga
+- Why calibrate $t_{ga}$
 
 
 ---
@@ -4506,15 +4506,15 @@ The answer first:
 
 - Calling it global costs fit: on recording 01 the median reprojection error grew by 25 % (1.04 → 1.30 px).
 
-- td hides the error: the camera–IMU time offset td moves by about half the readout to absorb it.
+- $t_d$ hides the error: the camera–IMU time offset $t_d$ moves by about half the readout to absorb it.
 
-- No warning: the solve still converges, and the shifted td looks like a normal time offset.
+- No warning: the solve still converges, and the shifted $t_d$ looks like a normal time offset.
 
 How to turn it on: Rolling-shutter calibration.
 
 ## The setup
 
-- Readout tr: the time a camera takes to read all its rows.
+- Readout $t_r$: the time a camera takes to read all its rows.
 
 - Reprojection error: the distance in pixels between a detected board corner and where the calibration
 predicts it.
@@ -4549,18 +4549,18 @@ board-shape estimation and vision_pose: imu. Its absolute errors, about 1 px, ar
 worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-24a). Read the change between the two
 columns, not the values.
 
-Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left td shift (ms) | Readout in the RS run (ms) |
+Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left $t_d$ shift (ms) | Readout in the RS run (ms) |
 01 | 1.043 | 1.303 | +9.5 | 16.2 |
 
 - Fit: the median error grows by 0.26 px.
 
-- td moves by about half the readout: a global-shutter model stamps the whole image at one time, so the
-solver moves td until that time sits near the middle row.
+- $t_d$ moves by about half the readout: a global-shutter model stamps the whole image at one time, so the
+solver moves $t_d$ until that time sits near the middle row.
 
 - The IMU barely notices: the base gyro scale moved by 0.5 % or less. A wrong shutter model mainly corrupts
 the camera timing.
 
-- The real risk: the shifted td is right only for the middle row. The top and bottom rows are off by up to
+- The real risk: the shifted $t_d$ is right only for the middle row. The top and bottom rows are off by up to
 half the readout, about 8 ms.
 
 ## 3. MVIS repeats the readout tighter than Kalibr
@@ -4602,7 +4602,7 @@ Conclusion:
 
 - Model the shutter: the ELP is rolling shutter, and calling it global makes the fit worse.
 
-- The error goes into td: it moves by about half the readout, with no warning.
+- The error goes into $t_d$: it moves by about half the readout, with no warning.
 
 - MVIS repeats the readout: tighter than Kalibr across recordings, and tighter still with the IMU.
 
@@ -4643,7 +4643,7 @@ re-run after the ELP stamp correction.
 
 - Notation
 
-- Why calibrate t_ga: another timing error that a tool without the parameter pushes into td.
+- Why calibrate $t_{ga}$: another timing error that a tool without the parameter pushes into $t_d$.
 
 - Why calibrate the board shape
 
@@ -4662,7 +4662,7 @@ The answer first:
 - Sub-mm extrinsics: solving all cameras in one graph gives camera-to-camera extrinsics that repeat to a
 fraction of a millimetre over 15 recordings.
 
-- One td per camera: each camera gets its own camera–IMU time offset td. The two camera pairs on this
+- One $t_d$ per camera: each camera gets its own camera–IMU time offset $t_d$. The two camera pairs on this
 rig are about 116–118 ms apart.
 
 - Not every rig bundles: solve a global-shutter camera and an unsynchronised rolling-shutter camera one by one
@@ -4686,7 +4686,7 @@ The lever is the translation between a camera and the IMU.
 Example run on recording 01: all 4 cameras and 4 IMUs in one camera–IMU
 solve.
 
-Camera | td (ms) |
+Camera | $t_d$ (ms) |
 T265 left (cam0) | −5.41 |
 T265 right (cam1) | −7.47 |
 ELP left (cam2) | −123.25 |
@@ -4696,8 +4696,8 @@ ELP right (cam3) | −123.30 |
 
 - Pairs disagree: the ELP pair sits about 116–118 ms behind the T265 pair.
 
-- One shared offset fails: one td for the whole rig would be wrong by over 100 ms for one pair. Give each
-camera its own td.
+- One shared offset fails: one $t_d$ for the whole rig would be wrong by over 100 ms for one pair. Give each
+camera its own $t_d$.
 
 ## 2. Extrinsics repeat to a fraction of a millimetre
 
@@ -4748,7 +4748,7 @@ One mono solve per camera gave 0.43 px and 0.1 ms readout scatter.
 
 -
 What we do: solve each such camera on its own in the camera-only step, then join them in the camera–IMU
-solve, which gives the extrinsics and each camera’s td.
+solve, which gives the extrinsics and each camera’s $t_d$.
 
 -
 Synced pairs are fine: hardware-synced, same-shutter pairs such as ELP left + right work as a joint camera-only
@@ -4762,7 +4762,7 @@ Check each camera’s residuals before you trust a joint result.
 
 Conclusion:
 
-- Own offset: give each camera its own td.
+- Own offset: give each camera its own $t_d$.
 
 - Bundle what shares a clock and a shutter: solve hybrid cameras one by one in the camera-only step and join
 them in the camera–IMU solve.
@@ -4825,7 +4825,7 @@ off the Xsens.
 - No shared origin: each IMU sits at its own place on the rig, with its own rotation.
 
 - What MVIS solves: the base IMU is the one the trajectory and the reference clock hang on; every other
-IMU is an aux IMU. For each aux IMU, MVIS solves its lever (position), rotation, td and t_ga
+IMU is an aux IMU. For each aux IMU, MVIS solves its lever (position), rotation, $t_d$ and $t_{ga}$
 against the base IMU.
 
 How to turn it on: Turn on the aux spatial and temporal terms.
@@ -4838,9 +4838,9 @@ How to turn it on: Turn on the aux spatial and temporal terms.
 
 - Lever: the position of an aux IMU in the base IMU frame.
 
-- td: the time offset of an aux IMU’s clock to the base clock.
+- $t_d$: the time offset of an aux IMU’s clock to the base clock.
 
-- t_ga: the time offset between an IMU’s gyroscope and its accelerometer.
+- $t_{ga}$: the time offset between an IMU’s gyroscope and its accelerometer.
 
 ## 1. Each IMU has its own clock offset and pose
 
@@ -4850,7 +4850,7 @@ All four cameras and all four IMUs in one solve: example run.
 
 - Base IMU: the Xsens MTi; the other three are solved against it.
 
-IMU | Rate | Lever (mm) | $\log\mathbf{R}$ (rad) | td (ms) | t_ga (ms) |
+IMU | Rate | Lever (mm) | $\log\mathbf{R}$ (rad) | $t_d$ (ms) | $t_{ga}$ (ms) |
 Xsens MTi (base) | 400 Hz | 0 | 0 | 0 | −0.82 ± 0.02 |
 MicroStrain GX3-25 | 500 Hz | [−122.8, −45.3, −3.1] | [+2.2502, +2.1849, −0.0279] | −0.69 | +0.10 ± 0.02 |
 MicroStrain GX3-35 | 100 Hz | [−82.3, −46.2, −3.5] | [+2.2304, +2.2070, −0.0192] | −2.07 | +0.01 ± 0.02 |
@@ -4858,12 +4858,12 @@ T265 IMU | 200 Hz | [+54.7, −107.4, −30.3] | [+1.5724, −0.0054, −0.0113]
 
 - Frames: each lever and rotation is the aux IMU in the base IMU frame. Rotations are $\log\mathbf{R}$ in rad.
 
-- td sign: $t_I = t_{I_j} + t_d$, with $t_I$ on the base clock and $t_{I_j}$ the aux IMU’s own stamp.
+- $t_d$ sign: $t_I = t_{I_j} + t_d$, with $t_I$ on the base clock and $t_{I_j}$ the aux IMU’s own stamp.
 
 - Time: the aux IMU clocks are 0.69 to 7.17 ms off the base clock.
 
-- t_ga: only the T265 IMU has a large gyro–accel offset; the other three read near 0. See
-Why calibrate t_ga.
+- $t_{ga}$: only the T265 IMU has a large gyro–accel offset; the other three read near 0. See
+Why calibrate $t_{ga}$.
 
 ## 2. MVIS levers repeat several times tighter than Kalibr’s
 
@@ -4881,13 +4881,13 @@ IMU model, so the IMU terms mean the same in both tools.
 IMU base, Xsens aux):
 
 Xsens vs T265 IMU | MVIS (15 recordings) | Kalibr (14 recordings) |
-td | 7.241 ms (sd 0.146) | 7.260 ms (sd 0.122) |
+$t_d$ | 7.241 ms (sd 0.146) | 7.260 ms (sd 0.122) |
 distance to base $\lVert\mathbf{p}\rVert$ | 124.09 mm (sd 0.32) | 114.10 mm (sd 2.96) |
 
-- td agrees: the two tools are 0.02 ms apart.
+- $t_d$ agrees: the two tools are 0.02 ms apart.
 
-- Same offset, other side: with the Xsens as base (section 1), the T265 IMU td is −7.17 ms. With the T265
-IMU as base, the Xsens td is +7.24 ms.
+- Same offset, other side: with the Xsens as base (section 1), the T265 IMU $t_d$ is −7.17 ms. With the T265
+IMU as base, the Xsens $t_d$ is +7.24 ms.
 
 - Lever differs: the tools are 10 mm apart, and Kalibr’s spread is about 9× larger.
 
@@ -4909,7 +4909,7 @@ More: VI-Rig 4 IMUs + 3 cams results.
 
 5 IMUs + 4 cams (Xsens base, two T265 units, 7 recordings, MVIS only):
 
-| td (ms) | distance to base $\lVert\mathbf{p}\rVert$ (mm) |
+| $t_d$ (ms) | distance to base $\lVert\mathbf{p}\rVert$ (mm) |
 T265 A IMU | −7.170 (sd 0.115) | 180.77 (sd 0.40) |
 T265 B IMU | −7.259 (sd 0.120) | 188.60 (sd 0.41) |
 
@@ -4942,7 +4942,7 @@ round-trip check useful on these rigs.
 
 ## 5. Slow IMUs bias levers on short windows
 
-- Twin: a noise-free simulated copy of the 4 IMUs + 3 cams rig with known truth and true t_ga = 0.
+- Twin: a noise-free simulated copy of the 4 IMUs + 3 cams rig with known truth and true $t_{ga}$ = 0.
 Unpublished.
 
 - Measured: lever error at aux factor intervals 1 / 2 / 3.
@@ -5001,7 +5001,7 @@ calibench-vi/datasets.
 
 - Multi-IMU spatial-temporal calibration: the config, step by step
 
-- Why calibrate t_ga
+- Why calibrate $t_{ga}$
 
 - Why calibrate cameras together
 
@@ -10463,17 +10463,17 @@ Lever arms and rotations are each sensor in the base IMU frame; rotation is log(
 Reference: TUM's published camera + IMU calibration for the 1024 × 1024 data, Kalibr pinhole-equidistant (the kb4 model), from the TUM-VI dataset page.
 Value | MVIS | TUM (Kalibr) | Difference |
 cam0 |
-Lever mm | [+46.36, −68.92, −45.48] | [+45.38, −72.68, −45.07] | Δp 3.91 mm |
-log(R) rad | [−0.0514, −2.1752, +2.2543] | [−0.0413, −2.1724, +2.2481] | Δθ 9.28 mrad |
-fx px | 382.77 | 380.81 | Δfx +1.96 px |
-td ms | +0.169 | not in TUM's calibration file | |
+Lever mm | [+46.36, −68.92, −45.48] | [+45.38, −72.68, −45.07] | $\Delta \mathbf{p}$ 3.91 mm |
+log(R) rad | [−0.0514, −2.1752, +2.2543] | [−0.0413, −2.1724, +2.2481] | $\Delta\theta$ 9.28 mrad |
+$f_u$ px | 382.77 | 380.81 | $\Delta f_u$ +1.96 px |
+$t_d$ ms | +0.169 | not in TUM's calibration file | |
 cam1 |
-Lever mm | [−54.71, −67.39, −48.97] | [−55.52, −71.10, −47.83] | Δp 3.96 mm |
-log(R) rad | [−0.0517, −2.2279, +2.2019] | [−0.0417, −2.2243, +2.1962] | Δθ 9.25 mrad |
-fx px | 381.36 | 379.29 | Δfx +2.07 px |
-td ms | +0.168 | not in TUM's calibration file | |
+Lever mm | [−54.71, −67.39, −48.97] | [−55.52, −71.10, −47.83] | $\Delta \mathbf{p}$ 3.96 mm |
+log(R) rad | [−0.0517, −2.2279, +2.2019] | [−0.0417, −2.2243, +2.1962] | $\Delta\theta$ 9.25 mrad |
+$f_u$ px | 381.36 | 379.29 | $\Delta f_u$ +2.07 px |
+$t_d$ ms | +0.168 | not in TUM's calibration file | |
 
-Δp is the distance between the two lever arms. Δθ = ‖log(RaT Rb)‖, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
+$\Delta \mathbf{p}$ is the distance between the two lever arms. $\Delta\theta = \lVert \log(\mathbf{R}_a^\top \mathbf{R}_b) \rVert$, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
 The rotation differs by about 9.4 mrad on both cameras. That offset is systematic: MVIS gives the same rotation on all four TUM calibration recordings. It is not explained yet. One possible cause, not verified: this run uses the raw IMU, while TUM's Kalibr run used an IMU model it had already calibrated, so the two IMU frames may differ by a small rotation.
 Lens model note: on these lenses the kb4 polynomial folds back inside the image, past about 114° (682 px from the centre) on cam0 and 119° (705 px) on cam1. The model gives no ray beyond that radius.
 
@@ -10651,17 +10651,17 @@ Lever arms and rotations are each sensor in the base IMU frame; rotation is log(
 Reference: The Basalt calibration Monado ships with the HP Reverb G2 data (MG_reverb_g2, extras, calibration).
 Value | MVIS | Monado (Basalt) | Difference |
 cam0 |
-Lever mm | [−51.97, +13.44, +5.31] | [−51.95, +12.66, +5.70] | Δp 0.87 mm |
-log(R) rad | [−0.3460, +0.0755, +1.5382] | [−0.3456, +0.0756, +1.5383] | Δθ 0.35 mrad |
-fx px | 269.91 | not comparable: Basalt used an 8-parameter radial-tangential lens | |
-td ms | −1.221 | fixed at 0 in that file, not an estimate | |
+Lever mm | [−51.97, +13.44, +5.31] | [−51.95, +12.66, +5.70] | $\Delta \mathbf{p}$ 0.87 mm |
+log(R) rad | [−0.3460, +0.0755, +1.5382] | [−0.3456, +0.0756, +1.5383] | $\Delta\theta$ 0.35 mrad |
+$f_u$ px | 269.91 | not comparable: Basalt used an 8-parameter radial-tangential lens | |
+$t_d$ ms | −1.221 | fixed at 0 in that file, not an estimate | |
 cam1 |
-Lever mm | [+56.52, +14.18, +5.50] | [+56.45, +13.37, +5.82] | Δp 0.87 mm |
-log(R) rad | [−0.0750, +0.3458, +1.5941] | [−0.0726, +0.3445, +1.5945] | Δθ 2.51 mrad |
-fx px | 268.87 | not comparable: Basalt used an 8-parameter radial-tangential lens | |
-td ms | −1.213 | fixed at 0 in that file, not an estimate | |
+Lever mm | [+56.52, +14.18, +5.50] | [+56.45, +13.37, +5.82] | $\Delta \mathbf{p}$ 0.87 mm |
+log(R) rad | [−0.0750, +0.3458, +1.5941] | [−0.0726, +0.3445, +1.5945] | $\Delta\theta$ 2.51 mrad |
+$f_u$ px | 268.87 | not comparable: Basalt used an 8-parameter radial-tangential lens | |
+$t_d$ ms | −1.213 | fixed at 0 in that file, not an estimate | |
 
-Δp is the distance between the two lever arms. Δθ = ‖log(RaT Rb)‖, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
+$\Delta \mathbf{p}$ is the distance between the two lever arms. $\Delta\theta = \lVert \log(\mathbf{R}_a^\top \mathbf{R}_b) \rVert$, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
 Monado ships a second, equidistant calibration of the same headset. Its rotations differ from this file's by about 4.5 mrad, so a few mrad is within how much the references themselves disagree.
 
 ## Config and run
@@ -11037,18 +11037,18 @@ Lever arms and rotations are each sensor in the base IMU frame; rotation is log(
 Reference: The Kalibr camera + IMU calibration shipped with this recording on the UZH-FPV datasets page.
 Value | MVIS | UZH (Kalibr) | Difference |
 cam0 |
-Lever mm | [+13.61, +22.92, −2.46] | [+7.51, +24.05, +5.77] | Δp 10.31 mm |
-log(R) rad | [−1.7490, +1.7980, −0.7374] | [−1.7470, +1.7937, −0.7347] | Δθ 5.27 mrad |
-fx px | 276.30 | 275.46 | Δfx +0.84 px |
-td ms | −14.236 | −14.849 | Δtd +0.613 ms |
+Lever mm | [+13.61, +22.92, −2.46] | [+7.51, +24.05, +5.77] | $\Delta \mathbf{p}$ 10.31 mm |
+log(R) rad | [−1.7490, +1.7980, −0.7374] | [−1.7470, +1.7937, −0.7347] | $\Delta\theta$ 5.27 mrad |
+$f_u$ px | 276.30 | 275.46 | $\Delta f_u$ +0.84 px |
+$t_d$ ms | −14.236 | −14.849 | $\Delta t_d$ +0.613 ms |
 cam1 |
-Lever mm | [+12.29, −57.06, −3.19] | [+6.71, −55.87, +4.23] | Δp 9.36 mm |
-log(R) rad | [−1.7436, +1.7846, −0.7255] | [−1.7417, +1.7802, −0.7233] | Δθ 5.13 mrad |
-fx px | 275.64 | 274.46 | Δfx +1.18 px |
-td ms | −14.272 | −14.951 | Δtd +0.679 ms |
+Lever mm | [+12.29, −57.06, −3.19] | [+6.71, −55.87, +4.23] | $\Delta \mathbf{p}$ 9.36 mm |
+log(R) rad | [−1.7436, +1.7846, −0.7255] | [−1.7417, +1.7802, −0.7233] | $\Delta\theta$ 5.13 mrad |
+$f_u$ px | 275.64 | 274.46 | $\Delta f_u$ +1.18 px |
+$t_d$ ms | −14.272 | −14.951 | $\Delta t_d$ +0.679 ms |
 
-Δp is the distance between the two lever arms. Δθ = ‖log(RaT Rb)‖, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
-Kalibr held the intrinsics fixed at UZH's camera-only calibration; MVIS refines them, which explains most of the Δfx.
+$\Delta \mathbf{p}$ is the distance between the two lever arms. $\Delta\theta = \lVert \log(\mathbf{R}_a^\top \mathbf{R}_b) \rVert$, the angle between the two rotations. A reference, not ground truth: it was solved by another tool on the same kind of data.
+Kalibr held the intrinsics fixed at UZH's camera-only calibration; MVIS refines them, which explains most of the $\Delta f_u$.
 On this bag the shipped Kalibr lever is about 9 mm from our own Kalibr run with the same IMU weights and camera seed; MVIS is within 2.4 mm of that run. In rotation the three differ by about 5 mrad.
 
 ## Config and run
@@ -15195,7 +15195,7 @@ Camera + IMU, 3 cameras + 4 IMUs | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt no
 A few MVIS values from the camera + IMU runs. Each is the median over the 10 recordings, ± the standard deviation
 between recordings. This shows how well MVIS repeats, not that it is right.
 
-- Blackfly focal length $f_x$: 448.30 ± 0.61 px
+- Blackfly focal length $f_u$: 448.30 ± 0.61 px
 
 - Lever arm of the GX3-25 from the Xsens: 131.31 ± 0.20 mm
 
@@ -15661,7 +15661,7 @@ $\boldsymbol{\omega}_m$ | measured angular velocity (raw gyro reading) |
 $\mathbf{a}_m$ | measured specific force (raw accel reading) |
 ${}^{I}\boldsymbol{\omega}$ | true angular velocity of $\{I\}$, expressed in $\{I\}$ |
 ${}^{I}\mathbf{a}$ | true specific force in $\{I\}$: ${}^{I}\mathbf{a} = {}^{I}_{G}\mathbf{R}\,({}^{G}\mathbf{a}_I - {}^{G}\mathbf{g})$ |
-${}^{G}\mathbf{g}$ | gravity in $\{G\}$, $[0\ 0\ {-g}]^\top$ m/s²; $g$ from gravity: or site:, 9.81 by default |
+${}^{G}\mathbf{g}$ | gravity in $\{G\}$, $[0\ 0\ {-g}]^\top\ \mathrm{m/s^2}$; $g$ from gravity: or site:, 9.81 by default |
 $\mathbf{n}_g,\ \mathbf{n}_a$ | gyro / accel white noise (densities sigma_g, sigma_a) |
 $\mathbf{n}_{bg},\ \mathbf{n}_{ba}$ | bias random-walk noise (densities sigma_bg, sigma_ba) |
 $\mathbf{z}_{i,m}$ | pixel observation of board corner $m$ in camera $i$ |
@@ -15686,9 +15686,43 @@ A board corner seen in row $v$ of camera $i$ was captured at
 
 $t_I = t_C + t_{d,i} + \eta(v)\, t_{r,i}$
 The sign convention matters.
-td is added to the sensor’s own stamp to reach base-IMU time.
-A positive td means the camera stamps run early: the image was captured later than its stamp says.
-mvis apply-calib re-stamps each message as stamp + td.
+$t_d$ is added to the sensor’s own stamp to reach base-IMU time.
+A positive $t_d$ means the camera stamps run early: the image was captured later than its stamp says.
+mvis apply-calib re-stamps each message as stamp + $t_d$.
+
+## Names in files, config and code
+
+Result files, configs and the Python API spell quantities as plain names.
+Page text uses the symbol; a name in code is what you type or read in a file.
+
+Name | Symbol | Quantity |
+fx, fy, cx, cy | $f_u,\ f_v,\ c_u,\ c_v$ | focal lengths and principal point, px |
+k1 … k4 | $k_1 \dots k_4$ | distortion coefficients (Camera model) |
+xi, alpha | $\xi,\ \alpha$ | unified and double-sphere model parameters |
+T_CtoI | ${}^{I}_{C}\mathbf{T}$ | camera extrinsics |
+T_cam_imu | ${}^{C}_{I}\mathbf{T}$ | the same transform in Kalibr’s direction |
+p_CinI_mm | ${}^{I}\mathbf{p}_{C}$ | camera position in $\{I\}$ (the lever arm), mm |
+T_IstoI, p_IsinI_m | ${}^{I}_{I_s}\mathbf{T},\ {}^{I}\mathbf{p}_{I_s}$ | auxiliary IMU extrinsics and position |
+T_BinW, T_ItoW(t) | ${}^{G}_{B}\mathbf{T},\ {}^{G}_{I}\mathbf{T}(t)$ | board pose, trajectory |
+td, td_ms | $t_d$ | camera–IMU (or IMU–IMU) time offset, s or ms |
+t_ga, t_ga_ms | $t_{ga}$ | gyro–accel time offset, s or ms |
+Dw, Da, Tg | $\mathbf{D}_w,\ \mathbf{D}_a,\ \mathbf{T}_g$ | IMU correction matrices |
+R_wtoI, U_w | ${}^{I}_{w}\mathbf{R},\ \mathbf{U}_w$ | the split $\mathbf{D}_w = {}^{I}_{w}\mathbf{R}\,\mathbf{U}_w$ (IMU model) |
+Dw_scale, Dw_diag | $\operatorname{diag}(\mathbf{U}_w),\ \operatorname{diag}(\mathbf{D}_w)$ | gyro scale; read the scale from Dw_scale |
+t_imu, w_m, a_m | $t_I,\ \boldsymbol{\omega}_m,\ \mathbf{a}_m$ | IMU samples in the Python API |
+imu_chi2_dof, cam_chi2_dof | $\chi^2/\text{dof}$ | cost per degree of freedom of the IMU or camera factors |
+
+## Results and statistics
+
+The results pages compare tools over many recordings:
+
+Symbol | Meaning |
+$\sigma$ | standard deviation over the recordings; $1\sigma$ is one standard deviation |
+$\Delta$ | difference between two tools’ medians, e.g. $\Delta f_u$ or $\Delta t_d$ |
+$\lVert {}^{I}\mathbf{p}_{I_s} \rVert$ | length of a translation, e.g. an auxiliary IMU’s distance to the base IMU |
+$\chi^2/\text{dof}$ | cost per degree of freedom; near 1 when the noise model fits |
+
+Units that contain powers or roots are written as math too: $\mathrm{m/s^2}$, $\mathrm{rad/s/\sqrt{Hz}}$.
 
 ## Conventions worth stating once
 
@@ -16187,12 +16221,12 @@ name, role, topic | IMU name, base or aux, and its topic when known |
 model | kalibr, rpng or calyx |
 Dw, Da | the correction matrices, $3\times3$ |
 imu_intr_xi | the 24 intrinsics as an offset from the identity, in the convention’s order; it also carries $\mathbf{T}_g$ and the triad rotation |
-b_g, b_a | biases, rad/s and m/s² |
-t_ga, t_ga_sigma | gyro–accel offset and its 1-sigma, s |
+b_g, b_a | biases $\mathbf{b}_g$, $\mathbf{b}_a$, in rad/s and $\mathrm{m/s^2}$ |
+t_ga, t_ga_sigma | gyro–accel offset $t_{ga}$ and its 1-sigma, s |
 Dw_diag, Da_diag | the diagonals, for a quick look only; in calyx Dw_diag is not a scale |
 Dw_decomposed | calyx only (base and aux): scale, shear and misalignment rotation |
 R_wtoI, U_w | calyx, base IMU only: the split above |
-td | aux only: IMU–IMU time offset, s |
+td | aux only: IMU–IMU time offset $t_d$, s |
 p_IsinI_m | aux only: lever arm to the base IMU, m |
 gyro_only | aux only, present when the IMU was calibrated gyro-only |
 
@@ -16283,7 +16317,7 @@ return w, a
 We checked all three against ImuModel.correct in MVIS on random
 intrinsics; they agree to machine precision.
 
-### Shifting the accel by t_ga
+### Shifting the accel by $t_{ga}$t_ga
 
 Do this first, on the whole recording: re-sample the accel channel at each
 stamp plus $t_{ga}$, so that gyro and accel describe the same instant.
@@ -16302,7 +16336,7 @@ mvis apply-calib writes a corrected copy of a ROS1 bag
 (src/mvis/recalib/apply.py).
 On each IMU message, in this order:
 
-- t_ga: the accel is linearly re-interpolated at header stamp + $t_{ga}$
+- $t_{ga}$: the accel is linearly re-interpolated at header stamp + $t_{ga}$
 (--no-t-ga skips it).
 
 - Intrinsics and bias: the inverse model above subtracts the saved
@@ -16310,12 +16344,12 @@ $\mathbf{b}_g$, $\mathbf{b}_a$ and removes $\mathbf{D}_w$, $\mathbf{D}_a$,
 $\mathbf{T}_g$ and the triad rotation. --keep-bias leaves the biases in;
 --no-imu-intrinsics removes only the biases.
 
-- td: the header stamp becomes stamp + td (--no-td keeps the original).
+- $t_d$: the header stamp becomes stamp + $t_d$ (--no-td keeps the original).
 
 An auxiliary IMU entry without imu_intr_xi is read with identity intrinsics,
 so only its saved bias (if any) and its stamps change.
 
-## t_ga: the gyro–accel offset
+## $t_{ga}$t_ga: the gyro–accel offset
 
 $t_{ga}$ is the time offset between the gyroscope and accelerometer channels
 inside one IMU.
@@ -16346,7 +16380,7 @@ re-calibration should find $t_{ga}$ near zero.
 
 Why it matters: a tool without $t_{ga}$ puts part of that delay into the
 camera $t_d$. On real devices a single $t_{ga}$ can also depend on the motion.
-Both are shown in Why calibrate t_ga.
+Both are shown in Why calibrate $t_{ga}$.
 
 ## Gyro-only auxiliaries
 
@@ -16368,7 +16402,7 @@ metric scale. The result marks each such IMU with gyro_only: true.
 
 We built it for the Intel T265 (Bosch BMI055), whose 62.5 Hz accel the driver
 interpolates to 200 Hz. We calibrated, corrected the bag and calibrated again.
-Without gyro-only, the T265’s td moved from +8.6 ms to −9.0 ms between the two
+Without gyro-only, the T265’s $t_d$ moved from +8.6 ms to −9.0 ms between the two
 runs. With gyro-only it moved from +0.9 ms to +0.4 ms.
 
 ## Which to reach for
@@ -16410,7 +16444,7 @@ Use this page to see what the camera–IMU solve minimises and how a board corne
 ties the cameras to the IMU trajectory. The two IMU factors have their own pages:
 
 - Base IMU factor: links consecutive
-states of the base IMU. Its intrinsics, biases and t_ga sit inside it.
+states of the base IMU. Its intrinsics, biases and $t_{ga}$ sit inside it.
 
 - Auxiliary IMU factor: each extra IMU
 sees the same motion through its own extrinsic, time offset and intrinsics.
@@ -16497,9 +16531,9 @@ ${}^{G}\mathbf{p}_{I}(t_m) = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\D
 - $\Delta\mathbf{R}_m$, $\Delta\mathbf{p}_m$: the rotation and position change
 integrated from the IMU readings over $\Delta_m$, in the anchor’s frame. They
 use the corrected readings: current biases, $\mathbf{D}_w$, $\mathbf{D}_a$,
-$\mathbf{T}_g$ and t_ga (see Base IMU factor).
+$\mathbf{T}_g$ and $t_{ga}$ (see Base IMU factor).
 
-- ${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top$ m/s²: gravity in the global frame,
+- ${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top\ \mathrm{m/s^2}$: gravity in the global frame,
 which is gravity-aligned. $g$ comes from the config’s gravity: or site:, and is
 9.81 when neither is set (see Local gravity).
 
@@ -16552,7 +16586,7 @@ distortion $\mathbf{d}_i$ (Camera model).
 One factor holds all corners of one frame. It touches the anchor pose, the
 anchor velocity and biases, the board pose, the camera’s calibration
 (${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, $\mathbf{f}_i$, $\mathbf{d}_i$),
-the IMU intrinsics, t_ga, and the board heights when they are solved.
+the IMU intrinsics, $t_{ga}$, and the board heights when they are solved.
 
 ### How the time offsets get their gradient
 
@@ -16578,7 +16612,7 @@ MVIS puts every calibration value inside the residual instead:
 
 - the extrinsics ${}^{I}_{C_i}\mathbf{T}$ and ${}^{I}_{I_{s_j}}\mathbf{T}$;
 
-- the time offsets $t_{d,i}$, $t_{d,j}$, t_ga and the readout $t_{r,i}$.
+- the time offsets $t_{d,i}$, $t_{d,j}$, $t_{ga}$ and the readout $t_{r,i}$.
 
 Each then has a Jacobian, and the optimiser can move it. The price: the IMU
 integrals depend on the values being solved. The factors carry first-order
@@ -16588,8 +16622,8 @@ corrections for small changes and integrate again when a value moves far.
 
 Factor | Constrains directly | Constrains through the others |
 Reprojection | camera intrinsics, ${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, board pose and shape | the trajectory, and the gyro scale through the corner poses |
-Base IMU | biases, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, t_ga | metric trajectory, gravity direction |
-Auxiliary IMU | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics and t_ga | the base trajectory, through the shared motion |
+Base IMU | biases, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, $t_{ga}$ | metric trajectory, gravity direction |
+Auxiliary IMU | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics and $t_{ga}$ | the base trajectory, through the shared motion |
 
 No single factor sees the whole state. Which values the data can fix depends on
 the motion: see Observability and
@@ -16637,7 +16671,7 @@ Auxiliary IMU factor.
 The camera–IMU graph for one camera, one auxiliary IMU and five states. Each
 state holds the base-IMU pose, velocity and biases. Not drawn, to keep it
 readable: the reprojection factors also touch the anchor’s velocity and biases,
-the IMU intrinsics and t_ga; the auxiliary IMU has its own velocity and bias at
+the IMU intrinsics and $t_{ga}$; the auxiliary IMU has its own velocity and bias at
 each of its knots. The IMU calibration variables have priors; camera calibration
 gets one only on what is held (see Priors below).
 
@@ -16660,8 +16694,8 @@ each with a pose, a velocity and two biases.
 ## Factors
 
 Factor | Links | Weight |
-Reprojection | one frame’s corners to its anchor state, the board, the camera calibration, the IMU intrinsics and t_ga | 1 px per axis; Huber past 2 on the frame’s stacked residual |
-Base IMU | two consecutive states, the IMU intrinsics, t_ga | the integration covariance |
+Reprojection | one frame’s corners to its anchor state, the board, the camera calibration, the IMU intrinsics and $t_{ga}$ | 1 px per axis; Huber past 2 on the frame’s stacked residual |
+Base IMU | two consecutive states, the IMU intrinsics, $t_{ga}$ | the integration covariance |
 Auxiliary IMU | two base states 3 intervals apart, the auxiliary states and calibration | the integration covariance |
 Priors | single variables (below) | per prior |
 
@@ -16676,12 +16710,12 @@ see. Here it holds the first pose’s position and its rotation about gravity.
 The tilt (the direction of gravity in the IMU frame) stays free, since the
 accelerometer sees gravity.
 
-- First velocity and biases: weak (0.5 m/s, 0.01 rad/s, 0.1 m/s²).
+- First velocity and biases: weak (0.5 m/s, 0.01 rad/s, 0.1 $\mathrm{m/s^2}$).
 
 - IMU intrinsics: a tight prior on the pinned blocks, a weak one on the freed
 blocks (which blocks).
 
-- t_ga: zero-mean, 10 ms.
+- $t_{ga}$: zero-mean, 10 ms.
 
 - Camera calibration: free, except a tight prior on whatever is held: $t_{r,i}$
 on a global-shutter camera, and any estimate.camera.*: false.
@@ -16695,8 +16729,8 @@ only the shape.
 The solve minimises the weighted sum of all factor errors, given on
 Camera–IMU calibration math.
 After the solve, MVIS computes the marginal covariance of every calibration
-variable. Its square root is the 1σ (one standard deviation) printed next to
-each value. A wide 1σ is how a weakly observed value shows itself.
+variable. Its square root is the $1\sigma$ (one standard deviation) printed next to
+each value. A wide $1\sigma$ is how a weakly observed value shows itself.
 
 ## Stages of a camera–IMU run
 
@@ -16708,14 +16742,14 @@ Stage | What happens | What is estimated |
 2. Detection | Board corners in every frame. | — |
 3. Frame selection | Keep frames with enough corners and a valid board pose (PnP: the camera pose from known board points); thin each camera to factor_hz. | the board pose per frame, from the camera prior |
 4. Start values | Per camera: time offset from angular rates, rotation and gyro bias from a rotation fit, then a linear solve for gravity, scale, velocities and lever arm; the accelerometer bias starts at 0. Per auxiliary IMU: offset, rotation and gyro bias from gyro-to-gyro. | rough $t_{d,i}$, ${}^{I}_{C_i}\mathbf{R}$, ${}^{I}\mathbf{p}_{C_i}$, gyro bias, gravity direction; ${}^{I}_{I_{s_j}}\mathbf{R}$, $t_{d,j}$ |
-5. Joint solve | The graph above, Levenberg–Marquardt, up to 50 iterations. t_ga re-integration as needed. | everything at once |
+5. Joint solve | The graph above, Levenberg–Marquardt, up to 50 iterations. $t_{ga}$ re-integration as needed. | everything at once |
 6. Clock retiming (opt-in) | For cameras marked retime_sensor_clock: a first solve gives each frame its own capture offset, a regular sensor clock is fitted to them, the frames are re-stamped, and the joint solve runs again. | per-frame offsets, then everything |
-7. Results | Residuals; χ² per degree of freedom per factor type (the weighted squared error divided by its degrees of freedom, about 1 when the noise model fits); 1σ for every value. | — |
+7. Results | Residuals; $\chi^2$ per degree of freedom per factor type (the weighted squared error divided by its degrees of freedom, about 1 when the noise model fits); $1\sigma$ for every value. | — |
 
 Checks on the way:
 
-- Start values: a lever-arm start with 1σ over 5 cm starts at 0 instead. The start reports its
-gravity magnitude and scale (both should come out near the configured $g$, 9.81 m/s² by default, and 1) and how
+- Start values: a lever-arm start with $1\sigma$ over 5 cm starts at 0 instead. The start reports its
+gravity magnitude and scale (both should come out near the configured $g$, 9.81 $\mathrm{m/s^2}$ by default, and 1) and how
 sharp the time-offset minimum is.
 
 - The joint solve: Levenberg–Marquardt can stop at its damping cap far from
@@ -16747,7 +16781,7 @@ The camera-only solves after the start values thin the corners to two per tag
 
 - Record about 60 s. Past 80 s, MVIS keeps the 80 s with the most motion.
 
-- Read the 1σ, not only the residual. A small residual with a wide 1σ means
+- Read the $1\sigma$, not only the residual. A small residual with a wide $1\sigma$ means
 the value was not observed: see Degeneracy.
 
 - Leave solve.state_hz at 30 Hz. Lower rates undersample fast motion
@@ -16765,7 +16799,7 @@ why.
 
 A value is observable when the measurements change if the value changes. If
 they do not, the data cannot tell a right value from a wrong one, however long
-you record. The solver then returns roughly its start value, with a wide 1σ.
+you record. The solver then returns roughly its start value, with a wide $1\sigma$.
 
 Whether a calibration value is observable depends on the motion. The MVIS paper
 analyses this for the full multi-camera, multi-IMU state, and the earlier
@@ -16802,7 +16836,7 @@ MVIS holds them with a prior on the first state’s position and its rotation
 about gravity. The tilt (the direction of gravity in the IMU frame) stays free:
 the accelerometer sees gravity, so it is observable. Metric
 scale is observable too: the board has a known size, and the accelerometer
-measures in m/s².
+measures in $\mathrm{m/s^2}$.
 
 ## What each value needs
 
@@ -16815,7 +16849,7 @@ Readout $t_{r,i}$ | fast rotation about the camera’s x or y axis, board spread
 Gyro scale and misalignment $\mathbf{D}_w$ | rotation about every axis, at varied rates | each column multiplies one axis of the angular velocity |
 Accel scale and misalignment $\mathbf{D}_a$, bias $\mathbf{b}_a$ | gravity along every axis (tilts), plus linear acceleration changes | each column multiplies one axis of the specific force |
 G-sensitivity $\mathbf{T}_g$ | strong linear acceleration while rotating on all axes | the gyro error must vary with acceleration, apart from rotation |
-t_ga | quickly changing acceleration (brisk reversals) | it enters only through the rate of change of acceleration |
+$t_{ga}$ | quickly changing acceleration (brisk reversals) | it enters only through the rate of change of acceleration |
 Auxiliary IMU rotation and $t_{d,j}$ | rotation about at least 2 axes | the two gyros see the same angular velocity |
 Auxiliary IMU lever arm | rotation about at least 2 axes, with changing angular velocity | centripetal and tangential acceleration |
 
@@ -16889,7 +16923,7 @@ Column $n$ of $\mathbf{D}_w$ multiplies only axis $n$ of the reading. If that ax
 never turns, the column has nothing to scale.
 
 The accelerometer measures specific force, ${}^{I}\mathbf{a} = {}^{I}_{G}\mathbf{R}\,({}^{G}\ddot{\mathbf{p}}_I - {}^{G}\mathbf{g})$.
-Gravity is about 9.8 m/s², far larger than hand-held acceleration. So tilting the
+Gravity is about 9.8 $\mathrm{m/s^2}$, far larger than hand-held acceleration. So tilting the
 rig until each axis has pointed along gravity is what excites $\mathbf{D}_a$. A
 rig held at one tilt sees one fixed gravity vector: then the scale and the bias
 along it trade off against each other.
@@ -16902,7 +16936,7 @@ the biases and $\mathbf{D}_w$ can also explain. It separates only with strong
 linear acceleration on all axes. Hand-held motion rarely gives that, so it stays
 pinned by default.
 
-### t_ga: seen through the change in acceleration
+### $t_{ga}$t_ga: seen through the change in acceleration
 
 The accelerometer reading that belongs to gyro time $t$ is the one stamped
 $t + t_{ga}$. To first order:
@@ -16911,15 +16945,15 @@ $\mathbf{a}_m(t + t_{ga}) \approx \mathbf{a}_m(t) + t_{ga}\,\dot{\mathbf{a}}_m(t
 The offset is visible only through $\dot{\mathbf{a}}_m$, the rate of change of
 the specific force. Smooth, steady motion leaves it loose; brisk reversals make it
 sharp. The response of some IMUs also depends on the frequency of the motion, so
-one value can be a compromise: see Why calibrate t_ga.
+one value can be a compromise: see Why calibrate $t_{ga}$.
 
 ## How much signal is enough
 
 Observable is not yes or no in practice. A value can be observable in theory and
-still weak on a given recording: the 1σ then comes out wide, and the value moves
+still weak on a given recording: the $1\sigma$ then comes out wide, and the value moves
 from one recording to the next. Two ways to check:
 
-- Read the 1σ next to each value in the result. Compare it across recordings.
+- Read the $1\sigma$ next to each value in the result. Compare it across recordings.
 
 - Run the digital twin of your own rig and motion: MVIS simulates the
 recording with known truth and solves it (step 7).
@@ -16962,11 +16996,11 @@ Symbols follow Notation & glossary.
 ## Degenerate motions
 
 Motion | What is lost | How it shows |
-Pure translation (no rotation) | lever arm (all 3 axes); gyro scale $\mathbf{D}_w$; the extrinsic rotation is fixed only by the direction of gravity and acceleration, so it is weak; readout and time offset are weak | lever stays near its start with a wide 1σ; $\mathbf{D}_w$ diagonal stays near 1 |
-Rotation about one axis only | the lever-arm component along that axis; extrinsic rotation about that axis; $\mathbf{D}_w$ columns of the other two axes; readout, if the axis is the optical axis | one lever component with a much wider 1σ than the others; the rotation-excitation check shows one large singular value and two tiny ones |
-Constant velocity (steady turning and moving) | time offset $t_{d,i}$ (a time shift looks like a fixed transform); t_ga (no change in acceleration); $\mathbf{D}_a$ gets no signal beyond the gravity tilts | $t_{d,i}$ and the lever move together between recordings |
-Planar motion (rig slides in a plane and turns only about its normal, as on a cart or a table) | everything one-axis rotation loses; with a vertical normal, gravity stays on one IMU axis, so the other $\mathbf{D}_a$ columns and the accel bias along gravity trade off | as one-axis rotation, plus $\mathbf{D}_a$ diagonals with a wide 1σ |
-Too slow | time offset, readout and t_ga (all need fast change); weak $\mathbf{D}_w$ | wide 1σ on the timing values; readout far from the sensor’s spec |
+Pure translation (no rotation) | lever arm (all 3 axes); gyro scale $\mathbf{D}_w$; the extrinsic rotation is fixed only by the direction of gravity and acceleration, so it is weak; readout and time offset are weak | lever stays near its start with a wide $1\sigma$; $\mathbf{D}_w$ diagonal stays near 1 |
+Rotation about one axis only | the lever-arm component along that axis; extrinsic rotation about that axis; $\mathbf{D}_w$ columns of the other two axes; readout, if the axis is the optical axis | one lever component with a much wider $1\sigma$ than the others; the rotation-excitation check shows one large singular value and two tiny ones |
+Constant velocity (steady turning and moving) | time offset $t_{d,i}$ (a time shift looks like a fixed transform); $t_{ga}$ (no change in acceleration); $\mathbf{D}_a$ gets no signal beyond the gravity tilts | $t_{d,i}$ and the lever move together between recordings |
+Planar motion (rig slides in a plane and turns only about its normal, as on a cart or a table) | everything one-axis rotation loses; with a vertical normal, gravity stays on one IMU axis, so the other $\mathbf{D}_a$ columns and the accel bias along gravity trade off | as one-axis rotation, plus $\mathbf{D}_a$ diagonals with a wide $1\sigma$ |
+Too slow | time offset, readout and $t_{ga}$ (all need fast change); weak $\mathbf{D}_w$ | wide $1\sigma$ on the timing values; readout far from the sensor’s spec |
 Too short | fewer distinct orientations; biases and IMU scales separate poorly | values move a lot between recordings |
 Board always centred, face-on | lens distortion and focal length | distortion differs between recordings; residuals grow toward the image edges |
 
@@ -16997,12 +17031,12 @@ fit. One large and two tiny ones mean rotation about one axis.
 - Time-offset sharpness: how much the fit error rises away from the best
 offset. A flat minimum means the offset is weak.
 
-- Lever arm: if its 1σ in the linear fit is over 5 cm, it starts at 0.
+- Lever arm: if its $1\sigma$ in the linear fit is over 5 cm, it starts at 0.
 
 - Accelerometer bias: it starts at 0. The start step estimates it only when
 asked (an advanced start option); it then falls back to 0 when the linear fit
-cannot separate it (smallest singular value of the scaled system under 10⁻³, or
-1σ over 0.05 m/s²).
+cannot separate it (smallest singular value of the scaled system under $10^{-3}$, or
+$1\sigma$ over 0.05 $\mathrm{m/s^2}$).
 
 - Gravity and scale: the fitted gravity should be within 5 % of the
 configured $g$ (gravity: or site:, 9.81 by default) and the scale within 3 % of 1. A miss points at wrong intrinsics, units or stamps.
@@ -17017,12 +17051,12 @@ guess out.
 
 Freed IMU intrinsics carry a weak prior (0.1 on $\mathbf{D}_w$ and
 $\mathbf{D}_a$). On a direction the motion does not excite, that prior wins: the
-value stays near its start instead of wandering. Its 1σ then stays close to the
+value stays near its start instead of wandering. Its $1\sigma$ then stays close to the
 prior’s 0.1: that is the sign the motion did not excite it.
 
 ### In the results
 
-- 1σ for every value: from the marginal covariance of the joint solve, in the
+- $1\sigma$ for every value: from the marginal covariance of the joint solve, in the
 result JSON and the report. Compare each with the others of its kind and across
 recordings.
 
@@ -17039,16 +17073,16 @@ readout | peak angular speed about the camera’s x and y axes | over 1.0 rad/s 
 - Camera–IMU report, motion and excitation: the angular velocity of the
 solved trajectory over time. Gaps and one-axis stretches are easy to see.
 
-- mvis verdict: grades a result green, yellow or red. It flags a χ² per
+- mvis verdict: grades a result green, yellow or red. It flags a $\chi^2$ per
 degree of freedom (the weighted squared error divided by its degrees of
 freedom, about 1 when the noise model fits) over 1.5 (yellow) or 3.0 (red), a solve that hit its
 iteration cap, an IMU scale more than 5 % from 1, and a camera time offset over
-50 ms. A wrong value from weak motion can still pass these; the 1σ and a second
+50 ms. A wrong value from weak motion can still pass these; the $1\sigma$ and a second
 recording are the stronger checks.
 
 ## Check it yourself
 
-- Calibrate two or more recordings. A value that moves far more than its 1σ
+- Calibrate two or more recordings. A value that moves far more than its $1\sigma$
 between them was not observed.
 
 - Run the digital twin. MVIS replays your motion on a simulated copy of your
@@ -17065,7 +17099,7 @@ If you see | Add to the motion |
 lever arm weak, or one component weak | rotation about the other axes, with brisk changes of turning speed |
 $t_{d,i}$ moves between recordings | changes of speed and direction; avoid long steady sweeps |
 readout weak or off | faster tilts about the camera’s x and y axes, board across all rows |
-t_ga weak | short, sharp reversals |
+$t_{ga}$ weak | short, sharp reversals |
 $\mathbf{D}_a$ weak | tilt the rig so each axis points up and down at some point |
 $\mathbf{D}_w$ weak | turns about every axis, at several speeds |
 distortion differs | move the board into the image corners and edges |
@@ -19886,11 +19920,11 @@ correct raw readings with each one: IMU model.
 
 ### Which sign does td have?
 
-Answer: td is the camera–IMU time offset. An image stamped $t_\text{cam}$
-sees the IMU pose at $t_\text{cam} + t_d$.
+Answer: td is the camera–IMU time offset. An image stamped $t_C$
+sees the IMU pose at $t_C + t_d$.
 
 - Kalibr: timeshift_cam_imu uses the same sign
-($t_\text{imu} = t_\text{cam} + \text{shift}$), so compare the two values as
+($t_I = t_C + \text{shift}$), so compare the two values as
 they are.
 
 - Basalt: the same sign as well.
@@ -19905,7 +19939,7 @@ accelerometer. MVIS estimates it in every camera–IMU run
 (solve.estimate_t_ga: true).
 
 - Meaning: the accelerometer sample stamped $t$ was taken at
-$t - t_\text{ga}$; the gyroscope defines the IMU clock.
+$t - t_{ga}$; the gyroscope defines the IMU clock.
 
 - Why it matters: some drivers merge a slower accelerometer into the gyro
 stream by interpolation. The Intel T265 is one: its 62.5 Hz accelerometer is
@@ -20152,7 +20186,7 @@ base-IMU time $t + t_{d,j}$.
 - Its own intrinsics: $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, in the
 same convention as the base IMU.
 
-- Its own t_ga and its own biases.
+- Its own $t_{ga}$ and its own biases.
 
 Below we write $I_s$ for $I_{s_j}$. Symbols follow
 Notation & glossary. The base factor this builds on is
@@ -20163,7 +20197,7 @@ Base IMU factor.
 Variable | Size | Where |
 calibration: ${}^{I}_{I_s}\mathbf{T}$, $t_{d,j}$, 24 intrinsics | 6 + 1 + 24 = 31 | one per auxiliary IMU |
 velocity ${}^{G}\mathbf{v}_{I_s}$, biases $\mathbf{b}_{g,s}$, $\mathbf{b}_{a,s}$ | 9 | at the auxiliary knots |
-t_ga of this IMU | 1 | one per auxiliary IMU |
+$t_{ga}$ of this IMU | 1 | one per auxiliary IMU |
 
 The auxiliary IMU has no pose states of its own. Its poses come from the base
 trajectory, so every auxiliary factor pulls on the base states too.
@@ -20194,7 +20228,7 @@ first-order propagation accurate even for offsets of tens of ms.
 ## The residual
 
 The auxiliary IMU’s own readings are preintegrated over the knot interval,
-exactly as for the base IMU: corrected by its own biases, intrinsics and t_ga.
+exactly as for the base IMU: corrected by its own biases, intrinsics and $t_{ga}$.
 The residual is the same 15-row residual as the
 base factor, evaluated on the
 auxiliary poses above and the auxiliary velocity and biases:
@@ -20245,14 +20279,14 @@ streams overlap by more than 10 s.
 ## Priors
 
 - First knot: velocity and biases, as for the base IMU (0.5 m/s, 0.01 rad/s,
-0.1 m/s² by default).
+0.1 $\mathrm{m/s^2}$ by default).
 
 - Extrinsic and time offset: free. estimate.imu.extrinsics: false or
 estimate.imu.td: false holds them at their start.
 
 - Intrinsics: staged as for the base IMU (estimate.imu.intrinsics).
 
-- t_ga: the same weak 10 ms prior as the base IMU.
+- $t_{ga}$: the same weak 10 ms prior as the base IMU.
 
 ## Gyro-only mode
 
@@ -20278,7 +20312,7 @@ $\mathbf{r}_{\text{gyro}} =
 
 | Gyro-only IMU |
 Solved | extrinsic rotation (unless estimate.imu.extrinsics: false), $t_{d,j}$ (unless estimate.imu.td: false), gyro bias, and $\mathbf{D}_w$ unless estimate.imu.intrinsics: pinned |
-Held | lever arm, $\mathbf{D}_a$, $\mathbf{T}_g$ and the triad rotation (kalibr, rpng), at their start values; no t_ga is solved |
+Held | lever arm, $\mathbf{D}_a$, $\mathbf{T}_g$ and the triad rotation (kalibr, rpng), at their start values; no $t_{ga}$ is solved |
 States | the gyro bias at each knot; no velocity or accel bias |
 
 The base IMU cannot be gyro-only: it needs its accelerometer for gravity and
@@ -20370,7 +20404,7 @@ integrates the rotation and the rotated acceleration in closed form. The same
 pass gives:
 
 - the Jacobians of $\Delta\mathbf{R}$, $\Delta\mathbf{v}$, $\Delta\mathbf{p}$
-with respect to the biases, the 24 intrinsics and t_ga;
+with respect to the biases, the 24 intrinsics and $t_{ga}$;
 
 - the 15×15 covariance $\mathbf{P}_k$, from the noise densities (solve.sigma_g,
 sigma_a) and the bias random-walk densities (sigma_bg, sigma_ba).
@@ -20379,7 +20413,7 @@ The integration runs once, at the biases and intrinsics of the start point.
 Small changes after that are applied through the Jacobians. A detection gap is
 bridged by one factor over the whole gap.
 
-## The gyro-to-accel offset t_ga
+## The gyro-to-accel offset $t_{ga}$t_ga
 
 Many drivers publish gyro and accelerometer on one stamp, though the two were
 sampled at different instants. MVIS takes the stamp as gyro time. The
@@ -20393,7 +20427,7 @@ $\bar{\mathbf{a}}_m = \tfrac12\big(\mathbf{a}_{m,0} + \mathbf{a}_{m,1}\big) + t_
 - One more Jacobian column: $\partial\bar{\mathbf{a}}_m/\partial t_{ga} = \dot{\mathbf{a}}_m$,
 carried through $\mathbf{D}_a$ and, through $\mathbf{T}_g$, into the gyro.
 
-- Re-integration: after the first two iterations, when t_ga has moved more
+- Re-integration: after the first two iterations, when $t_{ga}$ has moved more
 than 3 ms from the value the factors were integrated at, MVIS integrates that
 IMU again with its accelerometer resampled at $t + t_{ga}$
 (solve.tga_relin_threshold_s, default 0.003 s). The linear term then covers
@@ -20402,7 +20436,7 @@ only what is left.
 - Prior: a weak zero-mean prior, 10 ms (solve.sigma_t_ga).
 
 estimate_t_ga is on by default in camera–IMU runs. What the offset is and when
-it matters: Why calibrate t_ga.
+it matters: Why calibrate $t_{ga}$.
 
 ## The residual
 
@@ -20450,7 +20484,7 @@ velocity $k$, $k+1$ | $\mathbf{r}_p$, $\mathbf{r}_v$ | ${}^{G}_{I_k}\mathbf{R}^\
 biases $k$ | all | the bias Jacobians of the integration; identity in $\mathbf{r}_b$ |
 biases $k+1$ | $\mathbf{r}_b$ | identity |
 intrinsics $\mathbf{x}_{in}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the intrinsic Jacobians of the integration |
-t_ga | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the t_ga column of the integration |
+$t_{ga}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the $t_{ga}$ column of the integration |
 
 ## Which intrinsics are solved
 
@@ -20469,7 +20503,7 @@ full (or true) | as dw_da_r, plus $\mathbf{T}_g$ | 0.05 (solve.sigma_tg) |
 The reprojection factor integrates the same corrected readings from an anchor
 state to each corner’s capture time
 (Camera–IMU calibration math).
-So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and t_ga are fitted by both
+So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and $t_{ga}$ are fitted by both
 factors, with one consistent model.
 
 ## What this means for your recording
@@ -20481,7 +20515,7 @@ about its axis.
 force you have. Tilting the rig through many orientations separates
 $\mathbf{D}_a$ from $\mathbf{b}_a$.
 
-- Change the acceleration briskly. t_ga appears only through
+- Change the acceleration briskly. $t_{ga}$ appears only through
 $\dot{\mathbf{a}}_m$; smooth, steady motion leaves it loose.
 
 - Leave $\mathbf{T}_g$ pinned unless the motion has strong linear acceleration
