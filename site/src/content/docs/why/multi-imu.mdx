@@ -15,7 +15,7 @@ and 5 add unpublished studies, marked where used.
   off the Xsens.
 - **No shared origin:** each IMU sits at its own place on the rig, with its own rotation.
 - **What MVIS solves:** the **base IMU** is the one the trajectory and the reference clock hang on; every other
-  IMU is an **aux IMU**. For each aux IMU, MVIS solves its lever (position), rotation, `td` and `t_ga`
+  IMU is an **aux IMU**. For each aux IMU, MVIS solves its lever (position), rotation, $t_d$ and $t_{ga}$
   against the base IMU.
 
 How to turn it on: [Turn on the aux spatial and temporal terms](/guides/multi-sensor-rigs/#2-turn-on-the-aux-spatial-and-temporal-terms).
@@ -25,8 +25,8 @@ How to turn it on: [Turn on the aux spatial and temporal terms](/guides/multi-se
 - **Base IMU:** the IMU the trajectory and the reference clock hang on. Every other sensor is solved against it.
 - **Aux IMU:** any other IMU on the rig.
 - **Lever:** the position of an aux IMU in the base IMU frame.
-- **`td`:** the time offset of an aux IMU's clock to the base clock.
-- **`t_ga`:** the time offset between an IMU's gyroscope and its accelerometer.
+- **$t_d$:** the time offset of an aux IMU's clock to the base clock.
+- **$t_{ga}$:** the time offset between an IMU's gyroscope and its accelerometer.
 
 ## 1. Each IMU has its own clock offset and pose
 
@@ -35,7 +35,7 @@ All four cameras and all four IMUs in one solve: [example run](/benchmark/exampl
 - **Data:** [VI-Rig 4 IMUs + 4 cams](/datasets/virig-4imus-4cams/), recording 4imus_4cams_01.
 - **Base IMU:** the Xsens MTi; the other three are solved against it.
 
-| IMU | Rate | Lever (mm) | $\log\mathbf{R}$ (rad) | `td` (ms) | `t_ga` (ms) |
+| IMU | Rate | Lever (mm) | $\log\mathbf{R}$ (rad) | $t_d$ (ms) | $t_{ga}$ (ms) |
 |---|---|---|---|---|---|
 | Xsens MTi (base) | 400 Hz | 0 | 0 | 0 | −0.82 ± 0.02 |
 | MicroStrain GX3-25 | 500 Hz | [−122.8, −45.3, −3.1] | [+2.2502, +2.1849, −0.0279] | −0.69 | +0.10 ± 0.02 |
@@ -43,10 +43,10 @@ All four cameras and all four IMUs in one solve: [example run](/benchmark/exampl
 | T265 IMU | 200 Hz | [+54.7, −107.4, −30.3] | [+1.5724, −0.0054, −0.0113] | −7.17 | −6.74 ± 0.02 |
 
 - **Frames:** each lever and rotation is the aux IMU in the base IMU frame. Rotations are $\log\mathbf{R}$ in rad.
-- **`td` sign:** $t_I = t_{I_j} + t_d$, with $t_I$ on the base clock and $t_{I_j}$ the aux IMU's own stamp.
+- **$t_d$ sign:** $t_I = t_{I_j} + t_d$, with $t_I$ on the base clock and $t_{I_j}$ the aux IMU's own stamp.
 - **Time:** the aux IMU clocks are 0.69 to 7.17 ms off the base clock.
-- **`t_ga`:** only the T265 IMU has a large gyro–accel offset; the other three read near 0. See
-  [Why calibrate t_ga](/why/tga/).
+- **$t_{ga}$:** only the T265 IMU has a large gyro–accel offset; the other three read near 0. See
+  [Why calibrate $t_{ga}$](/why/tga/).
 
 ## 2. MVIS levers repeat several times tighter than Kalibr's
 
@@ -63,12 +63,12 @@ IMU base, Xsens aux):
 
 | Xsens vs T265 IMU | MVIS (15 recordings) | Kalibr (14 recordings) |
 |---|---|---|
-| `td` | 7.241 ms (sd 0.146) | 7.260 ms (sd 0.122) |
+| $t_d$ | 7.241 ms (sd 0.146) | 7.260 ms (sd 0.122) |
 | distance to base $\lVert\mathbf{p}\rVert$ | 124.09 mm (sd 0.32) | 114.10 mm (sd 2.96) |
 
-- **`td` agrees:** the two tools are 0.02 ms apart.
-- **Same offset, other side:** with the Xsens as base (section 1), the T265 IMU `td` is −7.17 ms. With the T265
-  IMU as base, the Xsens `td` is +7.24 ms.
+- **$t_d$ agrees:** the two tools are 0.02 ms apart.
+- **Same offset, other side:** with the Xsens as base (section 1), the T265 IMU $t_d$ is −7.17 ms. With the T265
+  IMU as base, the Xsens $t_d$ is +7.24 ms.
 - **Lever differs:** the tools are 10 mm apart, and Kalibr's spread is about 9× larger.
 - **Unequal counts:** Kalibr failed on one recording.
 - **[T8](/benchmark/results/virig-4imus-4cams/#T8), a rough check:** on the ELP pair with the same two IMUs, MVIS gives 123.94 mm, sd 0.30 over
@@ -88,7 +88,7 @@ More: [VI-Rig 4 IMUs + 3 cams results](/benchmark/results/virig-4imus-3cams/).
 
 **5 IMUs + 4 cams** (Xsens base, two T265 units, 7 recordings, MVIS only):
 
-| | `td` (ms) | distance to base $\lVert\mathbf{p}\rVert$ (mm) |
+| | $t_d$ (ms) | distance to base $\lVert\mathbf{p}\rVert$ (mm) |
 |---|---|---|
 | T265 A IMU | −7.170 (sd 0.115) | 180.77 (sd 0.40) |
 | T265 B IMU | −7.259 (sd 0.120) | 188.60 (sd 0.41) |
@@ -116,7 +116,7 @@ Several IMUs see the *same* motion. That redundancy constrains what one IMU leav
 
 ## 5. Slow IMUs bias levers on short windows
 
-- **Twin:** a noise-free simulated copy of the 4 IMUs + 3 cams rig with known truth and true `t_ga` = 0.
+- **Twin:** a noise-free simulated copy of the 4 IMUs + 3 cams rig with known truth and true $t_{ga}$ = 0.
   Unpublished.
 - **Measured:** lever error at aux factor intervals 1 / 2 / 3.
 
@@ -168,6 +168,6 @@ Several IMUs see the *same* motion. That redundancy constrains what one IMU leav
 ## Related
 
 - [Multi-IMU spatial-temporal calibration](/guides/multi-sensor-rigs/): the config, step by step
-- [Why calibrate t_ga](/why/tga/)
+- [Why calibrate $t_{ga}$](/why/tga/)
 - [Why calibrate cameras together](/why/multi-camera/)
 - [Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/)

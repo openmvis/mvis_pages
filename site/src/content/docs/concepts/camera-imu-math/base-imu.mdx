@@ -73,7 +73,7 @@ integrates the rotation and the rotated acceleration in closed form. The same
 pass gives:
 
 - the Jacobians of $\Delta\mathbf{R}$, $\Delta\mathbf{v}$, $\Delta\mathbf{p}$
-  with respect to the biases, the 24 intrinsics and `t_ga`;
+  with respect to the biases, the 24 intrinsics and $t_{ga}$;
 - the 15×15 covariance $\mathbf{P}_k$, from the noise densities (`solve.sigma_g`,
   `sigma_a`) and the bias random-walk densities (`sigma_bg`, `sigma_ba`).
 
@@ -81,7 +81,7 @@ The integration runs once, at the biases and intrinsics of the start point.
 Small changes after that are applied through the Jacobians. A detection gap is
 bridged by one factor over the whole gap.
 
-## The gyro-to-accel offset `t_ga`
+## The gyro-to-accel offset $t_{ga}$
 
 Many drivers publish gyro and accelerometer on one stamp, though the two were
 sampled at different instants. MVIS takes the stamp as gyro time. The
@@ -96,7 +96,7 @@ $$
 
 - **One more Jacobian column:** $\partial\bar{\mathbf{a}}_m/\partial t_{ga} = \dot{\mathbf{a}}_m$,
   carried through $\mathbf{D}_a$ and, through $\mathbf{T}_g$, into the gyro.
-- **Re-integration:** after the first two iterations, when `t_ga` has moved more
+- **Re-integration:** after the first two iterations, when $t_{ga}$ has moved more
   than 3 ms from the value the factors were integrated at, MVIS integrates that
   IMU again with its accelerometer resampled at $t + t_{ga}$
   (`solve.tga_relin_threshold_s`, default 0.003 s). The linear term then covers
@@ -104,7 +104,7 @@ $$
 - **Prior:** a weak zero-mean prior, 10 ms (`solve.sigma_t_ga`).
 
 `estimate_t_ga` is on by default in camera–IMU runs. What the offset is and when
-it matters: [Why calibrate t_ga](/why/tga/).
+it matters: [Why calibrate $t_{ga}$](/why/tga/).
 
 ## The residual
 
@@ -166,7 +166,7 @@ suite.
 | biases $k$ | all | the bias Jacobians of the integration; identity in $\mathbf{r}_b$ |
 | biases $k+1$ | $\mathbf{r}_b$ | identity |
 | intrinsics $\mathbf{x}_{in}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the intrinsic Jacobians of the integration |
-| `t_ga` | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the `t_ga` column of the integration |
+| $t_{ga}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the $t_{ga}$ column of the integration |
 
 ## Which intrinsics are solved
 
@@ -186,7 +186,7 @@ the motion does not excite stays near its start instead of drifting.
 The reprojection factor integrates the same corrected readings from an anchor
 state to each corner's capture time
 ([Camera–IMU calibration math](/concepts/camera-imu-math/#where-was-the-imu-at-that-time)).
-So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and `t_ga` are fitted by both
+So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and $t_{ga}$ are fitted by both
 factors, with one consistent model.
 
 ## What this means for your recording
@@ -196,7 +196,7 @@ factors, with one consistent model.
 - **Point every axis at gravity at some time.** Gravity is the largest specific
   force you have. Tilting the rig through many orientations separates
   $\mathbf{D}_a$ from $\mathbf{b}_a$.
-- **Change the acceleration briskly.** `t_ga` appears only through
+- **Change the acceleration briskly.** $t_{ga}$ appears only through
   $\dot{\mathbf{a}}_m$; smooth, steady motion leaves it loose.
 - **Leave $\mathbf{T}_g$ pinned** unless the motion has strong linear acceleration
   while it rotates. Hand-held motion rarely does.

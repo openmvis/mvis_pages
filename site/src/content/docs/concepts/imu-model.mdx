@@ -190,12 +190,12 @@ list has:
 | `model` | `kalibr`, `rpng` or `calyx` |
 | `Dw`, `Da` | the correction matrices, $3\times3$ |
 | `imu_intr_xi` | the 24 intrinsics as an offset from the identity, in the convention's order; it also carries $\mathbf{T}_g$ and the triad rotation |
-| `b_g`, `b_a` | biases, rad/s and m/s² |
-| `t_ga`, `t_ga_sigma` | gyro–accel offset and its 1-sigma, s |
+| `b_g`, `b_a` | biases $\mathbf{b}_g$, $\mathbf{b}_a$, in rad/s and $\mathrm{m/s^2}$ |
+| `t_ga`, `t_ga_sigma` | gyro–accel offset $t_{ga}$ and its 1-sigma, s |
 | `Dw_diag`, `Da_diag` | the diagonals, for a quick look only; in `calyx` `Dw_diag` is not a scale |
 | `Dw_decomposed` | `calyx` only (base and aux): scale, shear and misalignment rotation |
 | `R_wtoI`, `U_w` | `calyx`, base IMU only: the split above |
-| `td` | aux only: IMU–IMU time offset, s |
+| `td` | aux only: IMU–IMU time offset $t_d$, s |
 | `p_IsinI_m` | aux only: lever arm to the base IMU, m |
 | `gyro_only` | aux only, present when the IMU was calibrated gyro-only |
 
@@ -269,7 +269,7 @@ def correct_calyx(w_m, a_m, imu):
 We checked all three against `ImuModel.correct` in MVIS on random
 intrinsics; they agree to machine precision.
 
-### Shifting the accel by t_ga
+### Shifting the accel by $t_{ga}$
 
 Do this first, on the whole recording: re-sample the accel channel at each
 stamp plus $t_{ga}$, so that gyro and accel describe the same instant.
@@ -288,18 +288,18 @@ def shift_accel(t, acc, t_ga):
 ([`src/mvis/recalib/apply.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/recalib/apply.py)).
 On each IMU message, in this order:
 
-1. **t_ga:** the accel is linearly re-interpolated at header stamp + $t_{ga}$
+1. **$t_{ga}$:** the accel is linearly re-interpolated at header stamp + $t_{ga}$
    (`--no-t-ga` skips it).
 2. **Intrinsics and bias:** the inverse model above subtracts the saved
    $\mathbf{b}_g$, $\mathbf{b}_a$ and removes $\mathbf{D}_w$, $\mathbf{D}_a$,
    $\mathbf{T}_g$ and the triad rotation. `--keep-bias` leaves the biases in;
    `--no-imu-intrinsics` removes only the biases.
-3. **td:** the header stamp becomes stamp + `td` (`--no-td` keeps the original).
+3. **$t_d$:** the header stamp becomes stamp + $t_d$ (`--no-td` keeps the original).
 
 An auxiliary IMU entry without `imu_intr_xi` is read with identity intrinsics,
 so only its saved bias (if any) and its stamps change.
 
-## t_ga: the gyro–accel offset
+## $t_{ga}$: the gyro–accel offset
 
 $t_{ga}$ is the time offset between the gyroscope and accelerometer channels
 inside one IMU.
@@ -326,7 +326,7 @@ solve:
 
 **Why it matters:** a tool without $t_{ga}$ puts part of that delay into the
 camera $t_d$. On real devices a single $t_{ga}$ can also depend on the motion.
-Both are shown in [Why calibrate t_ga](/why/tga/).
+Both are shown in [Why calibrate $t_{ga}$](/why/tga/).
 
 ## Gyro-only auxiliaries
 
@@ -346,7 +346,7 @@ metric scale. The result marks each such IMU with `gyro_only: true`.
 
 We built it for the Intel T265 (Bosch BMI055), whose 62.5 Hz accel the driver
 interpolates to 200 Hz. We calibrated, corrected the bag and calibrated again.
-Without gyro-only, the T265's `td` moved from +8.6 ms to −9.0 ms between the two
+Without gyro-only, the T265's $t_d$ moved from +8.6 ms to −9.0 ms between the two
 runs. With gyro-only it moved from +0.9 ms to +0.4 ms.
 
 ## Which to reach for

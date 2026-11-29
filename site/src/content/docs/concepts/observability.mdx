@@ -9,7 +9,7 @@ why.
 
 A value is **observable** when the measurements change if the value changes. If
 they do not, the data cannot tell a right value from a wrong one, however long
-you record. The solver then returns roughly its start value, with a wide 1σ.
+you record. The solver then returns roughly its start value, with a wide $1\sigma$.
 
 Whether a calibration value is observable depends on the motion. The MVIS paper
 analyses this for the full multi-camera, multi-IMU state, and the earlier
@@ -43,7 +43,7 @@ MVIS holds them with a prior on the first state's position and its rotation
 about gravity. The tilt (the direction of gravity in the IMU frame) stays free:
 the accelerometer sees gravity, so it is observable. Metric
 scale is observable too: the board has a known size, and the accelerometer
-measures in m/s².
+measures in $\mathrm{m/s^2}$.
 
 ## What each value needs
 
@@ -57,7 +57,7 @@ measures in m/s².
 | Gyro scale and misalignment $\mathbf{D}_w$ | rotation about every axis, at varied rates | each column multiplies one axis of the angular velocity |
 | Accel scale and misalignment $\mathbf{D}_a$, bias $\mathbf{b}_a$ | gravity along every axis (tilts), plus linear acceleration changes | each column multiplies one axis of the specific force |
 | G-sensitivity $\mathbf{T}_g$ | strong linear acceleration while rotating on all axes | the gyro error must vary with acceleration, apart from rotation |
-| `t_ga` | quickly changing acceleration (brisk reversals) | it enters only through the rate of change of acceleration |
+| $t_{ga}$ | quickly changing acceleration (brisk reversals) | it enters only through the rate of change of acceleration |
 | Auxiliary IMU rotation and $t_{d,j}$ | rotation about at least 2 axes | the two gyros see the same angular velocity |
 | Auxiliary IMU lever arm | rotation about at least 2 axes, with changing angular velocity | centripetal and tangential acceleration |
 
@@ -135,7 +135,7 @@ Column $n$ of $\mathbf{D}_w$ multiplies only axis $n$ of the reading. If that ax
 never turns, the column has nothing to scale.
 
 The accelerometer measures specific force, ${}^{I}\mathbf{a} = {}^{I}_{G}\mathbf{R}\,({}^{G}\ddot{\mathbf{p}}_I - {}^{G}\mathbf{g})$.
-Gravity is about 9.8 m/s², far larger than hand-held acceleration. So tilting the
+Gravity is about 9.8 $\mathrm{m/s^2}$, far larger than hand-held acceleration. So tilting the
 rig until each axis has pointed along gravity is what excites $\mathbf{D}_a$. A
 rig held at one tilt sees one fixed gravity vector: then the scale and the bias
 along it trade off against each other.
@@ -148,7 +148,7 @@ the biases and $\mathbf{D}_w$ can also explain. It separates only with strong
 linear acceleration on all axes. Hand-held motion rarely gives that, so it stays
 pinned by default.
 
-### `t_ga`: seen through the change in acceleration
+### $t_{ga}$: seen through the change in acceleration
 
 The accelerometer reading that belongs to gyro time $t$ is the one stamped
 $t + t_{ga}$. To first order:
@@ -160,15 +160,15 @@ $$
 The offset is visible only through $\dot{\mathbf{a}}_m$, the rate of change of
 the specific force. Smooth, steady motion leaves it loose; brisk reversals make it
 sharp. The response of some IMUs also depends on the frequency of the motion, so
-one value can be a compromise: see [Why calibrate t_ga](/why/tga/).
+one value can be a compromise: see [Why calibrate $t_{ga}$](/why/tga/).
 
 ## How much signal is enough
 
 Observable is not yes or no in practice. A value can be observable in theory and
-still weak on a given recording: the 1σ then comes out wide, and the value moves
+still weak on a given recording: the $1\sigma$ then comes out wide, and the value moves
 from one recording to the next. Two ways to check:
 
-- **Read the 1σ** next to each value in the result. Compare it across recordings.
+- **Read the $1\sigma$** next to each value in the result. Compare it across recordings.
 - **Run the digital twin** of your own rig and motion: MVIS simulates the
   recording with known truth and solves it ([step 7](/guides/simulation/)).
 

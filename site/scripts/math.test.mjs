@@ -25,3 +25,10 @@ test('an unpaired $ or bad LaTeX fails the build', () => {
   assert.throws(() => renderMath('<p>$t_{ga} with no end</p>'), /unpaired \$/);
   assert.throws(() => renderMath('$\\frac{1$'));
 });
+
+test('a heading formula keeps a plain name for the contents and the anchor', async () => {
+  const { plainName } = await import('../src/plugins/rehype-math-headings.mjs');
+  assert.equal(plainName('t_{ga}'), 't_ga');   // the old #…-t_ga-… anchors keep working
+  assert.equal(plainName('t_d'), 'td');
+  assert.equal(plainName('\\mathbf{b}_g'), 'b_g');
+});

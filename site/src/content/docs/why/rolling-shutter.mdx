@@ -12,14 +12,14 @@ Data: our runs on the VI-Rig dataset [virig-4imus-4cams](/datasets/virig-4imus-4
 
 - **The ELP is rolling shutter:** it reads its rows one after another, over about 16.6 ms.
 - **Calling it global costs fit:** on recording 01 the median reprojection error grew by 25 % (1.04 → 1.30 px).
-- **`td` hides the error:** the camera–IMU time offset `td` moves by about half the readout to absorb it.
-- **No warning:** the solve still converges, and the shifted `td` looks like a normal time offset.
+- **$t_d$ hides the error:** the camera–IMU time offset $t_d$ moves by about half the readout to absorb it.
+- **No warning:** the solve still converges, and the shifted $t_d$ looks like a normal time offset.
 
 How to turn it on: [Rolling-shutter calibration](/guides/rolling-shutter/).
 
 ## The setup
 
-- **Readout `tr`:** the time a camera takes to read all its rows.
+- **Readout $t_r$:** the time a camera takes to read all its rows.
 - **Reprojection error:** the distance in pixels between a detected board corner and where the calibration
   predicts it.
 - **Cameras:** two ELP cameras, ELP left and ELP right, 640×480 at 25 Hz as recorded (about 20–22 Hz after restamping), rolling shutter.
@@ -49,16 +49,16 @@ worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-24
 columns, not the values.
 :::
 
-| Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left `td` shift (ms) | Readout in the RS run (ms) |
+| Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left $t_d$ shift (ms) | Readout in the RS run (ms) |
 |---|---|---|---|---|
 | 01 | 1.043 | 1.303 | +9.5 | 16.2 |
 
 - **Fit:** the median error grows by 0.26 px.
-- **`td` moves by about half the readout:** a global-shutter model stamps the whole image at one time, so the
-  solver moves `td` until that time sits near the middle row.
+- **$t_d$ moves by about half the readout:** a global-shutter model stamps the whole image at one time, so the
+  solver moves $t_d$ until that time sits near the middle row.
 - **The IMU barely notices:** the base gyro scale moved by 0.5 % or less. A wrong shutter model mainly corrupts
   the camera timing.
-- **The real risk:** the shifted `td` is right only for the middle row. The top and bottom rows are off by up to
+- **The real risk:** the shifted $t_d$ is right only for the middle row. The top and bottom rows are off by up to
   half the readout, about 8 ms.
 
 ## 3. MVIS repeats the readout tighter than Kalibr
@@ -95,7 +95,7 @@ The results compare MVIS and Kalibr on all 15 recordings; see
 **Conclusion:**
 
 - **Model the shutter:** the ELP is rolling shutter, and calling it global makes the fit worse.
-- **The error goes into `td`:** it moves by about half the readout, with no warning.
+- **The error goes into $t_d$:** it moves by about half the readout, with no warning.
 - **MVIS repeats the readout:** tighter than Kalibr across recordings, and tighter still with the IMU.
 
 ## Limits
@@ -132,5 +132,5 @@ The results compare MVIS and Kalibr on all 15 recordings; see
 - [Rolling-shutter calibration](/guides/rolling-shutter/)
 - [Camera model](/concepts/camera-model/#rolling-shutter): how readout sits in the one camera factor.
 - [Notation](/concepts/notation/)
-- [Why calibrate t_ga](/why/tga/): another timing error that a tool without the parameter pushes into `td`.
+- [Why calibrate $t_{ga}$](/why/tga/): another timing error that a tool without the parameter pushes into $t_d$.
 - [Why calibrate the board shape](/why/board-shape/)

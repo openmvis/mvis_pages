@@ -8,7 +8,7 @@ Use this page to see what the camera–IMU solve minimises and how a board corne
 ties the cameras to the IMU trajectory. The two IMU factors have their own pages:
 
 - **[Base IMU factor](/concepts/camera-imu-math/base-imu/):** links consecutive
-  states of the base IMU. Its intrinsics, biases and `t_ga` sit inside it.
+  states of the base IMU. Its intrinsics, biases and $t_{ga}$ sit inside it.
 - **[Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/):** each extra IMU
   sees the same motion through its own extrinsic, time offset and intrinsics.
 
@@ -98,8 +98,8 @@ $$
 - **$\Delta\mathbf{R}_m$, $\Delta\mathbf{p}_m$:** the rotation and position change
   integrated from the IMU readings over $\Delta_m$, in the anchor's frame. They
   use the **corrected** readings: current biases, $\mathbf{D}_w$, $\mathbf{D}_a$,
-  $\mathbf{T}_g$ and `t_ga` (see [Base IMU factor](/concepts/camera-imu-math/base-imu/#corrected-readings)).
-- **${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top$ m/s²:** gravity in the global frame,
+  $\mathbf{T}_g$ and $t_{ga}$ (see [Base IMU factor](/concepts/camera-imu-math/base-imu/#corrected-readings)).
+- **${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top\ \mathrm{m/s^2}$:** gravity in the global frame,
   which is gravity-aligned. $g$ comes from the config's `gravity:` or `site:`, and is
   9.81 when neither is set (see [Local gravity](/reference/local-gravity/)).
 - **A negative $\Delta_m$** is integrated backwards in time. The window follows
@@ -158,7 +158,7 @@ $$
 One factor holds all corners of one frame. It touches the anchor pose, the
 anchor velocity and biases, the board pose, the camera's calibration
 (${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, $\mathbf{f}_i$, $\mathbf{d}_i$),
-the IMU intrinsics, `t_ga`, and the board heights when they are solved.
+the IMU intrinsics, $t_{ga}$, and the board heights when they are solved.
 
 ### How the time offsets get their gradient
 
@@ -185,7 +185,7 @@ MVIS puts every calibration value inside the residual instead:
 
 - the IMU intrinsics $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$ and the biases;
 - the extrinsics ${}^{I}_{C_i}\mathbf{T}$ and ${}^{I}_{I_{s_j}}\mathbf{T}$;
-- the time offsets $t_{d,i}$, $t_{d,j}$, `t_ga` and the readout $t_{r,i}$.
+- the time offsets $t_{d,i}$, $t_{d,j}$, $t_{ga}$ and the readout $t_{r,i}$.
 
 Each then has a Jacobian, and the optimiser can move it. The price: the IMU
 integrals depend on the values being solved. The factors carry first-order
@@ -196,8 +196,8 @@ corrections for small changes and integrate again when a value moves far.
 | Factor | Constrains directly | Constrains through the others |
 |---|---|---|
 | Reprojection | camera intrinsics, ${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, board pose and shape | the trajectory, and the gyro scale through the corner poses |
-| Base IMU | biases, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, `t_ga` | metric trajectory, gravity direction |
-| Auxiliary IMU | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics and `t_ga` | the base trajectory, through the shared motion |
+| Base IMU | biases, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, $t_{ga}$ | metric trajectory, gravity direction |
+| Auxiliary IMU | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics and $t_{ga}$ | the base trajectory, through the shared motion |
 
 No single factor sees the whole state. Which values the data can fix depends on
 the motion: see [Observability](/concepts/observability/) and

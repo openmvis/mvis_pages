@@ -10,14 +10,15 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 # Not checked (rule 6, no renderer, or not prose): KaTeX output, page chrome, code blocks, plots, the page title (h1),
-# screen-reader-only text, and the homepage hero, whose readout is rewritten by a script in the browser.
+# screen-reader-only text, the previous/next links (page titles), and the homepage hero, whose readout is rewritten by a script in the browser.
 SKIP_TAGS = {"head", "title", "script", "style", "svg", "nav", "header", "footer", "canvas", "pre", "h1", "template"}
-SKIP_PREFIX = ("katex", "sidebar", "sl-hidden", "expressive-code", "sr-only")
+SKIP_PREFIX = ("katex", "sidebar", "sl-hidden", "expressive-code", "sr-only", "pagination-links", "math-plain")
 SKIP_CLASS = {"mh"}
 
-# Quantity names from the Notation page that mean a symbol when written as code ("Names in files, config and code").
-SYMBOL_CODE = {"t_ga", "t_d", "t_r", "b_g", "b_a", "T_CtoI", "T_cam_imu", "p_CinI", "w_m", "a_m", "R_wtoI", "U_w",
-               "Dw_diag", "Da_diag", "T_BinW", "T_IstoI", "T_ItoW", "t_imu"}
+# Timing symbols written as code mean the quantity outside the Reference pages, and outside the first column of a
+# table headed Key, Field or Name, where they are keys (rule 2). Written as plain prose text, result-field names are wrong too.
+SYMBOL_CODE = {"t_ga", "td", "t_d", "t_r"}  # not `tr`: also a corner name (top-right)
+SYMBOL_TEXT = SYMBOL_CODE | {"b_g", "b_a", "T_CtoI", "T_cam_imu", "p_CinI"}
 REFERENCE = ("/reference/",)  # keys are explained there, so code names may stay
 
 TEXT = [
@@ -26,7 +27,7 @@ TEXT = [
     ("root", re.compile(r"√")),
     ("power", re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀ₀-₉]")),
     ("compare", re.compile(r"[≤≥≠]")),
-    ("symbol as text", re.compile(r"(?<![\w/.\-])(?:" + "|".join(sorted(SYMBOL_CODE)) + r")(?![\w/.])")),
+    ("symbol as text", re.compile(r"(?<![\w/.\-])(?:" + "|".join(sorted(SYMBOL_TEXT)) + r")(?![\w/.])")),
 ]
 
 
@@ -36,10 +37,17 @@ class _Text(HTMLParser):
         self.stack: list[tuple[str, bool]] = []
         self.skip = 0
         self.chunks: list[tuple[str, bool]] = []  # (text, inside <code>)
+        self.tables: list[list] = []  # per open table: [key table?, header seen?, cell index in row]
 
     def handle_starttag(self, tag, attrs):
         if tag in ("br", "img", "hr", "input", "meta", "link", "wbr", "source", "col", "area", "base", "embed", "track"):
             return
+        if tag == "table":
+            self.tables.append([False, False, -1])
+        elif self.tables and tag == "tr":
+            self.tables[-1][2] = -1
+        elif self.tables and tag in ("td", "th"):
+            self.tables[-1][2] += 1
         cls = (dict(attrs).get("class") or "").split()
         sk = tag in SKIP_TAGS or any(c.startswith(SKIP_PREFIX) or c in SKIP_CLASS for c in cls)
         self.stack.append((tag, sk))
@@ -51,12 +59,19 @@ class _Text(HTMLParser):
         while self.stack:
             t, sk = self.stack.pop()
             self.skip -= sk
+            if t == "table" and self.tables:
+                self.tables.pop()
             if t == tag:
                 break
 
     def handle_data(self, data):
+        if self.tables and not self.tables[-1][1] and any(t == "th" for t, _ in self.stack) and data.strip():
+            self.tables[-1][:2] = [data.strip() in ("Key", "Field", "Name"), True]  # first header cell names the table
         if not self.skip and data.strip():
-            self.chunks.append((data, any(t == "code" for t, _ in self.stack)))
+            code = any(t == "code" for t, _ in self.stack)
+            if code and self.tables and self.tables[-1][0] and self.tables[-1][2] == 0:
+                return  # a key in the first column of a Key/Field/Name table (rule 2)
+            self.chunks.append((data, code))
 
 
 def page_problems(html: str, route: str) -> Counter:
@@ -72,6 +87,17 @@ def page_problems(html: str, route: str) -> Counter:
         for kind, pat in TEXT:
             out[kind] += len(pat.findall(text))
     return +out
+
+
+_TOC = re.compile(r"<(?:mobile-)?starlight-toc\b.*?</(?:mobile-)?starlight-toc>", re.S)
+
+
+def heading_problems(html: str) -> list[str]:
+    """KaTeX leaking into heading anchors or the contents list (site/src/plugins/rehype-math-headings.mjs keeps
+    them plain): an id with TeX markup, or KaTeX text (zero-width spaces) in a contents entry."""
+    out = [f"anchor {i!r}" for i in re.findall(r'\bid="([^"]*(?:_\{|\\)[^"]*)"', html)]
+    out += ["KaTeX in the contents list" for t in _TOC.findall(html) if "\u200b" in t or "katex" in t]
+    return out
 
 
 def route_of(docs: Path, index: Path) -> str:
@@ -92,6 +118,12 @@ def site_counts(docs: str | Path) -> dict[str, int]:
         if n:
             out[r] = n
     return out
+
+
+def site_heading_problems(docs: str | Path) -> list[str]:
+    docs = Path(docs)
+    return [f"{route_of(docs, f)}: {p}" for f in sorted(docs.rglob("index.html"))
+            for p in heading_problems(f.read_text(encoding="utf-8", errors="ignore"))]
 
 
 def ratchet_problems(now: dict[str, int], allowed: dict[str, int]) -> list[str]:
