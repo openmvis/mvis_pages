@@ -146,6 +146,42 @@ datasets:
       "aux IMU – t265 A IMU": imu_t265a
       "aux IMU – t265 B IMU": imu_t265b
 
+  - slug: insta360-x6
+    id: x6
+    stats_key: x6              # the dataset key inside the study's stats file (--study)
+    label: Insta360 X6
+    title: "Insta360 X6: one fisheye lens + IMU"
+    ours: true
+    study: true
+    batch: "2026-11-28"
+    not_run: "not run on this set"
+    study_note: "Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
+    licence: CC BY 4.0
+    intro: "Our own Insta360 X6, a consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU. Twelve hand-held recordings at 3840×3840 in front of an AprilGrid on a monitor, with the board taken from the image centre out to the image edge: six with the board at the front lens, six at the back lens. Each recording is solved as one lens + IMU. A one-off MVIS study, not part of the leaderboard batch or the regression suite."
+    chips: ["2 rolling-shutter fisheye lenses, solved one at a time", "1 IMU, about 1 kHz", "12 recordings", "MVIS only"]
+    links:
+      sensor: /devices/insta360-x6/
+      hub: https://huggingface.co/datasets/calibench-vi/datasets/tree/main/insta360-x6
+    no_repeatability: "This study has no repeatability cells: a cell compares how much each tool's estimates scatter, and only MVIS was run here. The spread of each MVIS value is in Parameters by sensor."
+    read_first: "MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right."
+    like_for_like: "One MVIS configuration for all 12 recordings; there is no other tool to match."
+    reading:
+      - "<b>One lens per recording.</b> Each recording holds only the lens that faces the board, so this page gives no lens-to-lens transform. The two lens positions are both in the frame of the one built-in IMU; the distance between them from the medians is about 30.5 mm."
+      - "<b>The board reaches the image edge.</b> In every recording the board goes from the lens axis out to about 95° from it. Recordings with the board only near the axis put the lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge."
+      - "<b>Rolling shutter.</b> The readout time is estimated in each solve and repeats to about 0.1 ms."
+      - "<b>Recorded for size.</b> The public bags are grey, 15 Hz, JPEG quality 95, blurred outside the board. These solves read those bags."
+    components:   # what this evaluation calibrated, by chip; no maker = not known
+      cameras:
+        - {count: 2, device: Insta360 X6}
+      imus:
+        - {device: Insta360 X6}
+    families:
+      - {id: X6f, shutter: rolling}
+      - {id: X6b, shutter: rolling}
+    sensors:
+      "cam0 – front fisheye": x6_front
+      "cam1 – back fisheye": x6_back
+      "base IMU – built-in IMU": imu_x6
   - slug: tum-vi
     id: tum_vi
     label: TUM-VI

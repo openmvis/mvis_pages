@@ -174,7 +174,7 @@ PCHIPS = ('<div class=pchips><span><i style="background:#9333ea"></i>Board corne
           '<span><i style="background:#16a34a"></i>Start</span><span><i style="background:#f59e0b"></i>Current position</span></div>')
 
 # Hardware tag -> group title, in the order the groups appear. The maker's name is in the header, so no Maker group.
-SPEC_GROUPS = {"Maker": "Published by the maker", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
+SPEC_GROUPS = {"Maker": "Published by the maker", "File": "Stored in the video file by the camera", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
                "Dataset": "From the dataset", "Catalog": "From our catalog", "Measured": "Measured in these recordings",
                "Unknown": "Not published"}
 NOT_GIVEN = ("Not published", "Not given", "Not recorded", "Not stated", "Not confirmed")
@@ -284,6 +284,20 @@ TRY_PART = ("Calibrate it yourself", "calibrate-it-yourself")   # last, only on 
 
 
 
+def discussion_html(p: dict) -> str:
+    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs and an optional table each.
+    Shown under the solved rig, the same on every tab."""
+    out = ""
+    for d in p.get("discussion", []):
+        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{e(x)}</p>" for x in d.get("text", []))
+        if d.get("table"):
+            t = d["table"]
+            out += ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
+                    + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+        out += "".join(f"<p>{e(x)}</p>" for x in d.get("after", []))
+    return out
+
+
 def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
     """The datasheet layout for a page with a header: adds header and specifications, rewrites glance, process, rig and
     detail. Sets p["_runs"] and p["_fov_spec"], and changes parts in place, so pass copies."""
@@ -304,7 +318,8 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
         parts["process"] += PCHIPS
     parts["rig"] = (f'<p>The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.</p>{MAP_STAGE}{map_panel()}'
                     '<h3 class=rig-h>To scale, from above and the front</h3>' + each({"variants": vs}, lambda x, i: rig_drawing(x) + rig_table(x))
-                    + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>')
+                    + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>'
+                    + discussion_html(p))
     tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset t_ga {num(x["run"].get("t_ga_ms"), 2, True)} ms')
     td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
     parts["detail"] = (fold("lens", "Lens", "Calibrated field of view", parts["lens"]) + fold("imu", "IMU", tga_key, parts["imu"])

@@ -1,0 +1,111 @@
+---
+title: Why take the board to the image edge
+description: On a 360° camera's fisheye lenses, recordings with the board only near the lens axis put each lens 2 to 3 mm too far in along its axis, with a smaller reprojection error. Recordings that reach the image edge fix it.
+pageType: example
+wide: true
+---
+
+This page shows what board coverage does to a real fisheye calibration. You need no setup.
+Data: our recordings of an [Insta360 X6](/devices/insta360-x6/), a 360° camera with two back-to-back fisheye
+lenses and one IMU.
+
+**The answer first:**
+
+- **Near the axis only, the lens moves:** with the board kept near the lens axis, each lens lands 1.7 to 2.7 mm
+  too far in along its own axis, and its focal length comes out 0.6 to 0.8 % too long.
+- **The fit looks better, not worse:** the median reprojection error is smaller in the biased solves.
+- **No warning:** the solves converge and repeat among themselves.
+- **The fix is in the recording:** take the board from the image centre out to the image edge. Then both
+  lenses give the same focal length and a lens position that repeats to about 0.2 mm.
+
+How to record it: [Calibration motion](/guides/calibration-motion/#image-edge).
+
+## The setup
+
+- **Lens axis:** the direction the lens looks along. A corner's field angle is its angle from that axis.
+- **Lens position:** where the lens sits relative to the IMU. Here we look at its part along the lens axis.
+- **Camera:** two fisheye lenses, 3840×3840 each, rolling shutter, one built-in IMU.
+- **Solve:** one lens + IMU per recording. Kannala-Brandt fisheye model (kb4), intrinsics and rolling-shutter
+  readout free.
+- **Two kinds of recording:**
+
+| Recordings | Where the board was seen |
+|---|---|
+| Near the axis only (5 per lens) | 95 % of the corners within 52° of the lens axis |
+| Centre + edge (6 per lens) | from the axis out to about 95°; 11 to 13 % of the corners beyond 70° |
+
+## 1. Near the axis only, each lens lands too far in
+
+![Dot plot. Front lens: 9.9 mm near the axis only, 11.6 mm centre + edge. Back lens: 16.2 mm near the axis only, 18.9 mm centre + edge.](/media/why/image-edge.svg)
+
+Each dot is one recording; the bar is the mean.
+
+| | Front lens, near the axis | Front lens, centre + edge | Back lens, near the axis | Back lens, centre + edge |
+|---|---|---|---|---|
+| Position along the lens axis (mm) | 9.92 (sd 0.42) | 11.62 (sd 0.18) | 16.23 (sd 0.55) | 18.92 (sd 0.15) |
+| Focal length (px) | 1045.9 (sd 0.7) | 1039.7 (sd 0.4) | 1047.6 (sd 1.4) | 1039.6 (sd 0.3) |
+| Median reprojection error (px) | 0.31–0.38 | 0.39–0.51 | 0.30–0.35 | 0.47–0.65 |
+
+- **The lens moves along its axis:** 1.7 mm (front) and 2.7 mm (back) closer to the IMU with the board near the
+  axis only.
+- **The focal length moves with it:** +0.6 % and +0.8 %.
+- **The two lenses disagree near the axis and agree with the edge:** 1045.9 against 1047.6 px, then 1039.7
+  against 1039.6 px. Both lenses are of the same type.
+- **The spread drops:** from about 0.5 mm to under 0.2 mm.
+
+## 2. Why the solver cannot tell
+
+- **Near the axis, two things look the same:** moving the lens a few millimetres along its axis and changing the
+  focal length by a fraction of a percent both scale the board in the image. With corners only near the axis,
+  the solve can trade one for the other.
+- **Towards the edge they differ:** at a large field angle, a shift along the axis moves a corner sideways in
+  the image in a way the focal length cannot copy. Corners there separate the two.
+- **Within one recording the lens does not move:** we solved one centre + edge recording three times, with only
+  the corners at 0–25°, at 25–70° and at 70–100°, and the lens model held fixed. The lens position stayed
+  within 0.5 mm. The shift comes from the lens model being loose, not from the edge corners being bad.
+
+## 3. The reprojection error does not show it
+
+- **The biased solves fit better:** 0.30–0.38 px against 0.39–0.65 px. Corners near the image edge are harder
+  to detect, so a recording that goes there has a larger error and a better calibration.
+- **Repeating the recording does not show it either:** five recordings near the axis agree with each other to
+  about 0.5 mm, around the wrong value.
+- **What does show it:** a second recording with different coverage. If the lens position or the focal length
+  moves by more than the spread, the coverage was not enough.
+
+**Conclusion:**
+
+- **Take the board to the image edge** on a wide lens, in the same recording as the centre.
+- **Do not judge by the reprojection error alone.**
+- **Check with different coverage,** not with a repeat of the same motion.
+
+## Limits
+
+<div class="not-content rp-honest">
+  <ul>
+    <li><b>One unit, one board, one room.</b> There is no independent reference: "too far in" means against the
+      centre + edge solves, which agree with each other, not against a measured truth.</li>
+    <li><b>The near-axis recordings are not published.</b> Their numbers are ours; the 12 centre + edge
+      recordings are on the Hub and their numbers here are solved from those files.</li>
+    <li><b>Two lenses in one solve is weaker for the second lens.</b> MVIS uses a frame of the second lens only
+      when the base lens sees the board in the same frame, so the second lens sees the board only near its edge.
+      This page uses one lens per solve for that reason.</li>
+    <li><b>One lens type.</b> The size of the shift on other lenses is not measured here. The reasoning holds
+      for any wide lens.</li>
+    <li><b>Who ran it:</b> we recorded and solved everything.</li>
+  </ul>
+</div>
+
+## Data
+
+- **Recordings:** [Insta360 X6](/devices/insta360-x6/), 12 centre + edge recordings, on the Hub in
+  [calibench-vi/datasets, insta360-x6/](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/insta360-x6).
+- **Centre + edge values:** the [results page](/benchmark/results/insta360-x6/), batch 2026-11-28.
+- **Near-axis values:** 10 earlier recordings of the same unit, not published.
+- **Not affiliated with or endorsed by Insta360.**
+
+## Related
+
+- [Calibration motion](/guides/calibration-motion/)
+- [Why kb4 for fisheye](/why/kb4/)
+- [Camera model](/concepts/camera-model/)

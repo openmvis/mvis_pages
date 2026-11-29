@@ -334,10 +334,10 @@ def test_a_twin_block_gets_its_own_section_after_the_notes():
 def test_the_public_text_holds_every_dataset_in_page_order_ours_first():
     pub = _pub()
     ds = pub["datasets"]
-    assert [d["slug"] for d in ds] == ["virig-4imus-3cams", "virig-4imus-4cams", "virig-5imus-4cams", "tum-vi", "looper-insight9",
+    assert [d["slug"] for d in ds] == ["virig-4imus-3cams", "virig-4imus-4cams", "virig-5imus-4cams", "insta360-x6", "tum-vi", "looper-insight9",
                                        "monado-mic", "monado-mgc", "monado-moc", "uzh-fpv"]
-    assert [d["ours"] for d in ds[:3]] == [True, True, True] and not any(d["ours"] for d in ds[3:])
-    assert [d["slug"] for d in ds if d.get("study")] == ["virig-5imus-4cams", "monado-mic", "monado-moc", "uzh-fpv"]
+    assert [d["ours"] for d in ds[:4]] == [True, True, True, True] and not any(d["ours"] for d in ds[4:])
+    assert [d["slug"] for d in ds if d.get("study")] == ["virig-5imus-4cams", "insta360-x6", "monado-mic", "monado-moc", "uzh-fpv"]
     assert all(d["study_note"] for d in ds if d.get("study"))
     assert R.problems({"public_results.yaml": (DATA / "public_results.yaml").read_text(encoding="utf-8")}, SHA) == []
     for d in ds:
@@ -382,7 +382,7 @@ def test_our_own_results_paths_and_the_commit_pass_the_lint():
 def test_committed_outputs_pass_the_lint():
     files = {p.name: p.read_text(encoding="utf-8") for p in [*(SITE / "eval").glob("*.json"), SITE / "results-nav.json",
                                                              *(REPO / R.MDX_DIR).glob("*.mdx")]}
-    assert len(files) == 20 and R.problems(files, json.loads((SITE / "eval/index.json").read_text())["results_commit"]) == []
+    assert len(files) == 22 and R.problems(files, json.loads((SITE / "eval/index.json").read_text())["results_commit"]) == []
 
 
 def test_write_writes_all_or_nothing_and_drops_stale_pages(tmp_path):
@@ -612,7 +612,7 @@ def test_every_committed_page_has_one_mvis_lane():
         assert "K-IMU" not in p.read_text(), p.name
         for f in page["families"]:
             assert [c["label"] for c in f["columns"] if c["tool"] == "MVIS"] == ["MVIS"], (p.name, f["id"])
-            assert f.get("imu_model") == (None if f["mode"] == "cam" else "default" if f["id"] == "V5" else "kalibr"), (p.name, f["id"])
+            assert f.get("imu_model") == (None if f["mode"] == "cam" else "default" if f["id"] in ("V5", "X6f", "X6b") else "kalibr"), (p.name, f["id"])
 
 
 PUB = {"datasets": [{"slug": "a-rig"}, {"slug": "s-rig", "study": True}, {"slug": "t-rig", "study": True},
