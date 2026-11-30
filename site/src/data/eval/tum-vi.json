@@ -1634,7 +1634,7 @@
      "tool": "Basalt"
     }
    ],
-   "read_first": "Kalibr's intrinsics and baselines are inputs from an MVIS export; its td and lever are solved given them.",
+   "read_first": "Kalibr's intrinsics and baselines are inputs from an MVIS export; its $t_d$ and lever are solved given them.",
    "poor": [],
    "notes": [],
    "records": {
@@ -1672,6 +1672,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.942",
        "spread": "0.148",
@@ -1684,6 +1685,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.36",
        "spread": "0.49",
@@ -1696,6 +1698,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.946",
        "spread": "0.149",
@@ -1708,6 +1711,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+2.05",
        "spread": "0.48",
@@ -1838,6 +1842,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.069",
        "spread": "0.148",
@@ -1850,6 +1855,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.33",
        "spread": "0.49",
@@ -1862,6 +1868,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.072",
        "spread": "0.149",
@@ -1874,6 +1881,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+1.31",
        "spread": "0.35",
@@ -2100,6 +2108,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.872",
        "spread": "0.100",
@@ -2112,6 +2121,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+0.02",
        "spread": "0.34",
@@ -2232,6 +2242,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.874",
        "spread": "0.100",
@@ -2244,6 +2255,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.73",
        "spread": "0.48",
@@ -2776,6 +2788,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -2824,6 +2837,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -3319,6 +3333,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -3367,6 +3382,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -3853,6 +3869,7 @@
       {
        "key": "t_ga_ms",
        "label": "t_ga gyro−accel",
+       "tex": "$t_{ga}$ gyro−accel",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -4044,7 +4061,7 @@
      "tool": "Basalt"
     }
    ],
-   "read_first": "Kalibr's intrinsics and baselines are inputs from an MVIS export; its td and lever are solved given them.",
+   "read_first": "Kalibr's intrinsics and baselines are inputs from an MVIS export; its $t_d$ and lever are solved given them.",
    "poor": [],
    "notes": [],
    "records": {
@@ -4082,6 +4099,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.907",
        "spread": "0.165",
@@ -4094,6 +4112,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−1.12",
        "spread": "0.21",
@@ -4106,6 +4125,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.916",
        "spread": "0.165",
@@ -4118,6 +4138,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.47",
        "spread": "0.29",
@@ -4248,6 +4269,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.079",
        "spread": "0.165",
@@ -4260,6 +4282,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−1.24",
        "spread": "0.21",
@@ -4272,6 +4295,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.086",
        "spread": "0.165",
@@ -4284,6 +4308,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.88",
        "spread": "0.26",
@@ -4510,6 +4535,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.828",
        "spread": "0.124",
@@ -4522,6 +4548,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.11",
        "spread": "0.20",
@@ -4642,6 +4669,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.831",
        "spread": "0.124",
@@ -4654,6 +4682,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.41",
        "spread": "0.29",
@@ -5186,6 +5215,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -5234,6 +5264,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -5729,6 +5760,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -5777,6 +5809,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -6263,6 +6296,7 @@
       {
        "key": "t_ga_ms",
        "label": "t_ga gyro−accel",
+       "tex": "$t_{ga}$ gyro−accel",
        "unit": "ms",
        "cls": "time",
        "axis": {

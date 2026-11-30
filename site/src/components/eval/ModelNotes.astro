@@ -2,6 +2,7 @@
 // Model notes from the rows' kinds and states (inputs, other models, terms one tool has and the others do not), the
 // Kalibr IMU-model terms Tg as folded 3x3 tiles (never on the Dw scale), then the family's notes from the Space. One fold, closed by default.
 import RpShape from '../RpShape.astro';
+import { renderPlain } from '../../scripts/math.js';
 interface Props { page: any; i: number }
 const { page, i } = Astro.props;
 const f = page.families[i];
@@ -45,6 +46,6 @@ const tint = (v: number, m: number) => `--ev-a:${Math.round((Math.abs(v) / m) * 
       </div>
     </details>
   )}
-  {f.notes.length > 0 && <ul class="ev-notes">{f.notes.map(([a, b]: [string, string]) => <li><b>{a}:</b> {b}</li>)}</ul>}
+  {f.notes.length > 0 && <ul class="ev-notes">{f.notes.map(([a, b]: [string, string]) => <li><b>{a}:</b> <Fragment set:html={renderPlain(b)} /></li>)}</ul>}
   {page.full_tables && <p class="ev-small">Run configs, commands and the full parameter tables are in <a href="#full-tables">Full tables</a> at the end of this page.</p>}
 </details>

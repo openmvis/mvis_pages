@@ -217,6 +217,25 @@ def fit_rows(rows: list[dict], cols: list[tuple[str, str]], decs: dict) -> list[
     return out
 
 
+# Row labels come from the batch stats (openmvis-internal regression_report), which the HF Space shows without a math
+# renderer, so they stay Unicode there (latex-math rule 6). The site page shows `tex`; aria-label and title keep `label`.
+_TEX = ((re.compile(r"‖p‖"), r"$\lVert\mathbf{p}\rVert$"), (re.compile(r"(?<![\w/.\-<$])t_ga(?![\w/.>])"), r"$t_{ga}$"),
+        (re.compile(r"(?<![\w/.\-<$])td(?![\w/.>])"), r"$t_d$"))  # as math_lint's symbol rule: not --no-td, estimate.td, <td>
+
+
+def tex_text(s: str) -> str:
+    """Space text with its symbols in LaTeX (leaves $…$ already there alone)."""
+    for pat, rep in _TEX:
+        s = pat.sub(lambda m, rep=rep: rep, s)
+    return s
+
+
+def tex_label(label: str) -> dict:
+    """{"tex": the label in LaTeX} when it holds a symbol, else {} (merged into a row)."""
+    t = tex_text(label)
+    return {"tex": t} if t != label else {}
+
+
 def diffs(rows: list[dict], pairs: list, decs: dict, sid: dict) -> list[dict]:
     """Per tool pair, every compared row in record order: Δ = a − b (the Space's app.delta) and Δ in units of the
     larger sd. A pair with nothing compared is left out."""
@@ -231,7 +250,7 @@ def diffs(rows: list[dict], pairs: list, decs: dict, sid: dict) -> list[dict]:
             spread = max(a["sd"] or 0.0, b["sd"] or 0.0)
             dec = decimals(decs, r["key"], [x["med"] for x in (a, b)])
             items.append({"sensor": short(r["sensor"]), "sensor_id": sid[r["sensor"]], "key": r["key"], "label": r["label"],
-                          "unit": r["unit"], "text": fmt(d["value"], dec, sign=True), "spread": fmt(spread, dec),
+                          **tex_label(r["label"]), "unit": r["unit"], "text": fmt(d["value"], dec, sign=True), "spread": fmt(spread, dec),
                           "z": None if spread == 0 else round(d["value"] / spread, 3),
                           "marked": bool(d["marked"]), "unequal_n": bool(d["unequal_n"])})
         if items:
@@ -257,7 +276,7 @@ def sensors(rows: list[dict], cols: list[tuple[str, str]], stats_rows: dict, dec
         if not any(x["state"] in ON_AXIS for x in lanes):
             continue
         s = out.setdefault(sid[r["sensor"]], {"id": sid[r["sensor"]], "label": short(r["sensor"]), "params": []})
-        s["params"].append({"key": r["key"], "label": r["label"], "unit": r["unit"], "cls": cls,
+        s["params"].append({"key": r["key"], "label": r["label"], **tex_label(r["label"]), "unit": r["unit"], "cls": cls,
                             "axis": axis(lanes, centre, ((ref or {}).get(r["sensor"]) or {}).get(r["key"])), "lanes": lanes})
     return list(out.values())
 
@@ -297,7 +316,7 @@ def family(T: str, meta: dict, shutter: str, sp: dict, pairs: list, decs: dict, 
     ds = diffs(rows, pairs, decs, sid)
     out = {"id": T, "title": meta.get("title") or T, "mode": "cam+imu" if camimu else "cam", "shutter": shutter,
             "n": of, "columns": [{"col": c, "tool": TOOL_OF[c], "label": l} for c, l in cols],
-            "solved": done, "read_first": _no_notes_ref(sp["read_first"]),
+            "solved": done, "read_first": tex_text(_no_notes_ref(sp["read_first"])),
             "poor": [{"tool": t, "n": v["n"], "text": v["text"]} for t, v in (poor or {}).items()],
             "notes": sp["notes"], "records": hub, "fit": fit_rows(rows, cols, decs),
             "diffs": ds, "tally": {d["pair"]: [d["marked"], d["compared"]] for d in ds},

@@ -2,7 +2,7 @@
 // renderMath turns $…$ in generated HTML into KaTeX, leaves code and \$ alone, and refuses an unpaired $.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderMath, renderTex } from '../src/scripts/math.js';
+import { renderMath, renderPlain, renderTex } from '../src/scripts/math.js';
 
 test('inline and display math become KaTeX', () => {
   const out = renderMath('<p>Fit $t_{ga}$ here</p>');
@@ -31,4 +31,10 @@ test('a heading formula keeps a plain name for the contents and the anchor', asy
   assert.equal(plainName('t_{ga}'), 't_ga');   // the old #…-t_ga-… anchors keep working
   assert.equal(plainName('t_d'), 'td');
   assert.equal(plainName('\\mathbf{b}_g'), 'b_g');
+});
+
+test('renderPlain escapes plain text before rendering its math', () => {
+  assert.equal(renderPlain('fx < 0 & fy > 0'), 'fx &lt; 0 &amp; fy &gt; 0');
+  assert.match(renderPlain('its $t_d$ < 2 ms'), /^its <span class="katex">.*<\/span> &lt; 2 ms$/s);
+  assert.equal(renderPlain(undefined), undefined);
 });

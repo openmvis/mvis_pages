@@ -5,11 +5,13 @@
 // Filters are radio buttons and CSS; there is no client script.
 import RpCell from './RpCell.astro';
 import RpShape from './RpShape.astro';
+import M from './M.astro';
 import lb from '../data/eval/index.json';
 import { data, dataset, groupOf } from './rp';
 import '../styles/results.css';
 
 const GROUPS = data.groups.map((g: any) => g.id);
+// SHORT is plain text; the time offset column shows <M tex="t_d" /> in its place.
 const SHORT: Record<string, string> = { focal_pp: 'f + pp', distortion: 'Dist', baseline: 'Base', readout: 'Readout',
   time_offset: 'td', lever: 'Lever', gyro: 'Gyro', accel: 'Accel' };
 const PAIRS = [['mk', 'MVIS', 'Kalibr'], ['bk', 'Basalt', 'Kalibr'], ['bm', 'Basalt', 'MVIS']];
@@ -48,7 +50,7 @@ const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
     <div class="lb-row lb-head" role="row">
       <span role="columnheader">Dataset · family</span>
       <span role="columnheader">Solved of N</span>
-      {GROUPS.map((g: string) => <span role="columnheader" class="lb-gh" title={groupOf[g].label}>{SHORT[g]}</span>)}
+      {GROUPS.map((g: string) => <span role="columnheader" class="lb-gh" title={groupOf[g].label}>{g === 'time_offset' ? <M tex="t_d" /> : SHORT[g]}</span>)}
       {PAIRS.map(([p, a, b]) => <span role="columnheader" class="lb-dh">◆ {a}{p !== "bk" && <sup class="rc-k">K</sup>} −&nbsp;{b}</span>)}
     </div>
     {lb.datasets.map((ds: any) => (
@@ -72,7 +74,7 @@ const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
               </span>
               <span class="lb-cells" role="cell"><span class="lb-lab">Repeatability</span>
                 {GROUPS.map((g: string) => (
-                  <span class="lb-c"><span class="lb-cl">{SHORT[g]}</span>
+                  <span class="lb-c"><span class="lb-cl">{g === 'time_offset' ? <M tex="t_d" /> : SHORT[g]}</span>
                     <RpCell cell={cells[g]} group={groupOf[g].label} href={ds.link} /></span>))}
               </span>
               <span class="lb-diffs" role="cell"><span class="lb-lab">◆ differences larger than the spread</span>
