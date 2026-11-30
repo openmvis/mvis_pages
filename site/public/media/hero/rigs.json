@@ -103,6 +103,37 @@
    }
   },
   {
+   "key": "x6",
+   "chip": "Insta360 X6",
+   "caption": "Recovered by MVIS from our own Insta360 X6: two back-to-back rolling-shutter fisheye lenses and the built-in IMU, in one solve.",
+   "duration": 15.0,
+   "live_cycle": 5.0,
+   "tiles": [
+    [
+     "cam0",
+     "Front lens",
+     "rolling",
+     "#ffc850",
+     400,
+     400
+    ]
+   ],
+   "sensors": "2 cam · 1 IMU",
+   "window": "189.3 <small>s</small>",
+   "rms": "0.26 <small>px</small>",
+   "td": "−8.35 <small>ms</small>",
+   "corners": "130",
+   "xlabel": "RS readout",
+   "xval": "14.6 <small>ms</small>",
+   "credit": {
+    "holder": "OpenMVIS",
+    "dataset": "Calibench community, insta360-x6",
+    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/insta360-x6",
+    "licence": "CC BY 4.0",
+    "licence_url": "/about/license/#insta360-x6"
+   }
+  },
+  {
    "key": "looper",
    "chip": "Looper Insight-9",
    "caption": "Recovered by MVIS from Looper Robotics Insight-9 / bag1, including one rolling-shutter camera.",
