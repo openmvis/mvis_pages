@@ -228,20 +228,20 @@ def imu_bars(r) -> str:
     return "<div class=bars>" + "".join(rows) + '<div class=bar><span></span><em><s>−8 %</s><s>0</s><s>+8 %</s></em><b></b></div></div>'
 
 
-def timing_svg(r) -> str:
-    vals = [(c["name"] + " td", c["td_ms"]) for c in r["cams"]] + [("t_ga", r["t_ga_ms"])]
+def timing_bars(r) -> str:
+    """The time offsets as rows like the IMU scale bars: name | bar from zero, to scale | value. The name and the
+    value have their own columns, so a long camera name never runs into a number (the SVG did, on phones)."""
+    def name(words: str, sym: str) -> str:   # the symbol stays on the line of the name's last word on a phone
+        *head, last = e(words).split(" ")
+        return " ".join(head + [f'<span class=nw>{last} {sym}</span>'])
+    vals = [(name(c["name"], "$t_d$"), c["td_ms"]) for c in r["cams"]] + [(name("IMU", "$t_{ga}$"), r["t_ga_ms"])]
     lim = max(10, math.ceil(max(abs(v) for _, v in vals) / 10) * 10)
-    W, L, row = 560, 70, 34
-    H = row * len(vals) + 34
-    x = lambda v: L + (v + lim) / (2 * lim) * (W - L - 60)
-    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Time offsets in milliseconds, to scale">']
-    for v in (-lim, -lim / 2, 0, lim / 2, lim):
-        p.append(f'<line class="g{" z" if v == 0 else ""}" x1={x(v):.1f} x2={x(v):.1f} y1=4 y2={H-24} /><text x={x(v):.1f} y={H-8} text-anchor=middle>{v:+.0f} ms</text>')
-    for i, (n, v) in enumerate(vals):
-        cy = 18 + i * row
-        p.append(f'<text x=0 y={cy+4}>{n}</text><line class=stem x1={x(0):.1f} x2={x(v):.1f} y1={cy} y2={cy} /><circle class=dot cx={x(v):.1f} cy={cy} r=5 /><text x={x(v)+(9 if v>=0 else -9):.1f} y={cy+4} text-anchor={"start" if v>=0 else "end"}>{num(v,2,True)}</text>')
-    p.append("</svg>")
-    return "".join(p)
+    rows = []
+    for name, v in vals:
+        w = min(abs(v) / lim * 50, 50)
+        rows.append(f'<div class=bar><span>{name}</span><i><u style="left:{50 if v >= 0 else 50 - w:.2f}%;width:{w:.2f}%"></u></i><b>{num(v, 2, True)} ms</b></div>')
+    return ('<div class="bars tbars" role=img aria-label="Time offsets in milliseconds, to scale">' + "".join(rows)
+            + f'<div class=bar><span></span><em><s>−{lim} ms</s><s>0</s><s>+{lim} ms</s></em><b></b></div></div>')
 
 
 MAP_STAGE = """<div class=map><div class=stage><canvas id=rig tabindex=0 aria-label="3D map of the cameras and IMU"></canvas><div class=tools><button data-view=iso type=button>3D</button><button data-view=front type=button>Front</button><button data-view=top type=button>Top</button><button data-view=side type=button>Side</button><button data-z=1 type=button aria-label="Zoom in">+</button><button data-z=-1 type=button aria-label="Zoom out">−</button></div></div>"""

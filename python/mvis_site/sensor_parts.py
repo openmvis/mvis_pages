@@ -7,7 +7,7 @@ import re
 from . import SITE
 from .geometry import baseline_mm
 from .markup import (MAP_STAGE, PARAMS, board_shape_svg, board_svg, e, each, fov_text, imu_bars, lens_svg, num, proc_html, series_tables,
-                     tiles, timing_svg, vec)
+                     tiles, timing_bars, vec)
 from .sensor_rig import drawn_fov
 
 PARTS = [("Demo and values", "glance"), ("Calibration process", "process"), ("Sensor calibration map", "map"), ("Hardware", "hardware"),
@@ -115,7 +115,7 @@ RS_TD_NOTE = (" For a rolling-shutter camera $t_d$ is the time of the first imag
 
 def timing_section(vs) -> str:
     rs = any(abs(x) > 0.01 for v in vs for x in v.get("readout_ms", []))
-    return f'<p>The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: f'<div class=chart>{timing_svg(v["run"])}</div>')
+    return f'<p>The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: timing_bars(v["run"]))
 
 
 BOARD_SHAPE_LEAD = ("The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the "
