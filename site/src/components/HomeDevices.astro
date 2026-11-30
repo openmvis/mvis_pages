@@ -3,6 +3,7 @@
 // Cards come from the device pages' data (site/src/data/sensors/*.json), so a new device page shows up here by itself;
 // its photo is made by site/scripts/export_home_devices.py.
 import { partners } from '../data/partners';
+import tones from '../data/home-tone.json';
 import hp from '../assets/makers/hp.svg?raw';
 import insta360 from '../assets/makers/insta360.svg?raw';
 import samsung from '../assets/makers/samsung.svg?raw';
@@ -17,8 +18,12 @@ const makerLogos: Record<string, { svg: string; word: boolean }> = {
 const all = import.meta.glob('../data/sensors/*.json', { eager: true }) as Record<string, { default: any }>;
 const fromPartner = new Set(partners.flatMap((p) => p.devices.map((d) => d.href)));   // device pages a partner sent data for
 const devices = Object.entries(all).map(([path, m]) => ({ slug: path.split('/').pop()!.replace('.json', ''), ...m.default.card }));
-// Partners' devices first, then the rest; alphabetical by maker inside each group.
+// Partners' devices first, then the rest; alphabetical by maker inside each group. The lead's maker list keeps this order.
 devices.sort((a, b) => Number(fromPartner.has(b.href)) - Number(fromPartner.has(a.href)) || a.maker.localeCompare(b.maker));
+// The cards: dark photo backgrounds first, then light grey, then white (user, 2026-11-29), each group in the order above.
+// Tones are measured by site/scripts/export_home_devices.py; the VI-Rig stays first.
+const tone = (slug: string) => (tones as Record<string, number>)[slug] ?? 2;
+const cards = devices.map((d, k) => ({ d, k })).sort((x, y) => tone(x.d.slug) - tone(y.d.slug) || x.k - y.k).map(({ d }) => d);
 const company = (maker: string) => (maker === 'RealSense' ? 'Intel RealSense' : maker);   // one brand; the D4xx pages say RealSense (spun out of Intel in 2025)
 const makers = [...new Set(devices.map((d) => company(d.maker)))];
 // Makers of the devices from public datasets: named and linked to their first device page; the makers in makerLogos
@@ -26,7 +31,7 @@ const makers = [...new Set(devices.map((d) => company(d.maker)))];
 const publicMakers = [...new Map(devices.filter((d) => !fromPartner.has(d.href)).map((d) => [company(d.maker), d.href])).entries()]
   .sort(([a], [b]) => a.localeCompare(b));
 const shown = [{ slug: 'virig', href: '/datasets/virig-4imus-4cams/', maker: 'OpenMVIS', title: 'VI-Rig',
-                 alt: 'The VI-Rig: four cameras and four IMUs on one frame' }, ...devices];
+                 alt: 'The VI-Rig: four cameras and four IMUs on one frame' }, ...cards];
 ---
 
 <p class="hd-lead">{devices.length} devices from {makers.length} makers ({makers.join(', ')}), plus our own VI-Rig. Each has a page with its calibration, the data and the results.</p>
