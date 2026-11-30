@@ -46,8 +46,8 @@ Why calibrate the board shape
 
 ### Gyro-to-accel time offset
 
-t_ga is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.
-Why calibrate t_ga
+$t_{ga}$ is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.
+Why calibrate $t_{ga}$
 
 -
 
@@ -74,16 +74,16 @@ The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Ev
 ## What the graph estimates
 
 Quantity | Symbol | Per | Unit | Notes |
-Intrinsics + distortion | f, c, k | camera | px | Eight models, mixable within one rig |
-Camera–IMU extrinsics | T_CtoI | camera | m · log(R) rad | Every camera to the base IMU, the reference IMU of the rig |
-Camera time offset | t_d | camera | ms | About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU |
-Rolling-shutter readout | t_r | camera | ms | Each corner projected at its own row time |
-IMU–IMU extrinsics | T_IstoI | aux IMU | m · log(R) rad | Plus a per-IMU time offset |
-IMU intrinsics | D_w, D_a | IMU | — | kalibr, rpng or calyx convention |
-Gyro–accel offset | t_ga | IMU | ms | About −6.7 ms on the T265 IMU over 15 recordings; why calibrate t_ga |
-Biases | b_g, b_a | IMU | rad/s · m/s² | Along the whole trajectory |
-Board pose + trajectory | T_BinW, T_ItoW(t) | recording | m · log(R) rad | Chessboard, AprilGrid or ArUco targets |
-Board shape | z_k | corner | mm | Optional, off by default; on for our VI-Rig runs; why calibrate the board shape |
+Intrinsics + distortion | $f,\ c,\ k$ | camera | px | Eight models, mixable within one rig |
+Camera–IMU extrinsics | ${}^{I}_{C}\mathbf{T}$ | camera | m · log(R) rad | Every camera to the base IMU, the reference IMU of the rig |
+Camera time offset | $t_d$ | camera | ms | About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU |
+Rolling-shutter readout | $t_r$ | camera | ms | Each corner projected at its own row time |
+IMU–IMU extrinsics | ${}^{I}_{I_s}\mathbf{T}$ | aux IMU | m · log(R) rad | Plus a per-IMU time offset |
+IMU intrinsics | $\mathbf{D}_w,\ \mathbf{D}_a$ | IMU | — | kalibr, rpng or calyx convention |
+Gyro–accel offset | $t_{ga}$ | IMU | ms | About −6.7 ms on the T265 IMU over 15 recordings; why calibrate $t_{ga}$ |
+Biases | $\mathbf{b}_g,\ \mathbf{b}_a$ | IMU | rad/s · $\mathrm{m/s^2}$ | Along the whole trajectory |
+Board pose + trajectory | ${}^{G}_{B}\mathbf{T},\ {}^{G}_{I}\mathbf{T}(t)$ | recording | m · log(R) rad | Chessboard, AprilGrid or ArUco targets |
+Board shape | $h_m$ | corner | mm | Optional, off by default; on for our VI-Rig runs; why calibrate the board shape |
 
 ## Camera models
 
@@ -104,7 +104,7 @@ Board shape | z_k | corner | mm | Optional, off by default; on for our VI-Rig ru
 
 1.8mmlargest median lever-arm difference (camera position in the IMU frame), 4 raw and 4 512×512 recordings. Kalibr was given MVIS's intrinsics and baseline here
 
-0.9msmedian camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits t_ga (−1.5 to −1.6 ms here), which Kalibr does not have
+0.9msmedian camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits $t_{ga}$ (−1.5 to −1.6 ms here), which Kalibr does not have
 
 Benchmark batch 2026-11-24a. See the Leaderboard and each device's calibration.
 
@@ -139,27 +139,27 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 21 devices from 15 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
+- Dibuli Prism-A4L
+- LooperRobotics Insight 9
+- Intel RealSense T265
+- Valve Index
+- General Intelligence Labs GI Ego1
+- General Intelligence Labs GI EGO1GS
+- Stereolabs ZED 2
 - ALG Tech AVS111C-Y stereo
 - ALG Tech AVS115D-Y stereo
 - Borme XQ20 stereo headset
-- Dibuli Prism-A4L
-- General Intelligence Labs GI Ego1
-- General Intelligence Labs GI EGO1GS
 - Hampo Stereo module
-- LooperRobotics Insight 9
 - RoboBaton Neo
 - SENSING TECH Astra S56
 - Tujian CyperStereo
 - HP Reverb G2
 - Insta360 ONE RS 1-Inch 360
 - Insta360 X6
-- Intel RealSense T265
 - RealSense D435i
 - RealSense D455
 - RealSense D456
 - Samsung Odyssey+
-- Stereolabs ZED 2
-- Valve Index
 
 - Browse the device wiki →
 Recordings and units from
