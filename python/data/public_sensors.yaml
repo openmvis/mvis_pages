@@ -11,7 +11,7 @@ groups:
 # The order below is the order on the site: sidebar and Sensors overview. Every sensor needs a group.
 sensors:
   intel-t265:
-    try_it: {"folder": "intel-t265", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "VI-Rig dataset", "files": ["virig-4imus-3cams/virig_4imus_3cams_april_01.bag"]}, "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "intel-t265", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "VI-Rig dataset", "files": ["virig-4imus-3cams/virig_4imus_3cams_april_01.bag"]}, "size": "about 6.9 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: intel-t265
     title: Intel RealSense T265
@@ -55,7 +55,7 @@ sensors:
         imu: {v: "gyro 200 Hz, accel 62.5 Hz", tag: measured, also: {v: "Bosch BMI055", tag: maker, src: "https://dev.realsenseai.com/download/42170/"}}
         output: {v: USB 3, tag: maker, src: "https://web.archive.org/web/20261030190401/https://www.intel.com/content/www/us/en/products/sku/192742/intel-realsense-tracking-camera-t265/specifications.html"}
   realsense-d455:
-    try_it: {"folder": "realsense-d455", "config": "config/cam_imu.yaml", "data": "data/realsense_d455_01.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "realsense-d455", "config": "config/cam_imu.yaml", "data": "data/realsense_d455_01.bag", "size": "about 620 MB", "time": "about 15 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: realsense-d455
     title: RealSense D455
@@ -105,7 +105,7 @@ sensors:
         imu: {v: "gyro 400 Hz, accel 250 Hz", tag: measured, also: {v: "Bosch BMI055 or BMI085, by production revision", tag: maker, src: "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"}}
         output: {v: "USB-C, ROS bag", tag: maker, src: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/"}
   realsense-d456:
-    try_it: {"folder": "realsense-d456", "config": "config/cam_imu.yaml", "data": "data/realsense_d456_02.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "realsense-d456", "config": "config/cam_imu.yaml", "data": "data/realsense_d456_02.bag", "size": "about 690 MB", "time": "about 10 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: realsense-d456
     title: RealSense D456
@@ -156,7 +156,7 @@ sensors:
         imu: {v: "6-axis, gyro 400 Hz, accel 200 Hz", tag: measured}
         output: {v: "USB-C, ROS bag", tag: maker, src: "https://www.realsenseai.com/products/d456-usb/"}
   realsense-d435i:
-    try_it: {"folder": "realsense-d435i", "config": "config/cam_imu.yaml", "data": "data/realsense_d435i_01.bag", "others": "Takes 2 to 4 run with `config/take-2/cam_imu.yaml` and so on, after downloading their recordings.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "realsense-d435i", "config": "config/cam_imu.yaml", "data": "data/realsense_d435i_01.bag", "others": "Takes 2 to 4 run with `config/take-2/cam_imu.yaml` and so on, after downloading their recordings.", "size": "about 1.2 GB", "time": "about 45 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: realsense-d435i
     title: RealSense D435i
@@ -309,7 +309,7 @@ sensors:
           tag: maker
           src: https://hessian-matrix.github.io/RoboBaton_Neo_docs/
   astra-s56:
-    try_it: {"folder": "astra-s56", "config": "config/cam_imu.yaml", "data": "data/astra_s56_01.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "astra-s56", "config": "config/cam_imu.yaml", "data": "data/astra_s56_01.bag", "size": "about 750 MB", "time": "about 10 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: astra-s56
     title: SENSING Astra S56
@@ -401,7 +401,7 @@ sensors:
           tag: maker
           src: https://www.sensing-world.com/en/h-col-132.html
   zed2:
-    try_it: {"folder": "zed2", "config": "config/cam_imu.yaml", "data": "data/myCalibrate.bag", "prep": "python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "zed2", "config": "config/cam_imu.yaml", "data": "data/myCalibrate.bag", "prep": "python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag", "size": "about 2.7 GB", "time": "about 25 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: zed2
     title: Stereolabs ZED 2
@@ -454,7 +454,7 @@ sensors:
         imu: {v: "6-axis, 400 Hz", tag: maker, src: "https://www.stereolabs.com/en-us/products/zed-2"}
         output: {v: "USB 3.0; ROS bag in the dataset", tag: maker, src: "https://www.stereolabs.com/en-us/products/zed-2"}
   looper-insight9:
-    try_it: {"folder": "looper-insight9", "config": "config/chessboard-04/cam_imu.yaml", "data": "data/looper_chessboard_04.bag", "others": "The other chessboard and robot-arm takes each have a config in `config/` named like their recording.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "looper-insight9", "config": "config/chessboard-04/cam_imu.yaml", "data": "data/looper_chessboard_04.bag", "others": "The other chessboard and robot-arm takes each have a config in `config/` named like their recording.", "size": "about 500 MB", "time": "about 9 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     title: LooperRobotics Insight 9
     description: Two global-shutter mono cameras, one rolling-shutter colour camera and a 400 Hz IMU, calibrated with MVIS on 4 chessboard recordings of our own unit and on 10 hand-held and 2 robot-arm recordings.
@@ -516,7 +516,7 @@ sensors:
         imu: {v: "BMI088, 6-axis, 400 Hz", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-ros-native-bringup-guide/v2-1-4"}
         output: {v: "USB-C 3.1; ROS 2 or UVC", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-uvc-bringup-guide/v2-1-4"}
   dibuli-prism-a4l:
-    try_it: {"folder": "dibuli-prism-a4l", "config": "config/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us.bag", "others": "The 2000 µs recording runs with `config/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "dibuli-prism-a4l", "config": "config/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us.bag", "others": "The 2000 µs recording runs with `config/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us.bag`.", "size": "about 1.2 GB", "time": "about 10 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     title: Dibuli Prism-A4L
     description: Multi-sensor capture box with four global-shutter fisheye cameras and a 6-axis IMU, calibrated with MVIS from the maker's public example data.
@@ -557,7 +557,7 @@ sensors:
         imu: {v: "ICM-45686 by default, 6-axis", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
         output: {v: "USB 3.x; TF card; ROS bag export", tag: maker, src: "https://dibuli.com/index.html"}
   alg-avs111c:
-    try_it: {"folder": "alg-avs111c", "config": "config/cam_imu.yaml", "data": "data/alg_avs111c_01.bag", "others": "The other two takes run with `config/take-083501/cam_imu.yaml` and `config/take-083706/cam_imu.yaml` after downloading their recordings.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "alg-avs111c", "config": "config/cam_imu.yaml", "data": "data/alg_avs111c_01.bag", "others": "The other two takes run with `config/take-083501/cam_imu.yaml` and `config/take-083706/cam_imu.yaml` after downloading their recordings.", "size": "about 3.5 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: alg-avs111c
     title: ALG AVS111C-Y stereo module
@@ -609,7 +609,7 @@ sensors:
         imu: {v: "6-axis, 200 Hz here", tag: measured}
         output: {v: "ROS2 bag", tag: measured, also: {v: "GMSL 2", tag: maker, src: "https://www.alg-tech.com.cn/machine-vision-stereo-camera/AVS111C-X-machine-vision-stereo-camera.html"}}
   alg-avs115d:
-    try_it: {"folder": "alg-avs115d", "config": "config/cam_imu.yaml", "data": "data/alg_avs115d_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/alg_avs115d_02.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "alg-avs115d", "config": "config/cam_imu.yaml", "data": "data/alg_avs115d_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/alg_avs115d_02.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay mismatch 2026-11-30 (pymvis 0.4.1: lever 1.86 mm, td 0.419 ms); box hidden
     group: cameras
     key: alg-avs115d
     title: ALG AVS115D-Y stereo module
@@ -663,7 +663,7 @@ sensors:
         imu: {v: "6-axis, 200 Hz here", tag: measured}
         output: {v: "ROS2 bag", tag: measured, also: {v: "GMSL", tag: maker, src: "https://docs.alg-tech.com/en/camera-products/stereo-cameras/avs115d-y-stereo-camera"}}
   cyperstereo:
-    try_it: {"folder": "cyperstereo", "config": "config/cam_imu.yaml", "data": "data/cyperstereo_imu_calibra2.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "cyperstereo", "config": "config/cam_imu.yaml", "data": "data/cyperstereo_imu_calibra2.bag", "size": "about 9.3 GB", "time": "about 20 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: cyperstereo
     title: CyperStereo four-camera module
@@ -716,7 +716,7 @@ sensors:
         imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI088", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
         output: {v: "ROS bag", tag: measured, also: {v: "USB 3.0, UVC", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
   hampo:
-    try_it: {"folder": "hampo", "config": "config/stereo/cam_imu.yaml", "data": "data/hampo_01.bag", "others": "The single-camera solve runs on the same recording with `config/cam0/cam_imu.yaml`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "hampo", "config": "config/stereo/cam_imu.yaml", "data": "data/hampo_01.bag", "others": "The single-camera solve runs on the same recording with `config/cam0/cam_imu.yaml`.", "size": "about 3.7 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: hampo
     title: Hampo stereo module
@@ -765,7 +765,7 @@ sensors:
         imu: {v: 505 Hz, tag: measured}
         output: {v: MP4 + IMU file, tag: measured}
   gi-ego1:
-    try_it: {"folder": "gi-ego1", "config": "config/cam_imu.yaml", "data": "data/gi_ego1_01.bag", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "gi-ego1", "config": "config/cam_imu.yaml", "data": "data/gi_ego1_01.bag", "size": "about 980 MB", "time": "about 6 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: head-worn
     title: GI Ego1
     description: Head-worn rolling-shutter fisheye stereo with a 200 Hz IMU, calibrated with MVIS on one recording.
@@ -811,7 +811,7 @@ sensors:
         imu: {v: "9-DoF, 200 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
         output: {v: "One .mcap file, H.265", tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}
   gi-ego1gs:
-    try_it: {"folder": "gi-ego1gs", "config": "config/recording-1/cam_imu.yaml", "data": "data/gi_ego1gs_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/gi_ego1gs_02_png.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "gi-ego1gs", "config": "config/recording-1/cam_imu.yaml", "data": "data/gi_ego1gs_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/gi_ego1gs_02_png.bag`.", "size": "about 1.2 GB", "time": "about 5 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: head-worn
     title: GI EGO1GS
     description: Head-worn global-shutter fisheye stereo with an IMU published at 400 Hz (471 and 477 Hz in these recordings), calibrated with MVIS on two recordings.
@@ -875,7 +875,7 @@ sensors:
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
   xq20:
-    try_it: {"folder": "xq20", "config": "config/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a.bag", "others": "Unit B runs with `config/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "xq20", "config": "config/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a.bag", "others": "Unit B runs with `config/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay mismatch 2026-11-30 (pymvis 0.4.1: lever 4.08 mm, td 0.005 ms); box hidden
     group: head-worn
     title: XQ20 stereo headset
     description: Head-worn stereo camera with a 300 Hz IMU, calibrated with MVIS on two units.
@@ -929,7 +929,7 @@ sensors:
         imu: {v: "6-axis, 300 or 600 Hz", tag: supplier}
         output: {v: "MP4 on microSD, or UVC", tag: supplier}
   valve-index:
-    try_it: {"folder": "valve-index", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/tum_mic/MIC04.bag"]}, "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "valve-index", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/tum_mic/MIC04.bag"]}, "size": "about 5.1 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: vr
     key: valve-index
     title: Valve Index
@@ -975,7 +975,7 @@ sensors:
         imu: {v: "6-axis, about 1 kHz", tag: dataset}
         output: {v: "EuRoC layout, in the dataset", tag: dataset}
   hp-reverb-g2:
-    try_it: {"folder": "hp-reverb-g2", "config": "config/pair01/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/monado_mgc/MGC04_imucalib01_1.bag"]}, "others": "The other camera pairs run with `config/pair02/cam_imu.yaml` and `config/pair13/cam_imu.yaml`, each with the recording its config names.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "hp-reverb-g2", "config": "config/pair01/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/monado_mgc/MGC04_imucalib01_1.bag"]}, "others": "The other camera pairs run with `config/pair02/cam_imu.yaml` and `config/pair13/cam_imu.yaml`, each with the recording its config names.", "size": "about 1.1 GB", "time": "about 8 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: vr
     key: hp-reverb-g2
     title: HP Reverb G2
@@ -1021,7 +1021,7 @@ sensors:
         imu: {v: About 1 kHz, tag: dataset}
         output: {v: "EuRoC layout, in the dataset", tag: dataset}
   samsung-odyssey-plus:
-    try_it: {"folder": "samsung-odyssey-plus", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/monado_moc/MOC11_imucalib_4.bag"]}, "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "samsung-odyssey-plus", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["converted/monado_moc/MOC11_imucalib_4.bag"]}, "size": "about 640 MB", "time": "about 9 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: vr
     key: samsung-odyssey-plus
     title: Samsung Odyssey+
@@ -1065,7 +1065,7 @@ sensors:
         imu: {v: About 1 kHz, tag: dataset}
         output: {v: "EuRoC layout, in the dataset", tag: dataset}
   insta360-one-rs-1inch-360:
-    try_it: {"folder": "insta360-one-rs-1inch-360", "config": "config/front/cam_imu.yaml", "extras": "apriltag,ros2", "fetch": {"repo": "Hilti-Research/hilti-trimble-slam-challenge-2026", "label": "Hilti-Trimble SLAM Challenge 2026 dataset", "files": ["camera_calibration/cam0_imu/rosbag/metadata.yaml", "camera_calibration/cam0_imu/rosbag/rosbag.db3"]}, "others": "The back lens runs with `config/back/cam_imu.yaml` after downloading `camera_calibration/cam1_imu/rosbag/` the same way.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "insta360-one-rs-1inch-360", "config": "config/front/cam_imu.yaml", "extras": "apriltag,ros2", "fetch": {"repo": "Hilti-Research/hilti-trimble-slam-challenge-2026", "label": "Hilti-Trimble SLAM Challenge 2026 dataset", "files": ["camera_calibration/cam0_imu/rosbag/metadata.yaml", "camera_calibration/cam0_imu/rosbag/rosbag.db3"]}, "others": "The back lens runs with `config/back/cam_imu.yaml` after downloading `camera_calibration/cam1_imu/rosbag/` the same way.", "size": "about 7.9 GB", "time": "about 25 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: panoramic
     key: insta360-one-rs-1inch-360
     title: Insta360 ONE RS 1-Inch 360 Edition
@@ -1125,7 +1125,7 @@ sensors:
         imu: {v: "6-axis, 1 kHz", tag: dataset, src: "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/main/docs/sensors.md"}
         output: {v: "Video with embedded IMU data; ROS 2 bag in the dataset", tag: dataset, src: "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/main/docs/sensors.md"}
   insta360-x6:
-    try_it: {"folder": "insta360-x6", "config": "config/both_front_01.yaml", "data": "both-lenses-1920/insta360_x6_both_front_01.bag", "others": "The board-at-the-back-lens recording runs with `config/both_back_01.yaml`; the 12 single-lens recordings each have their own config in `config/`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay pending (device-try-it, 2026-11-30)
+    try_it: {"folder": "insta360-x6", "config": "config/both_front_01.yaml", "data": "both-lenses-1920/insta360_x6_both_front_01.bag", "others": "The board-at-the-back-lens recording runs with `config/both_back_01.yaml`; the 12 single-lens recordings each have their own config in `config/`.", "size": "about 1.8 GB", "time": "about 25 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: panoramic
     key: insta360-x6
     title: Insta360 X6

@@ -218,7 +218,7 @@ def test_try_box_only_for_pages_with_replayed_configs():
 
 
 def test_try_box_downloads_one_take_and_a_recording_kept_elsewhere():
-    """data: only that take plus config/ and results/; fetch: a second download into the folder; no own-device note without own."""
+    """data: only that take plus README.md and config/; fetch: a second download into the folder; no own-device note without own."""
     p = {"title": "T265", "card": {"name": "T265"}, "try_it": {"folder": "intel-t265", "size": "about 1 GB", "time": "a few minutes",
          "config": "config/cam_imu.yaml", "data": "data/a.bag", "extras": "apriltag,ros2", "others": "Take 2 runs with `config/take-2/cam_imu.yaml`.",
          "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["virig/a.bag"]}}}
@@ -242,14 +242,15 @@ def test_a_pending_replay_shows_no_box_button_or_section():
     assert H.try_box(p) == "" and H.live_try(p) is None and "calibrate-it-yourself" not in S.mdx("x", p)
 
 
-def test_neo_try_box_passes_the_public_lint():
-    """The box is page text, so the export's lint checks it (2026-11-26: "results/" read as an internal path)."""
+def test_every_try_box_passes_the_public_lint():
+    """The box is page text, so the export's lint checks it (2026-11-26 and 11-30: "results/" read as an internal path)."""
     import yaml
     from mvis_site import DATA
     from mvis_site.lint import public_problems, strip_urls
-    p = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]["robobaton-neo"]
-    html = H.try_box(p)
-    assert html and public_problems(strip_urls(html)) == []
+    sensors = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]
+    boxes = {s: H.try_box(p) for s, p in sensors.items() if H.live_try(p)}
+    assert "robobaton-neo" in boxes and len(boxes) > 1
+    assert {s: public_problems(strip_urls(h)) for s, h in boxes.items() if public_problems(strip_urls(h))} == {}
 
 
 def test_try_it_puts_the_box_last():

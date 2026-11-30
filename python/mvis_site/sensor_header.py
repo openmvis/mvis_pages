@@ -258,11 +258,12 @@ def live_try(p: dict) -> dict | None:
 def try_commands(t: dict) -> dict[str, str]:
     """The shell text of the "Calibrate it yourself" box (install, download, run), one source for the page and the replay
     check (mira scripts/mvis/web_pages/device_try_it). try_it: folder, config (required); data: the one recording in the
-    folder the config reads (download only that, plus config/ and results/, instead of every take); fetch: a recording kept
+    folder the config reads (download only that, plus README.md and config/, instead of every take; not results/, which the
+    public-page lint reads as an internal path); fetch: a recording kept
     in another Hub dataset ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder;
     extras: pip extras (default apriltag,ros1); prep: a command to run before the solve (its tools/ folder comes too)."""
     folder, f = t["folder"], t.get("fetch")
-    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", "results/*", t["data"])
+    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", t["data"])
                                                     + (("tools/*",) if t.get("prep") else ())]
     get = ("hf download calibench-vi/community --repo-type dataset \\\n  " + " ".join(f'--include "{x}"' for x in picks)
            + f" \\\n  --local-dir calibench-community\ncd calibench-community/{folder}")
@@ -293,7 +294,7 @@ def try_box(p: dict) -> str:
         f"the terms (name, affiliation, intended use).{also} Then sign in from the terminal with <code>hf auth login</code>.",
         f'<b>Download</b> ({e(t["size"])}):' + pre(c["download"]),
         "<b>Calibrate:</b>" + pre(c["run"]) + "Your result and HTML report land in <code>replay/</code>. "
-        "Compare them with the published values that came with the download." + (f" {ticks(t['others'])}" if t.get("others") else ""),
+        "Compare them with the values on this page." + (f" {ticks(t['others'])}" if t.get("others") else ""),
     ]
     own = f'<p><b>Have your own {name}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>' if t.get("own") else ""
     more = (own + '<p><b>Have another camera or IMU module?</b> Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and '
