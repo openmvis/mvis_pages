@@ -230,6 +230,16 @@ def test_try_box_downloads_one_take_and_a_recording_kept_elsewhere():
     assert "Have your own" not in html and "<summary>Another camera or IMU module</summary>" in html
     q = dict(p, try_it=dict(p["try_it"], fetch={"repo": "Hilti/x", "label": "Hilti", "include": "camera_calibration/*"}))
     assert "hf download Hilti/x --include &quot;camera_calibration/*&quot;" in H.try_box(q)
+    z = H.try_box(dict(p, try_it=dict(p["try_it"], prep="python tools/dedup_imu.py data/a.bag data/b.bag")))
+    assert '--include &quot;intel-t265/tools/*&quot;' in z and "python tools/dedup_imu.py data/a.bag data/b.bag\nmvis cam-imu" in z
+    assert "tools/*" not in html
+
+
+def test_a_pending_replay_shows_no_box_button_or_section():
+    from mvis_site import site_files as S
+    p = {"title": "X", "description": "x", "card": {"name": "X"}, "header": {"type": "x"},
+         "try_it": {"folder": "x", "size": "TBD", "time": "TBD", "config": "c.yaml", "replay": "pending"}}
+    assert H.try_box(p) == "" and H.live_try(p) is None and "calibrate-it-yourself" not in S.mdx("x", p)
 
 
 def test_neo_try_box_passes_the_public_lint():

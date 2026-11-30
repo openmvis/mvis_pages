@@ -91,7 +91,7 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     n = sum(len(g["rows"]) for g in spec_groups(p))
     links = h.get("links", {})
     label = links.get("product_label", f"{m['name']} product page" if m else "Product page")
-    try_btn = f'<a class="sd-btn primary" href="#{TRY_PART[1]}" data-goatcounter-click="try-button-{e(slug)}">{TRY_PART[0]}</a>' if p.get("try_it") else ""
+    try_btn = f'<a class="sd-btn primary" href="#{TRY_PART[1]}" data-goatcounter-click="try-button-{e(slug)}">{TRY_PART[0]}</a>' if live_try(p) else ""
     product = "sd-btn" if try_btn else '"sd-btn primary"'
     btn = try_btn + (f'<a class={product} href="{e(links["product"])}">{e(label)}</a>' if links.get("product") else "") + f'<a class=sd-btn href="#specifications">All specs ({n})</a>'
     more = ", ".join(f'<a href="{e(x["url"])}">{e(x["label"])}</a>' for x in links.get("more", []))
@@ -248,33 +248,51 @@ def ticks(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(text))
 
 
-def try_box(p: dict) -> str:
-    """The "Calibrate it yourself" section at the end of the page, for a page whose hosted configs were replayed (p["try_it"]).
-    try_it: folder, size, time, config (required); data: the one recording in the folder the config reads (download only
-    that, plus config/ and results/, instead of every take); fetch: a recording kept in another Hub dataset
-    ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder; extras: pip extras
-    (default apriltag,ros1); others: a line on the other takes; own: how to run it on your own unit.
-    GoatCounter counts clicks on its Hugging Face link as try-hub-<folder>."""
+def live_try(p: dict) -> dict | None:
+    """The page's try_it, unless its replay is still pending (replay: pending): no box goes live before the hosted
+    configs reproduce the published values from a fresh download."""
     t = p.get("try_it")
-    if not t:
-        return ""
-    name, folder, f = e(p["card"].get("name", p["title"])), t["folder"], t.get("fetch")
-    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(folder)}'
-    pre = lambda s: f"<pre><code>{e(s)}</code></pre>"
-    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", "results/*", t["data"])]
+    return t if t and t.get("replay") != "pending" else None
+
+
+def try_commands(t: dict) -> dict[str, str]:
+    """The shell text of the "Calibrate it yourself" box (install, download, run), one source for the page and the replay
+    check (mira scripts/mvis/web_pages/device_try_it). try_it: folder, config (required); data: the one recording in the
+    folder the config reads (download only that, plus config/ and results/, instead of every take); fetch: a recording kept
+    in another Hub dataset ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder;
+    extras: pip extras (default apriltag,ros1); prep: a command to run before the solve (its tools/ folder comes too)."""
+    folder, f = t["folder"], t.get("fetch")
+    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", "results/*", t["data"])
+                                                    + (("tools/*",) if t.get("prep") else ())]
     get = ("hf download calibench-vi/community --repo-type dataset \\\n  " + " ".join(f'--include "{x}"' for x in picks)
            + f" \\\n  --local-dir calibench-community\ncd calibench-community/{folder}")
     if f:
         what = " ".join(f["files"]) if "files" in f else f'--include "{f["include"]}"'
         get += f"\nhf download {f['repo']} {what} \\\n  --repo-type dataset --local-dir ."
+    return {"install": f'pip install "pymvis[{t.get("extras", "apriltag,ros1")}]" huggingface_hub', "download": get,
+            "run": (f'{t["prep"]}\n' if t.get("prep") else "") + f'mvis cam-imu -c {t["config"]}'}
+
+
+def try_box(p: dict) -> str:
+    """The "Calibrate it yourself" section at the end of the page, for a page whose hosted configs were replayed (p["try_it"]).
+    try_it: the fields of try_commands, plus size and time (required); others: a line on the other takes; own: how to
+    run it on your own unit.
+    GoatCounter counts clicks on its Hugging Face link as try-hub-<folder>."""
+    t = live_try(p)
+    if not t:
+        return ""
+    name, folder, f = e(p["card"].get("name", p["title"])), t["folder"], t.get("fetch")
+    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(folder)}'
+    pre = lambda s: f"<pre><code>{e(s)}</code></pre>"
+    c = try_commands(t)
     also = (f' The recording itself comes from the <a href="https://huggingface.co/datasets/{e(f["repo"])}">{e(f["label"])}</a> '
             "on Hugging Face; accept its terms too if it asks.") if f else ""
     steps = [
-        "<b>Install</b> MVIS and the Hugging Face tool:" + pre(f'pip install "pymvis[{t.get("extras", "apriltag,ros1")}]" huggingface_hub'),
+        "<b>Install</b> MVIS and the Hugging Face tool:" + pre(c["install"]),
         f'<b>Get access.</b> Open the <a href="{hub}" data-goatcounter-click="try-hub-{e(folder)}">{name} folder on Hugging Face</a>, sign in and accept '
         f"the terms (name, affiliation, intended use).{also} Then sign in from the terminal with <code>hf auth login</code>.",
-        f'<b>Download</b> ({e(t["size"])}):' + pre(get),
-        "<b>Calibrate:</b>" + pre(f'mvis cam-imu -c {t["config"]}') + "Your result and HTML report land in <code>replay/</code>. "
+        f'<b>Download</b> ({e(t["size"])}):' + pre(c["download"]),
+        "<b>Calibrate:</b>" + pre(c["run"]) + "Your result and HTML report land in <code>replay/</code>. "
         "Compare them with the published values that came with the download." + (f" {ticks(t['others'])}" if t.get("others") else ""),
     ]
     own = f'<p><b>Have your own {name}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>' if t.get("own") else ""
@@ -318,7 +336,7 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
     p["_fov_spec"] = fov_spec(vs[0])
     parts["header"] = header_html(slug, p, h, vs[0])
     parts["specifications"] = specs_html(p, vs[0])
-    if p.get("try_it"):
+    if live_try(p):
         parts[TRY_PART[1]] = try_box(p)
     band = re.search(r'<div class=band>.*</div>$', parts["glance"], re.S).group(0)
     tabs = re.search(r'<div class=vtabs.*?</div>', parts["lead"], re.S)
