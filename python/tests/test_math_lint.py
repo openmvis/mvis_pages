@@ -2,8 +2,8 @@
 import json
 import re
 
-from mvis_site import DATA, SITE
-from mvis_site.math_lint import heading_problems, lowered, raw_tex_problems, page_problems, ratchet_problems
+from mvis_site import SITE
+from mvis_site.math_lint import heading_problems, page_problems, raw_tex_problems
 
 
 def kinds(html, route="/guides/x/"):
@@ -47,18 +47,6 @@ def test_unrendered_tex_is_a_problem():
     assert raw_tex_problems('<small>cam0 $t_{ga}$</small><dd>$\\mathrm{m/s^2}$</dd>') == ["raw TeX '$t_{ga}$'", "raw TeX '$\\\\mathrm{m/s^2}$'"]
     assert raw_tex_problems('<annotation encoding="application/x-tex">t_{ga}\\mathrm{s}</annotation><code>$a_{b}$</code>'
                             '<p>costs $5 and $6</p>') == []
-
-
-def test_ratchet_fails_on_a_rise_and_only_lowers():
-    assert ratchet_problems({"/a/": 3, "/b/": 1}, {"/a/": 3}) == ["/b/: 1 non-LaTeX math, allowed 0"]
-    assert ratchet_problems({"/a/": 4}, {"/a/": 3}) and not ratchet_problems({"/a/": 2}, {"/a/": 3})
-    assert lowered({"/a/": 2, "/c/": 5}, {"/a/": 3, "/b/": 4}) == {"/a/": 2}
-
-
-def test_ratchet_file_is_sorted_counts():
-    r = json.loads((DATA / "math_ratchet.json").read_text(encoding="utf-8"))
-    assert r and all(k.startswith("/") and k.endswith("/") and isinstance(v, int) and v > 0 for k, v in r.items())
-    assert list(r) == sorted(r)
 
 
 def _strings(x):

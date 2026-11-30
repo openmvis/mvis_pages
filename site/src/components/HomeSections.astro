@@ -4,6 +4,7 @@
 // markdown typography rules (h2 underline, table header fill).
 import VisitorMap from './VisitorMap.astro';
 import HomeDevices from './HomeDevices.astro';
+import M from './M.astro';
 ---
 
 <div class="not-content mhs">
@@ -45,8 +46,8 @@ import HomeDevices from './HomeDevices.astro';
       </li>
       <li>
         <h3>Gyro-to-accel time offset</h3>
-        <p><code>t_ga</code> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.</p>
-        <p class="mhs-gap-links"><a href="/why/tga/">Why calibrate t_ga</a></p>
+        <p><M tex="t_{ga}" /> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.</p>
+        <p class="mhs-gap-links"><a href="/why/tga/">Why calibrate <M tex="t_{ga}" /></a></p>
       </li>
       <li>
         <h3>Digital-twin simulation</h3>
@@ -84,16 +85,16 @@ import HomeDevices from './HomeDevices.astro';
           <tr><th scope="col">Quantity</th><th scope="col">Symbol</th><th scope="col">Per</th><th scope="col">Unit</th><th scope="col">Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td class="q">Intrinsics + distortion</td><td class="sym">f, c, k</td><td class="per">camera</td><td class="unit">px</td><td>Eight models, mixable within one rig</td></tr>
-          <tr><td class="q">Camera–IMU extrinsics</td><td class="sym">T_CtoI</td><td class="per">camera</td><td class="unit">m · log(R) rad</td><td>Every camera to the base IMU, the reference IMU of the rig</td></tr>
-          <tr><td class="q">Camera time offset</td><td class="sym">t_d</td><td class="per">camera</td><td class="unit">ms</td><td>About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU</td></tr>
-          <tr><td class="q">Rolling-shutter readout</td><td class="sym">t_r</td><td class="per">camera</td><td class="unit">ms</td><td>Each corner projected at its own row time</td></tr>
-          <tr><td class="q">IMU–IMU extrinsics</td><td class="sym">T_IstoI</td><td class="per">aux IMU</td><td class="unit">m · log(R) rad</td><td>Plus a per-IMU time offset</td></tr>
-          <tr><td class="q">IMU intrinsics</td><td class="sym">D_w, D_a</td><td class="per">IMU</td><td class="unit">—</td><td><code>kalibr</code>, <code>rpng</code> or <code>calyx</code> convention</td></tr>
-          <tr><td class="q">Gyro–accel offset</td><td class="sym">t_ga</td><td class="per">IMU</td><td class="unit">ms</td><td>About −6.7 ms on the T265 IMU over 15 recordings; <a href="/why/tga/">why calibrate t_ga</a></td></tr>
-          <tr><td class="q">Biases</td><td class="sym">b_g, b_a</td><td class="per">IMU</td><td class="unit">rad/s · m/s²</td><td>Along the whole trajectory</td></tr>
-          <tr><td class="q">Board pose + trajectory</td><td class="sym">T_BinW, T_ItoW(t)</td><td class="per">recording</td><td class="unit">m · log(R) rad</td><td>Chessboard, AprilGrid or ArUco targets</td></tr>
-          <tr><td class="q">Board shape</td><td class="sym">z_k</td><td class="per">corner</td><td class="unit">mm</td><td>Optional, off by default; on for our VI-Rig runs; <a href="/why/board-shape/">why calibrate the board shape</a></td></tr>
+          <tr><td class="q">Intrinsics + distortion</td><td class="sym"><M tex={"f,\\ c,\\ k"} /></td><td class="per">camera</td><td class="unit">px</td><td>Eight models, mixable within one rig</td></tr>
+          <tr><td class="q">Camera–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{C}\\mathbf{T}"} /></td><td class="per">camera</td><td class="unit">m · log(R) rad</td><td>Every camera to the base IMU, the reference IMU of the rig</td></tr>
+          <tr><td class="q">Camera time offset</td><td class="sym"><M tex={"t_d"} /></td><td class="per">camera</td><td class="unit">ms</td><td>About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU</td></tr>
+          <tr><td class="q">Rolling-shutter readout</td><td class="sym"><M tex={"t_r"} /></td><td class="per">camera</td><td class="unit">ms</td><td>Each corner projected at its own row time</td></tr>
+          <tr><td class="q">IMU–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{I_s}\\mathbf{T}"} /></td><td class="per">aux IMU</td><td class="unit">m · log(R) rad</td><td>Plus a per-IMU time offset</td></tr>
+          <tr><td class="q">IMU intrinsics</td><td class="sym"><M tex={"\\mathbf{D}_w,\\ \\mathbf{D}_a"} /></td><td class="per">IMU</td><td class="unit">—</td><td><code>kalibr</code>, <code>rpng</code> or <code>calyx</code> convention</td></tr>
+          <tr><td class="q">Gyro–accel offset</td><td class="sym"><M tex={"t_{ga}"} /></td><td class="per">IMU</td><td class="unit">ms</td><td>About −6.7 ms on the T265 IMU over 15 recordings; <a href="/why/tga/">why calibrate <M tex="t_{ga}" /></a></td></tr>
+          <tr><td class="q">Biases</td><td class="sym"><M tex={"\\mathbf{b}_g,\\ \\mathbf{b}_a"} /></td><td class="per">IMU</td><td class="unit">rad/s · <M tex={"\\mathrm{m/s^2}"} /></td><td>Along the whole trajectory</td></tr>
+          <tr><td class="q">Board pose + trajectory</td><td class="sym"><M tex={"{}^{G}_{B}\\mathbf{T},\\ {}^{G}_{I}\\mathbf{T}(t)"} /></td><td class="per">recording</td><td class="unit">m · log(R) rad</td><td>Chessboard, AprilGrid or ArUco targets</td></tr>
+          <tr><td class="q">Board shape</td><td class="sym"><M tex="h_m" /></td><td class="per">corner</td><td class="unit">mm</td><td>Optional, off by default; on for our VI-Rig runs; <a href="/why/board-shape/">why calibrate the board shape</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -120,7 +121,7 @@ import HomeDevices from './HomeDevices.astro';
           <div class="mhs-fig"><b>0.2<small>px</small></b><p>largest median focal-length (fx, fy) difference from Kalibr; principal point within 0.35 px. Camera-only stereo, 8 raw recordings, view angles cut to 85° or less for every tool</p></div>
           <div class="mhs-fig"><b>&lt;0.1<small>mm</small></b><p>median stereo-baseline difference, inside the 0.1 mm run-to-run spread; same 8 recordings</p></div>
           <div class="mhs-fig"><b>1.8<small>mm</small></b><p>largest median lever-arm difference (camera position in the IMU frame), 4 raw and 4 512×512 recordings. Kalibr was given MVIS's intrinsics and baseline here</p></div>
-          <div class="mhs-fig"><b>0.9<small>ms</small></b><p>median camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits <code>t_ga</code> (−1.5 to −1.6 ms here), which Kalibr does not have</p></div>
+          <div class="mhs-fig"><b>0.9<small>ms</small></b><p>median camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits <M tex="t_{ga}" /> (−1.5 to −1.6 ms here), which Kalibr does not have</p></div>
         </div>
         <p class="mhs-cap">Benchmark batch 2026-11-24a. See the <a href="/benchmark/results/">Leaderboard</a> and each <a href="/devices/">device's calibration</a>.</p>
       </div>
