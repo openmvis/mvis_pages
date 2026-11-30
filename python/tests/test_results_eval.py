@@ -80,7 +80,7 @@ def fam(**kw):
 @pytest.mark.parametrize("key, cls", [("fx", "intr"), ("cy", "intr"), ("dist[2]", "dist"), ("baseline_mm", "length"),
                                       ("lever_mm", "length"), ("td_ms", "time"), ("tr_ms", "time"), ("t_ga_ms", "time"),
                                       ("Dw[1,1]", "scale"), ("Da[2,2]", "scale"), ("Dw[2,0]", "cross"), ("Tg[0,0]", None),
-                                      ("reproj_median", None)])
+                                      ("reproj_median", "fit")])
 def test_param_class(key, cls):
     assert R.param_class(key) == cls
 
@@ -155,9 +155,9 @@ def test_a_camimu_family_page():
     assert f["solved"][2] == {"n": 0, "of": 4, "reason": "not run on this family", "tool": "Basalt"}
     assert f["read_first"] == "Read this." and f["notes"] == [["Note", "A note."]] and f["has_tga"]
     assert f["records"]["Kalibr"].endswith(f"/blob/{SHA}/Kalibr/b1/T1.json")
-    assert f["fit"] == [{"sensor": "A", "by_col": {"mvis": "0.250", "kalibr": "0.300"}}]
+    assert f["fit"] == []                     # the reprojection median is charted per camera, so no folded fit table
     cam, imu = f["sensors"]
-    assert [p["key"] for p in cam["params"]] == ["fx", "td_ms", "t_ga_ms"] and [p["key"] for p in imu["params"]] == ["Dw[0,0]", "Dw[1,0]"]
+    assert [p["key"] for p in cam["params"]] == ["fx", "td_ms", "t_ga_ms", "reproj_median"] and [p["key"] for p in imu["params"]] == ["Dw[0,0]", "Dw[1,0]"]
     fx = cam["params"][0]
     assert [(x["col"], x.get("min"), x.get("max")) for x in fx["lanes"]] == [("mvis", 449.1, 451.2), ("kalibr", 447.0, 452.0)]
     assert fx["axis"]["c"] == 449.5
@@ -741,7 +741,8 @@ def test_extra_families_need_their_stats_their_mvis_versions_and_a_leaderboard_p
 
 def test_mvis_solved_each_camera_alone_no_baseline_lane_and_one_line_why():
     x1 = _mixed()["families"][1]
-    (fx,), (base,) = (s["params"] for s in x1["sensors"])
+    (fx, fit), (base,) = (s["params"] for s in x1["sensors"])
+    assert fit["key"] == "reproj_median" and fit["cls"] == "fit"
     assert [x["tool"] for x in fx["lanes"]] == ["MVIS", "Kalibr", "Basalt"]
     assert [(x["tool"], x["state"]) for x in base["lanes"]] == [("Kalibr", "ok"), ("Basalt", "ok")]   # no empty MVIS lane
     assert base["axis"] == R.axis(base["lanes"]) and base["lanes"][0]["min"] == 42.4
