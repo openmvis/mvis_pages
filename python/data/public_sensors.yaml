@@ -1129,6 +1129,11 @@ sensors:
       - [Images in these recordings, "2 × 1920×1920 at 30 fps (both lenses in one video file); a second mode gives 2 × 3840×3840", Measured]
       - [IMU, "6-axis, about 1 kHz, read from the video file", Measured]
       - [Firmware, "v1.3.59", Measured]
+      - [Image sensor, "1/1.1-inch square sensor behind each lens; part not published", Maker]
+      - [Lens, "F2.0, 35 mm equivalent focal length 7.78 mm", Maker]
+      - [Video in 360 mode, "8K 7680×3840 up to 50 fps, 6K 6016×3008 up to 60 fps, 4K 3840×1920 up to 120 fps; bitrate up to 360 Mbps", Maker]
+      - [Size and weight, "50.0 × 100.0 × 40.0 mm with the lenses, 26.4 mm deep without; 196 g", Maker]
+      - [IMU type, "The file names it InsdevImuType40609, with ranges ±32 g and ±2000 deg/s; the maker does not name the part", File]
       - [Readout, "14.56 ms (solved here: 14.6 ms)", File]
       - [Distance between the lenses, "32.75 mm; back lens in the front lens frame (-0.80, 0.01, -32.74) mm (solved here: 31.4 and 31.9 mm)", File]
       - [Front lens, "focal length 517.3 px, centre (960.4, 960.9) px at 1920 px (solved here: 518.9 px, (962.2, 961.1))", File]
@@ -1141,9 +1146,12 @@ sensors:
       - [Data, "__HUB:community/insta360-x6/__. Everything except the board is blurred; a detected tag is never blurred."]
       - [Licence, "__LICENCE:insta360-x6__"]
     method: "Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags."
+    source: "https://www.insta360.com/specs/x6"
+    source_label: "Insta360 X6 specs page"
+    checked: "2026-11-29"
     limits:
       - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - "The gyro-to-accel offset $t_{ga}$ is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. We have not found the cause."
+      - "The gyro-to-accel offset $t_{ga}$ is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. In the 2026-11-29 files the accelerometer signal is low-pass filtered much more strongly: its noise above 300 Hz is over 100 times lower, while the gyroscope is unchanged. A stronger filter delays the accelerometer, which fits the larger offset. We do not know what switched the filter; firmware and recording mode were the same."
       - "The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + $\\xi$, at 1920 px). The maker has not published them and we may read them wrongly."
       - "Intrinsics here are for the 1920 px mode; at 3840 px they are about twice as large."
       - "The board is shown on a monitor, so its size on the screen scales every lever arm. The images are JPEG-compressed."
