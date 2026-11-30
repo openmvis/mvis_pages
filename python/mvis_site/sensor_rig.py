@@ -191,7 +191,7 @@ def rig_table(v: dict) -> str:
         fv = fov_pair(f)
         p = c["p_CinI_mm"]
         rows.append(f'<tr><th>{e(c["name"])}</th><td>{num(p[0], 1, True)}, {num(p[1], 1, True)}, {num(p[2], 1, True)}</td><td>{float(np.linalg.norm(p)):.1f}</td><td>{vec(c["rotvec"], 3)}</td><td>{num(c["td_ms"], 2, True)}</td><td>{fv}</td></tr>')
-    return ('<div class="scroll rig-table"><table class=num><thead><tr><th>Camera</th><th>Lever x, y, z (mm)</th><th>Distance (mm)</th><th>log(R) (rad)</th><th>td (ms)</th><th>Field of view</th></tr></thead>'
+    return ('<div class="scroll rig-table"><table class=num><thead><tr><th>Camera</th><th>Lever x, y, z (mm)</th><th>Distance (mm)</th><th>log(R) (rad)</th><th>$t_d$ (ms)</th><th>Field of view</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 

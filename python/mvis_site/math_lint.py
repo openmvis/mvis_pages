@@ -100,6 +100,16 @@ def heading_problems(html: str) -> list[str]:
     return out
 
 
+_NOT_TEXT = re.compile(r"<(script|style|code|pre|annotation)\b.*?</\1>", re.S)
+_RAW_TEX = re.compile(r"\$[^$<>]{0,60}?(?:\\[a-zA-Z]+|_)[^$<>]{0,60}?\$|\\(?:mathrm|mathbf|chi|sigma|lVert|text)\b")
+
+
+def raw_tex_problems(html: str) -> list[str]:
+    """TeX that reached the page unrendered: a $…$ with markup, or a TeX command, outside code and KaTeX's own
+    annotation. Data text with $…$ must go through renderMath or <M>; a plain {…} in a component prints it as is."""
+    return [f"raw TeX {m.group(0)[:40]!r}" for m in _RAW_TEX.finditer(_NOT_TEXT.sub("", html))]
+
+
 def route_of(docs: Path, index: Path) -> str:
     rel = index.parent.relative_to(docs).as_posix()
     return "/" if rel == "." else f"/{rel}/"
@@ -123,7 +133,7 @@ def site_counts(docs: str | Path) -> dict[str, int]:
 def site_heading_problems(docs: str | Path) -> list[str]:
     docs = Path(docs)
     return [f"{route_of(docs, f)}: {p}" for f in sorted(docs.rglob("index.html"))
-            for p in heading_problems(f.read_text(encoding="utf-8", errors="ignore"))]
+            for p in (lambda h: heading_problems(h) + raw_tex_problems(h))(f.read_text(encoding="utf-8", errors="ignore"))]
 
 
 def ratchet_problems(now: dict[str, int], allowed: dict[str, int]) -> list[str]:

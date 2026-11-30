@@ -271,7 +271,7 @@ def test_eval_link_falls_back_to_the_leaderboard_until_the_page_exists():
 
 def test_card_stats_come_from_the_run(world):
     card = json.loads(_plan(world).texts[f"{X.EX_DATA}/ours.json"])["card"]
-    assert card["stats"] == [["2 cam · 2 IMU", "sensors"], ["2.5 s", "window"], ["0.21 px", "reproj median"], ["+1.50 ms", "cam0 td"]]
+    assert card["stats"] == [["2 cam · 2 IMU", "sensors"], ["2.5 s", "window"], ["0.21 px", "reproj median"], ["+1.50 ms", "cam0 $t_d$"]]
     assert "featured" not in card and card["ours"] and card["clip"] == "/media/hero/hero_k_960.mp4" and card["href"] == "/benchmark/examples/ours/"
 
 

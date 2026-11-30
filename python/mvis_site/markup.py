@@ -259,9 +259,9 @@ def series_table(s) -> str:
         rows.append(f'<tr class=grp><th colspan=2>{e(c0["name"])}</th></tr>')
         for k, ax in enumerate("xyz"):
             rows.append(f'<tr><td>Lever {ax} mm</td><td>{_ms([r["cams"][i]["p_CinI_mm"][k] for r in runs])}</td></tr>')
-        rows.append(f'<tr><td>td ms</td><td>{_ms([r["cams"][i]["td_ms"] for r in runs],3)}</td></tr>')
+        rows.append(f'<tr><td>$t_d$ ms</td><td>{_ms([r["cams"][i]["td_ms"] for r in runs],3)}</td></tr>')
     rows.append("<tr class=grp><th colspan=2>IMU</th></tr>")
-    rows.append(f'<tr><td>t_ga ms</td><td>{_ms([r["t_ga_ms"] for r in runs])}</td></tr>')
+    rows.append(f'<tr><td>$t_{{ga}}$ ms</td><td>{_ms([r["t_ga_ms"] for r in runs])}</td></tr>')
     return f'<h3>Across {e(s["label"])}: median ± sd</h3><div class=scroll><table class=num><tbody>{"".join(rows)}</tbody></table></div>'
 
 
@@ -279,8 +279,8 @@ def td_label(td_ms: float, readout_ms: float = 0.0) -> tuple[str, str]:
     """(label, note) for cam0's td: a rolling-shutter camera's td is the time of its first image row, so its
     mid-frame value (td + readout / 2, the one a global-shutter calibration reports) goes beside it."""
     if abs(readout_ms) <= 0.01:
-        return "cam0 td", ""
-    return "cam0 td, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
+        return "cam0 $t_d$", ""
+    return "cam0 $t_d$, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
 
 
 def tiles(r, readout_ms: float = 0.0) -> str:

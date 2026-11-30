@@ -3,7 +3,7 @@ import json
 import re
 
 from mvis_site import DATA, SITE
-from mvis_site.math_lint import heading_problems, lowered, page_problems, ratchet_problems
+from mvis_site.math_lint import heading_problems, lowered, raw_tex_problems, page_problems, ratchet_problems
 
 
 def kinds(html, route="/guides/x/"):
@@ -40,6 +40,13 @@ def test_katex_in_an_anchor_or_the_contents_list_is_a_problem():
     assert heading_problems('<h2 id="5-without-t_ga-a-round-trip"></h2><starlight-toc><a>t_ga</a></starlight-toc>') == []
     assert heading_problems('<h2 id="without-tgat_{ga}tga"></h2>') == ["anchor 'without-tgat_{ga}tga'"]
     assert heading_problems('<starlight-toc><a>t\u200bga</a></starlight-toc>') == ["KaTeX in the contents list"]
+
+
+def test_unrendered_tex_is_a_problem():
+    assert raw_tex_problems('<small>cam0 $t_d$</small>') == ["raw TeX '$t_d$'"]  # as ExampleGrid printed it
+    assert raw_tex_problems('<small>cam0 $t_{ga}$</small><dd>$\\mathrm{m/s^2}$</dd>') == ["raw TeX '$t_{ga}$'", "raw TeX '$\\\\mathrm{m/s^2}$'"]
+    assert raw_tex_problems('<annotation encoding="application/x-tex">t_{ga}\\mathrm{s}</annotation><code>$a_{b}$</code>'
+                            '<p>costs $5 and $6</p>') == []
 
 
 def test_ratchet_fails_on_a_rise_and_only_lowers():
