@@ -144,6 +144,8 @@ export default defineConfig({
         },
         {
           label: 'Guides',
+          // Folded since 2026-11-30 (user); Starlight still opens it on a Guides page.
+          collapsed: true,
           // One walkthrough on VI-Rig virig-4imus-4cams; pagination follows this order.
           items: [
             { label: '1. Set up the board', link: '/guides/board-setup/' },
