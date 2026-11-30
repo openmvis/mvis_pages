@@ -1,9 +1,8 @@
 """Math that is not LaTeX on a built page (docs/plans latex-math rules 1-6): Greek letters, norms, roots,
 sub/superscript characters and comparisons outside KaTeX, and quantity names written as code outside the Reference
-pages. A per-page ratchet (python/data/math_ratchet.json) holds today's counts; a page may only go down."""
+pages. Every page must have none (site/scripts/math_check.py)."""
 from __future__ import annotations
 
-import json
 import re
 from collections import Counter
 from html.parser import HTMLParser
@@ -134,17 +133,3 @@ def site_heading_problems(docs: str | Path) -> list[str]:
     docs = Path(docs)
     return [f"{route_of(docs, f)}: {p}" for f in sorted(docs.rglob("index.html"))
             for p in (lambda h: heading_problems(h) + raw_tex_problems(h))(f.read_text(encoding="utf-8", errors="ignore"))]
-
-
-def ratchet_problems(now: dict[str, int], allowed: dict[str, int]) -> list[str]:
-    """Pages above their allowed count (a page missing from the ratchet is allowed 0)."""
-    return [f"{r}: {n} non-LaTeX math, allowed {allowed.get(r, 0)}" for r, n in sorted(now.items()) if n > allowed.get(r, 0)]
-
-
-def lowered(now: dict[str, int], allowed: dict[str, int]) -> dict[str, int]:
-    """The ratchet after a step: each page at min(allowed, now). Never raises a count."""
-    return {r: min(n, allowed[r]) for r, n in sorted(now.items()) if r in allowed and min(n, allowed[r])}
-
-
-def load(path: Path) -> dict[str, int]:
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
