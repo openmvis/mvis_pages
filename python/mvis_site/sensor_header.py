@@ -321,7 +321,7 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
                     + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>'
                     + discussion_html(p))
     tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset $t_{{ga}}$ {num(x["run"].get("t_ga_ms"), 2, True)} ms')
-    td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
+    td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0], x["run"]["cams"][0]["name"])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
     parts["detail"] = (fold("lens", "Lens", "Calibrated field of view", parts["lens"]) + fold("imu", "IMU", tga_key, parts["imu"])
                        + fold("timing", "Timing", td_key, parts["timing"])
                        + (fold("board-shape", "Board shape", per_tab(vs, lambda x: f'peak to peak {x["board_shape"]["p2p_mm"]:.1f} mm' if x.get("board_shape") else ""), parts["board_shape"])

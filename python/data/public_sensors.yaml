@@ -1159,7 +1159,7 @@ sensors:
     discussion:
       - title: The two recordings compared
         text:
-          - "In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. On the second tab cam0 is the back lens and cam1 the front lens."
+          - "In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. The cameras are named by lens on both tabs: cam0 is the front lens and cam1 the back lens."
           - "The table gives each lens from both recordings. Lever arms are in the IMU frame."
         table:
           head: ["Lens", "Recording", "Role", "Lever arm (mm)", "Focal length (px)", "Centre (px)", "Corners"]

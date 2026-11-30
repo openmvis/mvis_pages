@@ -177,6 +177,8 @@ def load_variant(v: dict, roots: dict) -> dict:
     run = json.loads((d / "cam_imu.json").read_text())
     cal = yaml.safe_load((d / "cam_imu_calib.yaml").read_text())["cameras"]
     sizes = [c["image_size"] for c in cal]
+    for c, name in zip(run["cams"], v.get("cam_names") or []):   # solve order is not lens order (e.g. the base lens second)
+        c["name"] = name
     for c, cc in zip(run["cams"], cal):  # pinhole + radtan needs its own field-of-view and lens-curve reading
         if str(cc.get("model", "")).endswith("radtan"):
             c["model"] = "radtan"
@@ -211,6 +213,8 @@ def load_variant(v: dict, roots: dict) -> dict:
     proc = extract_process(d / "cam_imu_report.html") if v.get("report") else None
     shape = read_board_shape(d)
     views = read_views(d) if v.get("report") else None
+    for c, name in zip((views or {}).get("cams", []), v.get("cam_names") or []):
+        c["name"] = name
     fov = [fov_deg(c["intr"], s, u, c.get("model")) for c, s, u in zip(run["cams"], sizes, uvs)]
     if v.get("fov_past_fit"):  # the rules let this value through, but it conflicts with a published figure
         fov = [{**f, "h": None, "v": None, "h_ext": True, "v_ext": True} for f in fov]
