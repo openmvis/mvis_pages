@@ -275,12 +275,12 @@ def reproj(r) -> tuple[str, float]:
     return ("median", med) if med is not None else ("RMS", r["reproj_rms_px"])
 
 
-def td_label(td_ms: float, readout_ms: float = 0.0) -> tuple[str, str]:
+def td_label(td_ms: float, readout_ms: float = 0.0, name: str = "cam0") -> tuple[str, str]:
     """(label, note) for cam0's td: a rolling-shutter camera's td is the time of its first image row, so its
     mid-frame value (td + readout / 2, the one a global-shutter calibration reports) goes beside it."""
     if abs(readout_ms) <= 0.01:
-        return "cam0 $t_d$", ""
-    return "cam0 $t_d$, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
+        return f"{name} $t_d$", ""
+    return f"{name} $t_d$, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
 
 
 def tiles(r, readout_ms: float = 0.0) -> str:
@@ -289,14 +289,14 @@ def tiles(r, readout_ms: float = 0.0) -> str:
     c0 = r["cams"][0]
     base = baseline_mm(r["cams"])
     b = f'<b>{num(base,1)}<small> mm</small></b>' if base is not None else "<b>–</b>"
-    label, note = td_label(c0["td_ms"], readout_ms)
+    label, note = td_label(c0["td_ms"], readout_ms, c0["name"])
     note = f'<small class=tile-note>{note}</small>' if note else ""
     # one camera: no baseline to show; a rolling-shutter camera shows its readout time there instead
     # (a global-shutter solve leaves a readout of ~1e-13 ms, not an exact 0: same 0.01 ms floor as the detail table)
-    second = (f'<div><span>cam0–cam1 baseline</span>{b}</div>' if len(r["cams"]) > 1 else
+    second = (f'<div><span>{e(c0["name"])}–{e(r["cams"][1]["name"])} baseline</span>{b}</div>' if len(r["cams"]) > 1 else
               f'<div><span>Readout time</span><b>{num(readout_ms,1)}<small> ms</small></b></div>' if abs(readout_ms) > 0.01 else "")
     return (f'<div class=tiles><div><span>{rep[0]}</span><b>{num(rep[1],2)}<small> px</small></b></div>{second}'
-            f'<div><span>{label}</span><b>{num(c0["td_ms"],2,True)}<small> ms</small></b>{note}</div><div><span>cam0 lever arm</span><b>{num(float(np.linalg.norm(c0["p_CinI_mm"])),1)}<small> mm</small></b></div></div>')
+            f'<div><span>{label}</span><b>{num(c0["td_ms"],2,True)}<small> ms</small></b>{note}</div><div><span>{e(c0["name"])} lever arm</span><b>{num(float(np.linalg.norm(c0["p_CinI_mm"])),1)}<small> mm</small></b></div></div>')
 
 
 def each(d, fn) -> str:
