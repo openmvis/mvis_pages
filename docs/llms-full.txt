@@ -6921,60 +6921,69 @@ Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is
 - Kalibr 0 of 6 not run on this set
 - Basalt 0 of 6 not run on this set
 MVIS here uses its default IMU model; no other tool ran on this set.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS |
-front fisheye | 0.453 |
 
 ### Parameters by sensor
 
-2 sensors, 16 parameter charts (each tool's spread; click to fold)
-front fisheyebuilt-in IMU fx px axis 1040 ± 0.748
-MVIS 1039.73 ± 0.4 (6)
+2 sensors, 20 parameter charts (each tool's spread; click to fold)
+front fisheyebuilt-in IMU fx px axis 1040 ± 0.715
+MVIS 1039.76 ± 0.42 (6)
 
 fy px axis 1040 ± 0.737
-MVIS 1039.84 ± 0.42 (6)
+MVIS 1039.85 ± 0.44 (6)
 
-cx px axis 1920 ± 1.1
-MVIS 1924.92 ± 0.45 (6)
+cx px axis 1920 ± 1.03
+MVIS 1924.96 ± 0.44 (6)
 
-cy px axis 1920 ± 0.396
-MVIS 1920.87 ± 0.25 (6)
+cy px axis 1920 ± 0.506
+MVIS 1920.87 ± 0.28 (6)
 
-dist k1 axis 0.0924 ± 0.00399
-MVIS 0.09237 ± 0.002 (6)
+dist k1 axis 0.0924 ± 0.00398
+MVIS 0.09236 ± 0.002 (6)
 
-dist k2 axis −0.0244 ± 0.00385
-MVIS −0.02437 ± 0.002 (6)
+dist k2 axis −0.0244 ± 0.00383
+MVIS −0.02435 ± 0.002 (6)
 
-dist k3 axis 0.00167 ± 0.00141
-MVIS 0.00167 ± 0.0008 (6)
+dist k3 axis 0.00166 ± 0.0014
+MVIS 0.00166 ± 0.00083 (6)
 
-dist k4 axis −0.000452 ± 0.000186
-MVIS −0.00045 ± 0.00013 (6)
+dist k4 axis −0.000451 ± 0.000191
+MVIS −0.00045 ± 0.00014 (6)
 
-time offset $t_d$ to the IMU ms axis −8.35 ± 0.0711
-MVIS −8.355 ± 0.032 (6)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 22.7 ± 0.121
+MVIS 22.74 ± 0.053 (6)
 
-gyro Dw[0,0] scale x axis 1 ± 0.000429
-MVIS 1.00181 ± 0.00018 (6)
+readout tr ms axis 14.6 ± 0.0915
+MVIS 14.558 ± 0.043 (6)
 
-gyro Dw[1,1] scale y axis 0.997 ± 0.000264
+time offset $t_d$ to the IMU ms axis −8.35 ± 0.0732
+MVIS −8.354 ± 0.032 (6)
+
+reproj median px axis 0.453 ± 0.0709
+MVIS 0.453 ± 0.046 (6)
+
+reproj p95 px axis 2.66 ± 0.376
+MVIS 2.660 ± 0.26 (6)
+
+gyro Dw[0,0] scale x axis 1 ± 0.00044
+MVIS 1.00182 ± 0.00018 (6)
+
+gyro Dw[1,1] scale y axis 0.997 ± 0.000253
 MVIS 0.99728 ± 0.00014 (6)
 
-gyro Dw[2,2] scale z axis 1 ± 0.000396
-MVIS 1.00085 ± 0.00018 (6)
+gyro Dw[2,2] scale z axis 1 ± 0.000385
+MVIS 1.00084 ± 0.00018 (6)
 
 accel Da[0,0] scale x axis 0.993 ± 0.000825
 MVIS 0.99258 ± 0.00033 (6)
 
-accel Da[1,1] scale y axis 0.994 ± 0.0005
-MVIS 0.99369 ± 0.00031 (6)
+accel Da[1,1] scale y axis 0.994 ± 0.000484
+MVIS 0.99369 ± 0.0003 (6)
 
 accel Da[2,2] scale z axis 0.992 ± 0.00102
 MVIS 0.99196 ± 0.00039 (6)
 
 $t_{ga}$ gyro−accel ms axis 0.566 ± 0.0186
-MVIS 0.566 ± 0.015 (6)
+MVIS 0.566 ± 0.016 (6)
 
 Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
 median. Min and max come from the per-recording values behind each record's median; only these two numbers are
@@ -6991,39 +7000,48 @@ Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is
 - Kalibr 0 of 6 not run on this set
 - Basalt 0 of 6 not run on this set
 MVIS here uses its default IMU model; no other tool ran on this set.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS |
-back fisheye | 0.560 |
 
 ### Parameters by sensor
 
-2 sensors, 16 parameter charts (each tool's spread; click to fold)
+2 sensors, 20 parameter charts (each tool's spread; click to fold)
 back fisheyebuilt-in IMU fx px axis 1040 ± 0.66
 MVIS 1039.58 ± 0.29 (6)
 
-fy px axis 1040 ± 0.517
-MVIS 1039.72 ± 0.25 (6)
+fy px axis 1040 ± 0.506
+MVIS 1039.71 ± 0.25 (6)
 
-cx px axis 1920 ± 0.781
-MVIS 1921.38 ± 0.47 (6)
+cx px axis 1920 ± 0.77
+MVIS 1921.39 ± 0.47 (6)
 
 cy px axis 1920 ± 0.561
 MVIS 1922.39 ± 0.34 (6)
 
-dist k1 axis 0.0929 ± 0.00242
-MVIS 0.09289 ± 0.0011 (6)
+dist k1 axis 0.0929 ± 0.00239
+MVIS 0.09291 ± 0.0011 (6)
 
 dist k2 axis −0.0267 ± 0.00276
-MVIS −0.02665 ± 0.0013 (6)
+MVIS −0.02666 ± 0.0013 (6)
 
-dist k3 axis 0.00295 ± 0.00127
-MVIS 0.00295 ± 0.00066 (6)
+dist k3 axis 0.00296 ± 0.00127
+MVIS 0.00296 ± 0.00066 (6)
 
 dist k4 axis −0.000668 ± 0.000211
 MVIS −0.00067 ± 0.00011 (6)
 
-time offset $t_d$ to the IMU ms axis −8.39 ± 0.0794
-MVIS −8.392 ± 0.041 (6)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 26.8 ± 0.21
+MVIS 26.77 ± 0.095 (6)
+
+readout tr ms axis 14.6 ± 0.133
+MVIS 14.594 ± 0.066 (6)
+
+time offset $t_d$ to the IMU ms axis −8.39 ± 0.0795
+MVIS −8.391 ± 0.041 (6)
+
+reproj median px axis 0.56 ± 0.104
+MVIS 0.560 ± 0.082 (6)
+
+reproj p95 px axis 3.12 ± 0.543
+MVIS 3.118 ± 0.31 (6)
 
 gyro Dw[0,0] scale x axis 1 ± 0.000242
 MVIS 1.00154 ± 0.00014 (6)
@@ -7031,20 +7049,20 @@ MVIS 1.00154 ± 0.00014 (6)
 gyro Dw[1,1] scale y axis 0.997 ± 0.000611
 MVIS 0.99704 ± 0.00029 (6)
 
-gyro Dw[2,2] scale z axis 1 ± 0.000407
-MVIS 1.00054 ± 0.00018 (6)
+gyro Dw[2,2] scale z axis 1 ± 0.000396
+MVIS 1.00055 ± 0.00017 (6)
 
 accel Da[0,0] scale x axis 0.993 ± 0.000358
 MVIS 0.99270 ± 0.00014 (6)
 
 accel Da[1,1] scale y axis 0.993 ± 0.000237
-MVIS 0.99330 ± 0.00015 (6)
+MVIS 0.99330 ± 0.00014 (6)
 
 accel Da[2,2] scale z axis 0.992 ± 0.00038
 MVIS 0.99231 ± 0.00021 (6)
 
 $t_{ga}$ gyro−accel ms axis 0.576 ± 0.00984
-MVIS 0.576 ± 0.0051 (6)
+MVIS 0.576 ± 0.0052 (6)
 
 Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
 median. Min and max come from the per-recording values behind each record's median; only these two numbers are
