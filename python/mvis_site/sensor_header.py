@@ -250,28 +250,40 @@ def ticks(text: str) -> str:
 
 def try_box(p: dict) -> str:
     """The "Calibrate it yourself" section at the end of the page, for a page whose hosted configs were replayed (p["try_it"]).
+    try_it: folder, size, time, config (required); data: the one recording in the folder the config reads (download only
+    that, plus config/ and results/, instead of every take); fetch: a recording kept in another Hub dataset
+    ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder; extras: pip extras
+    (default apriltag,ros1); others: a line on the other takes; own: how to run it on your own unit.
     GoatCounter counts clicks on its Hugging Face link as try-hub-<folder>."""
     t = p.get("try_it")
     if not t:
         return ""
-    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(t["folder"])}'
+    name, folder, f = e(p["card"].get("name", p["title"])), t["folder"], t.get("fetch")
+    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(folder)}'
     pre = lambda s: f"<pre><code>{e(s)}</code></pre>"
+    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", "results/*", t["data"])]
+    get = ("hf download calibench-vi/community --repo-type dataset \\\n  " + " ".join(f'--include "{x}"' for x in picks)
+           + f" \\\n  --local-dir calibench-community\ncd calibench-community/{folder}")
+    if f:
+        what = " ".join(f["files"]) if "files" in f else f'--include "{f["include"]}"'
+        get += f"\nhf download {f['repo']} {what} \\\n  --repo-type dataset --local-dir ."
+    also = (f' The recording itself comes from the <a href="https://huggingface.co/datasets/{e(f["repo"])}">{e(f["label"])}</a> '
+            "on Hugging Face; accept its terms too if it asks.") if f else ""
     steps = [
-        "<b>Install</b> MVIS and the Hugging Face tool:" + pre('pip install "pymvis[apriltag,ros1]" huggingface_hub'),
-        f'<b>Get access.</b> Open the <a href="{hub}" data-goatcounter-click="try-hub-{e(t['folder'])}">{e(p["card"].get("name", p["title"]))} folder on Hugging Face</a>, sign in and accept '
-        "the terms (name, affiliation, intended use). Then sign in from the terminal with <code>hf auth login</code>.",
-        f'<b>Download</b> ({e(t["size"])}):' + pre(f'hf download calibench-vi/community --repo-type dataset \\\n  --include "{t["folder"]}/*" '
-                                                    f'--local-dir calibench-community\ncd calibench-community/{t["folder"]}'),
+        "<b>Install</b> MVIS and the Hugging Face tool:" + pre(f'pip install "pymvis[{t.get("extras", "apriltag,ros1")}]" huggingface_hub'),
+        f'<b>Get access.</b> Open the <a href="{hub}" data-goatcounter-click="try-hub-{e(folder)}">{name} folder on Hugging Face</a>, sign in and accept '
+        f"the terms (name, affiliation, intended use).{also} Then sign in from the terminal with <code>hf auth login</code>.",
+        f'<b>Download</b> ({e(t["size"])}):' + pre(get),
         "<b>Calibrate:</b>" + pre(f'mvis cam-imu -c {t["config"]}') + "Your result and HTML report land in <code>replay/</code>. "
-        "Compare them with the published values that came with the download.",
+        "Compare them with the published values that came with the download." + (f" {ticks(t['others'])}" if t.get("others") else ""),
     ]
-    more = (f'<p><b>Have your own {e(p["card"].get("name", p["title"]))}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>'
-            '<p><b>Have another camera or IMU module?</b> Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and '
+    own = f'<p><b>Have your own {name}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>' if t.get("own") else ""
+    more = (own + '<p><b>Have another camera or IMU module?</b> Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and '
             'publish it in the Device wiki. See <a href="/contribute/submit-dataset/">Submit a dataset</a>.</p>')
     return (f'<section class=try><p>The recording on this page is free to download. '
             f'You can run the same calibration on your own computer in {e(t["time"])}. No ROS needed.</p>'
             '<ol>' + "".join(f"<li>{x}</li>" for x in steps) + '</ol>'
-            f'<details class=fold id=try-more><summary>Your own device, or another module</summary><div>{more}</div></details></section>')
+            f'<details class=fold id=try-more><summary>{"Your own device, or another module" if own else "Another camera or IMU module"}</summary><div>{more}</div></details></section>')
 
 
 TILE_TERMS = ("<p class=sd-note>Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. "

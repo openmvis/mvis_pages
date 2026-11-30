@@ -217,6 +217,21 @@ def test_try_box_only_for_pages_with_replayed_configs():
     assert H.try_box({"title": "x"}) == ""
 
 
+def test_try_box_downloads_one_take_and_a_recording_kept_elsewhere():
+    """data: only that take plus config/ and results/; fetch: a second download into the folder; no own-device note without own."""
+    p = {"title": "T265", "card": {"name": "T265"}, "try_it": {"folder": "intel-t265", "size": "about 1 GB", "time": "a few minutes",
+         "config": "config/cam_imu.yaml", "data": "data/a.bag", "extras": "apriltag,ros2", "others": "Take 2 runs with `config/take-2/cam_imu.yaml`.",
+         "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["virig/a.bag"]}}}
+    html = H.try_box(p)
+    assert '--include &quot;intel-t265/config/*&quot;' in html and '--include &quot;intel-t265/data/a.bag&quot;' in html
+    assert '&quot;intel-t265/*&quot;' not in html and "pymvis[apriltag,ros2]" in html
+    assert "hf download calibench-vi/datasets virig/a.bag" in html and "--local-dir ." in html
+    assert 'href="https://huggingface.co/datasets/calibench-vi/datasets"' in html and "<code>config/take-2/cam_imu.yaml</code>" in html
+    assert "Have your own" not in html and "<summary>Another camera or IMU module</summary>" in html
+    q = dict(p, try_it=dict(p["try_it"], fetch={"repo": "Hilti/x", "label": "Hilti", "include": "camera_calibration/*"}))
+    assert "hf download Hilti/x --include &quot;camera_calibration/*&quot;" in H.try_box(q)
+
+
 def test_neo_try_box_passes_the_public_lint():
     """The box is page text, so the export's lint checks it (2026-11-26: "results/" read as an internal path)."""
     import yaml
