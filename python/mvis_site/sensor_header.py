@@ -275,7 +275,7 @@ def try_box(p: dict) -> str:
 
 
 TILE_TERMS = ("<p class=sd-note>Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. "
-              "td is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.</p>")
+              "$t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.</p>")
 
 # Results first, then the caveats and reference, then the data and how to rerun it (order since 2026-11-26).
 HEADER_PARTS = [("Demo and values", "glance"), ("Calibration process", "process"), ("Solved rig", "rig"), ("Detailed results", "detail"),
@@ -320,7 +320,7 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
                     '<h3 class=rig-h>To scale, from above and the front</h3>' + each({"variants": vs}, lambda x, i: rig_drawing(x) + rig_table(x))
                     + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>'
                     + discussion_html(p))
-    tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset t_ga {num(x["run"].get("t_ga_ms"), 2, True)} ms')
+    tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset $t_{{ga}}$ {num(x["run"].get("t_ga_ms"), 2, True)} ms')
     td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
     parts["detail"] = (fold("lens", "Lens", "Calibrated field of view", parts["lens"]) + fold("imu", "IMU", tga_key, parts["imu"])
                        + fold("timing", "Timing", td_key, parts["timing"])

@@ -4,6 +4,8 @@
 // comes first in a block of its own (a separate grid on the overview), marked with the Our rig ribbon.
 // Where a pointer can hover and motion is welcome, hovering or focusing a card plays a short muted clip of the MVIS
 // solve over the photo; the clip has no src until then, so phones and reduced-motion visitors never fetch it.
+import { renderMath } from '../scripts/math.js';
+
 const all = import.meta.glob('../data/examples/*.json', { eager: true }) as Record<string, { default: any }>;
 interface Props { slugs: string[] }
 const { slugs } = Astro.props;
@@ -28,12 +30,12 @@ const cards = slugs.map((slug) => {
           <span class="xg-maker">{c.maker}</span>
           <span class="xg-name">{c.title}</span>
           <dl class="xg-meta">
-            <dt>Rig</dt><dd>{c.rig}</dd>
+            <dt>Rig</dt><dd set:html={renderMath(c.rig)} />
             <dt>Format</dt><dd>{c.format}</dd>
             <dt>Shows</dt><dd>{c.shows}</dd>
           </dl>
           {c.stats.length > 0 && (
-            <span class="xg-stats">{c.stats.map(([v, k]: [string, string]) => <span><b>{v}</b><small>{k}</small></span>)}</span>
+            <span class="xg-stats">{c.stats.map(([v, k]: [string, string]) => <span><b>{v}</b><small set:html={renderMath(k)} /></span>)}</span>
           )}
           {c.stats.length === 0 && <span class="xg-wait">Run waiting for a fresh solve</span>}
           <span class="xg-tags">{c.tags.map((t: string) => <span>{t}</span>)}</span>

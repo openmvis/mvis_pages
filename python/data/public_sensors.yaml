@@ -35,10 +35,10 @@ sensors:
       - [Configs and results, "__HUB:community/intel-t265/__"]
       - [Licence, "__LICENCE:community-intel-t265__"]
     folder: virig-4imus-3cams/
-    method: "Fisheye stereo plus the T265's own IMU, camera intrinsics free, t_ga estimated, and the shape of the calibration board estimated, since the VI-Rig board isn't perfectly flat: about 4.5 mm peak to peak in this August 2021 recording (see Board shape); later recordings of the same board design, from October 2021, show the same saddle at 10–11 mm. Solved 2026-11-12."
+    method: "Fisheye stereo plus the T265's own IMU, camera intrinsics free, $t_{ga}$ estimated, and the shape of the calibration board estimated, since the VI-Rig board isn't perfectly flat: about 4.5 mm peak to peak in this August 2021 recording (see Board shape); later recordings of the same board design, from October 2021, show the same saddle at 10–11 mm. Solved 2026-11-12."
     limits:
       - One recording, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - The T265 gyro-to-accel offset isn't a pure time shift. We measured about −6.8 ms at 2–4 Hz and −1.2 ms at 30–40 Hz, so a single t_ga is a compromise that depends on the motion.
+      - The T265 gyro-to-accel offset isn't a pure time shift. We measured about −6.8 ms at 2–4 Hz and −1.2 ms at 30–40 Hz, so a single $t_{ga}$ is a compromise that depends on the motion.
     demo: {from: "intel-t265-plain_small", note: "The 3D scene MVIS recovered from recording 1."}
     header:
       type: "Tracking camera: global-shutter fisheye stereo with a Bosch BMI055 IMU"
@@ -83,7 +83,7 @@ sensors:
       - [Data, "__HUB:community/realsense-d455/data/__. Everything except the chessboard is blurred."]
       - [Configs and results, "__HUB:community/realsense-d455/__"]
       - [Licence, "__LICENCE:community-realsense-d455__"]
-    method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
+    method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
     limits:
       - One recording, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
       - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales every baseline and lever arm. The solved stereo baseline is about 0.7 % under the 95 mm the maker lists."
@@ -133,7 +133,7 @@ sensors:
       - [Data, "__HUB:community/realsense-d456/data/__. Everything except the chessboard is blurred."]
       - [Configs and results, "__HUB:community/realsense-d456/__"]
       - [Licence, "__LICENCE:community-realsense-d456__"]
-    method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
+    method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
     limits:
       - One recording, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
       - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales every baseline and lever arm. The solved stereo baseline is about 0.7 % under the 95 mm the maker lists."
@@ -183,7 +183,7 @@ sensors:
       - [Data, "__HUB:community/realsense-d435i/data/__. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs"]
       - [Configs and results, "__HUB:community/realsense-d435i/__"]
       - [Licence, "__LICENCE:community-realsense-d435i__"]
-    method: "Each camera first solved on its own, then the RGB and both infrared cameras with the IMU in one solve. The RGB camera is a rolling-shutter camera with the readout time estimated; the infrared pair is global shutter. Pinhole cameras with radial-tangential distortion, seeded from the single-camera solves and left free; the camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board shape is estimated per corner. IMU noise is the MVIS default, since no measured values exist for this unit. Gravity is the local value at the recording site, 9.7892 m/s² (UAE). Solved 2026-11-24."
+    method: "Each camera first solved on its own, then the RGB and both infrared cameras with the IMU in one solve. The RGB camera is a rolling-shutter camera with the readout time estimated; the infrared pair is global shutter. Pinhole cameras with radial-tangential distortion, seeded from the single-camera solves and left free; the camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board shape is estimated per corner. IMU noise is the MVIS default, since no measured values exist for this unit. Gravity is the local value at the recording site, 9.7892 $\\mathrm{m/s^2}$ (UAE). Solved 2026-11-24."
     limits:
       - "We ran the same solve on all four recordings. They agree on the RGB lever arm across the image (x within 0.3 mm), the time offset (within 0.08 ms), the readout time (32.33 to 32.42 ms), the focal length (within 1.2 px) and the infrared baseline (49.98 to 50.08 mm, against the 50.05 mm stored in the camera). They do not agree along the optical axis: the RGB lever z is 17.7 to 21.8 mm, a 4.1 mm spread, and every camera sits 6 to 10 mm above the RealSense SDK's design values. The infrared cameras spread as much as the RGB camera, so the rolling shutter is not the cause. All four recordings turn the camera little about the axes across the image, which is what makes that distance observable, so z is not settled."
       - "The tag size, 88 mm, is the stated size of the printed board, and it scales every lever arm and baseline."
@@ -247,7 +247,7 @@ sensors:
       - [Licence, "__LICENCE:community-robobaton-neo__"]
     method: Camera with the IMU in one solve. Kannala-Brandt (kb4) fisheye intrinsics seeded from a single-camera
       solve of the same recording and left free; the camera time offset, IMU scale and misalignment and the
-      gyro-to-accel offset t_ga estimated. The board shape is estimated per corner. IMU noise is the ICM-42670-P
+      gyro-to-accel offset $t_{ga}$ estimated. The board shape is estimated per corner. IMU noise is the ICM-42670-P
       datasheet value times three. Solved 2026-11-19.
     try_it:   # "Calibrate it yourself" box under the demo; replayed from the Hub copy in a clean venv (pymvis 0.4.1), 2026-11-25; the EuRoC path on the maker's original zip, 2026-11-26
       folder: robobaton-neo
@@ -349,8 +349,8 @@ sensors:
       - [Licence, "__LICENCE:community-astra-s56__"]
     method: Camera with the IMU in one solve. Kannala-Brandt (kb4) fisheye intrinsics seeded from a single-camera
       solve of the same recording and left free; the camera time offset, IMU scale and misalignment and the
-      gyro-to-accel offset t_ga estimated. Every board corner is used. IMU noise is the noise measured at rest in
-      the recording times 2.5. Gravity is the local value of Shenzhen, 9.788 m/s². Solved 2026-11-25.
+      gyro-to-accel offset $t_{ga}$ estimated. Every board corner is used. IMU noise is the noise measured at rest in
+      the recording times 2.5. Gravity is the local value of Shenzhen, 9.788 $\mathrm{m/s^2}$. Solved 2026-11-25.
     limits:
       - "First results from one recording. There is no second recording, no maker calibration and no round-trip check to compare with yet."
       - "The recording holds one of the two cameras, so the stereo extrinsics and the baseline are not calibrated."
@@ -427,13 +427,13 @@ sensors:
       - [Licence, "__LICENCE:community-zed2__. Cite the WHUVID paper (Chen et al., Remote Sensing 14(9) 2033, 2022) when you use the recording"]
       - [Data, "__HUB:community/zed2/data/__. The authors' calibration bag, unchanged (myCalibrate.bag, 2.7 GB), with a script that drops the two repeated IMU samples. Recorded by the WHUVID authors"]
       - [Configs and results, "__HUB:community/zed2/__"]
-    method: "Both cameras and the IMU together. Camera intrinsics (pinhole with radial-tangential distortion, as in the authors' calibration) start from a camera-only solve and stay free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga are estimated. IMU noise from the authors' IMU file. Gravity 9.7936 m/s², Wuhan's local value. Solved 2026-11-25."
+    method: "Both cameras and the IMU together. Camera intrinsics (pinhole with radial-tangential distortion, as in the authors' calibration) start from a camera-only solve and stay free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ are estimated. IMU noise from the authors' IMU file. Gravity 9.7936 $\\mathrm{m/s^2}$, Wuhan's local value. Solved 2026-11-25."
     limits:
       - "No independent reference. The authors publish a Kalibr calibration from the same recording with a global-shutter camera model; it isn't an independent check."
       - "The time offset is given at the first image row. At mid-image, the time a global-shutter model reports, it is about 7 ms later (+4.5 ms)."
       - "The board is small (about 15 cm), so the image edges are covered less well and the principal point trades with the lens distortion: a Kannala–Brandt model moves it by about 10 px with no change in fit."
       - "The recording runs at 19.7 Hz and the IMU at 381 Hz, below the 30 fps and 400 Hz on the sheet, probably from drops while recording."
-      - "Solved at Wuhan's local gravity, 9.7936 m/s², on the assumption that the recording was made there (the dataset is from Wuhan University). Until 2026-11-25 this page showed a solve at 9.81 m/s², with an accel scale about 0.15 % higher."
+      - "Solved at Wuhan's local gravity, 9.7936 $\\mathrm{m/s^2}$, on the assumption that the recording was made there (the dataset is from Wuhan University). Until 2026-11-25 this page showed a solve at 9.81 $\\mathrm{m/s^2}$, with an accel scale about 0.15 % higher."
     header:
       type: "Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU"
       maker: {name: Stereolabs, url: "https://www.stereolabs.com/"}
@@ -489,7 +489,7 @@ sensors:
       - [Configs and results, "__HUB:community/looper-insight9/__"]
       - [Licence, "__LICENCE:looper-insight9,community-looper-insight9-arm,community-looper-insight9-chessboard__"]
     folder: looper-insight9/
-    method: "Camera + IMU with camera intrinsics free, t_ga and the cam2 rolling-shutter readout both estimated. Chessboard recordings of 2026-11-07; hand-held batch of 2026-11-02; robot-arm batch of 2026-11-04."
+    method: "Camera + IMU with camera intrinsics free, $t_{ga}$ and the cam2 rolling-shutter readout both estimated. Chessboard recordings of 2026-11-07; hand-held batch of 2026-11-02; robot-arm batch of 2026-11-04."
     limits:
       - No reference exists for these recordings, so the values can't be checked for accuracy.
       - Hand-held and robot-arm recordings are kept apart, not pooled. They were solved in different batches and may not come from the same unit.
@@ -531,10 +531,10 @@ sensors:
       - [Board, "AprilGrid 8×8, tag 70 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-dibuli-prism-a4l__"]
       - [Hosted, "__HUB:community/dibuli-prism-a4l/__"]
-    method: "EUCM camera model, Kalibr IMU model, t_ga estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0."
+    method: "EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0."
     limits:
       - No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - td changes with exposure. The exact slope is still open.
+      - $t_d$ changes with exposure. The exact slope is still open.
     header:
       type: "Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU"
       maker: {name: DIBULI, url: "https://dibuli.com"}
@@ -576,12 +576,12 @@ sensors:
       - [Data, "__HUB:community/alg-avs111c/data/__. All three recordings, normal frames: alg_avs111c_01.bag is the 148 s one shown here, alg_avs111c_02.bag and alg_avs111c_03.bag the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission."]
       - [Configs and results, "__HUB:community/alg-avs111c/__"]
       - [Licence, "__LICENCE:community-alg-avs111c__"]
-    method: "Both cameras and the IMU, global shutter, default IMU noise, t_ga estimated, camera intrinsics free. The IMU stored accel 4× and gyro 2× too small; both were scaled before solving. Solved 2026-11-21 with MVIS 0.3.0, which reads the ChArUco board natively; cx and cy are about 0.45 px lower than in the first solve of 2026-11-11."
+    method: "Both cameras and the IMU, global shutter, default IMU noise, $t_{ga}$ estimated, camera intrinsics free. The IMU stored accel 4× and gyro 2× too small; both were scaled before solving. Solved 2026-11-21 with MVIS 0.3.0, which reads the ChArUco board natively; cx and cy are about 0.45 px lower than in the first solve of 2026-11-11."
     limits:
       - No independent reference, so these values show what MVIS solved, not how close they are to the truth.
       - "We solved three recordings of the same unit separately. The lever arm agrees within 2.5 mm, the camera-to-IMU time offset within 0.25 ms, the focal lengths within 1.3 px and the IMU scales within 0.45 %. The IMU position also agrees with the maker's drawing within 2 mm."
       - "The board reaches about 54° off-axis. Past that, toward the image edges (61°) and corners (72°), the lens model is extrapolated: the three solves differ by up to 7 px at the edges and 35 px at the corners."
-      - "The motion is gentle (about 6 to 11°/s RMS). In a simulated copy of each recording, with noise matched to this unit, MVIS recovered the lever arm within 1.1 mm, the rotation within 0.6 mrad, the time offset within 0.1 ms and the IMU scales within 0.4 %. The solver's own σ for the lever arm (2 to 4 mm) is wider, because the solve used MVIS's default IMU noise, which is looser than this IMU needs."
+      - "The motion is gentle (about 6 to 11°/s RMS). In a simulated copy of each recording, with noise matched to this unit, MVIS recovered the lever arm within 1.1 mm, the rotation within 0.6 mrad, the time offset within 0.1 ms and the IMU scales within 0.4 %. The solver's own $\\sigma$ for the lever arm (2 to 4 mm) is wider, because the solve used MVIS's default IMU noise, which is looser than this IMU needs."
       - The model is matched from resolution, baseline, field of view and shutter, not confirmed by the maker.
     header:
       type: "GMSL2 stereo camera module with a 6-axis IMU"
@@ -628,14 +628,14 @@ sensors:
       - [Data, "__HUB:community/alg-avs115d/data/__. Both recordings, every frame, normal frames: alg_avs115d_01.bag is recording 1 and alg_avs115d_02.bag recording 2, with the IMU already corrected for the accel 4× and gyro 2× scale; the blurred pairs left out of each solve are listed next to its bag. Recorded by ALG Tech and hosted with their permission."]
       - [Configs and results, "__HUB:community/alg-avs115d/__"]
       - [Licence, "__LICENCE:community-alg-avs115d__"]
-    method: "Both cameras and the IMU, rolling shutter with each camera's readout time estimated, Kannala–Brandt (kb4) lenses with intrinsics free, IMU noise set about 5× tighter than MVIS's default to match this unit, t_ga estimated. Fast motion blurred some frames; stereo pairs whose board edges were more than 1.5× wider than the median were left out (17 % of the pairs in recording 1, 0.6 % in recording 2). The IMU stored accel 4× and gyro 2× too small; both were scaled before solving. Both recordings solved 2026-11-21 with MVIS 0.3.0, which reads the ChArUco board natively, with the same settings; cx and cy are about 0.45 px lower than in the first solves of 2026-11-14 and 2026-11-15."
+    method: "Both cameras and the IMU, rolling shutter with each camera's readout time estimated, Kannala–Brandt (kb4) lenses with intrinsics free, IMU noise set about 5× tighter than MVIS's default to match this unit, $t_{ga}$ estimated. Fast motion blurred some frames; stereo pairs whose board edges were more than 1.5× wider than the median were left out (17 % of the pairs in recording 1, 0.6 % in recording 2). The IMU stored accel 4× and gyro 2× too small; both were scaled before solving. Both recordings solved 2026-11-21 with MVIS 0.3.0, which reads the ChArUco board natively, with the same settings; cx and cy are about 0.45 px lower than in the first solves of 2026-11-14 and 2026-11-15."
     limits:
       - No independent reference on this page. These values show what MVIS solved, not how close they are to the truth. The two recordings agree within 1.5 mm on the lever arm, 0.15 % on the gyro scales, 0.9 ms on the readout and 0.1 mm on the baseline.
       - "The camera-only solve, without the IMU, puts the readout at 25 ms (recording 1) and 21 ms (recording 2) against 31–32 ms here; the board's motion alone pins it less well, so the joint value is the one shown."
       - "In a simulated copy of recording 1, with noise matched to this unit, MVIS recovered the lever arm within 1.2 mm, the rotation within 0.3 mrad, the time offset within 0.5 ms, the readout within 0.6 ms and the gyro scales within 0.7 %. With MVIS's default IMU noise the same test drifts (lever arm 6 mm along the optical axis, gyro scales 1 to 1.6 %), which is why this solve uses the tighter noise."
-      - "The camera–IMU time offset differs between the recordings: td is −14.3 ms in recording 1 and −1.4 ms in recording 2, each ± 0.1 ms, while everything else repeats. The likely cause is the exposure time. The driver stamps each image a fixed 45 ms before it reaches the host in both bags, so the stamp follows the readout. td refers to the middle of the first row's exposure, which comes before the readout by half the exposure time: a longer exposure moves it earlier and makes td more negative."
-      - "The bags don't record the exposure time. Measured from the motion blur, recording 1 was exposed for about 18 to 21 ms and recording 2 for about 2 to 5 ms. Half of that change is about 8 ms: the right direction, but short of the 13 ms measured, and the rest is still open. On the Dibuli Prism A4L, two exposures 1 ms apart moved td by 0.5 to 0.7 ms per ms of exposure, close to what this explanation predicts."
-      - "In practice, td on this module depends on the exposure, so with auto-exposure it is not one number. Stamp frames at mid-exposure if the driver allows it, or use the td measured at an exposure close to yours; recording 2's value suits short exposures."
+      - "The camera–IMU time offset differs between the recordings: $t_d$ is −14.3 ms in recording 1 and −1.4 ms in recording 2, each ± 0.1 ms, while everything else repeats. The likely cause is the exposure time. The driver stamps each image a fixed 45 ms before it reaches the host in both bags, so the stamp follows the readout. $t_d$ refers to the middle of the first row's exposure, which comes before the readout by half the exposure time: a longer exposure moves it earlier and makes $t_d$ more negative."
+      - "The bags don't record the exposure time. Measured from the motion blur, recording 1 was exposed for about 18 to 21 ms and recording 2 for about 2 to 5 ms. Half of that change is about 8 ms: the right direction, but short of the 13 ms measured, and the rest is still open. On the Dibuli Prism A4L, two exposures 1 ms apart moved $t_d$ by 0.5 to 0.7 ms per ms of exposure, close to what this explanation predicts."
+      - "In practice, $t_d$ on this module depends on the exposure, so with auto-exposure it is not one number. Stamp frames at mid-exposure if the driver allows it, or use the $t_d$ measured at an exposure close to yours; recording 2's value suits short exposures."
     header:
       type: "GMSL2 rolling-shutter stereo camera module with a 6-axis IMU"
       maker: {name: Shenzhen Aili-Light Technology (ALG Tech), url: "https://www.aili-light.com/"}
@@ -682,12 +682,12 @@ sensors:
       - [Licence, "__LICENCE:community-cyperstereo__"]
       - [Data, "__HUB:community/cyperstereo/data/__. The maker's bag, unchanged (cyperstereo_imu_calibra2.bag, 9.3 GB), normal frames; hosted with Tujian's agreement. Recorded by Tujian"]
       - [Configs and results, "__HUB:community/cyperstereo/__. The configs, the starting calibration and this page's results; the configs read the recording in data/"]
-    method: "All four cameras and the IMU together. Camera intrinsics (Kannala–Brandt kb4) from four single-camera solves of the same recording, then held fixed; IMU scale and misalignment, gyro-to-accel offset t_ga and camera time offsets estimated. IMU noise from the BMI088 datasheet, about 2.5× wider. Solved 2026-11-15."
+    method: "All four cameras and the IMU together. Camera intrinsics (Kannala–Brandt kb4) from four single-camera solves of the same recording, then held fixed; IMU scale and misalignment, gyro-to-accel offset $t_{ga}$ and camera time offsets estimated. IMU noise from the BMI088 datasheet, about 2.5× wider. Solved 2026-11-15."
     limits:
       - No independent reference, so these values show what MVIS solved, not how close they are to the truth.
       - "The board never reached the outer side of the two 200° images (about half of each image is covered), so the lens model there is extrapolated."
-      - "IMU χ²/dof is 0.03 with the IMU noise set from the BMI088 datasheet, about 2.5× wider. A digital twin of this recording, with the noise exactly as set, gives about 0.06, so the setting is a little wider than the real noise, not far off."
-      - "In the digital twin (6 noisy seeds) every value is recovered within tolerance except the four camera-to-IMU rotations: worst 3.0 mrad against 2 mrad, within 1.8× MVIS's own σ (1.7 mrad). The 39.5 s recording constrains rotation less than a longer one would."
+      - "IMU $\\chi^2/\\text{dof}$ is 0.03 with the IMU noise set from the BMI088 datasheet, about 2.5× wider. A digital twin of this recording, with the noise exactly as set, gives about 0.06, so the setting is a little wider than the real noise, not far off."
+      - "In the digital twin (6 noisy seeds) every value is recovered within tolerance except the four camera-to-IMU rotations: worst 3.0 mrad against 2 mrad, within 1.8× MVIS's own $\\sigma$ (1.7 mrad). The 39.5 s recording constrains rotation less than a longer one would."
       - "The tag size is taken from the target file sent with the data and isn't confirmed on the printed board. It scales every baseline and lever arm."
     header:
       type: "Four-camera global-shutter RGB module with a 6-axis IMU"
@@ -729,11 +729,11 @@ sensors:
       - [Board, "AprilGrid 8×6, tag 50 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-hampo__"]
       - [Hosted, "__HUB:community/hampo/__"]
-    method: "cam0 at 30 Hz, cam1 at 10 Hz, default IMU noise, t_ga estimated, camera intrinsics free. Batch of 2026-11-03."
+    method: "cam0 at 30 Hz, cam1 at 10 Hz, default IMU noise, $t_{ga}$ estimated, camera intrinsics free. Batch of 2026-11-03."
     limits:
       - No independent reference, so this shows consistency between the two solves, not accuracy.
       - The recording is H.264 and the USB-3372 sheet lists MJPG and YUY2, so the exact model stays open.
-      - Frame stamps fall about 5.2 ms after mid-exposure, so td here isn't a physical delay.
+      - Frame stamps fall about 5.2 ms after mid-exposure, so $t_d$ here isn't a physical delay.
     demo: {from: "hampo-plain_small", note: "The 3D scene MVIS recovered from this recording."}
     header:
       type: "Stereo colour camera with an IMU, recording to a memory card"
@@ -780,7 +780,7 @@ sensors:
       - ["Bags, configs and results", "__HUB:community/gi-ego1/__"]
       - [Licence, "__LICENCE:gilabs-examples,community-gi-ego1__"]
     folder: gilabs-examples/
-    method: "Recording converted to EuRoC layout, camera-only solve per camera, then camera + IMU with camera intrinsics free, t_ga and the rolling-shutter readout both estimated. Batch of 2026-11-03."
+    method: "Recording converted to EuRoC layout, camera-only solve per camera, then camera + IMU with camera intrinsics free, $t_{ga}$ and the rolling-shutter readout both estimated. Batch of 2026-11-03."
     limits:
       - One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
       - Gyro scale solves 3 to 4 % below 1 on all axes. We have not confirmed the cause.
@@ -827,7 +827,7 @@ sensors:
       - ["Bags, configs and results", "__HUB:community/gi-ego1gs/__"]
       - [Licence, "__LICENCE:gilabs-examples,community-gi-ego1gs__"]
     folder: gilabs-examples/
-    method: "Recording converted to EuRoC layout, camera-only solve per camera, then camera + IMU with camera intrinsics free and t_ga estimated. Batch of 2026-11-03."
+    method: "Recording converted to EuRoC layout, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated. Batch of 2026-11-03."
     limits:
       - No independent reference. These values show what MVIS solved, not how close they are to the truth.
       - Recording 1 lost frames on both cameras at decode, so it has gaps.
@@ -893,7 +893,7 @@ sensors:
       - [Board, "AprilGrid 6×6, tag 35.2 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-xq20__"]
       - [Hosted, "__HUB:community/xq20/__"]
-    method: "cam0 at 30 Hz, cam1 at 10 Hz, t_ga estimated, camera intrinsics free, IMU intrinsics pinned. IMU noise padded from the measured noise: gyro 6e-4 rad/s/√Hz, accel 0.015 m/s²/√Hz. Batch of 2026-11-07."
+    method: "cam0 at 30 Hz, cam1 at 10 Hz, $t_{ga}$ estimated, camera intrinsics free, IMU intrinsics pinned. IMU noise padded from the measured noise: gyro 6e-4 $\\mathrm{rad/s/\\sqrt{Hz}}$, accel 0.015 $\\mathrm{m/s^2/\\sqrt{Hz}}$. Batch of 2026-11-07."
     limits:
       - No independent reference. These values show what MVIS solved, not how close they are to the truth.
       - "The supplier's IMU noise file (gyro 0.002, accel 0.02) is tuned for Kalibr, about 10× and 3× the noise measured at rest. Used as is in MVIS, it put unit A's lever arm 20 to 45 mm too far forward. These results use the measured noise with a 2 to 3× margin."
@@ -942,7 +942,7 @@ sensors:
       - [Hosted copy, "__HUB:datasets/converted/tum_mic/__"]
       - [Configs and results, "__HUB:community/valve-index/__"]
     data_link: {url: "https://huggingface.co/datasets/collabora/monado-slam-datasets", label: "Monado SLAM Datasets"}
-    method: "Camera + IMU with camera intrinsics free and t_ga estimated. Batch of 2026-11-02."
+    method: "Camera + IMU with camera intrinsics free and $t_{ga}$ estimated. Batch of 2026-11-02."
     limits:
       - One recording shown, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
     header:
@@ -985,7 +985,7 @@ sensors:
       - [Hosted copy, "__HUB:datasets/converted/monado_mgc/__"]
       - [Configs and results, "__HUB:community/hp-reverb-g2/__"]
     data_link: {url: "https://huggingface.co/datasets/collabora/monado-slam-datasets", label: "Monado SLAM Datasets"}
-    method: "Each recording shows the board to one camera pair, so three pairs are solved: cam0 + cam1, cam0 + cam2, cam1 + cam3. Each is camera + IMU with camera intrinsics free and t_ga estimated, on current MVIS, 2026-11-03. cam0, cam1 and all IMU values come from the first pair. cam2 is attached through cam0 and cam3 through cam1."
+    method: "Each recording shows the board to one camera pair, so three pairs are solved: cam0 + cam1, cam0 + cam2, cam1 + cam3. Each is camera + IMU with camera intrinsics free and $t_{ga}$ estimated, on current MVIS, 2026-11-03. cam0, cam1 and all IMU values come from the first pair. cam2 is attached through cam0 and cam3 through cam1."
     limits:
       - Three pair recordings, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
       - This rig is stitched from three solves, not one joint solve. Cameras seen in two pairs agree to 0.89 mm and 0.34° (cam0) and 0.54 mm and 0.15° (cam1). cam2 and cam3 move 0.79 and 0.52 mm depending on how they are attached.
@@ -1029,7 +1029,7 @@ sensors:
       - [Hosted copy, "__HUB:datasets/converted/monado_moc/__"]
       - [Configs and results, "__HUB:community/samsung-odyssey-plus/__"]
     data_link: {url: "https://huggingface.co/datasets/collabora/monado-slam-datasets", label: "Monado SLAM Datasets"}
-    method: "Camera + IMU with camera intrinsics free and t_ga estimated. Batch of 2026-11-02."
+    method: "Camera + IMU with camera intrinsics free and $t_{ga}$ estimated. Batch of 2026-11-02."
     limits:
       - One recording shown, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
       - In this batch, 2 of the 4 rounds on this headset didn't converge to a usable solve (rounds 1 and 3). Round 4 is shown. Treat these values with that in mind.
@@ -1082,7 +1082,7 @@ sensors:
       - [Hosted, "Not hosted here; download from the challenge dataset"]
       - [Configs and results, "__HUB:community/insta360-one-rs-1inch-360/__"]
     data_link: {url: "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026/tree/main/camera_calibration", label: "Hilti-Trimble SLAM Challenge 2026: camera_calibration"}
-    method: "Each lens alone with the IMU, then both placed in the one IMU frame. Only the well-excited part of each recording is used: the camera turns about all three axes from 130 s (front) and 100 s (back), and the last 10 s, where it is put down, are left out; 92 s and 97 s. Camera intrinsics (enhanced unified model, EUCM, as in the organisers' calibration) start from a single-camera solve and stay free; the shape of the 7×12 board, rolling-shutter readout, camera time offset, IMU scale and misalignment and the gyro-to-accel offset t_ga are estimated. IMU noise measured on the camera-pair recording, where the camera stands still, and widened about 2.8×. Solved 2026-11-12."
+    method: "Each lens alone with the IMU, then both placed in the one IMU frame. Only the well-excited part of each recording is used: the camera turns about all three axes from 130 s (front) and 100 s (back), and the last 10 s, where it is put down, are left out; 92 s and 97 s. Camera intrinsics (enhanced unified model, EUCM, as in the organisers' calibration) start from a single-camera solve and stay free; the shape of the 7×12 board, rolling-shutter readout, camera time offset, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ are estimated. IMU noise measured on the camera-pair recording, where the camera stands still, and widened about 2.8×. Solved 2026-11-12."
     limits:
       - "The tab with both lenses is put together from two solves, not one joint solve: each lens is placed in the IMU frame by its own recording. Its IMU values and its calibration-process view are those of the front-lens recording."
       - "The distance between the lenses, 36.2 mm here, comes from two camera-to-IMU results, not from one joint solve. It agrees with a direct estimate from the camera-pair recording without the IMU (36–37 mm) and with four 60 s windows (34.6–38.0 mm). The organisers' Kalibr chain gives 40.1 mm. Using the whole recordings, including the first 100–130 s where the camera turns about one axis only, gives about 34 mm; that difference isn't fully explained."
@@ -1140,11 +1140,11 @@ sensors:
       - [Board, "AprilGrid 6×6, tag 43.47 mm, spacing 0.3, family t36h11, shown on a monitor"]
       - [Data, "__HUB:community/insta360-x6/__. Everything except the board is blurred; a detected tag is never blurred."]
       - [Licence, "__LICENCE:insta360-x6__"]
-    method: "Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset t_ga estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags."
+    method: "Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags."
     limits:
       - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - "The gyro-to-accel offset t_ga is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. We have not found the cause."
-      - "The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + ξ, at 1920 px). The maker has not published them and we may read them wrongly."
+      - "The gyro-to-accel offset $t_{ga}$ is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. We have not found the cause."
+      - "The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + $\\xi$, at 1920 px). The maker has not published them and we may read them wrongly."
       - "Intrinsics here are for the 1920 px mode; at 3840 px they are about twice as large."
       - "The board is shown on a monitor, so its size on the screen scales every lever arm. The images are JPEG-compressed."
       - Not affiliated with or endorsed by Insta360.
@@ -1166,7 +1166,7 @@ sensors:
       - title: When you record your own
         text:
           - "Cover the whole field of view: take the board to every side of the image, the bottom included, and to the centre. Two earlier recordings of this unit had no corners in the lowest sixth of the image, so we recorded again for this page. The coverage card of each camera in the calibration process above shows where the corners fell."
-          - "Set the gravity of your own site in the config. These runs use 9.8084 m/s² for Seattle. A wrong gravity value goes into the accelerometer scale by the same ratio."
+          - "Set the gravity of your own site in the config. These runs use 9.8084 $\\mathrm{m/s^2}$ for Seattle. A wrong gravity value goes into the accelerometer scale by the same ratio."
     header:
       type: "360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU"
       maker: {name: Insta360, url: "https://www.insta360.com/"}

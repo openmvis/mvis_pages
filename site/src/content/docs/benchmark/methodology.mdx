@@ -19,7 +19,7 @@ So a local run and a published entry measure the same thing.
   (one test in the MVIS regression suite). Filters pick the mode (camera only, camera + IMU) and the shutter.
   Each row shows:
   - **Solved:** how many of the family's recordings each tool solved.
-  - **Repeatability cells:** one per group of parameters (f + pp, Dist, Base, Readout, td, Lever, Gyro, Accel).
+  - **Repeatability cells:** one per group of parameters (f + pp, Dist, Base, Readout, $t_d$, Lever, Gyro, Accel).
     See [Repeatability verdicts](#repeatability-verdicts).
   - **◆ columns:** per tool pair, how many parameter rows differ by more than the spread. See [Differences](#differences).
 - **Each results page** (for example [VI-Rig 4 IMUs + 3 cams](/benchmark/results/virig-4imus-3cams/)) holds one dataset:
@@ -35,7 +35,7 @@ So a local run and a published entry measure the same thing.
   The whisker runs from the lowest to the highest value, the box is median ± sd and the tick is the median.
   A hollow box is an input, a hatched one another model (printed, not drawn), a dashed one no value.
 - **One MVIS lane:** for a fair comparison, MVIS is run on camera + IMU families with Kalibr's IMU model, so its
-  gyro and accel terms mean the same as Kalibr's. MVIS still estimates t_ga, the gyro–accel delay, and refines the
+  gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$, the gyro–accel delay, and refines the
   camera intrinsics.
   - This is not the default IMU model of MVIS. The record files name this run "MVIS (Kalibr IMU model)"; they also
     hold the default-model run, as "MVIS".

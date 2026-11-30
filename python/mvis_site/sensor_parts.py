@@ -36,13 +36,13 @@ def public_results(v, cells=_no_cells, ref_label: str | None = None) -> str:
         for k, ax in enumerate("xyz"):
             rows.append(f'<tr><td>Lever {ax} mm</td><td>{num(c["p_CinI_mm"][k], 2, True)}</td>{cells("lever", i, c, k)}</tr>')
         rows.append(f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td>{cells("rot", i, c, 0)}</tr>')
-        rows.append(f'<tr><td>td ms</td><td>{num(c["td_ms"], 3, True)}</td>{cells("td", i, c, 0)}</tr>')
+        rows.append(f'<tr><td>$t_d$ ms</td><td>{num(c["td_ms"], 3, True)}</td>{cells("td", i, c, 0)}</tr>')
         rows.append(f'<tr><td>Reprojection px</td><td>{num(c["reproj"], 3)}</td>{cells("reproj", i, c, 0)}</tr>')
         if abs(v["readout_ms"][i]) > 0.01:
             rows.append(f'<tr><td>Readout ms</td><td>{num(v["readout_ms"][i], 2, True)}</td>{cells("readout", i, c, 0)}</tr>')
     rows.append(f"<tr class=grp>{span}IMU</th></tr>")
     r = v["run"]
-    rows.append(f'<tr><td>t_ga ms</td><td>{num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)}</td>{cells("tga", None, None, 0)}</tr>')
+    rows.append(f'<tr><td>$t_{{ga}}$ ms</td><td>{num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)}</td>{cells("tga", None, None, 0)}</tr>')
     head = "" if ref_label is None else f"<th>{e(ref_label)}</th><th>MVIS − {e(ref_label)}</th>"
     return f'<div class=scroll><table class=num><thead><tr><th>Parameter</th><th>MVIS</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
@@ -102,20 +102,20 @@ def imu_pinned(r) -> bool:
 def imu_section(vs) -> str:
     def one(v, i):
         r = v["run"]
-        tga = f'<code>t_ga</code>, the time offset between the gyroscope and accelerometer channels: {num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)} ms.'
+        tga = f'$t_{{ga}}$, the time offset between the gyroscope and accelerometer channels: {num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)} ms.'
         if imu_pinned(r):
             return f'<p>This solve pinned the IMU intrinsics at identity, so it estimated no scales. {tga}</p>'
         return f'<p>Each bar shows a scale as its deviation from 1. IMU model: {e(r["imu_model"])}. {tga}</p>{imu_bars(r)}'
     return each({"variants": vs}, one)
 
 
-RS_TD_NOTE = (" For a rolling-shutter camera td is the time of the first image row; the middle row is td + readout / 2, "
+RS_TD_NOTE = (" For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, "
               "which is what a global-shutter calibration reports.")
 
 
 def timing_section(vs) -> str:
     rs = any(abs(x) > 0.01 for v in vs for x in v.get("readout_ms", []))
-    return f'<p>The time offsets, to scale. td is the camera–IMU time offset, with t_imu = t_cam + td.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: f'<div class=chart>{timing_svg(v["run"])}</div>')
+    return f'<p>The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: f'<div class=chart>{timing_svg(v["run"])}</div>')
 
 
 BOARD_SHAPE_LEAD = ("The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the "
