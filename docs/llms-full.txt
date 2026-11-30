@@ -11314,6 +11314,10 @@ Accel scale z+1.32 %
 
 Timing cam0 $t_d$ −8.00 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−8.00 ms
+cam1 $t_d$−10.65 ms
+IMU $t_{ga}$−6.39 ms
+−20 ms0+20 ms
 
 Board shape peak to peak 4.5 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
@@ -11452,6 +11456,11 @@ Accel scale z+0.73 %
 
 Timing cam0 $t_d$ +7.16 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+7.16 ms
+cam1 $t_d$+7.16 ms
+cam2 $t_d$+6.67 ms
+IMU $t_{ga}$−5.44 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -11607,6 +11616,11 @@ Accel scale z+0.88 %
 
 Timing cam0 $t_d$ +7.08 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+7.08 ms
+cam1 $t_d$+7.08 ms
+cam2 $t_d$+6.03 ms
+IMU $t_{ga}$−4.89 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -11763,6 +11777,11 @@ Accel scale z+0.93 %
 
 Timing cam0 $t_d$, first row +6.26 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$+6.26 ms
+cam1 $t_d$+6.32 ms
+cam2 $t_d$+6.33 ms
+IMU $t_{ga}$−2.95 ms
+−10 ms0+10 ms
 
 Board shape peak to peak 6.4 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
@@ -11920,6 +11939,9 @@ Accel scale z−0.57 %
 
 Timing cam0 $t_d$ +1.14 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+1.14 ms
+IMU $t_{ga}$−0.27 ms
+−10 ms0+10 ms
 
 Board shape peak to peak 1.1 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
@@ -12061,6 +12083,9 @@ Accel scale z−0.07 %
 
 Timing cam0 $t_d$ +3.91 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+3.91 ms
+IMU $t_{ga}$+3.11 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -12185,6 +12210,10 @@ Accel scale z−0.05 %
 
 Timing cam0 $t_d$, first row −2.49 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$−2.49 ms
+cam1 $t_d$−2.46 ms
+IMU $t_{ga}$+3.13 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -12386,6 +12415,23 @@ Accel scale z−0.12 %
 
 Timing cam0 $t_d$ +1.81 ms cam0 $t_d$ +1.42 ms cam0 $t_d$ +1.20 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$+1.81 ms
+cam1 $t_d$+1.79 ms
+cam2 $t_d$−5.45 ms
+IMU $t_{ga}$−5.43 ms
+−10 ms0+10 ms
+
+cam0 $t_d$+1.42 ms
+cam1 $t_d$+1.46 ms
+cam2 $t_d$−3.81 ms
+IMU $t_{ga}$−5.54 ms
+−10 ms0+10 ms
+
+cam0 $t_d$+1.20 ms
+cam1 $t_d$+1.25 ms
+cam2 $t_d$−4.06 ms
+IMU $t_{ga}$−5.15 ms
+−10 ms0+10 ms
 
 Board shape peak to peak 0.6 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
@@ -12680,6 +12726,19 @@ Accel scale z−0.16 %
 
 Timing cam0 $t_d$ +2.07 ms cam0 $t_d$ +2.66 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+2.07 ms
+cam1 $t_d$+2.07 ms
+cam2 $t_d$+2.09 ms
+cam3 $t_d$+2.12 ms
+IMU $t_{ga}$−0.09 ms
+−10 ms0+10 ms
+
+cam0 $t_d$+2.66 ms
+cam1 $t_d$+2.64 ms
+cam2 $t_d$+2.67 ms
+cam3 $t_d$+2.71 ms
+IMU $t_{ga}$−0.12 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -12889,6 +12948,10 @@ Accel scale z−0.07 %
 
 Timing cam0 $t_d$ −16.32 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−16.32 ms
+cam1 $t_d$−16.37 ms
+IMU $t_{ga}$+0.83 ms
+−20 ms0+20 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13055,6 +13118,15 @@ Accel scale z+0.05 %
 
 Timing cam0 $t_d$, first row −14.25 ms cam0 $t_d$, first row −1.42 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$−14.25 ms
+cam1 $t_d$−14.40 ms
+IMU $t_{ga}$+0.95 ms
+−20 ms0+20 ms
+
+cam0 $t_d$−1.42 ms
+cam1 $t_d$−1.51 ms
+IMU $t_{ga}$+1.07 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13238,6 +13310,12 @@ Accel scale z+0.87 %
 
 Timing cam0 $t_d$ +0.01 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+0.01 ms
+cam1 $t_d$−0.00 ms
+cam2 $t_d$−0.04 ms
+cam3 $t_d$−0.03 ms
+IMU $t_{ga}$−0.11 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13433,6 +13511,14 @@ Accel scale z−0.34 %
 
 Timing cam0 $t_d$ −4.78 ms cam0 $t_d$ −4.74 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−4.78 ms
+cam1 $t_d$−4.44 ms
+IMU $t_{ga}$+0.09 ms
+−10 ms0+10 ms
+
+cam0 $t_d$−4.74 ms
+IMU $t_{ga}$+0.13 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13592,6 +13678,10 @@ Accel scale z+2.06 %
 
 Timing cam0 $t_d$, first row +55.55 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$+55.55 ms
+cam1 $t_d$+55.63 ms
+IMU $t_{ga}$−5.66 ms
+−60 ms0+60 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13759,6 +13849,15 @@ Accel scale z+0.13 %
 
 Timing cam0 $t_d$ −0.46 ms cam0 $t_d$ −1.16 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−0.46 ms
+cam1 $t_d$−0.39 ms
+IMU $t_{ga}$+4.78 ms
+−10 ms0+10 ms
+
+cam0 $t_d$−1.16 ms
+cam1 $t_d$−1.16 ms
+IMU $t_{ga}$+4.34 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -13944,6 +14043,15 @@ This solve pinned the IMU intrinsics at identity, so it estimated no scales. $t_
 
 Timing cam0 $t_d$ +5.77 ms cam0 $t_d$ +5.78 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+5.77 ms
+cam1 $t_d$+5.75 ms
+IMU $t_{ga}$−1.03 ms
+−10 ms0+10 ms
+
+cam0 $t_d$+5.78 ms
+cam1 $t_d$+5.79 ms
+IMU $t_{ga}$−0.91 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -14124,6 +14232,10 @@ Accel scale z+6.53 %
 
 Timing cam0 $t_d$ −0.04 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−0.04 ms
+cam1 $t_d$−0.02 ms
+IMU $t_{ga}$−0.74 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -14263,6 +14375,12 @@ Accel scale z+0.87 %
 
 Timing cam0 $t_d$ −1.22 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−1.22 ms
+cam1 $t_d$−1.21 ms
+cam2 $t_d$−1.30 ms
+cam3 $t_d$−1.36 ms
+IMU $t_{ga}$+2.50 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -14428,6 +14546,10 @@ Accel scale z+1.13 %
 
 Timing cam0 $t_d$ −0.64 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−0.64 ms
+cam1 $t_d$−0.64 ms
+IMU $t_{ga}$+2.26 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
@@ -14611,6 +14733,18 @@ Accel scale z+0.03 %
 
 Timing cam0 $t_d$, first row −20.96 ms cam0 $t_d$, first row −20.96 ms cam0 $t_d$, first row −20.91 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$−20.96 ms
+cam1 $t_d$−20.91 ms
+IMU $t_{ga}$−0.06 ms
+−30 ms0+30 ms
+
+cam0 $t_d$−20.96 ms
+IMU $t_{ga}$−0.06 ms
+−30 ms0+30 ms
+
+cam0 $t_d$−20.91 ms
+IMU $t_{ga}$−0.36 ms
+−30 ms0+30 ms
 
 Board shape peak to peak 12.4 mm peak to peak 12.4 mm peak to peak 11.6 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
@@ -14843,6 +14977,15 @@ Accel scale z−0.21 %
 
 Timing cam0 front lens $t_d$, first row −8.34 ms cam1 back lens $t_d$, first row −8.37 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 front lens $t_d$−8.34 ms
+cam1 back lens $t_d$−8.37 ms
+IMU $t_{ga}$+2.93 ms
+−10 ms0+10 ms
+
+cam1 back lens $t_d$−8.37 ms
+cam0 front lens $t_d$−8.38 ms
+IMU $t_{ga}$+2.93 ms
+−10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
