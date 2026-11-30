@@ -36,3 +36,8 @@ export function renderMath(html) {
 export function renderTex(s, display = false) {
   return tex(s, display);
 }
+
+/** Plain text (not HTML) with $…$: escaped first, so a "<" or "&" in it stays text, then the math rendered. */
+export function renderPlain(text) {
+  return text == null ? text : renderMath(String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+}
