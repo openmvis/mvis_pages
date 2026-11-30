@@ -14731,14 +14731,14 @@ The 3D scene MVIS recovered from the front-lens recording. Everything except the
 The 3D scene MVIS recovered from the back-lens recording. Everything except the board is blurred.
 
 Reprojection median 0.27 px
-cam0–cam1 baseline 31.4 mm
-cam0 $t_d$, first row −8.34 ms −1.06 ms at mid-frame
-cam0 lever arm 23.2 mm
+cam0 front lens–cam1 back lens baseline 31.4 mm
+cam0 front lens $t_d$, first row −8.34 ms −1.06 ms at mid-frame
+cam0 front lens lever arm 23.2 mm
 
 Reprojection median 0.20 px
-cam0–cam1 baseline 31.9 mm
-cam0 $t_d$, first row −8.37 ms −1.10 ms at mid-frame
-cam0 lever arm 26.8 mm
+cam1 back lens–cam0 front lens baseline 31.9 mm
+cam1 back lens $t_d$, first row −8.37 ms −1.10 ms at mid-frame
+cam1 back lens lever arm 26.8 mm
 
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
@@ -14763,22 +14763,22 @@ From above
 From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | −12.0, −10.8, +16.6 | 23.2 | [+0.009, −1.567, −0.004] | −8.34 | 199° × 199° |
-cam1 | +19.4, −10.6, +16.1 | 27.3 | [−0.002, +1.572, +0.006] | −8.37 | 199° × 200° |
+cam0 front lens | −12.0, −10.8, +16.6 | 23.2 | [+0.009, −1.567, −0.004] | −8.34 | 199° × 199° |
+cam1 back lens | +19.4, −10.6, +16.1 | 27.3 | [−0.002, +1.572, +0.006] | −8.37 | 199° × 200° |
 
 From above
 
 From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | +18.6, −10.8, +16.0 | 26.8 | [−0.001, +1.572, +0.006] | −8.37 | 199° × 199° |
-cam1 | −13.3, −10.9, +16.7 | 24.0 | [+0.010, −1.567, −0.004] | −8.38 | 199° × 200° |
+cam1 back lens | +18.6, −10.8, +16.0 | 26.8 | [−0.001, +1.572, +0.006] | −8.37 | 199° × 199° |
+cam0 front lens | −13.3, −10.9, +16.7 | 24.0 | [+0.010, −1.567, −0.004] | −8.38 | 199° × 200° |
 
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
 ### The two recordings compared
 
-In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. On the second tab cam0 is the back lens and cam1 the front lens.
+In a joint solve, MVIS uses a frame of the second lens only when the base lens sees the board in the same frame. The second lens then sees the board mostly near its image edge, and its values are weaker. So read each lens from the tab where it is the base camera: the front lens on the first tab, the back lens on the second. The cameras are named by lens on both tabs: cam0 is the front lens and cam1 the back lens.
 The table gives each lens from both recordings. Lever arms are in the IMU frame.
 Lens | Recording | Role | Lever arm (mm) | Focal length (px) | Centre (px) | Corners |
 Front | Board at the front lens | base | (-12.02, -10.77, 16.60) | 518.93 | (962.2, 961.1) | 89,156 |
@@ -14801,7 +14801,7 @@ Calibrated field of view, horizontal × vertical. cam0: 199° × 199°, corners 
 
 Calibrated field of view, horizontal × vertical. cam0: 199° × 199°, corners reach 105° from the axis · cam1: 199° × 200°, corners reach 104° from the axis
 
-cam0 cam1
+cam0 front lens cam1 back lens
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
 IMU Gyro–accel time offset $t_{ga}$ +2.93 ms Gyro–accel time offset $t_{ga}$ +2.93 ms
@@ -14823,13 +14823,13 @@ Accel scale y−0.15 %
 Accel scale z−0.21 %
 −8 %0+8 %
 
-Timing cam0 $t_d$, first row −8.34 ms cam0 $t_d$, first row −8.37 ms
+Timing cam0 front lens $t_d$, first row −8.34 ms cam1 back lens $t_d$, first row −8.37 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
 Parameter | MVIS |
-cam0 |
+cam0 front lens |
 fx px | 519.00 |
 fy px | 518.85 |
 cx px | 962.22 |
@@ -14845,7 +14845,7 @@ log(R) rad | [+0.0092, −1.5671, −0.0041] |
 $t_d$ ms | −8.344 |
 Reprojection px | 0.527 |
 Readout ms | +14.56 |
-cam1 |
+cam1 back lens |
 fx px | 518.36 |
 fy px | 518.14 |
 cx px | 960.21 |
@@ -14865,7 +14865,7 @@ IMU |
 $t_{ga}$ ms | +2.93 ± 0.00 |
 
 Parameter | MVIS |
-cam0 |
+cam1 back lens |
 fx px | 520.15 |
 fy px | 520.09 |
 cx px | 960.57 |
@@ -14881,7 +14881,7 @@ log(R) rad | [−0.0013, +1.5720, +0.0063] |
 $t_d$ ms | −8.365 |
 Reprojection px | 0.393 |
 Readout ms | +14.53 |
-cam1 |
+cam0 front lens |
 fx px | 517.75 |
 fy px | 517.57 |
 cx px | 962.47 |
