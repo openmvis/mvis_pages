@@ -11390,6 +11390,25 @@ Hosted | Calibench-VI, virig-4imus-3cams/ (access by automatic approval) |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the T265 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the VI-Rig dataset on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
+- Download (about 6.9 GB):hf download calibench-vi/community --repo-type dataset \
+--include "intel-t265/*" \
+--local-dir calibench-community
+cd calibench-community/intel-t265
+hf download calibench-vi/datasets virig-4imus-3cams/virig_4imus_3cams_april_01.bag \
+--repo-type dataset --local-dir .
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -11549,6 +11568,23 @@ Configs and results | Calibench-VI community, realsense-d455/ (access by automat
 Licence | see License |
 
 Chessboard 10 × 7 squares (9 × 6 inner corners), 75 mm squares, 750 × 525 mm. To scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 15 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the D455 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 620 MB):hf download calibench-vi/community --repo-type dataset \
+--include "realsense-d455/README.md" --include "realsense-d455/config/*" --include "realsense-d455/data/realsense_d455_01.bag" \
+--local-dir calibench-community
+cd calibench-community/realsense-d455
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -11710,6 +11746,23 @@ Configs and results | Calibench-VI community, realsense-d456/ (access by automat
 Licence | see License |
 
 Chessboard 10 × 7 squares (9 × 6 inner corners), 75 mm squares, 750 × 525 mm. To scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 10 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the D456 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 690 MB):hf download calibench-vi/community --repo-type dataset \
+--include "realsense-d456/README.md" --include "realsense-d456/config/*" --include "realsense-d456/data/realsense_d456_02.bag" \
+--local-dir calibench-community
+cd calibench-community/realsense-d456
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -11876,6 +11929,23 @@ Licence | see License |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 45 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the D435i folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+--include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01.bag" \
+--local-dir calibench-community
+cd calibench-community/realsense-d435i
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. Takes 2 to 4 run with config/take-2/cam_imu.yaml and so on, after downloading their recordings.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -12011,11 +12081,12 @@ The recording on this page is free to download. You can run the same calibration
 
 - Get access. Open the Neo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
 - Download (about 95 MB):hf download calibench-vi/community --repo-type dataset \
---include "robobaton-neo/*" --local-dir calibench-community
+--include "robobaton-neo/*" \
+--local-dir calibench-community
 cd calibench-community/robobaton-neo
 
 - Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the published values that came with the download.
+Your result and HTML report land in replay/. Compare them with the values on this page.
 Your own device, or another module
 Have your own Neo? Record the board with the Neo's capture tool, then in config/cam_imu.yaml set input.format: euroc and input.path to the mav0 folder inside your recording, or pass a ROS1 bag with --bag. See Calibration motion for how to move.
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
@@ -12145,6 +12216,23 @@ Configs and results | Calibench-VI community, astra-s56/ (access by automatic ap
 Licence | see License |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 10 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Astra S56 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 750 MB):hf download calibench-vi/community --repo-type dataset \
+--include "astra-s56/README.md" --include "astra-s56/config/*" --include "astra-s56/data/astra_s56_01.bag" \
+--local-dir calibench-community
+cd calibench-community/astra-s56
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -12294,6 +12382,24 @@ Data | Calibench-VI community, zed2/data/ (access by automatic approval). The au
 Configs and results | Calibench-VI community, zed2/ (access by automatic approval) |
 
 AprilGrid 6 × 6, 156 × 156 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 25 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the ZED 2 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 2.7 GB):hf download calibench-vi/community --repo-type dataset \
+--include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate.bag" --include "zed2/tools/*" \
+--local-dir calibench-community
+cd calibench-community/zed2
+
+- Calibrate:python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag
+mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -12633,6 +12739,23 @@ Worked example | Looper Insight 9 |
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 9 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Insight 9 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 500 MB):hf download calibench-vi/community --repo-type dataset \
+--include "looper-insight9/README.md" --include "looper-insight9/config/*" --include "looper-insight9/data/looper_chessboard_04.bag" \
+--local-dir calibench-community
+cd calibench-community/looper-insight9
+
+- Calibrate:mvis cam-imu -c config/chessboard-04/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The other chessboard and robot-arm takes each have a config in config/ named like their recording.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -12883,6 +13006,23 @@ Hosted | Calibench-VI community, dibuli-prism-a4l/ (access by automatic approval
 
 AprilGrid 8 × 8, 707 × 707 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 10 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Prism-A4L folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+--include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us.bag" \
+--local-dir calibench-community
+cd calibench-community/dibuli-prism-a4l
+
+- Calibrate:mvis cam-imu -c config/exposure-1000us/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The 2000 µs recording runs with config/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us.bag.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -13028,6 +13168,23 @@ Configs and results | Calibench-VI community, alg-avs111c/ (access by automatic 
 Licence | see License |
 
 ChArUco 14 × 9 squares (13 × 8 inner corners), 40 mm squares, 30 mm DICT_5X5 markers, 560 × 360 mm, markers 0–62. To scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the AVS111C-Y stereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 3.5 GB):hf download calibench-vi/community --repo-type dataset \
+--include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01.bag" \
+--local-dir calibench-community
+cd calibench-community/alg-avs111c
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The other two takes run with config/take-083501/cam_imu.yaml and config/take-083706/cam_imu.yaml after downloading their recordings.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -13424,6 +13581,23 @@ Configs and results | Calibench-VI community, cyperstereo/ (access by automatic 
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 20 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the CyperStereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 9.3 GB):hf download calibench-vi/community --repo-type dataset \
+--include "cyperstereo/README.md" --include "cyperstereo/config/*" --include "cyperstereo/data/cyperstereo_imu_calibra2.bag" \
+--local-dir calibench-community
+cd calibench-community/cyperstereo
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -13613,6 +13787,23 @@ Hosted | Calibench-VI community, hampo/ (access by automatic approval) |
 
 AprilGrid 8 × 6, 375 × 505 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Stereo module folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 3.7 GB):hf download calibench-vi/community --repo-type dataset \
+--include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01.bag" \
+--local-dir calibench-community
+cd calibench-community/hampo
+
+- Calibrate:mvis cam-imu -c config/stereo/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The single-camera solve runs on the same recording with config/cam0/cam_imu.yaml.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -13755,6 +13946,23 @@ Licence | see License: GiLabs examples · GI Ego1 |
 Hosted | Calibench-VI, gilabs-examples/ (access by automatic approval) |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 6 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the GI Ego1 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 980 MB):hf download calibench-vi/community --repo-type dataset \
+--include "gi-ego1/README.md" --include "gi-ego1/config/*" --include "gi-ego1/data/gi_ego1_01.bag" \
+--local-dir calibench-community
+cd calibench-community/gi-ego1
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -13967,6 +14175,23 @@ Licence | see License: GiLabs examples · GI EGO1GS |
 Hosted | Calibench-VI, gilabs-examples/ (access by automatic approval) |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 5 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the GI EGO1GS folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+--include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01.bag" \
+--local-dir calibench-community
+cd calibench-community/gi-ego1gs
+
+- Calibrate:mvis cam-imu -c config/recording-1/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. Recording 2 runs with config/recording-2/cam_imu.yaml after downloading data/gi_ego1gs_02_png.bag.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -14308,6 +14533,25 @@ Worked example | Monado example, run on the HP Reverb G2 |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Index folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
+- Download (about 5.1 GB):hf download calibench-vi/community --repo-type dataset \
+--include "valve-index/*" \
+--local-dir calibench-community
+cd calibench-community/valve-index
+hf download calibench-vi/datasets converted/tum_mic/MIC04.bag \
+--repo-type dataset --local-dir .
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -14481,6 +14725,25 @@ Worked example | Monado: HP Reverb G2 |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 8 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Reverb G2 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
+- Download (about 1.1 GB):hf download calibench-vi/community --repo-type dataset \
+--include "hp-reverb-g2/*" \
+--local-dir calibench-community
+cd calibench-community/hp-reverb-g2
+hf download calibench-vi/datasets converted/monado_mgc/MGC04_imucalib01_1.bag \
+--repo-type dataset --local-dir .
+
+- Calibrate:mvis cam-imu -c config/pair01/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The other camera pairs run with config/pair02/cam_imu.yaml and config/pair13/cam_imu.yaml, each with the recording its config names.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -14617,6 +14880,25 @@ Configs and results | Calibench-VI community, samsung-odyssey-plus/ (access by a
 Data | Monado SLAM Datasets |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 9 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the Odyssey+ folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
+- Download (about 640 MB):hf download calibench-vi/community --repo-type dataset \
+--include "samsung-odyssey-plus/*" \
+--local-dir calibench-community
+cd calibench-community/samsung-odyssey-plus
+hf download calibench-vi/datasets converted/monado_moc/MOC11_imucalib_4.bag \
+--repo-type dataset --local-dir .
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
@@ -14868,6 +15150,25 @@ Data | Hilti-Trimble SLAM Challenge 2026: camera_calibration |
 
 AprilGrid 7 × 12, 2212 × 1275 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 25 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros2]" huggingface_hub
+
+- Get access. Open the ONE RS 1-Inch 360 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Hilti-Trimble SLAM Challenge 2026 dataset on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
+- Download (about 7.9 GB):hf download calibench-vi/community --repo-type dataset \
+--include "insta360-one-rs-1inch-360/*" \
+--local-dir calibench-community
+cd calibench-community/insta360-one-rs-1inch-360
+hf download Hilti-Research/hilti-trimble-slam-challenge-2026 camera_calibration/cam0_imu/rosbag/metadata.yaml camera_calibration/cam0_imu/rosbag/rosbag.db3 \
+--repo-type dataset --local-dir .
+
+- Calibrate:mvis cam-imu -c config/front/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The back lens runs with config/back/cam_imu.yaml after downloading camera_calibration/cam1_imu/rosbag/ the same way.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -15106,6 +15407,23 @@ Data | Calibench-VI community, insta360-x6/ (access by automatic approval). Ever
 Licence | see License |
 
 AprilGrid 6 × 6, 326 × 326 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 25 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the X6 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 1.8 GB):hf download calibench-vi/community --repo-type dataset \
+--include "insta360-x6/README.md" --include "insta360-x6/config/*" --include "insta360-x6/both-lenses-1920/insta360_x6_both_front_01.bag" \
+--local-dir calibench-community
+cd calibench-community/insta360-x6
+
+- Calibrate:mvis cam-imu -c config/both_front_01.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The board-at-the-back-lens recording runs with config/both_back_01.yaml; the 12 single-lens recordings each have their own config in config/.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
