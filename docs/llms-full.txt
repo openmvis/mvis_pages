@@ -106,7 +106,7 @@ Board shape | $h_m$ | corner | mm | Optional, off by default; on for our VI-Rig 
 
 0.9msmedian camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits $t_{ga}$ (−1.5 to −1.6 ms here), which Kalibr does not have
 
-Benchmark batch 2026-11-24a. See the Leaderboard and each device's calibration.
+Benchmark batch 2026-11-30a. See the Leaderboard and each device's calibration.
 
 # install (Python 3.11 or 3.12)
 $ pip install "pymvis[apriltag,ros1]"
@@ -208,7 +208,7 @@ pages = {1995--2026},
 doi = {10.1177/02783649241245726}
 }
 
-The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as OpenMVIS leaderboard, batch 2026-11-24a. Dataset entries: Contributors & citation.
+The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as OpenMVIS leaderboard, batch 2026-11-30a. Dataset entries: Contributors & citation.
 
 ## Contribute
 
@@ -517,7 +517,7 @@ url = { https://openmvis.com }
 Results come in dated batches. If you compare against them, name the batch you
 used, so the comparison stays citable after later batches land:
 
-OpenMVIS leaderboard, batch 2026-11-24a, accessed <date>.
+OpenMVIS leaderboard, batch 2026-11-30a, accessed <date>.
 https://openmvis.com/benchmark/results/
 
 The batch shown on the Leaderboard is the current one.
@@ -4546,7 +4546,7 @@ Older code
 This test ran on October 2026 code, before three later changes: the ELP stamp correction (the image stamps moved
 onto the camera’s own frame clock; see Recordings),
 board-shape estimation and vision_pose: imu. Its absolute errors, about 1 px, are much
-worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-24a). Read the change between the two
+worse than the 0.16–0.18 px median on the ELP in the results (batch 2026-11-30a). Read the change between the two
 columns, not the values.
 
 Recording | Median reprojection, RS (px) | Median reprojection, called global (px) | ELP left $t_d$ shift (ms) | Readout in the RS run (ms) |
@@ -4625,12 +4625,12 @@ readout.
 - Recordings: virig-4imus-4cams, all 15 recordings.
 
 - Section 1: the worked example and the
-results page, batch 2026-11-24a.
+results page, batch 2026-11-30a.
 
 - Section 2: a diagnostic on/off run on October 2026 code, before the ELP stamp correction, board-shape
 estimation and vision_pose: imu.
 
-- Section 3: the results page, batch 2026-11-24a. Kalibr was not
+- Section 3: the results page, batch 2026-11-30a. Kalibr was not
 re-run after the ELP stamp correction.
 
 - Citation: please cite the VI-Rig dataset and MVIS.
@@ -4701,7 +4701,7 @@ camera its own $t_d$.
 
 ## 2. Extrinsics repeat to a fraction of a millimetre
 
-Results over 15 recordings, batch 2026-11-24a (full tables).
+Results over 15 recordings, batch 2026-11-30a (full tables).
 Median and standard deviation (sd) of the camera-to-camera distance. MVIS is the results page’s “MVIS” column; on the
 camera–IMU runs that is MVIS run with Kalibr’s IMU model:
 
@@ -4786,7 +4786,7 @@ calibench-vi/datasets.
 
 - Section 1: the example run on recording 01.
 
-- Section 2: results batch 2026-11-24a, in the full tables.
+- Section 2: results batch 2026-11-30a, in the full tables.
 
 - Section 3: no measurement; an expectation.
 
@@ -4910,8 +4910,8 @@ More: VI-Rig 4 IMUs + 3 cams results.
 5 IMUs + 4 cams (Xsens base, two T265 units, 7 recordings, MVIS only):
 
 | $t_d$ (ms) | distance to base $\lVert\mathbf{p}\rVert$ (mm) |
-T265 A IMU | −7.170 (sd 0.115) | 180.77 (sd 0.40) |
-T265 B IMU | −7.259 (sd 0.120) | 188.60 (sd 0.41) |
+T265 A IMU | −7.171 (sd 0.117) | 180.77 (sd 0.40) |
+T265 B IMU | −7.260 (sd 0.121) | 188.62 (sd 0.41) |
 
 - Two units, same offset: both T265 IMUs sit about 7.2 ms off the Xsens.
 
@@ -4989,7 +4989,7 @@ these rigs.
 calibench-vi/datasets.
 
 - Published runs: the results pages and the example run linked in each section. The 4 IMUs + 4 cams and
-4 IMUs + 3 cams rows are batch 2026-11-24a; the 5 IMUs + 4 cams rows are batch 2026-11-02.
+4 IMUs + 3 cams rows are batch 2026-11-30a; the 5 IMUs + 4 cams rows are batch 2026-11-30.
 
 - Camera-set gap study: MVIS main of 2026-11-02; unpublished.
 
@@ -5014,7 +5014,7 @@ calibench-vi/datasets.
 
 URL: https://openmvis.com/benchmark/results/
 
-Batch 2026-11-24a · results commit 41ec486 · records in calibench-vi/results (CC BY 4.0) · Methodology
+Batch 2026-11-30a · results commit 925e68d · records in calibench-vi/results (CC BY 4.0) · Methodology
 
 Repeatability, not accuracy. These datasets have no ground truth, so no tool is the reference. A cell shows whose estimates scatter least over the recordings every compared tool ran, not who is right.
 Who ran it: we ran every tool ourselves, including Kalibr and Basalt, with its documented defaults unless a family's notes say otherwise.
@@ -5045,7 +5045,7 @@ Monado MGC Results page
 T5 cam0 + cam1 stereo camera only · global shutter · 4 recordings Solved 4 4 4 Repeatability f + pp Dist Base Readout · $t_d$ · Lever · Gyro · Accel · ◆ differences larger than the spread MVIS − Kalibr 4/17 Basalt − Kalibr 0/17 Basalt − MVIS 2/17
 T12 cam0 + cam1 + IMU camera + IMU · global shutter · 4 recordings Solved 4 4 4 Repeatability f + pp Dist Base Readout · $t_d$ Lever Gyro K Accel K ◆ differences larger than the spread MVISK − Kalibr 3/13 Basalt − Kalibr 0/13 BasaltK − MVISK 15/30
 
-VI-Rig 5 IMUs + 4 cams separate study · batch 2026-11-02 Separate study (batch 2026-11-02), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here. Results page
+VI-Rig 5 IMUs + 4 cams separate study · batch 2026-11-30 Separate study (batch 2026-11-30), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here. Results page
 
 Insta360 X6 separate study · batch 2026-11-28 Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here. Results page
 
@@ -5266,7 +5266,7 @@ The Basalt runs use our own headless build.
 
 Each batch is dated and kept in the history of
 calibench-vi/results.
-So a comparison can be cited as “OpenMVIS leaderboard, batch 2026-11-24a, accessed <date>”.
+So a comparison can be cited as “OpenMVIS leaderboard, batch 2026-11-30a, accessed <date>”.
 
 
 ---
@@ -5279,7 +5279,7 @@ Photo: OpenMVIS
 
 Our rig: a FLIR Blackfly and a RealSense T265 fisheye pair, all global shutter, with four IMUs from 100 to 500 Hz.
 our data 3 global-shutter cameras 4 IMUs, 100–500 Hz
-Batch 2026-11-24a · results commit 41ec486 · Leaderboard · Methodology
+Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Dataset page: downloads Hugging Face: the data
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -5299,15 +5299,10 @@ Read first: Kalibr's intrinsics and baselines are inputs from its own camera-onl
 - Basalt 0 of 10 not run: one IMU per run; no run holds the whole rig
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T6.json · Kalibr T6.json · Basalt T6.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr |
-Blackfly | 0.349 | 0.483 |
-t265 fisheye 1 | 0.225 | 0.272 |
-t265 fisheye 2 | 0.238 | 0.288 |
 
 ### Parameters by sensor
 
-7 sensors, 78 parameter charts (each tool's spread; click to fold)
+7 sensors, 81 parameter charts (each tool's spread; click to fold)
 Blackflyt265 fisheye 1t265 fisheye 2Xsens MTiGX3-25GX3-35t265 IMU fx px axis 448 ± 4.4
 MVIS 448.30 ± 0.62 (10)
 Kalibr 446.75 ± 2.2 (10) input
@@ -5347,6 +5342,10 @@ Kalibr −5.438 ± 0.15 (10)
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 90.4 ± 5.84
 MVIS 89.32 ± 1.4 (10)
 Kalibr 91.41 ± 3.6 (10)
+
+reproj median px axis 0.416 ± 0.685
+MVIS 0.349 ± 0.033 (10)
+Kalibr 0.483 ± 0.21 (10)
 
 fx px axis 286 ± 3.64
 MVIS 287.08 ± 0.37 (10)
@@ -5392,6 +5391,10 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 132 ± 7.07
 MVIS 130.10 ± 1.5 (10)
 Kalibr 133.92 ± 3.2 (10)
 
+reproj median px axis 0.248 ± 0.376
+MVIS 0.225 ± 0.013 (10)
+Kalibr 0.272 ± 0.13 (10)
+
 fx px axis 286 ± 3.8
 MVIS 287.01 ± 0.33 (10)
 Kalibr 285.37 ± 2 (10) input
@@ -5435,6 +5438,10 @@ Kalibr −8.778 ± 0.24 (10)
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 113 ± 7.57
 MVIS 111.41 ± 1.7 (10)
 Kalibr 114.03 ± 4 (10)
+
+reproj median px axis 0.263 ± 0.43
+MVIS 0.238 ± 0.014 (10)
+Kalibr 0.288 ± 0.14 (10)
 
 gyro Dw[0,0] scale x axis 0.999 ± 0.0115 · line at 1
 MVIS 0.99862 ± 0.0015 (10)
@@ -5784,7 +5791,7 @@ MVIS solve view, from the homepage
 
 Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter).
 our data 2 global-shutter + 2 rolling-shutter cameras
-Batch 2026-11-24a · results commit 41ec486 · Leaderboard · Methodology
+Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Dataset page: downloads Device wiki: the device Hugging Face: the data
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -6017,14 +6024,10 @@ Read first: Kalibr treats ELP-L as global shutter; its intrinsics and baselines 
 - Basalt 0 of 15 not run: one IMU per run and no rolling-shutter model; no run holds the whole rig
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T7.json · Kalibr T7.json · Basalt T7.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr |
-t265 fisheye 1 | 0.200 | 0.367 |
-ELP-L | 0.181 | 0.795 |
 
 ### Parameters by sensor
 
-4 sensors, 44 parameter charts (each tool's spread; click to fold)
+4 sensors, 46 parameter charts (each tool's spread; click to fold)
 t265 fisheye 1ELP-Lt265 IMUXsens MTi fx px axis 287 ± 1.22
 MVIS 287.20 ± 0.44 (15)
 Kalibr 287.20 ± 0.44 (14) input
@@ -6065,6 +6068,10 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 10.1 ± 6.54
 MVIS 11.92 ± 0.43 (15)
 Kalibr 8.22 ± 2.8 (14)
 
+reproj median px axis 0.283 ± 0.109
+MVIS 0.200 ± 0.0054 (15)
+Kalibr 0.367 ± 0.012 (14)
+
 fx px axis 428 ± 2.23
 MVIS 428.32 ± 0.72 (15)
 Kalibr 428.22 ± 0.73 (14) input
@@ -6073,7 +6080,7 @@ fy px axis 428 ± 2.35
 MVIS 427.89 ± 0.87 (15)
 Kalibr 427.89 ± 0.89 (14) input
 
-cx px axis 351 ± 0.697
+cx px axis 351 ± 0.705
 MVIS 351.02 ± 0.35 (15)
 Kalibr 351.01 ± 0.36 (14) input
 
@@ -6086,7 +6093,7 @@ MVIS −0.09418 ± 0.002 (15)
 Kalibr −0.09431 ± 0.002 (14) input
 
 dist k2 axis −0.0246 ± 0.0169
-MVIS −0.02493 ± 0.0072 (15)
+MVIS −0.02493 ± 0.0071 (15)
 Kalibr −0.02428 ± 0.0072 (14) input
 
 dist k3 axis 0.0206 ± 0.0429
@@ -6098,11 +6105,11 @@ MVIS −0.01075 ± 0.012 (15)
 Kalibr −0.01005 ± 0.012 (14) input
 
 readout tr ms axis 8.33 ± 9.38 · line at 0
-MVIS 16.669 ± 0.085 (15)
+MVIS 16.669 ± 0.086 (15)
 Kalibr 0.000 ± 0 (14) input
 
-baseline to t265 fisheye 1 mm axis 154 ± 0.337
-MVIS 153.517 ± 0.16 (15)
+baseline to t265 fisheye 1 mm axis 154 ± 0.338
+MVIS 153.518 ± 0.16 (15)
 Kalibr 153.504 ± 0.17 (14) input
 
 time offset $t_d$ to base IMU ms axis −116 ± 1.69
@@ -6110,8 +6117,12 @@ MVIS −115.920 ± 0.62 (15)
 Kalibr −107.879 different model, not compared
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 142 ± 0.853
-MVIS 142.11 ± 0.42 (15)
+MVIS 142.11 ± 0.43 (15)
 Kalibr 146.46 different model, not compared
+
+reproj median px axis 0.488 ± 0.396
+MVIS 0.181 ± 0.0058 (15)
+Kalibr 0.795 ± 0.031 (14)
 
 gyro Dw[0,0] scale x axis 1.01 ± 0.0151 · line at 1
 MVIS 0.99996 ± 0.0011 (15)
@@ -6149,7 +6160,7 @@ accel Da[2,2] scale z axis 1.02 ± 0.00488
 MVIS 1.01697 ± 0.00095 (15)
 Kalibr 1.01709 ± 0.0022 (14)
 
-$t_{ga}$ gyro−accel ms axis −6.69 ± 0.245
+$t_{ga}$ gyro−accel ms axis −6.69 ± 0.244
 MVIS −6.692 ± 0.11 (15)
 Kalibr not in this tool's model
 
@@ -6170,7 +6181,7 @@ MVIS −0.00102 ± 0.0004 (15)
 Kalibr 0.00559 ± 0.0028 (14)
 
 gyro Dw[2,0] cross axis 0.00331 ± 0.00655
-MVIS 0.00258 ± 0.00084 (15)
+MVIS 0.00258 ± 0.00085 (15)
 Kalibr 0.00404 ± 0.0023 (14)
 
 gyro Dw[2,1] cross axis −0.00062 ± 0.00555
@@ -6197,7 +6208,7 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 119 ± 13.4
 MVIS 124.09 ± 0.32 (15)
 Kalibr 114.10 ± 3 (14)
 
-$t_{ga}$ gyro−accel ms axis −0.484 ± 0.708 · line at 0
+$t_{ga}$ gyro−accel ms axis −0.484 ± 0.71 · line at 0
 MVIS −0.484 ± 0.22 (15)
 Kalibr not in this tool's model
 
@@ -6217,14 +6228,10 @@ Read first: Kalibr has 3 of 15 recordings, IMUs only, from earlier runs with an 
 - Basalt 0 of 15 not run: no rolling-shutter model
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T8.json · Kalibr T8.json · Basalt T8.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr |
-ELP-L | 0.162 | – |
-ELP-R | 0.182 | – |
 
 ### Parameters by sensor
 
-4 sensors, 45 parameter charts (each tool's spread; click to fold)
+4 sensors, 47 parameter charts (each tool's spread; click to fold)
 ELP-LELP-Rt265 IMUXsens MTi fx px axis 428 ± 1.39
 MVIS 428.05 ± 0.61 (15)
 Kalibr not run
@@ -6237,8 +6244,8 @@ cx px axis 351 ± 0.938
 MVIS 350.94 ± 0.38 (15)
 Kalibr not run
 
-cy px axis 266 ± 0.688
-MVIS 266.09 ± 0.31 (15)
+cy px axis 266 ± 0.692
+MVIS 266.08 ± 0.31 (15)
 Kalibr not run
 
 dist k1 axis −0.0936 ± 0.00544
@@ -6246,7 +6253,7 @@ MVIS −0.09364 ± 0.0022 (15)
 Kalibr not run
 
 dist k2 axis −0.0257 ± 0.0166
-MVIS −0.02569 ± 0.0074 (15)
+MVIS −0.02569 ± 0.0073 (15)
 Kalibr not run
 
 dist k3 axis 0.0155 ± 0.0293
@@ -6257,7 +6264,7 @@ dist k4 axis −0.00753 ± 0.0195
 MVIS −0.00753 ± 0.0099 (15)
 Kalibr not run
 
-readout tr ms axis 16.6 ± 0.246
+readout tr ms axis 16.6 ± 0.248
 MVIS 16.621 ± 0.12 (15)
 Kalibr not run
 
@@ -6269,12 +6276,16 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 143 ± 1.02
 MVIS 143.01 ± 0.4 (15)
 Kalibr not run
 
+reproj median px axis 0.162 ± 0.0154
+MVIS 0.162 ± 0.0056 (15)
+Kalibr not run
+
 fx px axis 425 ± 1.46
-MVIS 424.85 ± 0.65 (15)
+MVIS 424.85 ± 0.64 (15)
 Kalibr not run
 
 fy px axis 425 ± 1.77
-MVIS 424.71 ± 0.79 (15)
+MVIS 424.71 ± 0.8 (15)
 Kalibr not run
 
 cx px axis 337 ± 0.837
@@ -6286,7 +6297,7 @@ MVIS 257.25 ± 0.3 (15)
 Kalibr not run
 
 dist k1 axis −0.0915 ± 0.00507
-MVIS −0.09148 ± 0.0023 (15)
+MVIS −0.09148 ± 0.0024 (15)
 Kalibr not run
 
 dist k2 axis −0.0207 ± 0.0126
@@ -6310,11 +6321,15 @@ MVIS 59.204 ± 0.085 (15)
 Kalibr not run
 
 time offset $t_d$ to base IMU ms axis −116 ± 1.65
-MVIS −115.879 ± 0.6 (15)
+MVIS −115.877 ± 0.6 (15)
 Kalibr not run
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 202 ± 1.03
 MVIS 202.12 ± 0.42 (15)
+Kalibr not run
+
+reproj median px axis 0.182 ± 0.0143
+MVIS 0.182 ± 0.0068 (15)
 Kalibr not run
 
 gyro Dw[0,0] scale x axis 1.01 ± 0.0114 · line at 1
@@ -6329,7 +6344,7 @@ gyro Dw[2,2] scale z axis 1 ± 0.000737
 MVIS 1.00415 ± 0.0003 (15)
 Kalibr 1.00439 ± 0.00007 (3)
 
-gyro Dw[1,0] cross axis 0.00364 ± 0.00513
+gyro Dw[1,0] cross axis 0.00364 ± 0.00512
 MVIS 0.00186 ± 0.0011 (15)
 Kalibr 0.00541 ± 0.0014 (3)
 
@@ -6353,7 +6368,7 @@ accel Da[2,2] scale z axis 1.02 ± 0.00345
 MVIS 1.01668 ± 0.0011 (15)
 Kalibr 1.02013 ± 0.0014 (3)
 
-$t_{ga}$ gyro−accel ms axis −6.7 ± 0.358
+$t_{ga}$ gyro−accel ms axis −6.7 ± 0.357
 MVIS −6.698 ± 0.13 (15)
 Kalibr not in this tool's model
 
@@ -6382,7 +6397,7 @@ MVIS 0.00097 ± 0.00079 (15)
 Kalibr −0.00485 ± 0.0026 (3)
 
 accel Da[0,0] scale x axis 0.995 ± 0.017 · line at 1
-MVIS 0.99997 ± 0.00036 (15)
+MVIS 0.99997 ± 0.00037 (15)
 Kalibr 0.98907 ± 0.01 (3)
 
 accel Da[1,1] scale y axis 1 ± 0.016 · line at 1
@@ -6418,7 +6433,7 @@ URL: https://openmvis.com/benchmark/results/virig-5imus-4cams/
 
 Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it.
 our data 4 global-shutter fisheye cameras 5 IMUs, 100–500 Hz 7 recordings MVIS only
-Separate study · batch 2026-11-02 · not part of the leaderboard batch
+Separate study · batch 2026-11-30 · not part of the leaderboard batch
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device Hugging Face: the data
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -6430,7 +6445,7 @@ V5 · camera + IMU V5c · camera only
 
 - Two T265 units, one board. Each pair is hardware-synced inside its unit, but the two units are not synced to each other, so each camera-only solve holds one pair (time offset off). The camera + IMU solves hold all four cameras and five IMUs, and their intrinsics start from the 7-recording median of the camera-only solves.
 - T265 IMU timing. The T265 IMUs' gyro–accel delay $t_{ga}$ is about −6.6 ms, far from the other IMUs. MVIS estimates it per IMU; it is not a pure time shift (it depends on the motion's frequency), so read it as a compromise value.
-- The results files (calibration numbers and run configs, no images) are on Hugging Face in calibench-vi/results, under runs/virig-5imus-4cams/2026-11-02/.
+- The results files (calibration numbers and run configs, no images) are on Hugging Face in calibench-vi/results, under runs/virig-5imus-4cams/2026-11-30/.
 
 ## V5 · camera + IMU
 
@@ -6443,318 +6458,324 @@ Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is
 - Kalibr 0 of 7 not run on this set
 - Basalt 0 of 7 not run on this set
 MVIS here uses its default IMU model; no other tool ran on this set.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS |
-t265 A fisheye 1 | 0.208 |
-t265 A fisheye 2 | 0.219 |
-t265 B fisheye 1 | 0.206 |
-t265 B fisheye 2 | 0.228 |
 
 ### Parameters by sensor
 
-9 sensors, 101 parameter charts (each tool's spread; click to fold)
-t265 A fisheye 1t265 A fisheye 2t265 B fisheye 1t265 B fisheye 2Xsens MTiGX3-25GX3-35t265 A IMUt265 B IMU fx px axis 287 ± 0.969
-MVIS 286.51 ± 0.4 (7)
+9 sensors, 105 parameter charts (each tool's spread; click to fold)
+t265 A fisheye 1t265 A fisheye 2t265 B fisheye 1t265 B fisheye 2Xsens MTiGX3-25GX3-35t265 A IMUt265 B IMU fx px axis 287 ± 0.974
+MVIS 286.52 ± 0.4 (7)
 
-fy px axis 286 ± 0.74
+fy px axis 286 ± 0.749
 MVIS 285.64 ± 0.35 (7)
 
 cx px axis 415 ± 0.707
-MVIS 415.14 ± 0.32 (7)
+MVIS 415.14 ± 0.31 (7)
 
-cy px axis 404 ± 0.626
-MVIS 404.39 ± 0.26 (7)
+cy px axis 404 ± 0.661
+MVIS 404.40 ± 0.27 (7)
 
-dist k1 axis −0.00758 ± 0.00523
-MVIS −0.00758 ± 0.0031 (7)
+dist k1 axis −0.0076 ± 0.00531
+MVIS −0.00760 ± 0.003 (7)
 
-dist k2 axis 0.042 ± 0.0115
-MVIS 0.04199 ± 0.0072 (7)
+dist k2 axis 0.042 ± 0.0114
+MVIS 0.04205 ± 0.0072 (7)
 
-dist k3 axis −0.0373 ± 0.0143
-MVIS −0.03732 ± 0.007 (7)
+dist k3 axis −0.0374 ± 0.0141
+MVIS −0.03738 ± 0.0069 (7)
 
-dist k4 axis 0.00593 ± 0.00529
+dist k4 axis 0.00593 ± 0.00527
 MVIS 0.00593 ± 0.0023 (7)
 
-time offset $t_d$ to base IMU ms axis −0.337 ± 0.176
-MVIS −0.337 ± 0.1 (7)
+time offset $t_d$ to base IMU ms axis −0.338 ± 0.175
+MVIS −0.338 ± 0.1 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 194 ± 1.2
-MVIS 194.10 ± 0.65 (7)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 194 ± 1.19
+MVIS 194.10 ± 0.64 (7)
 
-fx px axis 286 ± 0.871
-MVIS 286.43 ± 0.38 (7)
+reproj median px axis 0.208 ± 0.0253
+MVIS 0.208 ± 0.013 (7)
 
-fy px axis 285 ± 0.814
-MVIS 285.41 ± 0.35 (7)
+fx px axis 286 ± 0.82
+MVIS 286.38 ± 0.35 (7)
 
-cx px axis 414 ± 0.639
-MVIS 414.41 ± 0.38 (7)
+fy px axis 285 ± 0.79
+MVIS 285.39 ± 0.33 (7)
 
-cy px axis 399 ± 0.688
-MVIS 398.76 ± 0.33 (7)
+cx px axis 414 ± 0.544
+MVIS 414.41 ± 0.35 (7)
 
-dist k1 axis −0.0064 ± 0.00444
-MVIS −0.00640 ± 0.0022 (7)
+cy px axis 399 ± 0.434
+MVIS 398.78 ± 0.26 (7)
 
-dist k2 axis 0.045 ± 0.00977
-MVIS 0.04498 ± 0.0062 (7)
+dist k1 axis −0.00639 ± 0.00444
+MVIS −0.00639 ± 0.0026 (7)
 
-dist k3 axis −0.0429 ± 0.0115
-MVIS −0.04290 ± 0.0063 (7)
+dist k2 axis 0.045 ± 0.0116
+MVIS 0.04497 ± 0.0066 (7)
 
-dist k4 axis 0.0081 ± 0.00402
-MVIS 0.00810 ± 0.0022 (7)
+dist k3 axis −0.0431 ± 0.0117
+MVIS −0.04313 ± 0.0065 (7)
 
-baseline to t265 A fisheye 1 mm axis 63.7 ± 0.193
-MVIS 63.662 ± 0.12 (7)
+dist k4 axis 0.00827 ± 0.0042
+MVIS 0.00827 ± 0.0022 (7)
 
-time offset $t_d$ to base IMU ms axis −0.332 ± 0.201
-MVIS −0.332 ± 0.12 (7)
+baseline to t265 A fisheye 1 mm axis 63.7 ± 0.285
+MVIS 63.745 ± 0.12 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 148 ± 1.04
-MVIS 147.98 ± 0.69 (7)
+time offset $t_d$ to base IMU ms axis −0.333 ± 0.201
+MVIS −0.333 ± 0.12 (7)
+
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 148 ± 1.02
+MVIS 147.99 ± 0.69 (7)
+
+reproj median px axis 0.219 ± 0.0308
+MVIS 0.219 ± 0.013 (7)
 
 fx px axis 286 ± 0.667
-MVIS 286.21 ± 0.26 (7)
+MVIS 286.21 ± 0.28 (7)
 
-fy px axis 285 ± 0.436
-MVIS 285.36 ± 0.23 (7)
+fy px axis 285 ± 0.487
+MVIS 285.41 ± 0.25 (7)
 
-cx px axis 417 ± 0.293
-MVIS 416.51 ± 0.18 (7)
+cx px axis 417 ± 0.259
+MVIS 416.51 ± 0.17 (7)
 
-cy px axis 400 ± 0.783
-MVIS 400.44 ± 0.46 (7)
+cy px axis 400 ± 0.794
+MVIS 400.44 ± 0.48 (7)
 
-dist k1 axis −0.00711 ± 0.00533
-MVIS −0.00711 ± 0.0028 (7)
+dist k1 axis −0.00742 ± 0.00537
+MVIS −0.00742 ± 0.0028 (7)
 
 dist k2 axis 0.0459 ± 0.0162
-MVIS 0.04593 ± 0.0075 (7)
+MVIS 0.04594 ± 0.0075 (7)
 
 dist k3 axis −0.0442 ± 0.0183
-MVIS −0.04419 ± 0.0078 (7)
+MVIS −0.04420 ± 0.0078 (7)
 
 dist k4 axis 0.00844 ± 0.0066
 MVIS 0.00844 ± 0.0028 (7)
 
-baseline to t265 A fisheye 1 mm axis 24.5 ± 1.17
-MVIS 24.513 ± 0.53 (7)
+baseline to t265 A fisheye 1 mm axis 24.5 ± 1.13
+MVIS 24.474 ± 0.53 (7)
 
-time offset $t_d$ to base IMU ms axis −0.379 ± 0.204
-MVIS −0.379 ± 0.098 (7)
+time offset $t_d$ to base IMU ms axis −0.38 ± 0.203
+MVIS −0.380 ± 0.1 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 201 ± 1.12
-MVIS 201.35 ± 0.5 (7)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 201 ± 1.1
+MVIS 201.35 ± 0.48 (7)
 
-fx px axis 286 ± 0.519
-MVIS 286.48 ± 0.27 (7)
+reproj median px axis 0.205 ± 0.0495
+MVIS 0.205 ± 0.02 (7)
 
-fy px axis 286 ± 0.462
-MVIS 285.69 ± 0.21 (7)
+fx px axis 286 ± 0.499
+MVIS 286.50 ± 0.26 (7)
 
-cx px axis 413 ± 0.405
+fy px axis 286 ± 0.412
+MVIS 285.73 ± 0.2 (7)
+
+cx px axis 413 ± 0.41
 MVIS 413.05 ± 0.24 (7)
 
-cy px axis 399 ± 0.763
-MVIS 399.10 ± 0.41 (7)
+cy px axis 399 ± 0.758
+MVIS 399.13 ± 0.42 (7)
 
-dist k1 axis −0.00818 ± 0.00608
-MVIS −0.00818 ± 0.0032 (7)
+dist k1 axis −0.00818 ± 0.0061
+MVIS −0.00818 ± 0.0031 (7)
 
-dist k2 axis 0.0426 ± 0.0149
-MVIS 0.04258 ± 0.0084 (7)
+dist k2 axis 0.0428 ± 0.0147
+MVIS 0.04282 ± 0.0084 (7)
 
-dist k3 axis −0.0389 ± 0.0125
-MVIS −0.03887 ± 0.0073 (7)
+dist k3 axis −0.0392 ± 0.0123
+MVIS −0.03916 ± 0.0074 (7)
 
-dist k4 axis 0.0067 ± 0.00454
-MVIS 0.00670 ± 0.0023 (7)
+dist k4 axis 0.00671 ± 0.00455
+MVIS 0.00671 ± 0.0023 (7)
 
-baseline to t265 A fisheye 1 mm axis 66.9 ± 0.766
-MVIS 66.877 ± 0.43 (7)
+baseline to t265 A fisheye 1 mm axis 66.9 ± 0.747
+MVIS 66.897 ± 0.41 (7)
 
-time offset $t_d$ to base IMU ms axis −0.366 ± 0.203
-MVIS −0.366 ± 0.11 (7)
+time offset $t_d$ to base IMU ms axis −0.367 ± 0.203
+MVIS −0.367 ± 0.12 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 158 ± 0.911
-MVIS 157.53 ± 0.55 (7)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 158 ± 0.885
+MVIS 157.53 ± 0.52 (7)
 
-gyro Dw[0,0] scale x axis 1 ± 0.00229 · line at 1
-MVIS 1.00148 ± 0.00089 (7)
+reproj median px axis 0.226 ± 0.0187
+MVIS 0.226 ± 0.011 (7)
+
+gyro Dw[0,0] scale x axis 1 ± 0.00233 · line at 1
+MVIS 1.00148 ± 0.00091 (7)
 
 gyro Dw[1,1] scale y axis 0.998 ± 0.0016
 MVIS 0.99801 ± 0.00062 (7)
 
-gyro Dw[2,2] scale z axis 0.998 ± 0.00365 · line at 1
-MVIS 0.99791 ± 0.0015 (7)
+gyro Dw[2,2] scale z axis 0.998 ± 0.00362 · line at 1
+MVIS 0.99790 ± 0.0014 (7)
 
-gyro Dw[1,0] cross axis −0.000538 ± 0.00559
-MVIS −0.00054 ± 0.0023 (7)
+gyro Dw[1,0] cross axis −0.000552 ± 0.00564
+MVIS −0.00055 ± 0.0024 (7)
 
-gyro Dw[2,0] cross axis −0.00113 ± 0.00571
-MVIS −0.00113 ± 0.0026 (7)
+gyro Dw[2,0] cross axis −0.000983 ± 0.00588
+MVIS −0.00098 ± 0.0025 (7)
 
-gyro Dw[2,1] cross axis −0.000502 ± 0.00297
-MVIS −0.00050 ± 0.0016 (7)
+gyro Dw[2,1] cross axis −0.000396 ± 0.00285
+MVIS −0.00040 ± 0.0016 (7)
 
-accel Da[0,0] scale x axis 1 ± 0.00215 · line at 1
-MVIS 1.00046 ± 0.001 (7)
+accel Da[0,0] scale x axis 1 ± 0.00212 · line at 1
+MVIS 1.00043 ± 0.001 (7)
 
-accel Da[1,1] scale y axis 1 ± 0.00387 · line at 1
-MVIS 0.99964 ± 0.0019 (7)
+accel Da[1,1] scale y axis 1 ± 0.00388 · line at 1
+MVIS 0.99964 ± 0.0018 (7)
 
-accel Da[2,2] scale z axis 0.996 ± 0.00278
+accel Da[2,2] scale z axis 0.996 ± 0.00241
 MVIS 0.99573 ± 0.0014 (7)
 
-$t_{ga}$ gyro−accel ms axis −0.557 ± 0.369
-MVIS −0.557 ± 0.17 (7)
+$t_{ga}$ gyro−accel ms axis −0.556 ± 0.389
+MVIS −0.556 ± 0.18 (7)
 
-gyro Dw[0,0] scale x axis 1 ± 0.00099
-MVIS 1.00156 ± 0.00044 (7)
+gyro Dw[0,0] scale x axis 1 ± 0.001
+MVIS 1.00157 ± 0.00047 (7)
 
 gyro Dw[1,1] scale y axis 1 ± 0.001 · line at 1
-MVIS 1.00013 ± 0.00056 (7)
+MVIS 1.00012 ± 0.00056 (7)
 
-gyro Dw[2,2] scale z axis 1 ± 0.00117 · line at 1
-MVIS 0.99999 ± 0.00065 (7)
+gyro Dw[2,2] scale z axis 1 ± 0.00113 · line at 1
+MVIS 0.99995 ± 0.00065 (7)
 
-gyro Dw[1,0] cross axis −0.000885 ± 0.0025
-MVIS −0.00089 ± 0.0012 (7)
+gyro Dw[1,0] cross axis −0.000878 ± 0.00251
+MVIS −0.00088 ± 0.0012 (7)
 
-gyro Dw[2,0] cross axis −0.00252 ± 0.00433
+gyro Dw[2,0] cross axis −0.00252 ± 0.0043
 MVIS −0.00252 ± 0.0016 (7)
 
-gyro Dw[2,1] cross axis 0.00591 ± 0.00255
-MVIS 0.00591 ± 0.0016 (7)
+gyro Dw[2,1] cross axis 0.0059 ± 0.00255
+MVIS 0.00590 ± 0.0016 (7)
 
-accel Da[0,0] scale x axis 0.997 ± 0.00231
-MVIS 0.99722 ± 0.0011 (7)
+accel Da[0,0] scale x axis 0.997 ± 0.00245
+MVIS 0.99709 ± 0.0011 (7)
 
-accel Da[1,1] scale y axis 1 ± 0.00145 · line at 1
-MVIS 1.00139 ± 0.00073 (7)
+accel Da[1,1] scale y axis 1 ± 0.00142 · line at 1
+MVIS 1.00139 ± 0.00072 (7)
 
-accel Da[2,2] scale z axis 1 ± 0.0029 · line at 1
-MVIS 1.00025 ± 0.0016 (7)
+accel Da[2,2] scale z axis 1 ± 0.00296 · line at 1
+MVIS 1.00027 ± 0.0016 (7)
 
-time delay $t_d$ to base IMU ms axis −0.555 ± 0.227
-MVIS −0.555 ± 0.11 (7)
+time delay $t_d$ to base IMU ms axis −0.556 ± 0.227
+MVIS −0.556 ± 0.11 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 131 ± 0.861
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 131 ± 0.866
 MVIS 130.70 ± 0.45 (7)
 
-$t_{ga}$ gyro−accel ms axis 0.12 ± 0.289 · line at 0
-MVIS 0.120 ± 0.12 (7)
+$t_{ga}$ gyro−accel ms axis 0.117 ± 0.291 · line at 0
+MVIS 0.117 ± 0.12 (7)
 
 gyro Dw[0,0] scale x axis 1 ± 0.00166 · line at 1
 MVIS 1.00004 ± 0.00083 (7)
 
-gyro Dw[1,1] scale y axis 1 ± 0.00174 · line at 1
-MVIS 1.00059 ± 0.001 (7)
+gyro Dw[1,1] scale y axis 1 ± 0.00172 · line at 1
+MVIS 1.00057 ± 0.001 (7)
 
-gyro Dw[2,2] scale z axis 0.998 ± 0.00247 · line at 1
-MVIS 0.99755 ± 0.0014 (7)
+gyro Dw[2,2] scale z axis 0.998 ± 0.00246 · line at 1
+MVIS 0.99756 ± 0.0014 (7)
 
-gyro Dw[1,0] cross axis −0.00328 ± 0.00402
+gyro Dw[1,0] cross axis −0.00328 ± 0.00403
 MVIS −0.00328 ± 0.0021 (7)
 
-gyro Dw[2,0] cross axis −0.00196 ± 0.00427
-MVIS −0.00196 ± 0.0018 (7)
+gyro Dw[2,0] cross axis −0.00187 ± 0.00415
+MVIS −0.00187 ± 0.0018 (7)
 
-gyro Dw[2,1] cross axis 0.00386 ± 0.00384
-MVIS 0.00386 ± 0.0021 (7)
+gyro Dw[2,1] cross axis 0.00387 ± 0.00384
+MVIS 0.00387 ± 0.0021 (7)
 
-accel Da[0,0] scale x axis 0.999 ± 0.00571 · line at 1
-MVIS 0.99936 ± 0.0034 (7)
+accel Da[0,0] scale x axis 0.999 ± 0.00576 · line at 1
+MVIS 0.99922 ± 0.0034 (7)
 
-accel Da[1,1] scale y axis 1 ± 0.00255 · line at 1
-MVIS 1.00194 ± 0.0012 (7)
+accel Da[1,1] scale y axis 1 ± 0.00252 · line at 1
+MVIS 1.00193 ± 0.0012 (7)
 
-accel Da[2,2] scale z axis 0.999 ± 0.00364 · line at 1
+accel Da[2,2] scale z axis 0.999 ± 0.00367 · line at 1
 MVIS 0.99911 ± 0.0018 (7)
 
-time delay $t_d$ to base IMU ms axis −2.16 ± 0.199
-MVIS −2.164 ± 0.14 (7)
+time delay $t_d$ to base IMU ms axis −2.17 ± 0.198
+MVIS −2.165 ± 0.14 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 94.7 ± 0.89
-MVIS 94.68 ± 0.38 (7)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 94.7 ± 0.878
+MVIS 94.66 ± 0.38 (7)
 
-$t_{ga}$ gyro−accel ms axis −0.0498 ± 0.208 · line at 0
-MVIS −0.050 ± 0.13 (7)
+$t_{ga}$ gyro−accel ms axis −0.0559 ± 0.204 · line at 0
+MVIS −0.056 ± 0.13 (7)
 
 gyro Dw[0,0] scale x axis 0.994 ± 0.000925
-MVIS 0.99381 ± 0.00052 (7)
+MVIS 0.99378 ± 0.00051 (7)
 
-gyro Dw[1,1] scale y axis 0.998 ± 0.00099
-MVIS 0.99771 ± 0.0006 (7)
+gyro Dw[1,1] scale y axis 0.998 ± 0.000969
+MVIS 0.99769 ± 0.00059 (7)
 
-gyro Dw[2,2] scale z axis 1 ± 0.000605
-MVIS 1.00090 ± 0.0003 (7)
+gyro Dw[2,2] scale z axis 1 ± 0.000638
+MVIS 1.00093 ± 0.0003 (7)
 
-gyro Dw[1,0] cross axis 0.00163 ± 0.00205
-MVIS 0.00163 ± 0.00093 (7)
+gyro Dw[1,0] cross axis 0.00165 ± 0.00209
+MVIS 0.00165 ± 0.00095 (7)
 
-gyro Dw[2,0] cross axis 0.023 ± 0.00207
-MVIS 0.02305 ± 0.00091 (7)
+gyro Dw[2,0] cross axis 0.0231 ± 0.002
+MVIS 0.02305 ± 0.00088 (7)
 
-gyro Dw[2,1] cross axis 0.00303 ± 0.00297
-MVIS 0.00303 ± 0.0016 (7)
+gyro Dw[2,1] cross axis 0.00304 ± 0.00297
+MVIS 0.00304 ± 0.0016 (7)
 
-accel Da[0,0] scale x axis 1.02 ± 0.00137
-MVIS 1.01970 ± 0.00072 (7)
+accel Da[0,0] scale x axis 1.02 ± 0.00127
+MVIS 1.01970 ± 0.00069 (7)
 
-accel Da[1,1] scale y axis 1.01 ± 0.00311
-MVIS 1.01428 ± 0.0016 (7)
+accel Da[1,1] scale y axis 1.01 ± 0.00326
+MVIS 1.01414 ± 0.0016 (7)
 
-accel Da[2,2] scale z axis 1.02 ± 0.00165
+accel Da[2,2] scale z axis 1.02 ± 0.00164
 MVIS 1.01637 ± 0.00094 (7)
 
-time delay $t_d$ to base IMU ms axis −7.17 ± 0.198
-MVIS −7.170 ± 0.12 (7)
+time delay $t_d$ to base IMU ms axis −7.17 ± 0.197
+MVIS −7.171 ± 0.12 (7)
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 181 ± 1.02
 MVIS 180.77 ± 0.4 (7)
 
 $t_{ga}$ gyro−accel ms axis −6.59 ± 0.207
-MVIS −6.590 ± 0.081 (7)
+MVIS −6.590 ± 0.083 (7)
 
-gyro Dw[0,0] scale x axis 0.997 ± 0.00106
-MVIS 0.99702 ± 0.00067 (7)
+gyro Dw[0,0] scale x axis 0.997 ± 0.00104
+MVIS 0.99702 ± 0.00066 (7)
 
-gyro Dw[1,1] scale y axis 0.998 ± 0.000883
-MVIS 0.99835 ± 0.0005 (7)
+gyro Dw[1,1] scale y axis 0.998 ± 0.000862
+MVIS 0.99833 ± 0.00049 (7)
 
-gyro Dw[2,2] scale z axis 0.997 ± 0.000733
-MVIS 0.99690 ± 0.00037 (7)
+gyro Dw[2,2] scale z axis 0.997 ± 0.00075
+MVIS 0.99691 ± 0.00039 (7)
 
-gyro Dw[1,0] cross axis 0.0132 ± 0.00296
-MVIS 0.01316 ± 0.0013 (7)
+gyro Dw[1,0] cross axis 0.0133 ± 0.00308
+MVIS 0.01325 ± 0.0013 (7)
 
-gyro Dw[2,0] cross axis 0.0243 ± 0.00261
-MVIS 0.02433 ± 0.0011 (7)
+gyro Dw[2,0] cross axis 0.0243 ± 0.0026
+MVIS 0.02434 ± 0.0011 (7)
 
-gyro Dw[2,1] cross axis 0.00236 ± 0.00259
-MVIS 0.00236 ± 0.0014 (7)
+gyro Dw[2,1] cross axis 0.00235 ± 0.00265
+MVIS 0.00235 ± 0.0014 (7)
 
-accel Da[0,0] scale x axis 1.01 ± 0.00121
-MVIS 1.01051 ± 0.00066 (7)
+accel Da[0,0] scale x axis 1.01 ± 0.00122
+MVIS 1.01053 ± 0.00064 (7)
 
-accel Da[1,1] scale y axis 1.01 ± 0.00218
-MVIS 1.01176 ± 0.0013 (7)
+accel Da[1,1] scale y axis 1.01 ± 0.00206
+MVIS 1.01162 ± 0.0014 (7)
 
-accel Da[2,2] scale z axis 1.02 ± 0.00207
-MVIS 1.02161 ± 0.0011 (7)
+accel Da[2,2] scale z axis 1.02 ± 0.00208
+MVIS 1.02162 ± 0.0011 (7)
 
-time delay $t_d$ to base IMU ms axis −7.26 ± 0.227
-MVIS −7.259 ± 0.12 (7)
+time delay $t_d$ to base IMU ms axis −7.26 ± 0.226
+MVIS −7.260 ± 0.12 (7)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 189 ± 0.862
-MVIS 188.60 ± 0.41 (7)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 189 ± 0.851
+MVIS 188.62 ± 0.4 (7)
 
 $t_{ga}$ gyro−accel ms axis −6.65 ± 0.278
-MVIS −6.653 ± 0.1 (7)
+MVIS −6.654 ± 0.1 (7)
 
 Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
 median. Min and max come from the per-recording values behind each record's median; only these two numbers are
@@ -6770,117 +6791,123 @@ Read first: MVIS only: Kalibr and Basalt were not run on this set, so nothing is
 - MVIS 7 of 7
 - Kalibr 0 of 7 not run on this set
 - Basalt 0 of 7 not run on this set
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS |
-t265 A fisheye 1 | 0.146 |
-t265 A fisheye 2 | 0.146 |
-t265 B fisheye 1 | 0.164 |
-t265 B fisheye 2 | 0.171 |
 
 ### Parameters by sensor
 
-4 sensors, 34 parameter charts (each tool's spread; click to fold)
-t265 A fisheye 1t265 A fisheye 2t265 B fisheye 1t265 B fisheye 2 fx px axis 286 ± 1.13
-MVIS 286.44 ± 0.49 (7)
+4 sensors, 38 parameter charts (each tool's spread; click to fold)
+t265 A fisheye 1t265 A fisheye 2t265 B fisheye 1t265 B fisheye 2 fx px axis 286 ± 0.854
+MVIS 285.82 ± 0.6 (7)
 
-fy px axis 285 ± 0.741
-MVIS 285.49 ± 0.42 (7)
+fy px axis 285 ± 0.999
+MVIS 285.20 ± 0.52 (7)
 
-cx px axis 415 ± 0.614
-MVIS 414.77 ± 0.32 (7)
+cx px axis 415 ± 0.717
+MVIS 415.08 ± 0.35 (7)
 
-cy px axis 405 ± 0.482
-MVIS 404.78 ± 0.32 (7)
+cy px axis 405 ± 0.78
+MVIS 404.57 ± 0.41 (7)
 
-dist k1 axis −0.0071 ± 0.00354
-MVIS −0.00710 ± 0.0017 (7)
+dist k1 axis −0.00569 ± 0.00414
+MVIS −0.00569 ± 0.0021 (7)
 
-dist k2 axis 0.0444 ± 0.00683
-MVIS 0.04442 ± 0.0034 (7)
+dist k2 axis 0.0414 ± 0.00783
+MVIS 0.04140 ± 0.0034 (7)
 
-dist k3 axis −0.0425 ± 0.00917
-MVIS −0.04250 ± 0.0045 (7)
+dist k3 axis −0.0389 ± 0.00716
+MVIS −0.03891 ± 0.003 (7)
 
-dist k4 axis 0.00825 ± 0.00334
-MVIS 0.00825 ± 0.0017 (7)
+dist k4 axis 0.00696 ± 0.00224
+MVIS 0.00696 ± 0.0009 (7)
 
-fx px axis 286 ± 1.02
-MVIS 286.33 ± 0.43 (7)
+reproj median px axis 0.15 ± 0.0128
+MVIS 0.150 ± 0.0081 (7)
 
-fy px axis 285 ± 0.697
-MVIS 285.18 ± 0.39 (7)
+fx px axis 286 ± 0.774
+MVIS 285.79 ± 0.55 (7)
 
-cx px axis 414 ± 0.637
-MVIS 413.90 ± 0.32 (7)
+fy px axis 285 ± 0.974
+MVIS 284.95 ± 0.5 (7)
 
-cy px axis 399 ± 0.328
-MVIS 399.12 ± 0.21 (7)
+cx px axis 414 ± 0.57
+MVIS 414.15 ± 0.37 (7)
 
-dist k1 axis −0.0061 ± 0.00276
-MVIS −0.00610 ± 0.0014 (7)
+cy px axis 399 ± 0.444
+MVIS 398.92 ± 0.24 (7)
 
-dist k2 axis 0.0427 ± 0.00958
-MVIS 0.04274 ± 0.0041 (7)
+dist k1 axis −0.00519 ± 0.00316
+MVIS −0.00519 ± 0.0018 (7)
 
-dist k3 axis −0.0397 ± 0.00718
-MVIS −0.03971 ± 0.0044 (7)
+dist k2 axis 0.0406 ± 0.0102
+MVIS 0.04056 ± 0.0041 (7)
 
-dist k4 axis 0.00705 ± 0.00258
-MVIS 0.00705 ± 0.0015 (7)
+dist k3 axis −0.0389 ± 0.00929
+MVIS −0.03889 ± 0.0036 (7)
 
-baseline to t265 A fisheye 1 mm axis 63.6 ± 0.192
-MVIS 63.610 ± 0.083 (7)
+dist k4 axis 0.00706 ± 0.00257
+MVIS 0.00706 ± 0.001 (7)
 
-fx px axis 286 ± 0.949
-MVIS 286.10 ± 0.47 (7)
+baseline to t265 A fisheye 1 mm axis 63.6 ± 0.252
+MVIS 63.614 ± 0.1 (7)
 
-fy px axis 285 ± 0.706
-MVIS 285.07 ± 0.35 (7)
+reproj median px axis 0.149 ± 0.0172
+MVIS 0.149 ± 0.0082 (7)
 
-cx px axis 416 ± 0.667
-MVIS 416.09 ± 0.29 (7)
+fx px axis 286 ± 1.06
+MVIS 285.75 ± 0.61 (7)
 
-cy px axis 400 ± 0.651
-MVIS 400.49 ± 0.3 (7)
+fy px axis 285 ± 0.865
+MVIS 284.66 ± 0.52 (7)
 
-dist k1 axis −0.0078 ± 0.0053
-MVIS −0.00780 ± 0.0024 (7)
+cx px axis 417 ± 0.674
+MVIS 416.55 ± 0.35 (7)
 
-dist k2 axis 0.0479 ± 0.00906
-MVIS 0.04790 ± 0.0044 (7)
+cy px axis 400 ± 1.03
+MVIS 400.22 ± 0.39 (7)
 
-dist k3 axis −0.0456 ± 0.0073
-MVIS −0.04565 ± 0.0039 (7)
+dist k1 axis −0.00708 ± 0.0033
+MVIS −0.00708 ± 0.0022 (7)
 
-dist k4 axis 0.00881 ± 0.00239
-MVIS 0.00881 ± 0.0012 (7)
+dist k2 axis 0.0488 ± 0.00625
+MVIS 0.04881 ± 0.0036 (7)
 
-fx px axis 286 ± 0.983
-MVIS 286.39 ± 0.44 (7)
+dist k3 axis −0.0462 ± 0.00704
+MVIS −0.04617 ± 0.0034 (7)
 
-fy px axis 285 ± 0.755
-MVIS 285.38 ± 0.35 (7)
+dist k4 axis 0.0091 ± 0.00244
+MVIS 0.00910 ± 0.0011 (7)
 
-cx px axis 413 ± 0.699
-MVIS 412.51 ± 0.3 (7)
+reproj median px axis 0.166 ± 0.0176
+MVIS 0.166 ± 0.0092 (7)
 
-cy px axis 400 ± 0.572
-MVIS 399.51 ± 0.27 (7)
+fx px axis 286 ± 1.24
+MVIS 286.11 ± 0.6 (7)
 
-dist k1 axis −0.00682 ± 0.00283
-MVIS −0.00682 ± 0.0016 (7)
+fy px axis 285 ± 1.14
+MVIS 285.11 ± 0.51 (7)
 
-dist k2 axis 0.0466 ± 0.0119
-MVIS 0.04656 ± 0.0056 (7)
+cx px axis 413 ± 0.636
+MVIS 412.87 ± 0.34 (7)
 
-dist k3 axis −0.0427 ± 0.0161
-MVIS −0.04266 ± 0.008 (7)
+cy px axis 399 ± 0.441
+MVIS 399.26 ± 0.24 (7)
 
-dist k4 axis 0.00813 ± 0.00978
-MVIS 0.00813 ± 0.0039 (7)
+dist k1 axis −0.00667 ± 0.00481
+MVIS −0.00667 ± 0.0023 (7)
 
-baseline to t265 B fisheye 1 mm axis 63.1 ± 0.364
-MVIS 63.080 ± 0.2 (7)
+dist k2 axis 0.0445 ± 0.0143
+MVIS 0.04452 ± 0.0067 (7)
+
+dist k3 axis −0.0396 ± 0.0079
+MVIS −0.03961 ± 0.0058 (7)
+
+dist k4 axis 0.00667 ± 0.00306
+MVIS 0.00667 ± 0.0018 (7)
+
+baseline to t265 B fisheye 1 mm axis 63.1 ± 0.406
+MVIS 63.063 ± 0.2 (7)
+
+reproj median px axis 0.173 ± 0.0242
+MVIS 0.173 ± 0.0093 (7)
 
 Whisker = lowest to highest value over the tool's solved recordings; box = median ± sd; tick =
 median. Min and max come from the per-recording values behind each record's median; only these two numbers are
@@ -7079,7 +7106,7 @@ MVIS solve view, from the homepage
 
 The calibration bags of the TUM visual-inertial dataset: a global-shutter fisheye stereo pair and a BMI160 IMU.
 2 global-shutter fisheye cameras, 20 Hz BMI160 IMU, 200 Hz AprilGrid 6×6, 88 mm
-Batch 2026-11-24a · results commit 41ec486 · Leaderboard · Methodology
+Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -7203,118 +7230,124 @@ Read first: Kalibr's intrinsics and baselines are inputs from an MVIS export; it
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T9.json · Kalibr T9.json · Basalt T9.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-TUM-VI cam0 | 0.093 | 0.108 | – |
-TUM-VI cam1 | 0.090 | 0.109 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
 TUM-VI cam0TUM-VI cam1BMI160 imu0 fx px axis 383 ± 0.439
-MVIS 382.71 ± 0.06 (4)
+MVIS 382.72 ± 0.073 (4)
 Kalibr 382.14 ± 0 (4) input
 Basalt 382.54 ± 0.11 (4)
 
-fy px axis 382 ± 0.262
-MVIS 382.68 ± 0.061 (4)
+fy px axis 382 ± 0.281
+MVIS 382.68 ± 0.078 (4)
 Kalibr 382.26 ± 0 (4) input
 Basalt 382.50 ± 0.12 (4)
 
-cx px axis 510 ± 0.206
-MVIS 509.94 ± 0.18 (4)
+cx px axis 510 ± 0.226
+MVIS 509.98 ± 0.17 (4)
 Kalibr 509.82 ± 0 (4) input
 Basalt 509.94 ± 0.16 (4)
 
-cy px axis 514 ± 0.459
-MVIS 514.09 ± 0.012 (4)
+cy px axis 514 ± 0.457
+MVIS 514.09 ± 0.041 (4)
 Kalibr 514.51 ± 0 (4) input
 Basalt 514.09 ± 0.045 (4)
 
-dist k1 axis 0.00463 ± 0.0027
-MVIS 0.00463 ± 0.0011 (4)
+dist k1 axis 0.00461 ± 0.00272
+MVIS 0.00461 ± 0.0011 (4)
 Kalibr 0.00477 ± 9e−13 (4) input
 Basalt 0.00445 ± 0.0014 (4)
 
 dist k2 axis −0.00239 ± 0.00566
-MVIS −0.00317 ± 0.0019 (4)
+MVIS −0.00313 ± 0.0019 (4)
 Kalibr −0.00223 ± 1.6e−12 (4) input
 Basalt −0.00239 ± 0.0028 (4)
 
 dist k3 axis 0.000233 ± 0.00422
-MVIS 0.00113 ± 0.0013 (4)
+MVIS 0.00107 ± 0.0013 (4)
 Kalibr −0.00007 ± 2.6e−12 (4) input
 Basalt 0.00023 ± 0.0021 (4)
 
 dist k4 axis −0.000276 ± 0.00108
-MVIS −0.00056 ± 0.00028 (4)
+MVIS −0.00054 ± 0.00027 (4)
 Kalibr −0.00023 ± 3.9e−12 (4) input
 Basalt −0.00028 ± 0.00054 (4)
 
-time offset $t_d$ to base IMU ms axis −0.715 ± 0.977 · line at 0
-MVIS 0.157 ± 0.015 (4)
+time offset $t_d$ to base IMU ms axis −0.715 ± 0.976 · line at 0
+MVIS 0.161 ± 0.0092 (4)
 Kalibr −0.784 ± 0.15 (4)
 Basalt −0.715 ± 0.1 (4)
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 95 ± 1
-MVIS 94.98 ± 0.34 (4)
+MVIS 94.88 ± 0.35 (4)
 Kalibr 95.34 ± 0.49 (4)
 Basalt 95.01 ± 0.23 (4)
 
-fx px axis 381 ± 0.412
-MVIS 381.30 ± 0.031 (4)
+reproj median px axis 0.101 ± 0.0155
+MVIS 0.093 ± 0.0067 (4)
+Kalibr 0.108 ± 0.0065 (4)
+Basalt not reported
+
+fx px axis 381 ± 0.399
+MVIS 381.31 ± 0.046 (4)
 Kalibr 381.68 ± 2.8e−14 (4) input
 Basalt 381.13 ± 0.11 (4)
 
 fy px axis 381 ± 0.645
-MVIS 381.27 ± 0.045 (4)
+MVIS 381.27 ± 0.066 (4)
 Kalibr 381.86 ± 3.3e−14 (4) input
 Basalt 381.09 ± 0.13 (4)
 
-cx px axis 505 ± 0.183
-MVIS 505.34 ± 0.16 (4)
+cx px axis 505 ± 0.192
+MVIS 505.37 ± 0.14 (4)
 Kalibr 505.17 ± 0 (4) input
 Basalt 505.34 ± 0.13 (4)
 
-cy px axis 510 ± 0.268
-MVIS 510.15 ± 0.13 (4)
+cy px axis 510 ± 0.293
+MVIS 510.18 ± 0.13 (4)
 Kalibr 510.40 ± 0 (4) input
 Basalt 510.09 ± 0.12 (4)
 
 dist k1 axis 0.00606 ± 0.00164
-MVIS 0.00606 ± 0.00065 (4)
+MVIS 0.00606 ± 0.0007 (4)
 Kalibr 0.00755 ± 9.3e−13 (4) input
 Basalt 0.00589 ± 0.00088 (4)
 
 dist k2 axis −0.00381 ± 0.00315
-MVIS −0.00381 ± 0.0012 (4)
+MVIS −0.00381 ± 0.0013 (4)
 Kalibr −0.00667 ± 2.1e−12 (4) input
 Basalt −0.00298 ± 0.0015 (4)
 
-dist k3 axis 0.00124 ± 0.0024
-MVIS 0.00124 ± 0.00091 (4)
+dist k3 axis 0.00118 ± 0.00234
+MVIS 0.00118 ± 0.00099 (4)
 Kalibr 0.00285 ± 3.7e−12 (4) input
 Basalt 0.00050 ± 0.0011 (4)
 
-dist k4 axis −0.000506 ± 0.000623
-MVIS −0.00051 ± 0.00025 (4)
+dist k4 axis −0.000488 ± 0.000604
+MVIS −0.00049 ± 0.00027 (4)
 Kalibr −0.00087 ± 6.2e−12 (4) input
 Basalt −0.00031 ± 0.00027 (4)
 
 baseline to TUM-VI cam0 mm axis 101 ± 0.21
-MVIS 101.136 ± 0.0084 (4)
+MVIS 101.134 ± 0.0078 (4)
 Kalibr 101.004 ± 0.038 (4) input
 Basalt 101.134 ± 0.0052 (4)
 
 time offset $t_d$ to base IMU ms axis −0.715 ± 0.981 · line at 0
-MVIS 0.159 ± 0.018 (4)
+MVIS 0.160 ± 0.011 (4)
 Kalibr −0.787 ± 0.15 (4)
 Basalt −0.715 ± 0.1 (4)
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 99.6 ± 1.81
-MVIS 100.35 ± 0.48 (4)
+MVIS 100.35 ± 0.38 (4)
 Kalibr 98.31 ± 0.33 (4)
 Basalt 99.62 ± 0.35 (4)
+
+reproj median px axis 0.0993 ± 0.0165
+MVIS 0.089 ± 0.0047 (4)
+Kalibr 0.109 ± 0.0052 (4)
+Basalt not reported
 
 gyro Dw[0,0] scale x axis 0.946 ± 0.00123
 MVIS 0.94565 ± 0.00019 (4)
@@ -7322,7 +7355,7 @@ Kalibr 0.94493 ± 0.00042 (4)
 Basalt 0.94562 ± 0.00018 (4)
 
 gyro Dw[1,1] scale y axis 1.09 ± 0.000341
-MVIS 1.09411 ± 0.00015 (4)
+MVIS 1.09411 ± 0.00014 (4)
 Kalibr 1.09419 ± 0.00014 (4)
 Basalt 1.09416 ± 0.00013 (4)
 
@@ -7332,37 +7365,37 @@ Kalibr 1.01863 ± 0.00022 (4)
 Basalt 1.01740 ± 0.00016 (4)
 
 gyro Dw[1,0] cross axis 0.00135 ± 0.00134
-MVIS 0.00120 ± 0.00015 (4)
+MVIS 0.00128 ± 0.00018 (4)
 Kalibr 0.00202 ± 0.00055 (4)
 Basalt 0.00135 ± 0.00044 (4)
 
 gyro Dw[2,0] cross axis 0.00058 ± 0.00211
-MVIS 0.00042 ± 0.00024 (4)
+MVIS 0.00041 ± 0.00024 (4)
 Kalibr 0.00127 ± 0.00068 (4)
 Basalt 0.00058 ± 0.00014 (4)
 
 gyro Dw[2,1] cross axis 0.0058 ± 0.00106
-MVIS 0.00649 ± 0.00013 (4)
+MVIS 0.00649 ± 0.00012 (4)
 Kalibr 0.00497 ± 0.00013 (4)
 Basalt 0.00580 ± 0.00045 (4)
 
 accel Da[0,0] scale x axis 1.01 ± 0.00209
-MVIS 1.00721 ± 0.00097 (4)
+MVIS 1.00723 ± 0.00097 (4)
 Kalibr 1.00739 ± 0.00027 (4)
 Basalt 1.00736 ± 0.000054 (4)
 
 accel Da[1,1] scale y axis 1.01 ± 0.00132
-MVIS 1.00691 ± 0.00048 (4)
+MVIS 1.00695 ± 0.00046 (4)
 Kalibr 1.00622 ± 0.00054 (4)
 Basalt 1.00665 ± 0.00035 (4)
 
-accel Da[2,2] scale z axis 0.972 ± 0.00189
-MVIS 0.97125 ± 0.00095 (4)
+accel Da[2,2] scale z axis 0.972 ± 0.00188
+MVIS 0.97128 ± 0.00096 (4)
 Kalibr 0.97202 ± 0.0003 (4)
 Basalt 0.97239 ± 0.00044 (4)
 
-$t_{ga}$ gyro−accel ms axis −1.53 ± 0.11
-MVIS −1.530 ± 0.062 (4)
+$t_{ga}$ gyro−accel ms axis −1.54 ± 0.102
+MVIS −1.538 ± 0.062 (4)
 Kalibr not in this tool's model
 Basalt not in this tool's model
 
@@ -7382,14 +7415,10 @@ Read first: Kalibr's intrinsics and baselines are inputs from an MVIS export; it
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T10.json · Kalibr T10.json · Basalt T10.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-TUM-VI cam0 | 0.077 | 0.081 | – |
-TUM-VI cam1 | 0.077 | 0.080 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
 TUM-VI cam0TUM-VI cam1BMI160 imu0 fx px axis 192 ± 0.536
 MVIS 191.51 ± 0.088 (4)
 Kalibr 191.03 ± 1.6e−14 (4) input
@@ -7439,6 +7468,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 94.5 ± 1.47
 MVIS 94.48 ± 0.12 (4)
 Kalibr 95.60 ± 0.21 (4)
 Basalt 94.36 ± 0.2 (4)
+
+reproj median px axis 0.079 ± 0.00503
+MVIS 0.077 ± 0.0024 (4)
+Kalibr 0.081 ± 0.003 (4)
+Basalt not reported
 
 fx px axis 191 ± 0.437
 MVIS 190.86 ± 0.14 (4)
@@ -7494,6 +7528,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 99.2 ± 0.8
 MVIS 99.20 ± 0.29 (4)
 Kalibr 99.66 ± 0.26 (4)
 Basalt 98.79 ± 0.25 (4)
+
+reproj median px axis 0.0787 ± 0.00417
+MVIS 0.077 ± 0.0017 (4)
+Kalibr 0.080 ± 0.0025 (4)
+Basalt not reported
 
 gyro Dw[0,0] scale x axis 1 ± 0.00122
 MVIS 1.00182 ± 0.00015 (4)
@@ -7560,7 +7599,7 @@ Photo: LooperRobotics, Insight 9 product page
 
 Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics.
 2 global-shutter + 1 rolling-shutter camera MEMS IMU, 400 Hz AprilGrid 6×6, 55 mm
-Batch 2026-11-24a · results commit 41ec486 · Leaderboard · Methodology
+Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -7683,15 +7722,10 @@ Read first: Kalibr's intrinsics and baselines are inputs from its own camera-onl
 - Basalt 10 of 10
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T11.json · Kalibr T11.json · Basalt T11.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-Looper GS cam0 | 0.153 | 0.195 | – |
-Looper GS cam1 | 0.161 | 0.209 | – |
-Looper RS cam2 | 0.431 | – | – |
 
 ### Parameters by sensor
 
-4 sensors, 43 parameter charts (each tool's spread; click to fold)
+4 sensors, 46 parameter charts (each tool's spread; click to fold)
 Looper GS cam0Looper GS cam1Looper RS cam2Looper MEMS imu0 fx px axis 334 ± 1.17
 MVIS 333.79 ± 0.16 (10)
 Kalibr 335.00 ± 0.19 (10) input
@@ -7741,6 +7775,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 44.6 ± 1.23
 MVIS 44.00 ± 0.37 (10)
 Kalibr 44.56 ± 0.51 (10)
 Basalt 45.05 ± 0.56 (10)
+
+reproj median px axis 0.174 ± 0.0378
+MVIS 0.153 ± 0.006 (10)
+Kalibr 0.195 ± 0.008 (10)
+Basalt not reported
 
 fx px axis 334 ± 1.3
 MVIS 333.82 ± 0.13 (10)
@@ -7796,6 +7835,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 63.3 ± 1.26
 MVIS 63.97 ± 0.38 (10)
 Kalibr 63.33 ± 0.34 (10)
 Basalt 63.21 ± 0.33 (10)
+
+reproj median px axis 0.185 ± 0.0404
+MVIS 0.161 ± 0.0057 (10)
+Kalibr 0.209 ± 0.0087 (10)
+Basalt not reported
 
 fx px axis 775 ± 1.25
 MVIS 774.79 ± 0.51 (10)
@@ -7854,6 +7898,11 @@ Basalt not run
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 23.2 ± 1.02
 MVIS 23.24 ± 0.42 (10)
+Kalibr not run
+Basalt not run
+
+reproj median px axis 0.431 ± 0.0314
+MVIS 0.431 ± 0.017 (10)
 Kalibr not run
 Basalt not run
 
@@ -8229,7 +8278,7 @@ Photo: HP, Reverb G2 press release
 
 The MGC calibration recordings of the Monado SLAM Datasets, made with an HP Reverb G2 headset: its 4 tracking cameras, recorded as three pairs (cam0 + cam1, cam0 + cam2, cam1 + cam3), and its IMU.
 4 headset cameras, in 3 pairs headset IMU 4 + 4 recordings per pair AprilGrid 6×6, 30 mm
-Batch 2026-11-24a (T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27) · results commit 41ec486 · Leaderboard · Methodology
+Batch 2026-11-30a (T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27) · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device Hugging Face: the data
 
 Repeatability, not accuracy. There is no ground truth: a small spread shows that a tool repeats, not that
@@ -8242,12 +8291,12 @@ T5 · camera only T12 · camera + IMU MGC02-cam · camera only MGC02 · camera +
 - Three camera pairs. Each recording shows the board to one pair of cameras. T5 and T12 are pair 01 (cam0 + cam1) and belong to the leaderboard batch. Pairs 02 (cam0 + cam2) and 13 (cam1 + cam3) are from separate runs of 2026-11-27 and have no row on the Leaderboard. A camera that is in two pairs has one set of values per pair.
 - Kalibr on pairs 02 and 13. We ran Kalibr camera + IMU as on pair 01 and did not tune it. It did not give a usable solve on any of the 8 recordings, so all its values there are shown faded.
 
-Outside the leaderboard batch: MGC02-cam, MGC02, MGC13-cam and MGC13 are from separate runs, 2026-11-27 (MVIS 0.4.1, development version of 2026-11-26), added to this page beside the families of batch 2026-11-24a. They have no row on the Leaderboard and no ◆ counts.
+Outside the leaderboard batch: MGC02-cam, MGC02, MGC13-cam and MGC13 are from separate runs, 2026-11-27 (MVIS 0.4.1, development version of 2026-11-26), added to this page beside the families of batch 2026-11-30a. They have no row on the Leaderboard and no ◆ counts.
 
 ## T5 · camera only · pair 01
 
 cam0 + cam1 stereo · pair 01 · 4 recordings
-Leaderboard batch 2026-11-24a · MVIS development version of 2026-11-24
+Leaderboard batch 2026-11-30a · MVIS development version of 2026-11-30
 
 ### Coverage
 
@@ -8351,7 +8400,7 @@ published, not the values. Rotations are not shown: the records do not hold them
 ## T12 · camera + IMU · pair 01
 
 cam0 + cam1 + IMU · pair 01 · 4 recordings
-Leaderboard batch 2026-11-24a · MVIS development version of 2026-11-24
+Leaderboard batch 2026-11-30a · MVIS development version of 2026-11-30
 Read first: Kalibr's intrinsics and baselines are inputs from an MVIS export; its $t_d$ and lever are solved given them.
 
 ### Coverage
@@ -8361,14 +8410,10 @@ Read first: Kalibr's intrinsics and baselines are inputs from an MVIS export; it
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
 Records behind these numbers: MVIS T12.json · Kalibr T12.json · Basalt T12.json. In the MVIS file, this run is the method "MVIS (Kalibr IMU model)".
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-Reverb G2 cam0 | 0.117 | 0.142 | – |
-Reverb G2 cam1 | 0.121 | 0.140 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
 Reverb G2 cam0Reverb G2 cam1Reverb G2 IMU fx px axis 270 ± 0.402
 MVIS 269.81 ± 0.14 (4)
 Kalibr 269.88 ± 0.12 (4) input
@@ -8418,6 +8463,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 53.7 ± 0.27
 MVIS 53.93 ± 0.046 (4)
 Kalibr 53.73 ± 0.11 (4)
 Basalt 53.67 ± 0.17 (4)
+
+reproj median px axis 0.13 ± 0.149
+MVIS 0.117 ± 0.0047 (4)
+Kalibr 0.142 ± 0.064 (4)
+Basalt not reported
 
 fx px axis 269 ± 0.392
 MVIS 268.60 ± 0.16 (4)
@@ -8473,6 +8523,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 58.3 ± 2.03
 MVIS 58.49 ± 0.036 (4)
 Kalibr 58.31 ± 0.97 (4)
 Basalt 58.31 ± 0.25 (4)
+
+reproj median px axis 0.131 ± 0.148
+MVIS 0.121 ± 0.0094 (4)
+Kalibr 0.140 ± 0.066 (4)
+Basalt not reported
 
 gyro Dw[0,0] scale x axis 1 ± 0.13 · line at 1
 MVIS 1.00130 ± 0.00069 (4)
@@ -8646,14 +8701,10 @@ Kalibr: 4 of 4 solves are poor, shown faded below. Its IMU scales are far from 1
 - Kalibr 0 of 4 4 more solved, poor quality (grey)
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-Reverb G2 cam0 | 0.102 | 0.831 | – |
-Reverb G2 cam2 | 0.101 | 0.948 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
 Reverb G2 cam0Reverb G2 cam2Reverb G2 IMU fx px axis 270 ± 0.604
 MVIS 270.12 ± 0.29 (4)
 Kalibr 270.12 ± 0.29 (4) input
@@ -8703,6 +8754,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 53.2 ± 1.19
 MVIS 53.33 ± 0.25 (4)
 Kalibr 96.79 ± 51 (4)
 Basalt 53.03 ± 0.52 (4)
+
+reproj median px axis 0.102 ± 0.0115
+MVIS 0.102 ± 0.0058 (4)
+Kalibr 0.831 ± 0.4 (4)
+Basalt not reported
 
 fx px axis 272 ± 0.376
 MVIS 271.65 ± 0.2 (4)
@@ -8758,6 +8814,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 82.4 ± 0.779
 MVIS 82.66 ± 0.19 (4)
 Kalibr 130.37 ± 56 (4)
 Basalt 82.17 ± 0.3 (4)
+
+reproj median px axis 0.101 ± 0.0088
+MVIS 0.101 ± 0.006 (4)
+Kalibr 0.948 ± 0.32 (4)
+Basalt not reported
 
 gyro Dw[0,0] scale x axis 1 ± 0.00077
 MVIS 1.00377 ± 0.00044 (4)
@@ -8931,14 +8992,10 @@ Kalibr: 4 of 4 solves are poor, shown faded below. Its IMU scales are far from 1
 - Kalibr 0 of 4 4 more solved, poor quality (grey)
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-Reverb G2 cam1 | 0.107 | 0.776 | – |
-Reverb G2 cam3 | 0.102 | 0.831 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
 Reverb G2 cam1Reverb G2 cam3Reverb G2 IMU fx px axis 269 ± 0.38
 MVIS 268.95 ± 0.13 (4)
 Kalibr 268.95 ± 0.13 (4) input
@@ -8988,6 +9045,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 58.2 ± 0.969
 MVIS 58.37 ± 0.14 (4)
 Kalibr 75.60 ± 44 (4)
 Basalt 58.11 ± 0.46 (4)
+
+reproj median px axis 0.107 ± 0.0077
+MVIS 0.107 ± 0.004 (4)
+Kalibr 0.776 ± 0.22 (4)
+Basalt not reported
 
 fx px axis 270 ± 0.353
 MVIS 269.92 ± 0.16 (4)
@@ -9043,6 +9105,11 @@ distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 87.6 ± 0.394
 MVIS 87.60 ± 0.11 (4)
 Kalibr 114.93 ± 45 (4)
 Basalt 87.55 ± 0.21 (4)
+
+reproj median px axis 0.102 ± 0.00495
+MVIS 0.102 ± 0.0039 (4)
+Kalibr 0.831 ± 0.28 (4)
+Basalt not reported
 
 gyro Dw[0,0] scale x axis 1 ± 0.00171
 MVIS 1.00263 ± 0.00077 (4)
@@ -9461,110 +9528,112 @@ Read first: All three tools use each bag's IMU weights from the residuals in UZH
 - Kalibr 4 of 4
 - Basalt 3 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-mDAVIS346 | 0.347 | 0.137 | – |
 
 ### Parameters by sensor
 
-2 sensors, 20 parameter charts (each tool's spread; click to fold)
+2 sensors, 21 parameter charts (each tool's spread; click to fold)
 mDAVIS346DAVIS IMU fx px axis 173 ± 3.28
-MVIS 173.28 ± 1.8 (4)
+MVIS 173.30 ± 1.8 (4)
 Kalibr 173.03 ± 1.2 (4) input
 Basalt 171.62 ± 1.1 (3)
 
 fy px axis 173 ± 3.42
-MVIS 173.13 ± 1.7 (4)
+MVIS 173.15 ± 1.7 (4)
 Kalibr 173.03 ± 1.2 (4) input
 Basalt 171.59 ± 1.1 (3)
 
 cx px axis 163 ± 0.552
-MVIS 163.63 ± 0.18 (4)
+MVIS 163.65 ± 0.17 (4)
 Kalibr 163.32 ± 0.33 (4) input
 Basalt 163.41 ± 0.17 (3)
 
 cy px axis 135 ± 6.57
-MVIS 135.37 ± 2.9 (4)
+MVIS 135.39 ± 2.8 (4)
 Kalibr 135.00 ± 3.1 (4) input
 Basalt 134.87 ± 3.5 (3)
 
-dist k1 axis −0.0263 ± 0.0127
-MVIS −0.02630 ± 0.008 (4)
+dist k1 axis −0.0274 ± 0.0146
+MVIS −0.02739 ± 0.0089 (4)
 Kalibr −0.03125 ± 0.0034 (4) input
 Basalt −0.02110 ± 0.0048 (3)
 
-dist k2 axis −0.005 ± 0.0469
-MVIS −0.00500 ± 0.026 (4)
+dist k2 axis 0.000818 ± 0.0483
+MVIS 0.00107 ± 0.028 (4)
 Kalibr 0.00082 ± 0.0039 (4) input
 Basalt −0.01699 ± 0.0095 (3)
 
-dist k3 axis −0.00386 ± 0.0502
-MVIS −0.01049 ± 0.028 (4)
+dist k3 axis −0.00386 ± 0.0565
+MVIS −0.02174 ± 0.031 (4)
 Kalibr −0.00386 ± 0.0026 (4) input
 Basalt 0.02458 ± 0.013 (3)
 
-dist k4 axis 0.000708 ± 0.0222
-MVIS 0.00786 ± 0.0082 (4)
+dist k4 axis 0.000708 ± 0.0251
+MVIS 0.01230 ± 0.011 (4)
 Kalibr 0.00071 ± 0.00082 (4) input
 Basalt −0.01269 ± 0.0067 (3)
 
-time offset $t_d$ to base IMU ms axis 5.82 ± 0.635
-MVIS 5.843 ± 0.37 (4)
+time offset $t_d$ to base IMU ms axis 5.82 ± 0.629
+MVIS 5.836 ± 0.37 (4)
 Kalibr 5.813 ± 0.19 (4)
 Basalt 5.823 ± 0.076 (3)
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 23.4 ± 13.5
-MVIS 21.05 ± 2.2 (4)
+MVIS 21.11 ± 2.1 (4)
 Kalibr 23.40 ± 1.7 (4)
 Basalt 33.57 ± 2.1 (3)
 
+reproj median px axis 0.24 ± 0.162
+MVIS 0.344 ± 0.044 (4)
+Kalibr 0.137 ± 0.026 (4)
+Basalt not reported
+
 gyro Dw[0,0] scale x axis 0.997 ± 0.0187 · line at 1
-MVIS 0.99940 ± 0.0012 (4)
+MVIS 0.99921 ± 0.0012 (4)
 Kalibr 0.99723 ± 0.0016 (4)
 Basalt 0.98439 ± 0.0042 (3)
 
 gyro Dw[1,1] scale y axis 1 ± 0.033 · line at 1
-MVIS 1.00389 ± 0.0071 (4)
+MVIS 1.00373 ± 0.007 (4)
 Kalibr 1.00214 ± 0.0081 (4)
 Basalt 0.99559 ± 0.014 (3)
 
 gyro Dw[2,2] scale z axis 1.01 ± 0.00385
-MVIS 1.00682 ± 0.0012 (4)
+MVIS 1.00683 ± 0.0012 (4)
 Kalibr 1.00612 ± 0.0018 (4)
 Basalt 1.00582 ± 0.00071 (3)
 
-gyro Dw[1,0] cross axis −0.000621 ± 0.00393
-MVIS −0.00062 ± 0.0014 (4)
+gyro Dw[1,0] cross axis −0.000614 ± 0.00394
+MVIS −0.00061 ± 0.0014 (4)
 Kalibr −0.00059 ± 0.002 (4)
 Basalt −0.00158 ± 0.0007 (3)
 
-gyro Dw[2,0] cross axis −0.00348 ± 0.0192
-MVIS −0.00348 ± 0.0092 (4)
+gyro Dw[2,0] cross axis −0.00356 ± 0.0194
+MVIS −0.00356 ± 0.0093 (4)
 Kalibr −0.00403 ± 0.0078 (4)
 Basalt −0.00231 ± 0.0099 (3)
 
-gyro Dw[2,1] cross axis −0.0176 ± 0.0101
-MVIS −0.01763 ± 0.0043 (4)
+gyro Dw[2,1] cross axis −0.0177 ± 0.0101
+MVIS −0.01766 ± 0.0045 (4)
 Kalibr −0.01729 ± 0.0046 (4)
 Basalt −0.01908 ± 0.0042 (3)
 
 accel Da[0,0] scale x axis 0.998 ± 0.0104 · line at 1
-MVIS 0.99938 ± 0.0027 (4)
+MVIS 0.99955 ± 0.0027 (4)
 Kalibr 0.99835 ± 0.0033 (4)
 Basalt 0.99381 ± 0.0049 (3)
 
 accel Da[1,1] scale y axis 1 ± 0.0122 · line at 1
-MVIS 1.00053 ± 0.0025 (4)
+MVIS 1.00067 ± 0.0026 (4)
 Kalibr 1.00000 ± 0.0018 (4)
 Basalt 0.99358 ± 0.0036 (3)
 
 accel Da[2,2] scale z axis 0.98 ± 0.0288 · line at 1
-MVIS 0.98513 ± 0.0033 (4)
+MVIS 0.98507 ± 0.0032 (4)
 Kalibr 0.98025 ± 0.0011 (4)
 Basalt 0.96037 ± 0.0045 (3)
 
-$t_{ga}$ gyro−accel ms axis −0.49 ± 0.317
-MVIS −0.490 ± 0.22 (4)
+$t_{ga}$ gyro−accel ms axis −0.514 ± 0.303
+MVIS −0.514 ± 0.22 (4)
 Kalibr not in this tool's model
 Basalt not in this tool's model
 
@@ -9583,166 +9652,172 @@ Read first: All three tools use each bag's IMU weights from the residuals in UZH
 - Kalibr 4 of 4
 - Basalt 4 of 4
 For a fair comparison, MVIS is run here with Kalibr's IMU model, so its gyro and accel terms mean the same as Kalibr's. MVIS still estimates $t_{ga}$ and refines the camera intrinsics.
-Fit: reprojection median, px (fit of each tool's own model, not accuracy)
-Camera | MVIS | Kalibr | Basalt |
-Snapdragon left | 0.202 | 0.483 | – |
-Snapdragon right | 0.200 | 0.405 | – |
 
 ### Parameters by sensor
 
-3 sensors, 31 parameter charts (each tool's spread; click to fold)
-Snapdragon leftSnapdragon rightSnapdragon IMU fx px axis 276 ± 2.67
-MVIS 277.78 ± 1.1 (4)
+3 sensors, 33 parameter charts (each tool's spread; click to fold)
+Snapdragon leftSnapdragon rightSnapdragon IMU fx px axis 276 ± 2.69
+MVIS 277.79 ± 1.1 (4)
 Kalibr 276.47 ± 1.6 (4) input
 Basalt 275.65 ± 1.1 (4)
 
-fy px axis 276 ± 3.09
-MVIS 277.73 ± 1.3 (4)
+fy px axis 276 ± 3.12
+MVIS 277.74 ± 1.4 (4)
 Kalibr 276.25 ± 1.7 (4) input
 Basalt 275.58 ± 1.2 (4)
 
-cx px axis 318 ± 3.85
-MVIS 317.96 ± 2.7 (4)
+cx px axis 318 ± 3.79
+MVIS 317.90 ± 2.7 (4)
 Kalibr 317.86 ± 2.4 (4) input
 Basalt 318.14 ± 2.7 (4)
 
-cy px axis 242 ± 9.81
-MVIS 241.64 ± 4.5 (4)
+cy px axis 242 ± 9.79
+MVIS 241.59 ± 4.6 (4)
 Kalibr 242.03 ± 4.3 (4) input
 Basalt 241.52 ± 4.5 (4)
 
 dist k1 axis −0.00972 ± 0.0107
-MVIS −0.01110 ± 0.004 (4)
+MVIS −0.01116 ± 0.0037 (4)
 Kalibr −0.00972 ± 0.008 (4) input
 Basalt −0.00763 ± 0.0042 (4)
 
 dist k2 axis 0.018 ± 0.0341
-MVIS 0.02019 ± 0.0085 (4)
+MVIS 0.02005 ± 0.0079 (4)
 Kalibr 0.01273 ± 0.025 (4) input
 Basalt 0.01801 ± 0.0067 (4)
 
 dist k3 axis −0.0135 ± 0.035
-MVIS −0.01869 ± 0.0098 (4)
+MVIS −0.01854 ± 0.0097 (4)
 Kalibr −0.00579 ± 0.024 (4) input
 Basalt −0.01352 ± 0.0059 (4)
 
 dist k4 axis 0.00358 ± 0.0115
-MVIS 0.00625 ± 0.0036 (4)
+MVIS 0.00625 ± 0.0038 (4)
 Kalibr 0.00047 ± 0.0073 (4) input
 Basalt 0.00358 ± 0.002 (4)
 
 time offset $t_d$ to base IMU ms axis −11 ± 6.02
-MVIS −10.761 ± 4.7 (4)
+MVIS −10.764 ± 4.7 (4)
 Kalibr −11.017 ± 4.6 (4)
 Basalt −10.975 ± 4.7 (4)
 
-distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 25.6 ± 8.5
-MVIS 25.59 ± 1.7 (4)
+distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 25.6 ± 8.49
+MVIS 25.61 ± 1.7 (4)
 Kalibr 24.41 ± 4.7 (4)
 Basalt 27.51 ± 1.7 (4)
 
+reproj median px axis 0.343 ± 0.774
+MVIS 0.203 ± 0.022 (4)
+Kalibr 0.483 ± 0.36 (4)
+Basalt not reported
+
 fx px axis 276 ± 3.37
-MVIS 276.73 ± 1.5 (4)
+MVIS 276.74 ± 1.5 (4)
 Kalibr 275.62 ± 2 (4) input
 Basalt 275.07 ± 1.6 (4)
 
-fy px axis 275 ± 3.07
-MVIS 276.54 ± 1.6 (4)
+fy px axis 275 ± 3.09
+MVIS 276.56 ± 1.6 (4)
 Kalibr 275.36 ± 2.1 (4) input
 Basalt 274.91 ± 1.6 (4)
 
 cx px axis 315 ± 1.31
-MVIS 314.46 ± 0.25 (4)
+MVIS 314.45 ± 0.23 (4)
 Kalibr 314.75 ± 0.72 (4) input
 Basalt 314.81 ± 0.21 (4)
 
 cy px axis 236 ± 16.9
-MVIS 235.70 ± 7.2 (4)
+MVIS 235.65 ± 7.3 (4)
 Kalibr 236.28 ± 7.5 (4) input
 Basalt 235.71 ± 7.1 (4)
 
 dist k1 axis −0.00874 ± 0.0403
-MVIS −0.00976 ± 0.016 (4)
+MVIS −0.00933 ± 0.016 (4)
 Kalibr −0.00874 ± 0.019 (4) input
 Basalt −0.00415 ± 0.015 (4)
 
 dist k2 axis 0.0107 ± 0.0423
-MVIS 0.01363 ± 0.024 (4)
+MVIS 0.01249 ± 0.024 (4)
 Kalibr 0.01069 ± 0.022 (4) input
 Basalt 0.00688 ± 0.015 (4)
 
-dist k3 axis −0.00495 ± 0.0483
-MVIS −0.00858 ± 0.03 (4)
+dist k3 axis −0.00495 ± 0.0478
+MVIS −0.00760 ± 0.03 (4)
 Kalibr −0.00495 ± 0.023 (4) input
 Basalt −0.00200 ± 0.02 (4)
 
-dist k4 axis 0.000593 ± 0.0233
-MVIS 0.00195 ± 0.014 (4)
+dist k4 axis 0.000593 ± 0.0232
+MVIS 0.00167 ± 0.013 (4)
 Kalibr 0.00059 ± 0.0098 (4) input
 Basalt −0.00022 ± 0.0099 (4)
 
 baseline to Snapdragon left mm axis 79.5 ± 1.07
-MVIS 79.422 ± 0.49 (4)
+MVIS 79.436 ± 0.49 (4)
 Kalibr 79.501 ± 0.32 (4) input
 Basalt 79.555 ± 0.76 (4)
 
 time offset $t_d$ to base IMU ms axis −11 ± 6.02
-MVIS −10.776 ± 4.7 (4)
+MVIS −10.780 ± 4.7 (4)
 Kalibr −11.052 ± 4.6 (4)
 Basalt −10.975 ± 4.7 (4)
 
 distance to base IMU $\lVert\mathbf{p}\rVert$ mm axis 58.8 ± 6.22
-MVIS 57.98 ± 1.6 (4)
+MVIS 57.96 ± 1.6 (4)
 Kalibr 58.76 ± 3 (4)
 Basalt 59.47 ± 2.4 (4)
 
+reproj median px axis 0.303 ± 1.09
+MVIS 0.201 ± 0.043 (4)
+Kalibr 0.405 ± 0.5 (4)
+Basalt not reported
+
 gyro Dw[0,0] scale x axis 1 ± 0.00846 · line at 1
-MVIS 1.00407 ± 0.0019 (4)
+MVIS 1.00405 ± 0.0019 (4)
 Kalibr 1.00395 ± 0.0043 (4)
 Basalt 1.00351 ± 0.001 (4)
 
-gyro Dw[1,1] scale y axis 0.998 ± 0.00897 · line at 1
-MVIS 0.99806 ± 0.0021 (4)
+gyro Dw[1,1] scale y axis 0.998 ± 0.00915 · line at 1
+MVIS 0.99791 ± 0.0021 (4)
 Kalibr 0.99951 ± 0.0067 (4)
 Basalt 0.99392 ± 0.0034 (4)
 
-gyro Dw[2,2] scale z axis 0.998 ± 0.00898 · line at 1
-MVIS 0.99810 ± 0.0018 (4)
+gyro Dw[2,2] scale z axis 0.998 ± 0.00879 · line at 1
+MVIS 0.99792 ± 0.0018 (4)
 Kalibr 0.99811 ± 0.004 (4)
 Basalt 0.99402 ± 0.0041 (4)
 
 gyro Dw[1,0] cross axis 0.000182 ± 0.00308
-MVIS 0.00069 ± 0.00032 (4)
+MVIS 0.00070 ± 0.0003 (4)
 Kalibr −0.00034 ± 0.00046 (4)
 Basalt 0.00018 ± 0.0015 (4)
 
-gyro Dw[2,0] cross axis 0.00619 ± 0.00952
-MVIS 0.00619 ± 0.00086 (4)
+gyro Dw[2,0] cross axis 0.00606 ± 0.00937
+MVIS 0.00606 ± 0.00085 (4)
 Kalibr 0.00704 ± 0.0054 (4)
 Basalt 0.00413 ± 0.0013 (4)
 
 gyro Dw[2,1] cross axis −0.0000173 ± 0.00169
-MVIS 0.00012 ± 0.00072 (4)
+MVIS 0.00014 ± 0.00075 (4)
 Kalibr −0.00028 ± 0.001 (4)
 Basalt −0.00002 ± 0.0013 (4)
 
 accel Da[0,0] scale x axis 0.998 ± 0.0149 · line at 1
-MVIS 0.99836 ± 0.0017 (4)
+MVIS 0.99841 ± 0.0017 (4)
 Kalibr 1.00034 ± 0.0038 (4)
 Basalt 0.98999 ± 0.0052 (4)
 
 accel Da[1,1] scale y axis 0.999 ± 0.0136 · line at 1
-MVIS 0.99912 ± 0.0014 (4)
+MVIS 0.99930 ± 0.0013 (4)
 Kalibr 0.99910 ± 0.0029 (4)
 Basalt 0.99296 ± 0.0041 (4)
 
-accel Da[2,2] scale z axis 0.989 ± 0.0195 · line at 1
-MVIS 0.98912 ± 0.0022 (4)
+accel Da[2,2] scale z axis 0.989 ± 0.0197 · line at 1
+MVIS 0.98925 ± 0.0022 (4)
 Kalibr 0.99085 ± 0.0058 (4)
 Basalt 0.97820 ± 0.0036 (4)
 
-$t_{ga}$ gyro−accel ms axis −0.841 ± 0.23
-MVIS −0.841 ± 0.13 (4)
+$t_{ga}$ gyro−accel ms axis −0.832 ± 0.227
+MVIS −0.832 ± 0.12 (4)
 Kalibr not in this tool's model
 Basalt not in this tool's model
 
@@ -15704,7 +15779,7 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 ## Results
 
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-24a). The
+We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
 results page shows every value and its spread.
 
 Run | Recordings solved |
@@ -15727,7 +15802,7 @@ The worked example shows one full run with its config.
 ### Sensor order in the results files
 
 The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-24a/T6.json) and the configs behind them in configs/T6/
+file per tool, batch and run (for example MVIS/2026-11-30a/T6.json) and the configs behind them in configs/T6/
 (camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
 the one the other sensors are referred to.
 
@@ -15908,7 +15983,7 @@ raw ones.
 
 ## Results
 
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-24a). The
+We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
 results page shows every value and its spread.
 
 Run | Recordings solved |
@@ -15945,7 +16020,7 @@ See Methodology for how the tools are compared.
 ### Sensor order in the results files
 
 The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-24a/T8.json) and the configs behind them in
+file per tool, batch and run (for example MVIS/2026-11-30a/T8.json) and the configs behind them in
 configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
 other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
 
@@ -16056,7 +16131,7 @@ no clock. The camera + IMU runs hold all four cameras and all five IMUs, with th
 camera intrinsics start from the median of the 7 camera-only runs.
 
 - Results files on the Hub: the folder
-calibench-vi/results → runs/virig-5imus-4cams/2026-11-02/
+calibench-vi/results → runs/virig-5imus-4cams/2026-11-30/
 holds the run configs, the camera-only calibrations, the camera intrinsics prior and, per recording, the camera +
 IMU result (cam_imu.json, the calibration YAML, a Kalibr-style camchain and the estimated board shape). It has
 numbers only, no images, under CC BY 4.0.
@@ -19242,7 +19317,7 @@ issue (see below).
 ## How the leaderboard is built today
 
 - Who runs it: we run MVIS, Kalibr and Basalt ourselves on the same
-recordings. The current numbers are from batch 2026-11-24a.
+recordings. The current numbers are from batch 2026-11-30a.
 
 - What it shows: each calibration parameter per tool, as the median and
 spread over the recordings of one test family (a group of recordings of one
