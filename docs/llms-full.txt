@@ -10097,9 +10097,9 @@ The marked lines are the choices that matter for this rig:
 - estimate.board_points: The printed board is not quite flat, so its shape is estimated too.
 - estimate.camera.intrinsics: Camera intrinsics stay free in the camera + IMU solve.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
-The solve took about 20 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+The solve took about 19 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: VI-Rig 4 IMUs + 3 cams dataset page
 Config: virig_4imus_3cams_cam_imu.yaml, above
 Command: mvis cam-imu -c virig_4imus_3cams_cam_imu.yaml
@@ -10305,8 +10305,8 @@ The marked lines are the choices that matter for this rig:
 - estimate.camera.intrinsics: Camera intrinsics stay free in the camera + IMU solve.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
 The solve took about 21 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: VI-Rig 4 IMUs + 4 cams dataset page
 Config: virig_4imus_4cams_cam_imu.yaml, above
 Command: mvis cam-imu -c virig_4imus_4cams_cam_imu.yaml
@@ -10497,9 +10497,9 @@ The marked lines are the choices that matter for this rig:
 - estimate.board_points: The printed board is not quite flat, so its shape is estimated too.
 - estimate.camera.intrinsics: Camera intrinsics stay free in the camera + IMU solve.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
-The solve took about 15 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+The solve took about 13 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: VI-Rig 5 IMUs + 4 cams dataset page
 Config: virig_5imus_4cams_cam_imu.yaml, above
 Command: mvis cam-imu -c virig_5imus_4cams_cam_imu.yaml
@@ -10684,9 +10684,9 @@ The marked lines are the choices that matter for this rig:
 - estimate.camera.intrinsics: Camera intrinsics stay free in the camera + IMU solve.
 - estimate.imu: The gyro and accelerometer scale and misalignment (dw_da) are estimated too. IMU noise is left at the MVIS defaults.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
-The solve took about 10 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+The solve took about 7 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: TUM-VI dataset page
 Config: tum_vi_imu1_cam_imu.yaml, above
 Command: mvis cam-imu -c tum_vi_imu1_cam_imu.yaml
@@ -10872,9 +10872,9 @@ The marked lines are the choices that matter for this rig:
 - solve.estimate_t_ga: Estimates $t_{ga}$, the time offset between the gyroscope and the accelerometer.
 - estimate.camera.intrinsics: Camera intrinsics stay free in the camera + IMU solve.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
-The solve took about 7 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+The solve took about 4 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: Monado SLAM Datasets
 Config: monado_mgc_imucalib01_cam_imu.yaml, above
 Command: mvis cam-imu -c monado_mgc_imucalib01_cam_imu.yaml
@@ -11068,9 +11068,9 @@ The marked lines are the choices that matter for this rig:
 - solve.estimate_t_ga: Estimates $t_{ga}$, the time offset between the gyroscope and the accelerometer.
 - solve.sigma_g: IMU noise from a still recording of this unit, measured density × 2.5. The other three sigmas are set the same way.
 This is the config of the run on this page, with every path cut to its file name; the gravity line gives the g the run used. Point the paths at your copy, and take the gravity for your site from the Local gravity page.
-The solve took about 7 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
-MVIS: MVIS 0.4.0, re-solve of 2026-11-24
-Run date: 2026-11-24
+The solve took about 4 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
+MVIS: MVIS 0.4.2, re-solve of 2026-11-30
+Run date: 2026-11-30
 Data: Calibench-VI, looper-insight9/
 Config: looper_insight9_bag1_cam_imu.yaml, above
 Command: mvis cam-imu -c looper_insight9_bag1_cam_imu.yaml
@@ -15405,36 +15405,36 @@ Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
 Parameter | MVIS |
 cam0 front lens |
-fx px | 519.00 |
-fy px | 518.85 |
+fx px | 519.01 |
+fy px | 518.86 |
 cx px | 962.22 |
 cy px | 961.09 |
-k1 | 0.09307 |
-k2 | −0.02480 |
-k3 | 0.00193 |
+k1 | 0.09306 |
+k2 | −0.02478 |
+k3 | 0.00192 |
 k4 | −0.00051 |
 Lever x mm | −12.02 |
 Lever y mm | −10.77 |
 Lever z mm | +16.60 |
 log(R) rad | [+0.0092, −1.5671, −0.0041] |
 $t_d$ ms | −8.344 |
-Reprojection px | 0.527 |
+Reprojection px | 0.528 |
 Readout ms | +14.56 |
 cam1 back lens |
-fx px | 518.36 |
-fy px | 518.14 |
+fx px | 518.33 |
+fy px | 518.10 |
 cx px | 960.21 |
-cy px | 961.82 |
-k1 | 0.09086 |
-k2 | −0.02218 |
-k3 | 0.00060 |
+cy px | 961.81 |
+k1 | 0.09097 |
+k2 | −0.02225 |
+k3 | 0.00062 |
 k4 | −0.00029 |
 Lever x mm | +19.41 |
-Lever y mm | −10.59 |
+Lever y mm | −10.60 |
 Lever z mm | +16.09 |
-log(R) rad | [−0.0017, +1.5719, +0.0059] |
+log(R) rad | [−0.0017, +1.5719, +0.0058] |
 $t_d$ ms | −8.366 |
-Reprojection px | 0.605 |
+Reprojection px | 0.606 |
 Readout ms | +14.55 |
 IMU |
 $t_{ga}$ ms | +2.93 ± 0.00 |
