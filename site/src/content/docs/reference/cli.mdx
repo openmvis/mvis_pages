@@ -300,8 +300,8 @@ The catalog of benchmark datasets on Hugging Face
 Files go to `$MVIS_DATASETS`, by default a `Datasets` folder in your home directory.
 The shipped example configs refer to them as `${MVIS_DATASETS}/...`.
 
-The `calibench-vi/datasets` repository is gated: accept the terms on the Hub page, then set
-`HF_TOKEN` to a read token (or run `hf auth login`, after `pip install huggingface_hub`) before you download.
+Downloads need no Hugging Face account. If `HF_TOKEN` is set, or you ran `hf auth login`, MVIS sends that
+token, which raises the Hub's rate limit.
 
 See [Datasets](/datasets/).
 

@@ -55,15 +55,12 @@ clean clone passes without any download.
 
 To run them:
 
-1. Log in with `hf auth login`, or set `HF_TOKEN`. The `calibench-vi/datasets` repository is gated: accept its terms on the
-   [dataset page](https://huggingface.co/datasets/calibench-vi/datasets) first.
-2. Pick a folder for the data and set `MVIS_DATASETS` to it. Without it, MVIS
+1. Pick a folder for the data and set `MVIS_DATASETS` to it. Without it, MVIS
    uses `~/Datasets`.
-3. Download what you need with `mvis datasets download`. Use `mvis datasets list`
+2. Download what you need with `mvis datasets download`. Use `mvis datasets list`
    to see the catalogue, and `--dataset <key>` to fetch one dataset.
 
 ```bash
-hf auth login
 export MVIS_DATASETS=/path/to/datasets
 mvis datasets list
 mvis datasets download --dataset <key>

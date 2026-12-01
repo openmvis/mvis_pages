@@ -17,8 +17,6 @@ You need:
   every command below from the root of the `openmvis` checkout. See
   [Installation](/getting-started/installation/).
 - **About 7 GB of free disk** for the recording.
-- **A Hugging Face account.** The VI-Rig data is gated: you accept its terms
-  once on the Hub.
 
 ## 1. Get the recording
 
@@ -29,17 +27,14 @@ AprilGrid.
 
 <Image src={viRig} alt="The VI-Rig: several cameras and IMUs on one rigid frame" width="320" />
 
-1. **Accept the terms** on
-   [calibench-vi/datasets](https://huggingface.co/datasets/calibench-vi/datasets).
-2. **Give MVIS your token:** set `HF_TOKEN` to a read token from your
-   Hugging Face settings. Or `pip install huggingface_hub` and run
-   `hf auth login`; MVIS reads the token file it writes.
-3. **Download** recording `april_01`:
+Download recording `april_01` from
+[calibench-vi/datasets](https://huggingface.co/datasets/calibench-vi/datasets) on
+Hugging Face. You need no account:
 
-   ```bash
-   mvis datasets list --dataset mvis_4imus_3cams
-   mvis datasets download --select mvis_4imus_3cams/april_01
-   ```
+```bash
+mvis datasets list --dataset mvis_4imus_3cams
+mvis datasets download --select mvis_4imus_3cams/april_01
+```
 
 - **Where it goes:** `$MVIS_DATASETS/mvis_4imus_3cams/virig_4imus_3cams_april_01.bag`.
   `MVIS_DATASETS` defaults to `~/Datasets`. Configs refer to it as

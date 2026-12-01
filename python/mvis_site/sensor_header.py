@@ -287,12 +287,11 @@ def try_box(p: dict) -> str:
     pre = lambda s: f"<pre><code>{e(s)}</code></pre>"
     c = try_commands(t)
     also = (f' The recording itself comes from the <a href="https://huggingface.co/datasets/{e(f["repo"])}">{e(f["label"])}</a> '
-            "on Hugging Face; accept its terms too if it asks.") if f else ""
+            "on Hugging Face.") if f else ""
     steps = [
         "<b>Install</b> MVIS and the Hugging Face tool:" + pre(c["install"]),
-        f'<b>Get access.</b> Open the <a href="{hub}" data-goatcounter-click="try-hub-{e(folder)}">{name} folder on Hugging Face</a>, sign in and accept '
-        f"the terms (name, affiliation, intended use).{also} Then sign in from the terminal with <code>hf auth login</code>.",
-        f'<b>Download</b> ({e(t["size"])}):' + pre(c["download"]),
+        f'<b>Download</b> ({e(t["size"])}) from the <a href="{hub}" data-goatcounter-click="try-hub-{e(folder)}">{name} folder on Hugging Face</a>. '
+        f"You need no account.{also}" + pre(c["download"]),
         "<b>Calibrate:</b>" + pre(c["run"]) + "Your result and HTML report land in <code>replay/</code>. "
         "Compare them with the values on this page." + (f" {ticks(t['others'])}" if t.get("others") else ""),
     ]
