@@ -53,7 +53,7 @@ examples:
         No published calibration exists for this rig, so this page has nothing to compare against. What we can show is
         how much each value moves from one recording to the next.
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
   virig-4imus-4cams:
     title: "VI-Rig: 4 IMUs + 4 cameras"
     nav: VI-Rig 4 IMUs + 4 cams
@@ -97,7 +97,7 @@ examples:
         No published calibration exists for this rig, so this page has nothing to compare against. What we can show is
         how much each value moves from one recording to the next.
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
   virig-5imus-4cams:
     title: "VI-Rig: 5 IMUs + 4 cameras"
     nav: VI-Rig 5 IMUs + 4 cams
@@ -142,7 +142,7 @@ examples:
         No published calibration exists for this rig, so this page has nothing to compare against. What we can show is
         how much each value moves from one recording to the next.
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
   tum-vi:
     title: TUM-VI
     nav: TUM-VI
@@ -191,7 +191,7 @@ examples:
         - "The rotation differs by about 9.4 mrad on both cameras. That offset is systematic: MVIS gives the same rotation on all four TUM calibration recordings. It is not explained yet. One possible cause, not verified: this run uses the raw IMU, while TUM's Kalibr run used an IMU model it had already calibrated, so the two IMU frames may differ by a small rotation."
         - "Lens model note: on these lenses the kb4 polynomial folds back inside the image, past about 114° (682 px from the centre) on cam0 and 119° (705 px) on cam1. The model gives no ray beyond that radius."
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
     folds:
       - title: Other lens models
         key: kb4 is shown here
@@ -247,7 +247,7 @@ examples:
       notes:
         - "Monado ships a second, equidistant calibration of the same headset. Its rotations differ from this file's by about 4.5 mrad, so a few mrad is within how much the references themselves disagree."
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
     folds:
       - title: The other two camera pairs
         key: Device wiki
@@ -302,7 +302,7 @@ examples:
         No published calibration exists for this device, so this page has nothing to compare against. What we can show
         is how much each value moves over the 10 hand-held recordings.
     reproduce:
-      batch: "MVIS 0.4.0, re-solve of 2026-11-24"
+      batch: "MVIS 0.4.2, re-solve of 2026-11-30"
     folds:
       - title: Chessboard and robot-arm recordings
         key: Device wiki
