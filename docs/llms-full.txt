@@ -13400,6 +13400,24 @@ Licence | see License |
 
 ChArUco 14 × 9 squares (13 × 8 inner corners), 40 mm squares, 30 mm DICT_5X5 markers, 560 × 360 mm, markers 0–62. To scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the AVS115D-Y stereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 2.6 GB):hf download calibench-vi/community --repo-type dataset \
+--include "alg-avs115d/README.md" --include "alg-avs115d/config/*" --include "alg-avs115d/data/alg_avs115d_01*" --include "alg-avs115d/tools/*" \
+--local-dir calibench-community
+cd calibench-community/alg-avs115d
+
+- Calibrate:python tools/drop_pairs.py data/alg_avs115d_01.bag data/alg_avs115d_01.blurred_pairs.csv data/alg_avs115d_01_sharp.bag
+mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. The first command writes the bag of sharp frames the published solve read (the blurred stereo pairs listed in the CSV left out). Recording 2 runs with config/recording-2/cam_imu.yaml after downloading data/alg_avs115d_02* and making its sharp bag the same way.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
 
 ---
 
@@ -14238,8 +14256,8 @@ From above
 From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | −29.8, −9.8, +18.0 | 36.2 | [−0.007, −0.003, +0.003] | +5.77 | 122° × 91° |
-cam1 | +30.5, −9.7, +17.6 | 36.6 | [+0.002, +0.003, +0.003] | +5.75 | 122° × 91° |
+cam0 | −29.8, −9.8, +18.1 | 36.2 | [−0.007, −0.003, +0.003] | +5.77 | 122° × 91° |
+cam1 | +30.5, −9.7, +17.8 | 36.6 | [+0.002, +0.003, +0.003] | +5.75 | 122° × 91° |
 
 From above
 
@@ -14247,7 +14265,7 @@ From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
 cam0 | −29.7, −9.4, +21.1 | 37.6 | [−0.001, −0.003, +0.004] | +5.78 | 122° × 91° |
-cam1 | +30.4, −9.1, +20.6 | 37.8 | [+0.001, +0.009, +0.004] | +5.79 | 122° × 91° |
+cam1 | +30.4, −9.1, +20.6 | 37.9 | [+0.001, +0.009, +0.004] | +5.79 | 122° × 91° |
 
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
@@ -14261,8 +14279,8 @@ Calibrated field of view, horizontal × vertical. cam0: 122° × 91°, corners r
 cam0 cam1
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
-IMU Gyro–accel time offset $t_{ga}$ −1.03 ms Gyro–accel time offset $t_{ga}$ −0.91 ms
-This solve pinned the IMU intrinsics at identity, so it estimated no scales. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −1.03 ± 0.50 ms.
+IMU Gyro–accel time offset $t_{ga}$ −1.05 ms Gyro–accel time offset $t_{ga}$ −0.91 ms
+This solve pinned the IMU intrinsics at identity, so it estimated no scales. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −1.05 ± 0.50 ms.
 
 This solve pinned the IMU intrinsics at identity, so it estimated no scales. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.91 ± 0.57 ms.
 
@@ -14270,7 +14288,7 @@ Timing cam0 $t_d$ +5.77 ms cam0 $t_d$ +5.78 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
 cam0 $t_d$+5.77 ms
 cam1 $t_d$+5.75 ms
-IMU $t_{ga}$−1.03 ms
+IMU $t_{ga}$−1.05 ms
 −10 ms0+10 ms
 
 cam0 $t_d$+5.78 ms
@@ -14287,32 +14305,32 @@ fy px | 601.47 |
 cx px | 965.27 |
 cy px | 632.09 |
 k1 | 0.22798 |
-k2 | 0.50518 |
+k2 | 0.50517 |
 k3 | −0.48094 |
 k4 | 0.17631 |
 Lever x mm | −29.78 |
-Lever y mm | −9.79 |
-Lever z mm | +18.01 |
+Lever y mm | −9.78 |
+Lever z mm | +18.13 |
 log(R) rad | [−0.0073, −0.0032, +0.0029] |
-$t_d$ ms | +5.770 |
+$t_d$ ms | +5.772 |
 Reprojection px | 0.189 |
 cam1 |
 fx px | 601.32 |
 fy px | 601.33 |
 cx px | 952.65 |
 cy px | 563.80 |
-k1 | 0.23524 |
-k2 | 0.49043 |
-k3 | −0.46904 |
+k1 | 0.23525 |
+k2 | 0.49042 |
+k3 | −0.46903 |
 k4 | 0.17017 |
 Lever x mm | +30.53 |
-Lever y mm | −9.72 |
-Lever z mm | +17.63 |
+Lever y mm | −9.71 |
+Lever z mm | +17.75 |
 log(R) rad | [+0.0017, +0.0032, +0.0034] |
-$t_d$ ms | +5.745 |
+$t_d$ ms | +5.748 |
 Reprojection px | 0.177 |
 IMU |
-$t_{ga}$ ms | −1.03 ± 0.50 |
+$t_{ga}$ ms | −1.05 ± 0.50 |
 
 Parameter | MVIS |
 cam0 |
@@ -14320,13 +14338,13 @@ fx px | 601.89 |
 fy px | 601.82 |
 cx px | 931.24 |
 cy px | 638.43 |
-k1 | 0.23827 |
-k2 | 0.48362 |
-k3 | −0.46317 |
-k4 | 0.17010 |
-Lever x mm | −29.68 |
+k1 | 0.23828 |
+k2 | 0.48360 |
+k3 | −0.46312 |
+k4 | 0.17008 |
+Lever x mm | −29.67 |
 Lever y mm | −9.42 |
-Lever z mm | +21.08 |
+Lever z mm | +21.11 |
 log(R) rad | [−0.0012, −0.0028, +0.0042] |
 $t_d$ ms | +5.783 |
 Reprojection px | 0.185 |
@@ -14337,11 +14355,11 @@ cx px | 1004.48 |
 cy px | 568.93 |
 k1 | 0.23483 |
 k2 | 0.50385 |
-k3 | −0.49249 |
+k3 | −0.49248 |
 k4 | 0.18194 |
 Lever x mm | +30.42 |
 Lever y mm | −9.10 |
-Lever z mm | +20.59 |
+Lever z mm | +20.62 |
 log(R) rad | [+0.0015, +0.0092, +0.0038] |
 $t_d$ ms | +5.794 |
 Reprojection px | 0.192 |
@@ -14391,6 +14409,23 @@ Licence | see License |
 Hosted | Calibench-VI community, xq20/ (access by automatic approval) |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Get access. Open the XQ20 stereo headset folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
+- Download (about 4.5 GB):hf download calibench-vi/community --repo-type dataset \
+--include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a.bag" \
+--local-dir calibench-community
+cd calibench-community/xq20
+
+- Calibrate:mvis cam-imu -c config/unit-a/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. Unit B runs with config/unit-b/cam_imu.yaml after downloading data/xq20_unit_b.bag.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 
 ---
