@@ -213,6 +213,7 @@ def test_try_box_only_for_pages_with_replayed_configs():
     assert html.startswith("<section class=try>") and 'data-goatcounter-click="try-hub-robobaton-neo"' in html
     assert "community/tree/main/robobaton-neo" in html and '--include &quot;robobaton-neo/*&quot;' in html
     assert "mvis cam-imu -c config/cam_imu.yaml" in html and "huggingface_hub" in html
+    assert "You need no account." in html and "hf auth login" not in html and "accept" not in html   # the Hub repos are open
     assert "<code>input.path</code>" in html and "&lt;your&gt;" in html   # ticks become code, the rest stays escaped
     assert H.try_box({"title": "x"}) == ""
 
