@@ -8,6 +8,8 @@ pageType: reference
 wide: true
 ---
 
+import DownloadTable from '../../../components/DownloadTable.astro';
+
 The same rig as [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/), recorded in front of printed ArUco tags
 instead of one AprilGrid. ArUco tags are square marker codes, like AprilTags, from another family. The tags are
 printed on several boards set at different angles, so their corners spread in 3D rather than lying on one plane.
@@ -61,6 +63,10 @@ mvis datasets download --dataset mvis_4imus_3cams_aruco           # all 17, 117 
 hf download calibench-vi/datasets --repo-type dataset \
   --include "virig-4imus-3cams-aruco/*" --local-dir ./calibench
 ```
+
+Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams-aruco" />
 
 ## Cite
 

@@ -8,6 +8,8 @@ pageType: reference
 wide: true
 ---
 
+import DownloadTable from '../../../components/DownloadTable.astro';
+
 Two RealSense T265 units and five IMUs on one frame, recorded in front of an AprilGrid. The two units are not
 synced to each other, so the only link between their clocks is the motion that every sensor sees. This makes it
 a test of time offsets across many sensors.
@@ -66,6 +68,10 @@ mvis datasets download --dataset vi_sensor_rigs_5imus         # all 7, 28 GB
 hf download calibench-vi/datasets --repo-type dataset \
   --include "virig-5imus-4cams/*" --local-dir ./calibench
 ```
+
+Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
+
+<DownloadTable repo="datasets" folder="virig-5imus-4cams" />
 
 ## Results
 
