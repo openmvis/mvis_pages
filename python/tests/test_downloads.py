@@ -2,6 +2,8 @@ import csv
 import io
 import json
 
+import urllib.error
+
 import pytest
 
 from mvis_site import downloads as D
@@ -67,3 +69,36 @@ def test_main_writes_json_and_csv_twins(tmp_path):
     table = list(csv.DictReader(io.StringIO((out / "community.csv").read_text())))
     assert [t["path"] for t in table] == ["README.md", "rig/take 1.bag"] and table[1]["bytes"] == "5"
     assert tuple(table[0]) == D.COLUMNS
+
+
+def checker(tmp_path, gated=False, sizes=None):
+    """A site with one list of three files in two folders, and a Hub whose HEAD answers come from `sizes`."""
+    files = D.rows("o/r", "c0ffee", TREE) + [{"folder": "rig", "path": "rig/README.md", "bytes": 1, "url": "u/rig/README.md"}]
+    for name, repo in D.REPOS.items():
+        D.write(tmp_path, name, repo, "c0ffee", files)
+    asked = []
+
+    def opener(req, timeout):
+        if req.get_method() != "HEAD":
+            return Reply({"sha": "c0ffee", "gated": gated})
+        asked.append((req.full_url, req.get_header("Authorization")))
+        if "take" in req.full_url and sizes == 404:
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+        r = Reply({})
+        r.headers = {"Content-Length": str((sizes or {}).get("bag", 5) if "take" in req.full_url else 3)}
+        return r
+    return opener, asked
+
+
+def test_check_tries_the_largest_file_of_each_folder_with_no_token(tmp_path):
+    opener, asked = checker(tmp_path)
+    assert D.check(tmp_path, opener) == []
+    assert len(asked) == 4 and all(a is None for _, a in asked)                   # 2 lists x (root README, the bag)
+    assert not any("rig/README" in u for u, _ in asked)
+
+
+def test_check_reports_a_gate_a_missing_file_and_a_changed_size(tmp_path):
+    assert all("gated or private" in b for b in D.check(tmp_path, checker(tmp_path, gated=True)[0]))
+    gone = D.check(tmp_path, checker(tmp_path, sizes=404)[0])
+    assert len(gone) == 2 and "404" in gone[0] and "take%201.bag" in gone[0]
+    assert "7 bytes, the list says 5" in D.check(tmp_path, checker(tmp_path, sizes={"bag": 7})[0])[0]
