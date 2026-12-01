@@ -395,9 +395,8 @@ before you rely on one.
 
 ### Access
 
-Both Hugging Face repositories ask you to log in and fill in a short form once
-(name, affiliation, intended use). Access is granted at once. The form adds no
-restriction to the licence.
+Both Hugging Face repositories are open: every file downloads with no account
+and no form. Until 2026-12-01 they asked for a login and a short form.
 
 ### New datasets
 
@@ -1047,9 +1046,6 @@ Installation.
 
 - About 7 GB of free disk for the recording.
 
-- A Hugging Face account. The VI-Rig data is gated: you accept its terms
-once on the Hub.
-
 ## 1. Get the recording
 
 We use the first recording of VI-Rig — 4 IMUs + 3 cameras,
@@ -1057,17 +1053,9 @@ a rig we built for calibration research. It has a FLIR Blackfly camera, an
 Intel RealSense T265 fisheye pair and four IMUs, all recorded in front of a 6 × 6
 AprilGrid.
 
--
-Accept the terms on
-calibench-vi/datasets.
-
--
-Give MVIS your token: set HF_TOKEN to a read token from your
-Hugging Face settings. Or pip install huggingface_hub and run
-hf auth login; MVIS reads the token file it writes.
-
--
-Download recording april_01:
+Download recording april_01 from
+calibench-vi/datasets on
+Hugging Face. You need no account:
 
 mvis datasets list --dataset mvis_4imus_3cams
 
@@ -1271,7 +1259,7 @@ Running example
 Every guide step uses the same rig: the VI-Rig recording set
 virig-4imus-4cams. It has 4 IMUs, a RealSense T265 fisheye pair and an
 ELP stereo pair. You can download it from the Hub,
-calibench-vi/datasets. Access is gated.
+calibench-vi/datasets, with no account.
 
 ## 1. Pick a board type
 
@@ -1543,7 +1531,7 @@ The VI-Rig 4 IMUs + 4 cameras set has 15 takes, 4imus_4cams_01.bag to 4imus_4cam
 dataset page lists every sensor with its topic, rate and shutter.
 
 - Download: calibench-vi/datasets → virig-4imus-4cams
-on the Hub. Access is gated.
+on the Hub. You need no account.
 
 - Which file: use 4imus_4cams_NN.bag. In it, the ELP image stamps sit on the camera’s own clock. The
 4imus_4cams_NN_raw.bag next to it is the recording as captured, with the ELP driver’s stamps. Moving
@@ -11474,8 +11462,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the T265 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the VI-Rig dataset on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
-- Download (about 6.9 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 6.9 GB) from the T265 folder on Hugging Face. You need no account. The recording itself comes from the VI-Rig dataset on Hugging Face.hf download calibench-vi/community --repo-type dataset \
 --include "intel-t265/*" \
 --local-dir calibench-community
 cd calibench-community/intel-t265
@@ -11653,8 +11640,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the D455 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 620 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 620 MB) from the D455 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "realsense-d455/README.md" --include "realsense-d455/config/*" --include "realsense-d455/data/realsense_d455_01.bag" \
 --local-dir calibench-community
 cd calibench-community/realsense-d455
@@ -11831,8 +11817,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the D456 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 690 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 690 MB) from the D456 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "realsense-d456/README.md" --include "realsense-d456/config/*" --include "realsense-d456/data/realsense_d456_02.bag" \
 --local-dir calibench-community
 cd calibench-community/realsense-d456
@@ -12013,8 +11998,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the D435i folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 1.2 GB) from the D435i folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01.bag" \
 --local-dir calibench-community
 cd calibench-community/realsense-d435i
@@ -12157,8 +12141,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Neo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 95 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 95 MB) from the Neo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "robobaton-neo/*" \
 --local-dir calibench-community
 cd calibench-community/robobaton-neo
@@ -12301,8 +12284,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Astra S56 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 750 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 750 MB) from the Astra S56 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "astra-s56/README.md" --include "astra-s56/config/*" --include "astra-s56/data/astra_s56_01.bag" \
 --local-dir calibench-community
 cd calibench-community/astra-s56
@@ -12467,8 +12449,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the ZED 2 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 2.7 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 2.7 GB) from the ZED 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate.bag" --include "zed2/tools/*" \
 --local-dir calibench-community
 cd calibench-community/zed2
@@ -12823,8 +12804,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Insight 9 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 500 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 500 MB) from the Insight 9 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "looper-insight9/README.md" --include "looper-insight9/config/*" --include "looper-insight9/data/looper_chessboard_04.bag" \
 --local-dir calibench-community
 cd calibench-community/looper-insight9
@@ -13090,8 +13070,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Prism-A4L folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 1.2 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us.bag" \
 --local-dir calibench-community
 cd calibench-community/dibuli-prism-a4l
@@ -13253,8 +13232,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the AVS111C-Y stereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 3.5 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 3.5 GB) from the AVS111C-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01.bag" \
 --local-dir calibench-community
 cd calibench-community/alg-avs111c
@@ -13484,8 +13462,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the AVS115D-Y stereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 2.6 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 2.6 GB) from the AVS115D-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "alg-avs115d/README.md" --include "alg-avs115d/config/*" --include "alg-avs115d/data/alg_avs115d_01*" --include "alg-avs115d/tools/*" \
 --local-dir calibench-community
 cd calibench-community/alg-avs115d
@@ -13683,8 +13660,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the CyperStereo folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 9.3 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 9.3 GB) from the CyperStereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "cyperstereo/README.md" --include "cyperstereo/config/*" --include "cyperstereo/data/cyperstereo_imu_calibra2.bag" \
 --local-dir calibench-community
 cd calibench-community/cyperstereo
@@ -13889,8 +13865,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Stereo module folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 3.7 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 3.7 GB) from the Stereo module folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01.bag" \
 --local-dir calibench-community
 cd calibench-community/hampo
@@ -14049,8 +14024,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the GI Ego1 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 980 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 980 MB) from the GI Ego1 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "gi-ego1/README.md" --include "gi-ego1/config/*" --include "gi-ego1/data/gi_ego1_01.bag" \
 --local-dir calibench-community
 cd calibench-community/gi-ego1
@@ -14278,8 +14252,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the GI EGO1GS folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 1.2 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 1.2 GB) from the GI EGO1GS folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01.bag" \
 --local-dir calibench-community
 cd calibench-community/gi-ego1gs
@@ -14494,8 +14467,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the XQ20 stereo headset folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 4.5 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 4.5 GB) from the XQ20 stereo headset folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a.bag" \
 --local-dir calibench-community
 cd calibench-community/xq20
@@ -14652,8 +14624,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Index folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
-- Download (about 5.1 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 5.1 GB) from the Index folder on Hugging Face. You need no account. The recording itself comes from the Calibench-VI datasets on Hugging Face.hf download calibench-vi/community --repo-type dataset \
 --include "valve-index/*" \
 --local-dir calibench-community
 cd calibench-community/valve-index
@@ -14844,8 +14815,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Reverb G2 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
-- Download (about 1.1 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 1.1 GB) from the Reverb G2 folder on Hugging Face. You need no account. The recording itself comes from the Calibench-VI datasets on Hugging Face.hf download calibench-vi/community --repo-type dataset \
 --include "hp-reverb-g2/*" \
 --local-dir calibench-community
 cd calibench-community/hp-reverb-g2
@@ -15000,8 +14970,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the Odyssey+ folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Calibench-VI datasets on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
-- Download (about 640 MB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 640 MB) from the Odyssey+ folder on Hugging Face. You need no account. The recording itself comes from the Calibench-VI datasets on Hugging Face.hf download calibench-vi/community --repo-type dataset \
 --include "samsung-odyssey-plus/*" \
 --local-dir calibench-community
 cd calibench-community/samsung-odyssey-plus
@@ -15269,8 +15238,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros2]" huggingface_hub
 
-- Get access. Open the ONE RS 1-Inch 360 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). The recording itself comes from the Hilti-Trimble SLAM Challenge 2026 dataset on Hugging Face; accept its terms too if it asks. Then sign in from the terminal with hf auth login.
-- Download (about 7.9 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 7.9 GB) from the ONE RS 1-Inch 360 folder on Hugging Face. You need no account. The recording itself comes from the Hilti-Trimble SLAM Challenge 2026 dataset on Hugging Face.hf download calibench-vi/community --repo-type dataset \
 --include "insta360-one-rs-1inch-360/*" \
 --local-dir calibench-community
 cd calibench-community/insta360-one-rs-1inch-360
@@ -15527,8 +15495,7 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Get access. Open the X6 folder on Hugging Face, sign in and accept the terms (name, affiliation, intended use). Then sign in from the terminal with hf auth login.
-- Download (about 1.8 GB):hf download calibench-vi/community --repo-type dataset \
+- Download (about 1.8 GB) from the X6 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
 --include "insta360-x6/README.md" --include "insta360-x6/config/*" --include "insta360-x6/both-lenses-1920/insta360_x6_both_front_01.bag" \
 --local-dir calibench-community
 cd calibench-community/insta360-x6
@@ -15586,12 +15553,12 @@ Terms used in the table:
 
 - Licence: see License, the one list for every dataset.
 
-- Access: log in to Hugging Face and accept the terms on the
-dataset page. Access is granted at once.
+- Access: open. Every file on the
+dataset page downloads with no account.
 
 ### Download
 
-Accept the terms on the Hub first, then set HF_TOKEN to a read token from your Hugging Face settings (or log in once with hf auth login, after pip install huggingface_hub).
+You need no Hugging Face account.
 
 mvis datasets list # every dataset key, recording and size
 
@@ -15760,9 +15727,8 @@ Why calibrate $t_{ga}$.
 
 ## Download
 
-Accept the terms on the Hub page and set
-HF_TOKEN to a read token from your Hugging Face settings (or run hf auth login once,
-after pip install huggingface_hub). Then either:
+The files are on the Hub page. You need no
+account. Either:
 
 # with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
 
@@ -15874,9 +15840,8 @@ spell “aurco”; we kept them as recorded.
 
 ## Download
 
-Accept the terms on the Hub page and set
-HF_TOKEN to a read token from your Hugging Face settings (or run hf auth login once,
-after pip install huggingface_hub). Then either:
+The files are on the Hub page. You need no
+account. Either:
 
 # with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/data_arucotags/
 
@@ -15961,9 +15926,8 @@ than board calibration.
 
 ## Download
 
-Accept the terms on the Hub page and set
-HF_TOKEN to a read token from your Hugging Face settings (or run hf auth login once,
-after pip install huggingface_hub). Then either:
+The files are on the Hub page. You need no
+account. Either:
 
 # with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_4cams/
 
@@ -16102,9 +16066,8 @@ Why calibrate the board shape.
 
 ## Download
 
-Accept the terms on the Hub page and set
-HF_TOKEN to a read token from your Hugging Face settings (or run hf auth login once,
-after pip install huggingface_hub). Then either:
+The files are on the Hub page. You need no
+account. Either:
 
 # with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
 
@@ -18519,8 +18482,8 @@ The catalog of benchmark datasets on Hugging Face
 Files go to $MVIS_DATASETS, by default a Datasets folder in your home directory.
 The shipped example configs refer to them as ${MVIS_DATASETS}/....
 
-The calibench-vi/datasets repository is gated: accept the terms on the Hub page, then set
-HF_TOKEN to a read token (or run hf auth login, after pip install huggingface_hub) before you download.
+Downloads need no Hugging Face account. If HF_TOKEN is set, or you ran hf auth login, MVIS sends that
+token, which raises the Hub’s rate limit.
 
 See Datasets.
 
@@ -19348,8 +19311,7 @@ You do not need us to compare your tool against the leaderboard.
 
 - Get the data. Download the recordings from
 calibench-vi/datasets
-(see Datasets). The calibench-vi/datasets repository is gated: accept the terms on
-the Hugging Face page first.
+(see Datasets). You need no Hugging Face account.
 
 - Use the same recordings. Take the recording list of a family from
 families.json in calibench-vi/results.
@@ -19465,16 +19427,11 @@ clean clone passes without any download.
 
 To run them:
 
-- Log in with hf auth login, or set HF_TOKEN. The calibench-vi/datasets repository is gated: accept its terms on the
-dataset page first.
-
 - Pick a folder for the data and set MVIS_DATASETS to it. Without it, MVIS
 uses ~/Datasets.
 
 - Download what you need with mvis datasets download. Use mvis datasets list
 to see the catalogue, and --dataset <key> to fetch one dataset.
-
-hf auth login
 
 export MVIS_DATASETS = / path / to / datasets
 
@@ -19666,8 +19623,8 @@ copy, it must also allow redistribution.
 - Hosted by us: recordings we host in the Hugging Face dataset
 calibench-vi/community
 use CC BY 4.0 (commercial use included, attribution required), like every
-recording listed on License. Downloads need a free
-Hugging Face login with automatic approval.
+recording listed on License. Downloads need no
+account.
 
 - Hosted by you: if your data must stay under another licence, keep it where
 it is. We add a download recipe that points to your copy.
@@ -19970,6 +19927,15 @@ commit history has every change.
 
 - Site changes: see the
 site repository.
+
+## Datasets: downloads need no account (2026-12-01)
+
+- Open access: calibench-vi/datasets and calibench-vi/community on
+Hugging Face no longer ask for a login or a form. Every file has a plain
+download link. This replaces “Access stays gated” in the 2026-11-25 entry
+below.
+
+- Licences: unchanged; see License.
 
 ## Datasets: one licence list, all hosted recordings CC BY 4.0 (2026-11-26)
 
