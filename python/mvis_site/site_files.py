@@ -6,7 +6,7 @@ import re
 
 from .assets import EXTRA_DARK, EXTRA_LIGHT
 from .components import labels
-from .sensor_header import HEADER_PARTS, TRY_PART
+from .sensor_header import HEADER_PARTS, TRY_PART, live_try
 from .sensor_parts import PARTS, PLOTLY_LOCAL, rig_json
 
 SENSOR_BASE = "/devices/"  # the Device wiki; old /sensors/ and /benchmark/sensors/ addresses redirect here (site/src/data/moved.json)
@@ -34,7 +34,7 @@ def page_description(p: dict) -> str:
 
 def mdx(slug: str, p: dict) -> str:
     q = lambda t: json.dumps(t, ensure_ascii=False)
-    plist = (HEADER_PARTS + ([TRY_PART] if p.get("try_it") else [])) if p.get("header") else PARTS
+    plist = (HEADER_PARTS + ([TRY_PART] if live_try(p) else [])) if p.get("header") else PARTS
     body = "".join(f'## {h}\n\n<SensorPage sensor="{slug}" part="{k}" />\n\n' for h, k in plist)
     if p.get("header"):
         head = f"head:\n  - tag: title\n    content: {q(p['title'] + ' camera–IMU calibration | OpenMVIS')}\n"
