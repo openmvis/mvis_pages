@@ -21,8 +21,8 @@
   "dataset": "/datasets/#third-party-datasets"
  },
  "study": false,
- "batch": "2026-11-24a",
- "results_commit": "41ec486781d3dc79577a53bd78b1a884375d238b",
+ "batch": "2026-11-30a",
+ "results_commit": "925e68d978141f2c9c94d06d45eebdb893181234",
  "link": "/benchmark/results/tum-vi/",
  "has_repeatability": true,
  "legacy": [
@@ -98,9 +98,9 @@
     ]
    ],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T3.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T3.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T3.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T3.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T3.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T3.json"
    },
    "fit": [],
    "diffs": [
@@ -1638,26 +1638,11 @@
    "poor": [],
    "notes": [],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T9.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T9.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T9.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T9.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T9.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T9.json"
    },
-   "fit": [
-    {
-     "sensor": "TUM-VI cam0",
-     "by_col": {
-      "mvis": "0.093",
-      "kalibr": "0.108"
-     }
-    },
-    {
-     "sensor": "TUM-VI cam1",
-     "by_col": {
-      "mvis": "0.090",
-      "kalibr": "0.109"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [
     {
      "pair": "mk",
@@ -1674,9 +1659,9 @@
        "label": "time offset td to base IMU",
        "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
-       "text": "+0.942",
+       "text": "+0.945",
        "spread": "0.148",
-       "z": 6.368,
+       "z": 6.39,
        "marked": true,
        "unequal_n": false
       },
@@ -1687,9 +1672,9 @@
        "label": "distance to base IMU ‖p‖",
        "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
-       "text": "−0.36",
+       "text": "−0.46",
        "spread": "0.49",
-       "z": -0.731,
+       "z": -0.939,
        "marked": false,
        "unequal_n": false
       },
@@ -1700,9 +1685,9 @@
        "label": "time offset td to base IMU",
        "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
-       "text": "+0.946",
+       "text": "+0.947",
        "spread": "0.149",
-       "z": 6.361,
+       "z": 6.369,
        "marked": true,
        "unequal_n": false
       },
@@ -1714,8 +1699,8 @@
        "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+2.05",
-       "spread": "0.48",
-       "z": 4.278,
+       "spread": "0.38",
+       "z": 5.39,
        "marked": true,
        "unequal_n": false
       },
@@ -1727,7 +1712,7 @@
        "unit": "",
        "text": "+0.00072",
        "spread": "0.00042",
-       "z": 1.736,
+       "z": 1.731,
        "marked": true,
        "unequal_n": false
       },
@@ -1738,8 +1723,8 @@
        "label": "gyro Dw[1,1] scale y",
        "unit": "",
        "text": "−0.00008",
-       "spread": "0.00015",
-       "z": -0.539,
+       "spread": "0.00014",
+       "z": -0.566,
        "marked": false,
        "unequal_n": false
       },
@@ -1761,9 +1746,9 @@
        "key": "Dw[1,0]",
        "label": "gyro Dw[1,0] cross",
        "unit": "",
-       "text": "−0.00082",
+       "text": "−0.00073",
        "spread": "0.00055",
-       "z": -1.487,
+       "z": -1.328,
        "marked": true,
        "unequal_n": false
       },
@@ -1775,7 +1760,7 @@
        "unit": "",
        "text": "−0.00086",
        "spread": "0.00068",
-       "z": -1.258,
+       "z": -1.265,
        "marked": true,
        "unequal_n": false
       },
@@ -1797,9 +1782,9 @@
        "key": "Da[0,0]",
        "label": "accel Da[0,0] scale x",
        "unit": "",
-       "text": "−0.00018",
+       "text": "−0.00016",
        "spread": "0.00097",
-       "z": -0.186,
+       "z": -0.165,
        "marked": false,
        "unequal_n": false
       },
@@ -1809,9 +1794,9 @@
        "key": "Da[1,1]",
        "label": "accel Da[1,1] scale y",
        "unit": "",
-       "text": "+0.00069",
+       "text": "+0.00073",
        "spread": "0.00054",
-       "z": 1.287,
+       "z": 1.361,
        "marked": true,
        "unequal_n": false
       },
@@ -1821,9 +1806,9 @@
        "key": "Da[2,2]",
        "label": "accel Da[2,2] scale z",
        "unit": "",
-       "text": "−0.00077",
-       "spread": "0.00095",
-       "z": -0.813,
+       "text": "−0.00074",
+       "spread": "0.00096",
+       "z": -0.771,
        "marked": false,
        "unequal_n": false
       }
@@ -2013,9 +1998,9 @@
        "key": "fx",
        "label": "fx",
        "unit": "px",
-       "text": "−0.17",
+       "text": "−0.18",
        "spread": "0.11",
-       "z": -1.562,
+       "z": -1.616,
        "marked": true,
        "unequal_n": false
       },
@@ -2037,9 +2022,9 @@
        "key": "cx",
        "label": "cx",
        "unit": "px",
-       "text": "0.00",
-       "spread": "0.18",
-       "z": -0.022,
+       "text": "−0.04",
+       "spread": "0.17",
+       "z": -0.242,
        "marked": false,
        "unequal_n": false
       },
@@ -2051,7 +2036,7 @@
        "unit": "px",
        "text": "0.00",
        "spread": "0.05",
-       "z": 0.022,
+       "z": -0.044,
        "marked": false,
        "unequal_n": false
       },
@@ -2061,9 +2046,9 @@
        "key": "dist[0]",
        "label": "dist k1",
        "unit": "",
-       "text": "−0.00018",
+       "text": "−0.00016",
        "spread": "0.00137",
-       "z": -0.129,
+       "z": -0.116,
        "marked": false,
        "unequal_n": false
       },
@@ -2073,9 +2058,9 @@
        "key": "dist[1]",
        "label": "dist k2",
        "unit": "",
-       "text": "+0.00078",
+       "text": "+0.00074",
        "spread": "0.00277",
-       "z": 0.282,
+       "z": 0.269,
        "marked": false,
        "unequal_n": false
       },
@@ -2085,9 +2070,9 @@
        "key": "dist[2]",
        "label": "dist k3",
        "unit": "",
-       "text": "−0.00089",
+       "text": "−0.00084",
        "spread": "0.00211",
-       "z": -0.424,
+       "z": -0.397,
        "marked": false,
        "unequal_n": false
       },
@@ -2097,9 +2082,9 @@
        "key": "dist[3]",
        "label": "dist k4",
        "unit": "",
-       "text": "+0.00029",
+       "text": "+0.00027",
        "spread": "0.00054",
-       "z": 0.533,
+       "z": 0.496,
        "marked": false,
        "unequal_n": false
       },
@@ -2110,9 +2095,9 @@
        "label": "time offset td to base IMU",
        "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
-       "text": "−0.872",
+       "text": "−0.876",
        "spread": "0.100",
-       "z": -8.735,
+       "z": -8.768,
        "marked": true,
        "unequal_n": false
       },
@@ -2123,9 +2108,9 @@
        "label": "distance to base IMU ‖p‖",
        "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
-       "text": "+0.02",
-       "spread": "0.34",
-       "z": 0.072,
+       "text": "+0.13",
+       "spread": "0.35",
+       "z": 0.363,
        "marked": false,
        "unequal_n": false
       },
@@ -2135,9 +2120,9 @@
        "key": "fx",
        "label": "fx",
        "unit": "px",
-       "text": "−0.18",
+       "text": "−0.19",
        "spread": "0.11",
-       "z": -1.673,
+       "z": -1.787,
        "marked": true,
        "unequal_n": false
       },
@@ -2159,9 +2144,9 @@
        "key": "cx",
        "label": "cx",
        "unit": "px",
-       "text": "0.00",
-       "spread": "0.16",
-       "z": 0.006,
+       "text": "−0.03",
+       "spread": "0.14",
+       "z": -0.233,
        "marked": false,
        "unequal_n": false
       },
@@ -2171,9 +2156,9 @@
        "key": "cy",
        "label": "cy",
        "unit": "px",
-       "text": "−0.06",
+       "text": "−0.09",
        "spread": "0.13",
-       "z": -0.479,
+       "z": -0.679,
        "marked": false,
        "unequal_n": false
       },
@@ -2207,9 +2192,9 @@
        "key": "dist[2]",
        "label": "dist k3",
        "unit": "",
-       "text": "−0.00074",
+       "text": "−0.00068",
        "spread": "0.00106",
-       "z": -0.698,
+       "z": -0.642,
        "marked": false,
        "unequal_n": false
       },
@@ -2219,9 +2204,9 @@
        "key": "dist[3]",
        "label": "dist k4",
        "unit": "",
-       "text": "+0.00020",
+       "text": "+0.00018",
        "spread": "0.00027",
-       "z": 0.724,
+       "z": 0.66,
        "marked": false,
        "unequal_n": false
       },
@@ -2231,9 +2216,9 @@
        "key": "baseline_mm",
        "label": "baseline to TUM-VI cam0",
        "unit": "mm",
-       "text": "−0.002",
+       "text": "0.000",
        "spread": "0.008",
-       "z": -0.239,
+       "z": 0.0,
        "marked": false,
        "unequal_n": false
       },
@@ -2244,9 +2229,9 @@
        "label": "time offset td to base IMU",
        "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
-       "text": "−0.874",
+       "text": "−0.875",
        "spread": "0.100",
-       "z": -8.752,
+       "z": -8.765,
        "marked": true,
        "unequal_n": false
       },
@@ -2258,8 +2243,8 @@
        "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.73",
-       "spread": "0.48",
-       "z": -1.533,
+       "spread": "0.38",
+       "z": -1.932,
        "marked": true,
        "unequal_n": false
       },
@@ -2271,7 +2256,7 @@
        "unit": "",
        "text": "−0.00002",
        "spread": "0.00019",
-       "z": -0.134,
+       "z": -0.124,
        "marked": false,
        "unequal_n": false
       },
@@ -2282,8 +2267,8 @@
        "label": "gyro Dw[1,1] scale y",
        "unit": "",
        "text": "+0.00005",
-       "spread": "0.00015",
-       "z": 0.337,
+       "spread": "0.00014",
+       "z": 0.353,
        "marked": false,
        "unequal_n": false
       },
@@ -2305,9 +2290,9 @@
        "key": "Dw[1,0]",
        "label": "gyro Dw[1,0] cross",
        "unit": "",
-       "text": "+0.00015",
+       "text": "+0.00006",
        "spread": "0.00044",
-       "z": 0.338,
+       "z": 0.14,
        "marked": false,
        "unequal_n": false
       },
@@ -2317,9 +2302,9 @@
        "key": "Dw[2,0]",
        "label": "gyro Dw[2,0] cross",
        "unit": "",
-       "text": "+0.00016",
+       "text": "+0.00017",
        "spread": "0.00024",
-       "z": 0.685,
+       "z": 0.708,
        "marked": false,
        "unequal_n": false
       },
@@ -2341,9 +2326,9 @@
        "key": "Da[0,0]",
        "label": "accel Da[0,0] scale x",
        "unit": "",
-       "text": "+0.00015",
+       "text": "+0.00013",
        "spread": "0.00097",
-       "z": 0.155,
+       "z": 0.134,
        "marked": false,
        "unequal_n": false
       },
@@ -2353,9 +2338,9 @@
        "key": "Da[1,1]",
        "label": "accel Da[1,1] scale y",
        "unit": "",
-       "text": "−0.00026",
-       "spread": "0.00048",
-       "z": -0.542,
+       "text": "−0.00030",
+       "spread": "0.00046",
+       "z": -0.65,
        "marked": false,
        "unequal_n": false
       },
@@ -2365,9 +2350,9 @@
        "key": "Da[2,2]",
        "label": "accel Da[2,2] scale z",
        "unit": "",
-       "text": "+0.00115",
-       "spread": "0.00095",
-       "z": 1.207,
+       "text": "+0.00112",
+       "spread": "0.00096",
+       "z": 1.159,
        "marked": true,
        "unequal_n": false
       }
@@ -2408,12 +2393,12 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 382.712,
-         "sd": 0.0602283,
+         "med": 382.718,
+         "sd": 0.0731678,
          "n": 4,
-         "text": "382.71",
+         "text": "382.72",
          "min": 382.596,
-         "max": 382.723
+         "max": 382.767
         },
         {
          "col": "kalibr",
@@ -2449,7 +2434,7 @@
        "cls": "intr",
        "axis": {
         "c": 382.498,
-        "h": 0.26195
+        "h": 0.280727
        },
        "lanes": [
         {
@@ -2458,11 +2443,11 @@
          "label": "MVIS",
          "state": "ok",
          "med": 382.675,
-         "sd": 0.0611366,
+         "sd": 0.0782061,
          "n": 4,
          "text": "382.68",
          "min": 382.561,
-         "max": 382.695
+         "max": 382.751
         },
         {
          "col": "kalibr",
@@ -2498,7 +2483,7 @@
        "cls": "intr",
        "axis": {
         "c": 509.937,
-        "h": 0.205568
+        "h": 0.225799
        },
        "lanes": [
         {
@@ -2506,10 +2491,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 509.941,
-         "sd": 0.18288,
+         "med": 509.977,
+         "sd": 0.165272,
          "n": 4,
-         "text": "509.94",
+         "text": "509.98",
          "min": 509.787,
          "max": 510.121
         },
@@ -2546,8 +2531,8 @@
        "unit": "px",
        "cls": "intr",
        "axis": {
-        "c": 514.089,
-        "h": 0.4587
+        "c": 514.091,
+        "h": 0.4565
        },
        "lanes": [
         {
@@ -2555,12 +2540,12 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 514.088,
-         "sd": 0.0121701,
+         "med": 514.091,
+         "sd": 0.0407696,
          "n": 4,
          "text": "514.09",
          "min": 514.066,
-         "max": 514.092
+         "max": 514.161
         },
         {
          "col": "kalibr",
@@ -2595,8 +2580,8 @@
        "unit": "",
        "cls": "dist",
        "axis": {
-        "c": 0.00462639,
-        "h": 0.00270442
+        "c": 0.00460851,
+        "h": 0.00272408
        },
        "lanes": [
         {
@@ -2604,10 +2589,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.00462639,
-         "sd": 0.00105345,
+         "med": 0.00460851,
+         "sd": 0.00105489,
          "n": 4,
-         "text": "0.00463",
+         "text": "0.00461",
          "min": 0.00396657,
          "max": 0.00640147
         },
@@ -2653,10 +2638,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": -0.00316534,
-         "sd": 0.00192241,
+         "med": -0.0031287,
+         "sd": 0.00192042,
          "n": 4,
-         "text": "−0.00317",
+         "text": "−0.00313",
          "min": -0.00596168,
          "max": -0.00139267
         },
@@ -2702,10 +2687,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.00112627,
-         "sd": 0.00129023,
+         "med": 0.00106855,
+         "sd": 0.00127945,
          "n": 4,
-         "text": "0.00113",
+         "text": "0.00107",
          "min": -0.000507532,
          "max": 0.00256891
         },
@@ -2751,10 +2736,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": -0.000564495,
-         "sd": 0.000280984,
+         "med": -0.000544372,
+         "sd": 0.000274304,
          "n": 4,
-         "text": "−0.00056",
+         "text": "−0.00054",
          "min": -0.000739479,
          "max": -0.000102383
         },
@@ -2793,7 +2778,7 @@
        "cls": "time",
        "axis": {
         "c": -0.714987,
-        "h": 0.976624
+        "h": 0.975707
        },
        "lanes": [
         {
@@ -2801,11 +2786,11 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.157365,
-         "sd": 0.0154876,
+         "med": 0.160663,
+         "sd": 0.00922388,
          "n": 4,
-         "text": "0.157",
-         "min": 0.136851,
+         "text": "0.161",
+         "min": 0.15056,
          "max": 0.172019
         },
         {
@@ -2850,10 +2835,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 94.983,
-         "sd": 0.335293,
+         "med": 94.8815,
+         "sd": 0.345479,
          "n": 4,
-         "text": "94.98",
+         "text": "94.88",
          "min": 94.3952,
          "max": 95.1394
         },
@@ -2882,6 +2867,49 @@
          "max": 95.2038
         }
        ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.100928,
+        "h": 0.0154875
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0935,
+         "sd": 0.00665207,
+         "n": 4,
+         "text": "0.093",
+         "min": 0.087,
+         "max": 0.099
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.108355,
+         "sd": 0.00653414,
+         "n": 4,
+         "text": "0.108",
+         "min": 0.101747,
+         "max": 0.114392
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
+        }
+       ]
       }
      ]
     },
@@ -2895,8 +2923,8 @@
        "unit": "px",
        "cls": "intr",
        "axis": {
-        "c": 381.302,
-        "h": 0.4125
+        "c": 381.314,
+        "h": 0.3993
        },
        "lanes": [
         {
@@ -2904,12 +2932,12 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 381.302,
-         "sd": 0.0310958,
+         "med": 381.314,
+         "sd": 0.0455344,
          "n": 4,
-         "text": "381.30",
+         "text": "381.31",
          "min": 381.259,
-         "max": 381.334
+         "max": 381.364
         },
         {
          "col": "kalibr",
@@ -2954,11 +2982,11 @@
          "label": "MVIS",
          "state": "ok",
          "med": 381.271,
-         "sd": 0.0445146,
+         "sd": 0.0664319,
          "n": 4,
          "text": "381.27",
          "min": 381.203,
-         "max": 381.309
+         "max": 381.364
         },
         {
          "col": "kalibr",
@@ -2993,8 +3021,8 @@
        "unit": "px",
        "cls": "intr",
        "axis": {
-        "c": 505.338,
-        "h": 0.1826
+        "c": 505.339,
+        "h": 0.191778
        },
        "lanes": [
         {
@@ -3002,10 +3030,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 505.338,
-         "sd": 0.157298,
+         "med": 505.372,
+         "sd": 0.141344,
          "n": 4,
-         "text": "505.34",
+         "text": "505.37",
          "min": 505.205,
          "max": 505.504
         },
@@ -3042,8 +3070,8 @@
        "unit": "px",
        "cls": "intr",
        "axis": {
-        "c": 510.153,
-        "h": 0.2684
+        "c": 510.179,
+        "h": 0.2926
        },
        "lanes": [
         {
@@ -3051,10 +3079,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 510.153,
-         "sd": 0.125161,
+         "med": 510.179,
+         "sd": 0.126632,
          "n": 4,
-         "text": "510.15",
+         "text": "510.18",
          "min": 509.966,
          "max": 510.263
         },
@@ -3101,10 +3129,10 @@
          "label": "MVIS",
          "state": "ok",
          "med": 0.00605826,
-         "sd": 0.000646531,
+         "sd": 0.000699882,
          "n": 4,
          "text": "0.00606",
-         "min": 0.00536686,
+         "min": 0.00521906,
          "max": 0.00667858
         },
         {
@@ -3150,11 +3178,11 @@
          "label": "MVIS",
          "state": "ok",
          "med": -0.00381016,
-         "sd": 0.00119606,
+         "sd": 0.00129612,
          "n": 4,
          "text": "−0.00381",
          "min": -0.004866,
-         "max": -0.00269261
+         "max": -0.00238534
         },
         {
          "col": "kalibr",
@@ -3189,8 +3217,8 @@
        "unit": "",
        "cls": "dist",
        "axis": {
-        "c": 0.00123849,
-        "h": 0.00240075
+        "c": 0.00117882,
+        "h": 0.00233512
        },
        "lanes": [
         {
@@ -3198,11 +3226,11 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.00123849,
-         "sd": 0.000913144,
+         "med": 0.00117882,
+         "sd": 0.000990321,
          "n": 4,
-         "text": "0.00124",
-         "min": 0.00048958,
+         "text": "0.00118",
+         "min": 0.000338504,
          "max": 0.00232296
         },
         {
@@ -3238,8 +3266,8 @@
        "unit": "",
        "cls": "dist",
        "axis": {
-        "c": -0.000505727,
-        "h": 0.000622934
+        "c": -0.000488466,
+        "h": 0.000603947
        },
        "lanes": [
         {
@@ -3247,12 +3275,12 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": -0.000505727,
-         "sd": 0.000249259,
+         "med": -0.000488466,
+         "sd": 0.000268901,
          "n": 4,
-         "text": "−0.00051",
+         "text": "−0.00049",
          "min": -0.000882821,
-         "max": -0.000346932
+         "max": -0.000307546
         },
         {
          "col": "kalibr",
@@ -3296,10 +3324,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 101.136,
-         "sd": 0.00838227,
+         "med": 101.134,
+         "sd": 0.00781673,
          "n": 4,
-         "text": "101.136",
+         "text": "101.134",
          "min": 101.126,
          "max": 101.144
         },
@@ -3346,11 +3374,11 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.159085,
-         "sd": 0.0176755,
+         "med": 0.160296,
+         "sd": 0.0107318,
          "n": 4,
-         "text": "0.159",
-         "min": 0.135526,
+         "text": "0.160",
+         "min": 0.153423,
          "max": 0.177133
         },
         {
@@ -3396,10 +3424,10 @@
          "label": "MVIS",
          "state": "ok",
          "med": 100.354,
-         "sd": 0.478443,
+         "sd": 0.379728,
          "n": 4,
          "text": "100.35",
-         "min": 99.4563,
+         "min": 99.659,
          "max": 100.473
         },
         {
@@ -3427,6 +3455,49 @@
          "max": 100.011
         }
        ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.099293,
+        "h": 0.016487
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0895,
+         "sd": 0.00465475,
+         "n": 4,
+         "text": "0.089",
+         "min": 0.085,
+         "max": 0.094
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.109086,
+         "sd": 0.00519516,
+         "n": 4,
+         "text": "0.109",
+         "min": 0.103846,
+         "max": 0.113968
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
+        }
+       ]
       }
      ]
     },
@@ -3449,8 +3520,8 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.945649,
-         "sd": 0.000187087,
+         "med": 0.945647,
+         "sd": 0.000186093,
          "n": 4,
          "text": "0.94565",
          "min": 0.945442,
@@ -3498,11 +3569,11 @@
          "label": "MVIS",
          "state": "ok",
          "med": 1.09411,
-         "sd": 0.000148407,
+         "sd": 0.000141452,
          "n": 4,
          "text": "1.09411",
          "min": 1.09385,
-         "max": 1.09417
+         "max": 1.09415
         },
         {
          "col": "kalibr",
@@ -3546,7 +3617,7 @@
          "label": "MVIS",
          "state": "ok",
          "med": 1.01739,
-         "sd": 0.0001301,
+         "sd": 0.000132526,
          "n": 4,
          "text": "1.01739",
          "min": 1.0172,
@@ -3593,12 +3664,12 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.00119673,
-         "sd": 0.000153712,
+         "med": 0.00128474,
+         "sd": 0.00018363,
          "n": 4,
-         "text": "0.00120",
+         "text": "0.00128",
          "min": 0.00096879,
-         "max": 0.00132819
+         "max": 0.00138219
         },
         {
          "col": "kalibr",
@@ -3641,10 +3712,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.000415567,
-         "sd": 0.000239854,
+         "med": 0.000410852,
+         "sd": 0.000238954,
          "n": 4,
-         "text": "0.00042",
+         "text": "0.00041",
          "min": 6.07397e-05,
          "max": 0.000635368
         },
@@ -3690,10 +3761,10 @@
          "label": "MVIS",
          "state": "ok",
          "med": 0.00648997,
-         "sd": 0.000129833,
+         "sd": 0.000115367,
          "n": 4,
          "text": "0.00649",
-         "min": 0.00625421,
+         "min": 0.00628427,
          "max": 0.00653573
         },
         {
@@ -3737,10 +3808,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 1.00721,
-         "sd": 0.000967825,
+         "med": 1.00723,
+         "sd": 0.000969837,
          "n": 4,
-         "text": "1.00721",
+         "text": "1.00723",
          "min": 1.00546,
          "max": 1.0076
         },
@@ -3785,11 +3856,11 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 1.00691,
-         "sd": 0.000479548,
+         "med": 1.00695,
+         "sd": 0.000461408,
          "n": 4,
-         "text": "1.00691",
-         "min": 1.00687,
+         "text": "1.00695",
+         "min": 1.0069,
          "max": 1.00785
         },
         {
@@ -3825,7 +3896,7 @@
        "cls": "scale",
        "axis": {
         "c": 0.972019,
-        "h": 0.00189333
+        "h": 0.00187731
        },
        "lanes": [
         {
@@ -3833,10 +3904,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": 0.971247,
-         "sd": 0.00094921,
+         "med": 0.971276,
+         "sd": 0.000963644,
          "n": 4,
-         "text": "0.97125",
+         "text": "0.97128",
          "min": 0.970383,
          "max": 0.972224
         },
@@ -3873,8 +3944,8 @@
        "unit": "ms",
        "cls": "time",
        "axis": {
-        "c": -1.5302,
-        "h": 0.11044
+        "c": -1.5377,
+        "h": 0.10219
        },
        "lanes": [
         {
@@ -3882,10 +3953,10 @@
          "tool": "MVIS",
          "label": "MVIS",
          "state": "ok",
-         "med": -1.5302,
-         "sd": 0.0617639,
+         "med": -1.5377,
+         "sd": 0.0622919,
          "n": 4,
-         "text": "−1.530",
+         "text": "−1.538",
          "min": -1.6306,
          "max": -1.4885
         },
@@ -3917,48 +3988,48 @@
      "label": "MVIS",
      "cells": {
       "00": {
-       "med": 0.0167531,
-       "sd": 0.00965839,
-       "text": "0.017"
+       "med": 0.0234889,
+       "sd": 0.0124329,
+       "text": "0.023"
       },
       "01": {
-       "med": 0.0735611,
-       "sd": 0.0297125,
-       "text": "0.074"
+       "med": 0.0558902,
+       "sd": 0.0351268,
+       "text": "0.056"
       },
       "02": {
-       "med": 0.0832694,
-       "sd": 0.0931639,
-       "text": "0.083"
+       "med": 0.0807393,
+       "sd": 0.0936845,
+       "text": "0.081"
       },
       "10": {
-       "med": -0.0132667,
-       "sd": 0.0358113,
-       "text": "−0.013"
+       "med": -0.00840806,
+       "sd": 0.0270087,
+       "text": "−0.008"
       },
       "11": {
        "med": -0.0271019,
-       "sd": 0.0278503,
+       "sd": 0.0283868,
        "text": "−0.027"
       },
       "12": {
        "med": -0.0226455,
-       "sd": 0.0956425,
+       "sd": 0.0965488,
        "text": "−0.023"
       },
       "20": {
-       "med": -0.0178252,
-       "sd": 0.0296659,
-       "text": "−0.018"
+       "med": -0.0116787,
+       "sd": 0.0327448,
+       "text": "−0.012"
       },
       "21": {
        "med": -0.0664341,
-       "sd": 0.0334793,
+       "sd": 0.0345805,
        "text": "−0.066"
       },
       "22": {
        "med": 0.0115107,
-       "sd": 0.0198584,
+       "sd": 0.0149731,
        "text": "0.012"
       }
      }
@@ -4065,26 +4136,11 @@
    "poor": [],
    "notes": [],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T10.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T10.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T10.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T10.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T10.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T10.json"
    },
-   "fit": [
-    {
-     "sensor": "TUM-VI cam0",
-     "by_col": {
-      "mvis": "0.077",
-      "kalibr": "0.081"
-     }
-    },
-    {
-     "sensor": "TUM-VI cam1",
-     "by_col": {
-      "mvis": "0.077",
-      "kalibr": "0.080"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [
     {
      "pair": "mk",
@@ -5309,6 +5365,49 @@
          "max": 94.452
         }
        ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.0790491,
+        "h": 0.00502583
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0775,
+         "sd": 0.00238048,
+         "n": 4,
+         "text": "0.077",
+         "min": 0.075,
+         "max": 0.08
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.0805982,
+         "sd": 0.00301984,
+         "n": 4,
+         "text": "0.081",
+         "min": 0.0767214,
+         "max": 0.0829844
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
+        }
+       ]
       }
      ]
     },
@@ -5852,6 +5951,49 @@
          "text": "98.79",
          "min": 98.5394,
          "max": 99.0302
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.0787421,
+        "h": 0.00416616
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.0775,
+         "sd": 0.00170783,
+         "n": 4,
+         "text": "0.077",
+         "min": 0.075,
+         "max": 0.079
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.0799842,
+         "sd": 0.00254532,
+         "n": 4,
+         "text": "0.080",
+         "min": 0.0761876,
+         "max": 0.0817403
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
