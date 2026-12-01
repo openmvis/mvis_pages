@@ -1,0 +1,24 @@
+name: Download links
+
+# The download lists promise links that need no Hugging Face account. This fails if a repository is gated again
+# or a listed file has moved. No token is used, on purpose.
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: ["site/public/downloads/**", "python/mvis_site/downloads.py", "site/scripts/check_downloads.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: download links (no token)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python site/scripts/check_downloads.py

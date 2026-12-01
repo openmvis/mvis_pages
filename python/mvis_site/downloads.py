@@ -72,6 +72,41 @@ def write(site: Path, name: str, repo: str, commit: str, files: list[dict]) -> N
     (out / f"{name}.csv").write_text(as_csv(files))
 
 
+def _size(url: str, opener=urllib.request.urlopen) -> int:
+    """The size a plain HEAD request reports for a link, redirects followed; -1 if the server names none."""
+    with opener(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "mvis-site"}), timeout=60) as r:
+        return int(r.headers.get("Content-Length") or -1)
+
+
+def check(site: Path, opener=urllib.request.urlopen) -> list[str]:
+    """What is wrong with the published lists, seen with no token: a repository that is gated again, or a link that
+    no longer answers with the listed size. One link per folder is tried, its largest file (the recording, not the
+    README), so a moved or removed folder shows up without a request per file."""
+    bad = []
+    for name, repo in REPOS.items():
+        try:
+            info, _ = _get(f"{HUB}/api/datasets/{repo}", opener)
+        except OSError as e:  # URLError, HTTPError and a plain timeout
+            bad.append(f"{repo}: {e}")
+            continue
+        if info.get("gated") or info.get("private"):
+            bad.append(f"{repo} is gated or private: its links now need an account")
+            continue
+        largest = {}
+        for f in json.loads((site / "site" / "public" / "downloads" / f"{name}.json").read_text())["files"]:
+            if f["bytes"] > largest.get(f["folder"], {"bytes": -1})["bytes"]:
+                largest[f["folder"]] = f
+        for f in largest.values():
+            try:
+                got = _size(f["url"], opener)
+            except OSError as e:  # URLError, HTTPError and a plain timeout
+                bad.append(f"{f['url']}: {e}")
+                continue
+            if got != f["bytes"]:
+                bad.append(f"{f['url']}: {got} bytes, the list says {f['bytes']} (run export_downloads.py)")
+    return bad
+
+
 def main(site: Path, opener=urllib.request.urlopen) -> dict[str, int]:
     """Write both lists into a site checkout; returns the file count per list."""
     done = {}
