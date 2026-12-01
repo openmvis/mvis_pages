@@ -10,6 +10,7 @@ wide: true
 
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
+import DownloadTable from '../../../components/DownloadTable.astro';
 
 Three global-shutter cameras and four IMUs on one frame, recorded in front of an AprilGrid. The
 [Quickstart](/getting-started/quickstart/) uses this set.
@@ -75,6 +76,10 @@ hf download calibench-vi/datasets --repo-type dataset \
   --include "virig-4imus-3cams/virig_*.bag" "virig-4imus-3cams/april.yaml" \
   --local-dir ./calibench
 ```
+
+Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams" />
 
 ## Results
 

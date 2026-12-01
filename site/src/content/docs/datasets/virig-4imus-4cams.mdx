@@ -8,6 +8,8 @@ pageType: reference
 wide: true
 ---
 
+import DownloadTable from '../../../components/DownloadTable.astro';
+
 Two global-shutter and two rolling-shutter cameras with four IMUs on one frame, recorded in front of an AprilGrid.
 The [guides](/guides/camera-calibration/) use this set as their running example, because it has every hard case in one rig: fisheye lenses,
 rolling shutter, several cameras and several IMUs.
@@ -81,6 +83,10 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 `mvis datasets` fetches the restamped bags only. Add `"virig-4imus-4cams/*_raw.bag"` to the `hf` command for the
 raw ones.
+
+Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
+
+<DownloadTable repo="datasets" folder="virig-4imus-4cams" />
 
 ## Results
 

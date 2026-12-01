@@ -1,0 +1,160 @@
+---
+sidebar:
+  order: 5
+  label: Download without an account
+title: Download without an account
+description: Every Calibench-VI file has a plain download link that needs no Hugging Face account; file lists with sizes and SHA-256 for curl, Python and MATLAB websave.
+pageType: reference
+---
+
+import DownloadTable from '../../../components/DownloadTable.astro';
+
+Every file of the Calibench-VI datasets has a plain link. You need no Hugging Face account and no token. This
+page shows the link form, the file lists for scripts, and every dataset's files.
+
+## The link
+
+The files live in two Hugging Face repositories. A file's link is the repository, then `resolve/main/`, then
+the file's path:
+
+```text
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+```
+
+- **`calibench-vi/datasets`:** our VI-Rig recordings, the partner sets and the converted third-party sets.
+- **`calibench-vi/community`:** one folder per device, with its recordings, configs and results.
+- **Licence:** see [License](/about/license/#datasets). Please cite the datasets you use.
+
+## Get one file
+
+```bash
+curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-5imus-4cams/april.yaml
+```
+
+```python
+import urllib.request
+
+url = "https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-5imus-4cams/april.yaml"
+urllib.request.urlretrieve(url, "april.yaml")
+```
+
+```matlab
+url = "https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-5imus-4cams/april.yaml";
+websave("april.yaml", url, weboptions("Timeout", Inf));
+```
+
+A recording is several gigabytes, so the MATLAB call sets no time limit.
+
+## The file lists
+
+Two lists name every file, for scripts:
+
+| List | JSON | CSV |
+|---|---|---|
+| `calibench-vi/datasets` | [`datasets.json`](/downloads/datasets.json) | [`datasets.csv`](/downloads/datasets.csv) |
+| `calibench-vi/community` | [`community.json`](/downloads/community.json) | [`community.csv`](/downloads/community.csv) |
+
+Each row has:
+
+- **`folder`, `path`:** where the file is in the repository.
+- **`bytes`:** its size.
+- **`sha256`:** its checksum. Small text files have none.
+- **`url`:** the link to the newest version of the file.
+- **`url_fixed`:** the link to the file as it was when the list was made. Use it when your results must not
+  change if we correct a file later. The JSON names that version as `commit`.
+
+Download one folder from the list:
+
+```matlab
+list = webread("https://openmvis.com/downloads/datasets.json");
+files = list.files(startsWith({list.files.path}, "virig-5imus-4cams/"));
+opts = weboptions("Timeout", Inf);
+for k = 1:numel(files)
+    [~, name, ext] = fileparts(files(k).path);
+    websave([name ext], files(k).url_fixed, opts);
+end
+```
+
+```python
+import json, os, urllib.request
+
+files = json.load(urllib.request.urlopen("https://openmvis.com/downloads/datasets.json"))["files"]
+for f in files:
+    if f["folder"] == "virig-5imus-4cams":
+        urllib.request.urlretrieve(f["url_fixed"], os.path.basename(f["path"]))
+```
+
+With MVIS installed, `mvis datasets download` does the same and checks every file; see
+[Datasets](/datasets/#download).
+
+## Limits
+
+- **Many files at once:** Hugging Face limits how fast one address may fetch without an account. A person never
+  meets the limit. A script that pulls hundreds of files may be slowed. A free account's token raises the limit.
+- **Resume:** a broken download of a large file starts again unless your tool resumes. `curl -C - -L -O <link>`
+  resumes.
+
+## Files by dataset
+
+### VI-Rig: 4 IMUs + 3 cameras
+
+[Dataset page](/datasets/virig-4imus-3cams/)
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams" />
+
+### VI-Rig: 4 IMUs + 3 cameras, ArUco
+
+[Dataset page](/datasets/virig-4imus-3cams-aruco/)
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams-aruco" />
+
+### VI-Rig: 4 IMUs + 4 cameras
+
+[Dataset page](/datasets/virig-4imus-4cams/)
+
+<DownloadTable repo="datasets" folder="virig-4imus-4cams" />
+
+### VI-Rig: 5 IMUs + 4 cameras
+
+[Dataset page](/datasets/virig-5imus-4cams/)
+
+<DownloadTable repo="datasets" folder="virig-5imus-4cams" />
+
+### Looper Robotics Insight 9
+
+[Device page](/devices/looper-insight9/)
+
+<DownloadTable repo="datasets" folder="looper-insight9" />
+
+### GiLabs examples
+
+[GI Ego1](/devices/gi-ego1/) · [GI EGO1GS](/devices/gi-ego1gs/)
+
+<DownloadTable repo="datasets" folder="gilabs-examples" />
+
+### Converted third-party sets
+
+These come from other groups; we host a converted copy. Cite the original authors; see
+[License](/about/license/#datasets).
+
+**Monado SLAM, MGC (HP Reverb G2)**
+
+<DownloadTable repo="datasets" folder="converted/monado_mgc" />
+
+**Monado SLAM, MOC (Samsung Odyssey+)**
+
+<DownloadTable repo="datasets" folder="converted/monado_moc" />
+
+**Monado SLAM, MIC (Valve Index)**
+
+<DownloadTable repo="datasets" folder="converted/tum_mic" />
+
+**TUM-VIE, frame cameras**
+
+<DownloadTable repo="datasets" folder="converted/tum_event" />
+
+### Device recordings
+
+Each page of the [Device wiki](/devices/) ends with the files of that device's folder in
+`calibench-vi/community`. The whole repository is in [`community.json`](/downloads/community.json).

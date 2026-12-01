@@ -255,13 +255,16 @@ def test_every_try_box_passes_the_public_lint():
 
 
 def test_try_it_puts_the_box_last():
-    """A page with try_it ends with "Calibrate it yourself", after Dataset; pages without try_it keep the fixed sections only."""
+    """A page with try_it ends with "Calibrate it yourself" and the folder's file table, after Dataset; pages without try_it keep the fixed sections only."""
     from mvis_site import site_files as S
     p = {"title": "Neo", "description": "x", "header": {"type": "x"}, "try_it": {"folder": "neo"}}
     m = S.mdx("neo", p)
-    assert m.rstrip().endswith('## Calibrate it yourself\n\n<SensorPage sensor="neo" part="calibrate-it-yourself" />')
+    assert m.rstrip().endswith('## Calibrate it yourself\n\n<SensorPage sensor="neo" part="calibrate-it-yourself" />\n\n'
+                               '## All files\n\n<DownloadTable repo="community" folder="neo" />')
+    assert "import DownloadTable from '../../../components/DownloadTable.astro';" in m
     assert m.index("## Limits") < m.index("## Dataset") < m.index("## Calibrate it yourself")
-    assert "Calibrate it yourself" not in S.mdx("neo", {k: v for k, v in p.items() if k != "try_it"})
+    bare = S.mdx("neo", {k: v for k, v in p.items() if k != "try_it"})
+    assert "Calibrate it yourself" not in bare and "DownloadTable" not in bare
 
 
 
