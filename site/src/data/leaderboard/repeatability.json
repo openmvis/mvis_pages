@@ -1,7 +1,7 @@
 {
  "version": 1,
- "batch": "2026-11-24a",
- "results_commit": "41ec486781d3dc79577a53bd78b1a884375d238b",
+ "batch": "2026-11-30a",
+ "results_commit": "925e68d978141f2c9c94d06d45eebdb893181234",
  "method": {
   "spread": "sample_sd_ddof1",
   "pair": "median_log_sd_ratio",
@@ -3938,7 +3938,7 @@
          },
          "published": {
           "MVIS": {
-           "sd": 0.184,
+           "sd": 0.185,
            "n": 15
           },
           "Kalibr": {
@@ -4100,11 +4100,11 @@
          "label": "distance to base IMU ‖p‖",
          "unit": "mm",
          "sd": {
-          "MVIS": 0.439
+          "MVIS": 0.44
          },
          "published": {
           "MVIS": {
-           "sd": 0.424,
+           "sd": 0.425,
            "n": 15
           }
          },
@@ -4166,7 +4166,7 @@
        "over": [
         "Kalibr"
        ],
-       "k": 2.86,
+       "k": 2.85,
        "n": 14,
        "n_all": {
         "MVIS": 15,
@@ -4204,7 +4204,7 @@
          "b": "Kalibr",
          "n_params": 12,
          "R": 0.35,
-         "k": 2.86,
+         "k": 2.85,
          "ci": [
           0.26,
           0.48
@@ -4267,12 +4267,12 @@
          "label": "gyro Dw[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.000269,
+          "MVIS": 0.000268,
           "Kalibr": 0.00049
          },
          "published": {
           "MVIS": {
-           "sd": 0.000287,
+           "sd": 0.000286,
            "n": 15
           },
           "Kalibr": {
@@ -4335,7 +4335,7 @@
          },
          "published": {
           "MVIS": {
-           "sd": 0.000522,
+           "sd": 0.000523,
            "n": 15
           },
           "Kalibr": {
@@ -4419,7 +4419,7 @@
          },
          "published": {
           "MVIS": {
-           "sd": 0.000402,
+           "sd": 0.000401,
            "n": 15
           },
           "Kalibr": {
@@ -4435,12 +4435,12 @@
          "label": "gyro Dw[2,0] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000876,
+          "MVIS": 0.00088,
           "Kalibr": 0.00232
          },
          "published": {
           "MVIS": {
-           "sd": 0.000844,
+           "sd": 0.000848,
            "n": 15
           },
           "Kalibr": {
@@ -4456,12 +4456,12 @@
          "label": "gyro Dw[2,1] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000588,
+          "MVIS": 0.000589,
           "Kalibr": 0.00264
          },
          "published": {
           "MVIS": {
-           "sd": 0.000582,
+           "sd": 0.000583,
            "n": 15
           },
           "Kalibr": {
@@ -4500,7 +4500,7 @@
        "over": [
         "Kalibr"
        ],
-       "k": 4.45,
+       "k": 4.44,
        "n": 14,
        "n_all": {
         "MVIS": 15,
@@ -4538,10 +4538,10 @@
          "b": "Kalibr",
          "n_params": 6,
          "R": 0.22,
-         "k": 4.45,
+         "k": 4.44,
          "ci": [
           0.15,
-          0.29
+          0.3
          ],
          "p": 0.00012,
          "p_holm": 0.00012,
@@ -4580,12 +4580,12 @@
          "label": "accel Da[1,1] scale y",
          "unit": "",
          "sd": {
-          "MVIS": 0.000717,
+          "MVIS": 0.000719,
           "Kalibr": 0.00177
          },
          "published": {
           "MVIS": {
-           "sd": 0.00072,
+           "sd": 0.000722,
            "n": 15
           },
           "Kalibr": {
@@ -4601,12 +4601,12 @@
          "label": "accel Da[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.00098,
+          "MVIS": 0.000981,
           "Kalibr": 0.00221
          },
          "published": {
           "MVIS": {
-           "sd": 0.000953,
+           "sd": 0.000954,
            "n": 15
           },
           "Kalibr": {
@@ -4648,7 +4648,7 @@
          },
          "published": {
           "MVIS": {
-           "sd": 0.000777,
+           "sd": 0.000778,
            "n": 15
           },
           "Kalibr": {
@@ -4664,12 +4664,12 @@
          "label": "accel Da[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.000616,
+          "MVIS": 0.000617,
           "Kalibr": 0.00316
          },
          "published": {
           "MVIS": {
-           "sd": 0.000663,
+           "sd": 0.000664,
            "n": 15
           },
           "Kalibr": {
@@ -5039,8 +5039,8 @@
          "a": "MVIS",
          "b": "Kalibr",
          "n_params": 1,
-         "R": 1.37,
-         "k": 1.37,
+         "R": 1.38,
+         "k": 1.38,
          "ci": null,
          "p": 0.5,
          "p_holm": 0.5,
@@ -5058,7 +5058,7 @@
          "label": "time delay td to base IMU",
          "unit": "ms",
          "sd": {
-          "MVIS": 0.0372,
+          "MVIS": 0.0373,
           "Kalibr": 0.0271
          },
          "published": {
@@ -5145,7 +5145,7 @@
          "b": "Kalibr",
          "n_params": 1,
          "R": 0.15,
-         "k": 6.8,
+         "k": 6.81,
          "ci": null,
          "p": 0.25,
          "p_holm": 0.25,
@@ -5251,7 +5251,7 @@
          "b": "Kalibr",
          "n_params": 12,
          "R": 0.45,
-         "k": 2.22,
+         "k": 2.21,
          "ci": null,
          "p": 0.25,
          "p_holm": 0.25,
@@ -5311,12 +5311,12 @@
          "label": "gyro Dw[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.00013,
+          "MVIS": 0.000129,
           "Kalibr": 7.02e-05
          },
          "published": {
           "MVIS": {
-           "sd": 0.000299,
+           "sd": 0.000298,
            "n": 15
           },
           "Kalibr": {
@@ -5332,7 +5332,7 @@
          "label": "gyro Dw[1,0] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.00169,
+          "MVIS": 0.00168,
           "Kalibr": 0.00141
          },
          "published": {
@@ -5374,7 +5374,7 @@
          "label": "gyro Dw[2,1] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000757,
+          "MVIS": 0.000756,
           "Kalibr": 0.00312
          },
          "published": {
@@ -5395,7 +5395,7 @@
          "label": "gyro Dw[0,0] scale x",
          "unit": "",
          "sd": {
-          "MVIS": 0.000662,
+          "MVIS": 0.000661,
           "Kalibr": 0.00357
          },
          "published": {
@@ -5458,7 +5458,7 @@
          "label": "gyro Dw[1,0] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000501,
+          "MVIS": 0.000502,
           "Kalibr": 0.000749
          },
          "published": {
@@ -5484,7 +5484,7 @@
          },
          "published": {
           "MVIS": {
-           "sd": 0.00069,
+           "sd": 0.000689,
            "n": 15
           },
           "Kalibr": {
@@ -5500,12 +5500,12 @@
          "label": "gyro Dw[2,1] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000461,
+          "MVIS": 0.000466,
           "Kalibr": 0.00261
          },
          "published": {
           "MVIS": {
-           "sd": 0.000785,
+           "sd": 0.000786,
            "n": 15
           },
           "Kalibr": {
@@ -5594,7 +5594,7 @@
          "label": "accel Da[0,0] scale x",
          "unit": "",
          "sd": {
-          "MVIS": 0.00064,
+          "MVIS": 0.000642,
           "Kalibr": 0.00204
          },
          "published": {
@@ -5615,7 +5615,7 @@
          "label": "accel Da[1,1] scale y",
          "unit": "",
          "sd": {
-          "MVIS": 0.000796,
+          "MVIS": 0.000795,
           "Kalibr": 0.00206
          },
          "published": {
@@ -5636,7 +5636,7 @@
          "label": "accel Da[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.000999,
+          "MVIS": 0.000997,
           "Kalibr": 0.00141
          },
          "published": {
@@ -5657,12 +5657,12 @@
          "label": "accel Da[0,0] scale x",
          "unit": "",
          "sd": {
-          "MVIS": 0.000544,
+          "MVIS": 0.000546,
           "Kalibr": 0.00999
          },
          "published": {
           "MVIS": {
-           "sd": 0.000365,
+           "sd": 0.000366,
            "n": 15
           },
           "Kalibr": {
@@ -5678,7 +5678,7 @@
          "label": "accel Da[1,1] scale y",
          "unit": "",
          "sd": {
-          "MVIS": 0.000677,
+          "MVIS": 0.000674,
           "Kalibr": 0.0068
          },
          "published": {
@@ -5699,7 +5699,7 @@
          "label": "accel Da[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.000811,
+          "MVIS": 0.00081,
           "Kalibr": 0.00376
          },
          "published": {
@@ -6636,16 +6636,16 @@
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 8,
-         "R": 0.53,
-         "k": 1.9,
+         "R": 0.77,
+         "k": 1.3,
          "ci": null,
-         "p": 0.25,
-         "p_holm": 0.25,
+         "p": 0.12,
+         "p_holm": 0.12,
          "decision": "too_few",
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "1.9"
+         "k_text": "1.3"
         }
        ],
        "params": [
@@ -6655,12 +6655,12 @@
          "label": "fx",
          "unit": "px",
          "sd": {
-          "MVIS": 0.06,
+          "MVIS": 0.073,
           "Basalt": 0.111
          },
          "published": {
           "MVIS": {
-           "sd": 0.06,
+           "sd": 0.073,
            "n": 4
           },
           "Basalt": {
@@ -6676,12 +6676,12 @@
          "label": "fy",
          "unit": "px",
          "sd": {
-          "MVIS": 0.061,
+          "MVIS": 0.0781,
           "Basalt": 0.119
          },
          "published": {
           "MVIS": {
-           "sd": 0.061,
+           "sd": 0.0781,
            "n": 4
           },
           "Basalt": {
@@ -6697,12 +6697,12 @@
          "label": "cx",
          "unit": "px",
          "sd": {
-          "MVIS": 0.183,
+          "MVIS": 0.165,
           "Basalt": 0.163
          },
          "published": {
           "MVIS": {
-           "sd": 0.183,
+           "sd": 0.165,
            "n": 4
           },
           "Basalt": {
@@ -6718,12 +6718,12 @@
          "label": "cy",
          "unit": "px",
          "sd": {
-          "MVIS": 0.0122,
+          "MVIS": 0.0408,
           "Basalt": 0.045
          },
          "published": {
           "MVIS": {
-           "sd": 0.0122,
+           "sd": 0.0408,
            "n": 4
           },
           "Basalt": {
@@ -6739,12 +6739,12 @@
          "label": "fx",
          "unit": "px",
          "sd": {
-          "MVIS": 0.031,
+          "MVIS": 0.0455,
           "Basalt": 0.105
          },
          "published": {
           "MVIS": {
-           "sd": 0.031,
+           "sd": 0.0455,
            "n": 4
           },
           "Basalt": {
@@ -6760,12 +6760,12 @@
          "label": "fy",
          "unit": "px",
          "sd": {
-          "MVIS": 0.0446,
+          "MVIS": 0.0665,
           "Basalt": 0.128
          },
          "published": {
           "MVIS": {
-           "sd": 0.0446,
+           "sd": 0.0665,
            "n": 4
           },
           "Basalt": {
@@ -6781,12 +6781,12 @@
          "label": "cx",
          "unit": "px",
          "sd": {
-          "MVIS": 0.157,
+          "MVIS": 0.141,
           "Basalt": 0.135
          },
          "published": {
           "MVIS": {
-           "sd": 0.157,
+           "sd": 0.141,
            "n": 4
           },
           "Basalt": {
@@ -6802,12 +6802,12 @@
          "label": "cy",
          "unit": "px",
          "sd": {
-          "MVIS": 0.125,
+          "MVIS": 0.127,
           "Basalt": 0.118
          },
          "published": {
           "MVIS": {
-           "sd": 0.125,
+           "sd": 0.127,
            "n": 4
           },
           "Basalt": {
@@ -6874,8 +6874,8 @@
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 8,
-         "R": 0.75,
-         "k": 1.33,
+         "R": 0.78,
+         "k": 1.28,
          "ci": null,
          "p": 0.38,
          "p_holm": 0.38,
@@ -6935,12 +6935,12 @@
          "label": "dist k3",
          "unit": "",
          "sd": {
-          "MVIS": 0.00129,
+          "MVIS": 0.00128,
           "Basalt": 0.00211
          },
          "published": {
           "MVIS": {
-           "sd": 0.00129,
+           "sd": 0.00128,
            "n": 4
           },
           "Basalt": {
@@ -6956,12 +6956,12 @@
          "label": "dist k4",
          "unit": "",
          "sd": {
-          "MVIS": 0.000281,
+          "MVIS": 0.000274,
           "Basalt": 0.00054
          },
          "published": {
           "MVIS": {
-           "sd": 0.000281,
+           "sd": 0.000274,
            "n": 4
           },
           "Basalt": {
@@ -6977,12 +6977,12 @@
          "label": "dist k1",
          "unit": "",
          "sd": {
-          "MVIS": 0.000646,
+          "MVIS": 0.0007,
           "Basalt": 0.000879
          },
          "published": {
           "MVIS": {
-           "sd": 0.000646,
+           "sd": 0.0007,
            "n": 4
           },
           "Basalt": {
@@ -6998,12 +6998,12 @@
          "label": "dist k2",
          "unit": "",
          "sd": {
-          "MVIS": 0.0012,
+          "MVIS": 0.0013,
           "Basalt": 0.00149
          },
          "published": {
           "MVIS": {
-           "sd": 0.0012,
+           "sd": 0.0013,
            "n": 4
           },
           "Basalt": {
@@ -7019,12 +7019,12 @@
          "label": "dist k3",
          "unit": "",
          "sd": {
-          "MVIS": 0.000913,
+          "MVIS": 0.00099,
           "Basalt": 0.00106
          },
          "published": {
           "MVIS": {
-           "sd": 0.000913,
+           "sd": 0.00099,
            "n": 4
           },
           "Basalt": {
@@ -7040,12 +7040,12 @@
          "label": "dist k4",
          "unit": "",
          "sd": {
-          "MVIS": 0.000249,
+          "MVIS": 0.000269,
           "Basalt": 0.000271
          },
          "published": {
           "MVIS": {
-           "sd": 0.000249,
+           "sd": 0.000269,
            "n": 4
           },
           "Basalt": {
@@ -7110,16 +7110,16 @@
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 1,
-         "R": 1.61,
-         "k": 1.61,
+         "R": 1.5,
+         "k": 1.5,
          "ci": null,
-         "p": 0.5,
-         "p_holm": 0.5,
+         "p": 0.62,
+         "p_holm": 0.62,
          "decision": "too_few",
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "1.6"
+         "k_text": "1.5"
         }
        ],
        "params": [
@@ -7129,12 +7129,12 @@
          "label": "baseline to TUM-VI cam0",
          "unit": "mm",
          "sd": {
-          "MVIS": 0.00835,
+          "MVIS": 0.00777,
           "Basalt": 0.00519
          },
          "published": {
           "MVIS": {
-           "sd": 0.00835,
+           "sd": 0.00777,
            "n": 4
           },
           "Basalt": {
@@ -7207,8 +7207,8 @@
          "a": "MVIS",
          "b": "Kalibr",
          "n_params": 2,
-         "R": 0.09,
-         "k": 10.91,
+         "R": 0.07,
+         "k": 14.08,
          "ci": null,
          "p": 0.12,
          "p_holm": 0.38,
@@ -7216,15 +7216,15 @@
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "11"
+         "k_text": "14"
         },
         {
          "ci_in_tie_band": null,
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 2,
-         "R": 0.14,
-         "k": 7.35,
+         "R": 0.11,
+         "k": 9.48,
          "ci": null,
          "p": 0.12,
          "p_holm": 0.38,
@@ -7232,7 +7232,7 @@
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "7.3"
+         "k_text": "9.5"
         },
         {
          "ci_in_tie_band": null,
@@ -7258,13 +7258,13 @@
          "label": "time offset td to base IMU",
          "unit": "ms",
          "sd": {
-          "MVIS": 0.0124,
+          "MVIS": 0.00933,
           "Kalibr": 0.148,
           "Basalt": 0.0999
          },
          "published": {
           "MVIS": {
-           "sd": 0.0124,
+           "sd": 0.00933,
            "n": 4
           },
           "Kalibr": {
@@ -7284,13 +7284,13 @@
          "label": "time offset td to base IMU",
          "unit": "ms",
          "sd": {
-          "MVIS": 0.0149,
+          "MVIS": 0.0119,
           "Kalibr": 0.149,
           "Basalt": 0.0999
          },
          "published": {
           "MVIS": {
-           "sd": 0.0149,
+           "sd": 0.0119,
            "n": 4
           },
           "Kalibr": {
@@ -7358,24 +7358,8 @@
          "a": "MVIS",
          "b": "Kalibr",
          "n_params": 2,
-         "R": 1.0,
-         "k": 1.0,
-         "ci": null,
-         "p": 1.0,
-         "p_holm": 1.0,
-         "decision": "too_few",
-         "tie_reason": null,
-         "loo_stable": null,
-         "exact": true,
-         "k_text": "1.00"
-        },
-        {
-         "ci_in_tie_band": null,
-         "a": "MVIS",
-         "b": "Basalt",
-         "n_params": 2,
-         "R": 1.43,
-         "k": 1.43,
+         "R": 0.9,
+         "k": 1.11,
          "ci": null,
          "p": 0.5,
          "p_holm": 1.0,
@@ -7383,7 +7367,23 @@
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "1.4"
+         "k_text": "1.1"
+        },
+        {
+         "ci_in_tie_band": null,
+         "a": "MVIS",
+         "b": "Basalt",
+         "n_params": 2,
+         "R": 1.29,
+         "k": 1.29,
+         "ci": null,
+         "p": 0.62,
+         "p_holm": 1.0,
+         "decision": "too_few",
+         "tie_reason": null,
+         "loo_stable": null,
+         "exact": true,
+         "k_text": "1.3"
         },
         {
          "ci_in_tie_band": null,
@@ -7409,13 +7409,13 @@
          "label": "distance to base IMU ‖p‖",
          "unit": "mm",
          "sd": {
-          "MVIS": 0.334,
+          "MVIS": 0.345,
           "Kalibr": 0.488,
           "Basalt": 0.228
          },
          "published": {
           "MVIS": {
-           "sd": 0.334,
+           "sd": 0.345,
            "n": 4
           },
           "Kalibr": {
@@ -7435,13 +7435,13 @@
          "label": "distance to base IMU ‖p‖",
          "unit": "mm",
          "sd": {
-          "MVIS": 0.48,
+          "MVIS": 0.382,
           "Kalibr": 0.332,
           "Basalt": 0.346
          },
          "published": {
           "MVIS": {
-           "sd": 0.48,
+           "sd": 0.382,
            "n": 4
           },
           "Kalibr": {
@@ -7511,8 +7511,8 @@
          "a": "MVIS",
          "b": "Kalibr",
          "n_params": 6,
-         "R": 0.51,
-         "k": 1.95,
+         "R": 0.52,
+         "k": 1.93,
          "ci": null,
          "p": 0.25,
          "p_holm": 0.75,
@@ -7527,8 +7527,8 @@
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 6,
-         "R": 0.92,
-         "k": 1.09,
+         "R": 0.93,
+         "k": 1.08,
          "ci": null,
          "p": 0.75,
          "p_holm": 0.75,
@@ -7562,13 +7562,13 @@
          "label": "gyro Dw[0,0] scale x",
          "unit": "",
          "sd": {
-          "MVIS": 0.000187,
+          "MVIS": 0.000186,
           "Kalibr": 0.000416,
           "Basalt": 0.000184
          },
          "published": {
           "MVIS": {
-           "sd": 0.000187,
+           "sd": 0.000186,
            "n": 4
           },
           "Kalibr": {
@@ -7588,13 +7588,13 @@
          "label": "gyro Dw[1,1] scale y",
          "unit": "",
          "sd": {
-          "MVIS": 0.000148,
+          "MVIS": 0.000141,
           "Kalibr": 0.000135,
           "Basalt": 0.000132
          },
          "published": {
           "MVIS": {
-           "sd": 0.000148,
+           "sd": 0.000141,
            "n": 4
           },
           "Kalibr": {
@@ -7614,13 +7614,13 @@
          "label": "gyro Dw[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.00013,
+          "MVIS": 0.000133,
           "Kalibr": 0.000222,
           "Basalt": 0.000156
          },
          "published": {
           "MVIS": {
-           "sd": 0.00013,
+           "sd": 0.000133,
            "n": 4
           },
           "Kalibr": {
@@ -7640,13 +7640,13 @@
          "label": "gyro Dw[1,0] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.000154,
+          "MVIS": 0.000184,
           "Kalibr": 0.000552,
           "Basalt": 0.000443
          },
          "published": {
           "MVIS": {
-           "sd": 0.000154,
+           "sd": 0.000184,
            "n": 4
           },
           "Kalibr": {
@@ -7666,13 +7666,13 @@
          "label": "gyro Dw[2,0] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.00024,
+          "MVIS": 0.000239,
           "Kalibr": 0.000682,
           "Basalt": 0.000137
          },
          "published": {
           "MVIS": {
-           "sd": 0.00024,
+           "sd": 0.000239,
            "n": 4
           },
           "Kalibr": {
@@ -7692,13 +7692,13 @@
          "label": "gyro Dw[2,1] cross",
          "unit": "",
          "sd": {
-          "MVIS": 0.00013,
+          "MVIS": 0.000115,
           "Kalibr": 0.000133,
           "Basalt": 0.000447
          },
          "published": {
           "MVIS": {
-           "sd": 0.00013,
+           "sd": 0.000115,
            "n": 4
           },
           "Kalibr": {
@@ -7768,8 +7768,8 @@
          "a": "MVIS",
          "b": "Kalibr",
          "n_params": 3,
-         "R": 3.21,
-         "k": 3.21,
+         "R": 3.26,
+         "k": 3.26,
          "ci": null,
          "p": 0.25,
          "p_holm": 0.5,
@@ -7777,15 +7777,15 @@
          "tie_reason": null,
          "loo_stable": null,
          "exact": true,
-         "k_text": "3.2"
+         "k_text": "3.3"
         },
         {
          "ci_in_tie_band": null,
          "a": "MVIS",
          "b": "Basalt",
          "n_params": 3,
-         "R": 2.17,
-         "k": 2.17,
+         "R": 2.21,
+         "k": 2.21,
          "ci": null,
          "p": 0.38,
          "p_holm": 0.5,
@@ -7819,13 +7819,13 @@
          "label": "accel Da[0,0] scale x",
          "unit": "",
          "sd": {
-          "MVIS": 0.000968,
+          "MVIS": 0.00097,
           "Kalibr": 0.000269,
           "Basalt": 5.44e-05
          },
          "published": {
           "MVIS": {
-           "sd": 0.000968,
+           "sd": 0.00097,
            "n": 4
           },
           "Kalibr": {
@@ -7845,13 +7845,13 @@
          "label": "accel Da[1,1] scale y",
          "unit": "",
          "sd": {
-          "MVIS": 0.00048,
+          "MVIS": 0.000461,
           "Kalibr": 0.000536,
           "Basalt": 0.000348
          },
          "published": {
           "MVIS": {
-           "sd": 0.00048,
+           "sd": 0.000461,
            "n": 4
           },
           "Kalibr": {
@@ -7871,13 +7871,13 @@
          "label": "accel Da[2,2] scale z",
          "unit": "",
          "sd": {
-          "MVIS": 0.000949,
+          "MVIS": 0.000964,
           "Kalibr": 0.000295,
           "Basalt": 0.000437
          },
          "published": {
           "MVIS": {
-           "sd": 0.000949,
+           "sd": 0.000964,
            "n": 4
           },
           "Kalibr": {

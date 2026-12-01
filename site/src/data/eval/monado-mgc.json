@@ -29,8 +29,8 @@
  ],
  "batch_note": "T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27",
  "study": false,
- "batch": "2026-11-24a",
- "results_commit": "41ec486781d3dc79577a53bd78b1a884375d238b",
+ "batch": "2026-11-30a",
+ "results_commit": "925e68d978141f2c9c94d06d45eebdb893181234",
  "link": "/benchmark/results/monado-mgc/",
  "has_repeatability": true,
  "legacy": [
@@ -95,9 +95,9 @@
    "poor": [],
    "notes": [],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T5.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T5.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T5.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T5.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T5.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T5.json"
    },
    "fit": [],
    "diffs": [
@@ -1592,8 +1592,8 @@
    "has_tga": false,
    "pair": "pair 01",
    "run": {
-    "batch": "2026-11-24a",
-    "mvis": "development version of 2026-11-24",
+    "batch": "2026-11-30a",
+    "mvis": "development version of 2026-11-30",
     "outside": false
    }
   },
@@ -1654,26 +1654,11 @@
     ]
    ],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T12.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T12.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T12.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T12.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T12.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T12.json"
    },
-   "fit": [
-    {
-     "sensor": "Reverb G2 cam0",
-     "by_col": {
-      "mvis": "0.117",
-      "kalibr": "0.142"
-     }
-    },
-    {
-     "sensor": "Reverb G2 cam1",
-     "by_col": {
-      "mvis": "0.121",
-      "kalibr": "0.140"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [
     {
      "pair": "mk",
@@ -2898,6 +2883,49 @@
          "max": 53.8911
         }
        ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.129804,
+        "h": 0.148582
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.1175,
+         "sd": 0.00469042,
+         "n": 4,
+         "text": "0.117",
+         "min": 0.112,
+         "max": 0.121
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.142109,
+         "sd": 0.0635191,
+         "n": 4,
+         "text": "0.142",
+         "min": 0.132781,
+         "max": 0.264879
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
+        }
+       ]
       }
      ]
     },
@@ -3441,6 +3469,49 @@
          "text": "58.31",
          "min": 57.9535,
          "max": 58.4789
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.130599,
+        "h": 0.148317
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.1215,
+         "sd": 0.00942956,
+         "n": 4,
+         "text": "0.121",
+         "min": 0.118,
+         "max": 0.138
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.139699,
+         "sd": 0.0659982,
+         "n": 4,
+         "text": "0.140",
+         "min": 0.125314,
+         "max": 0.265433
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -4038,8 +4109,8 @@
    "imu_model": "kalibr",
    "pair": "pair 01",
    "run": {
-    "batch": "2026-11-24a",
-    "mvis": "development version of 2026-11-24",
+    "batch": "2026-11-30a",
+    "mvis": "development version of 2026-11-30",
     "outside": false
    }
   },
@@ -4995,22 +5066,7 @@
     ]
    ],
    "records": {},
-   "fit": [
-    {
-     "sensor": "Reverb G2 cam0",
-     "by_col": {
-      "mvis": "0.102",
-      "kalibr": "0.831"
-     }
-    },
-    {
-     "sensor": "Reverb G2 cam2",
-     "by_col": {
-      "mvis": "0.101",
-      "kalibr": "0.948"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [],
    "tally": {},
    "sensors": [
@@ -5515,6 +5571,50 @@
          "text": "53.03",
          "min": 52.1014,
          "max": 53.2737
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.1025,
+        "h": 0.01155
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.1025,
+         "sd": 0.0058023,
+         "n": 4,
+         "text": "0.102",
+         "min": 0.092,
+         "max": 0.105
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "poor": true,
+         "state": "ok",
+         "med": 0.830514,
+         "sd": 0.397194,
+         "n": 4,
+         "text": "0.831",
+         "min": 0.364699,
+         "max": 1.2524
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -6071,6 +6171,50 @@
          "text": "82.17",
          "min": 81.709,
          "max": 82.4416
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.101,
+        "h": 0.0088
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.101,
+         "sd": 0.00597216,
+         "n": 4,
+         "text": "0.101",
+         "min": 0.093,
+         "max": 0.107
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "poor": true,
+         "state": "ok",
+         "med": 0.94754,
+         "sd": 0.3183,
+         "n": 4,
+         "text": "0.948",
+         "min": 0.451612,
+         "max": 1.20939
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -7636,22 +7780,7 @@
     ]
    ],
    "records": {},
-   "fit": [
-    {
-     "sensor": "Reverb G2 cam1",
-     "by_col": {
-      "mvis": "0.107",
-      "kalibr": "0.776"
-     }
-    },
-    {
-     "sensor": "Reverb G2 cam3",
-     "by_col": {
-      "mvis": "0.102",
-      "kalibr": "0.831"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [],
    "tally": {},
    "sensors": [
@@ -8156,6 +8285,50 @@
          "text": "58.11",
          "min": 57.3598,
          "max": 58.4363
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.107,
+        "h": 0.0077
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.107,
+         "sd": 0.00403113,
+         "n": 4,
+         "text": "0.107",
+         "min": 0.1,
+         "max": 0.109
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "poor": true,
+         "state": "ok",
+         "med": 0.77581,
+         "sd": 0.222216,
+         "n": 4,
+         "text": "0.776",
+         "min": 0.368466,
+         "max": 0.861408
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -8712,6 +8885,50 @@
          "text": "87.55",
          "min": 87.2165,
          "max": 87.7203
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.1025,
+        "h": 0.00495
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.1025,
+         "sd": 0.00386221,
+         "n": 4,
+         "text": "0.102",
+         "min": 0.099,
+         "max": 0.107
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "poor": true,
+         "state": "ok",
+         "med": 0.830878,
+         "sd": 0.284831,
+         "n": 4,
+         "text": "0.831",
+         "min": 0.401145,
+         "max": 1.07876
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
