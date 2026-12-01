@@ -609,7 +609,7 @@ sensors:
         imu: {v: "6-axis, 200 Hz here", tag: measured}
         output: {v: "ROS2 bag", tag: measured, also: {v: "GMSL 2", tag: maker, src: "https://www.alg-tech.com.cn/machine-vision-stereo-camera/AVS111C-X-machine-vision-stereo-camera.html"}}
   alg-avs115d:
-    try_it: {"folder": "alg-avs115d", "config": "config/cam_imu.yaml", "data": "data/alg_avs115d_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/alg_avs115d_02.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay mismatch 2026-11-30 (pymvis 0.4.1: lever 1.86 mm, td 0.419 ms); box hidden
+    try_it: {"folder": "alg-avs115d", "config": "config/cam_imu.yaml", "data": "data/alg_avs115d_01*", "prep": "python tools/drop_pairs.py data/alg_avs115d_01.bag data/alg_avs115d_01.blurred_pairs.csv data/alg_avs115d_01_sharp.bag", "others": "The first command writes the bag of sharp frames the published solve read (the blurred stereo pairs listed in the CSV left out). Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/alg_avs115d_02*` and making its sharp bag the same way.", "size": "about 2.6 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), sharp bag via tools/drop_pairs.py, 2026-11-30
     group: cameras
     key: alg-avs115d
     title: ALG AVS115D-Y stereo module
@@ -875,7 +875,7 @@ sensors:
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
   xq20:
-    try_it: {"folder": "xq20", "config": "config/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a.bag", "others": "Unit B runs with `config/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b.bag`.", "size": "TBD", "time": "TBD", "replay": "pending"}   # replay mismatch 2026-11-30 (pymvis 0.4.1: lever 4.08 mm, td 0.005 ms); box hidden
+    try_it: {"folder": "xq20", "config": "config/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a.bag", "others": "Unit B runs with `config/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b.bag`.", "size": "about 4.5 GB", "time": "about 35 minutes on a desktop"}   # published values re-solved from the Hub bags in a clean venv (pymvis 0.4.1), 2026-11-30
     group: head-worn
     title: XQ20 stereo headset
     description: Head-worn stereo camera with a 300 Hz IMU, calibrated with MVIS on two units.
