@@ -214,6 +214,7 @@ sensors:
     title: Orbbec Gemini 2
     description: Depth camera with a global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU, calibrated with MVIS as three cameras + IMU on an AprilGrid recording.
     lead: Depth camera from Orbbec with a 50 mm global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU. One hand-held recording, 102 s long, in front of a printed AprilGrid with the laser off, solved as left infrared + right infrared + RGB + IMU with the RGB rolling-shutter readout estimated. These are first results from one recording.
+    demo: {from: "orbbec-gemini2_small", note: "The 3D scene MVIS recovered from this recording: the three cameras' views of the board, 15 s of the take."}
     run_labels: [Recording 1]
     card: {name: "Gemini 2", maker: Orbbec, tags: [Global + rolling shutter, 3 cameras, 200 Hz IMU]}
     components:   # the maker has not published the image sensors or the IMU chip
