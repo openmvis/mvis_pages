@@ -136,7 +136,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-21 devices from 15 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - Dibuli Prism-A4L
@@ -156,6 +156,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - HP Reverb G2
 - Insta360 ONE RS 1-Inch 360
 - Insta360 X6
+- Orbbec Gemini 2
 - RealSense D435i
 - RealSense D455
 - RealSense D456
@@ -180,6 +181,7 @@ Also calibrated, from public datasets
 -
 Insta360
 - Intel RealSense
+- Orbbec
 -
 
 - Stereolabs
@@ -11270,6 +11272,8 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras
 
 - RealSense D435i Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU OmniVision OV2740 OmniVision OV9282 ×2 Bosch BMI055 / BMI085 Global + rolling shutter 3 cameras 200 Hz IMU
 
+- Orbbec Gemini 2 Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU Camera not known ×2 Camera not known IMU not known Global + rolling shutter 3 cameras 200 Hz IMU
+
 - RoboBaton Neo VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU SmartSens SC132GS TDK InvenSense ICM-42670-P Global shutter 1 camera 200 Hz IMU
 
 - SENSING TECH Astra S56 Stereo camera: wide-angle global-shutter cameras with a 400 Hz IMU Camera not known IMU not known Global shutter 1 camera 400 Hz IMU
@@ -12140,6 +12144,170 @@ results/take-4/report.html | 14.2 MB |
 Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
 community.json, community.csv.
 See Download without an account.
+
+
+---
+
+# Orbbec Gemini 2 camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/orbbec-gemini2/
+
+## Demo and values
+
+Depth camera from Orbbec with a 50 mm global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU. One hand-held recording, 102 s long, in front of a printed AprilGrid with the laser off, solved as left infrared + right infrared + RGB + IMU with the RGB rolling-shutter readout estimated. These are first results from one recording.
+No video on this page. The values below come from the solved run.
+Reprojection median 0.26 px
+cam0–cam1 baseline 50.1 mm
+cam0 $t_d$ +18.27 ms
+cam0 lever arm 21.1 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+First results from one recording. There is no second recording and no round-trip or digital-twin check yet.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +2.2, +0.6, +20.9 | 21.1 | [−0.003, +0.004, −0.003] | +18.27 | 93° × 66° |
+cam1 | +52.3, +0.5, +20.7 | 56.2 | [−0.003, +0.005, −0.003] | +18.28 | 93° × 66° |
+cam2 | +16.6, +0.4, +22.5 | 28.0 | [−0.001, +0.005, −0.002] | +27.11 | 86° × 55° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: 93° × 66°, corners reach 49° from the axis · cam1: 93° × 66°, corners reach 48° from the axis · cam2: 86° × 55°, corners reach 47° from the axis
+
+cam0 cam1 cam2
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ +1.90 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +1.90 ± 0.37 ms.
+Gyro scale x+0.06 %
+Gyro scale y+0.31 %
+Gyro scale z+0.14 %
+Accel scale x+0.21 %
+Accel scale y+0.24 %
+Accel scale z+0.32 %
+−8 %0+8 %
+
+Timing cam0 $t_d$ +18.27 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$+18.27 ms
+cam1 $t_d$+18.28 ms
+cam2 $t_d$+27.11 ms
+IMU $t_{ga}$+1.90 ms
+−30 ms0+30 ms
+
+Board shape peak to peak 1.7 mm
+The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
+Height of each corner off the flat board: peak to peak 1.7 mm, rms 0.4 mm. Numbers are the tag column and row (row 0 at the bottom). Hover or tap a corner for its value.
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 610.58 |
+fy px | 611.19 |
+cx px | 643.27 |
+cy px | 401.06 |
+k1 | 0.00706 |
+k2 | −0.00574 |
+k3 | −0.00016 |
+k4 | −0.00010 |
+Lever x mm | +2.21 |
+Lever y mm | +0.63 |
+Lever z mm | +20.95 |
+log(R) rad | [−0.0033, +0.0044, −0.0034] |
+$t_d$ ms | +18.273 |
+Reprojection px | 0.390 |
+cam1 |
+fx px | 611.39 |
+fy px | 612.00 |
+cx px | 643.08 |
+cy px | 400.40 |
+k1 | 0.00515 |
+k2 | −0.00352 |
+k3 | 0.00003 |
+k4 | 0.00011 |
+Lever x mm | +52.27 |
+Lever y mm | +0.48 |
+Lever z mm | +20.74 |
+log(R) rad | [−0.0032, +0.0045, −0.0034] |
+$t_d$ ms | +18.281 |
+Reprojection px | 0.289 |
+cam2 |
+fx px | 1039.36 |
+fy px | 1040.26 |
+cx px | 970.07 |
+cy px | 541.61 |
+k1 | −0.00384 |
+k2 | −0.01039 |
+k3 | −0.00078 |
+k4 | 0.00033 |
+Lever x mm | +16.63 |
+Lever y mm | +0.44 |
+Lever z mm | +22.50 |
+log(R) rad | [−0.0012, +0.0051, −0.0019] |
+$t_d$ ms | +27.106 |
+Reprojection px | 1.902 |
+Readout ms | +24.91 |
+IMU |
+$t_{ga}$ ms | +1.90 ± 0.37 |
+
+## Limits
+
+- First results from one recording. There is no second recording and no round-trip or digital-twin check yet.
+- The gyro scale is not settled by this recording: solved with the infrared pair alone it differs by up to 1 % from the three-camera solve shown here. The accelerometer scale and $t_{ga}$ agree between the two solves.
+- The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras, and 8 % of its corners are over 3 px.
+- The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.06 mm against the maker's 50 mm, which supports it. It scales every lever arm.
+- The infrared distortion comes out close to zero and the pair is parallel, as expected if the camera delivers rectified infrared images, so those values describe that output, not the bare lens.
+- The viewer recorded the infrared images mirrored left to right. They are flipped back before the solve, so the infrared intrinsics here refer to the unmirrored image.
+- The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. IMU noise is the MVIS default, not measured.
+
+## Specifications
+
+Published by the maker |
+Maker | Orbbec |
+Depth method | Active stereo: two infrared cameras and an 850 nm laser projector, depth computed on the camera's MX6600 chip |
+Shutter | Global on the infrared pair, rolling on the RGB camera |
+Infrared pair | 91° × 66° depth field of view, 50 mm baseline, up to 1280×800 at 30 fps; recorded here at 1280×800, 30 Hz, laser off |
+RGB camera | 86° × 55°, up to 1920×1080; recorded here at 1920×1080, 30 Hz, MJPEG |
+IMU chip | Not published |
+Link | USB-C, USB 3.0; 90 × 25 × 30 mm, 98 g |
+Measured in these recordings |
+IMU | 6-axis; gyro and accelerometer at 200 Hz on the same stamps in this recording |
+Calibrated field of view | cam0 93° × 66° · cam1 93° × 66° · cam2 86° × 55° |
+
+## How it was run
+
+- Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is the MVIS default. Gravity is the local value of Wuxi, 9.794 $\mathrm{m/s^2}$. Solved 2026-12-02.
+
+## Dataset
+
+Recording | 1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples |
+Format | ROS 1 bag from the maker's viewer, with the maker's own image and IMU message layouts; converted to EuRoC mav0 for the solve |
+Board | AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3 |
+Hosted | Not hosted here: the recording was made by an owner of the camera and is not released |
+
+AprilGrid 6 × 6, 130 × 130 mm. Standard pattern, to scale
 
 
 ---
@@ -22440,18 +22608,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-21 devices calibrated
-50 + 21 cameras + IMUs on them
+22 devices calibrated
+53 + 22 cameras + IMUs on them
 5 chip makers named
-18 / 71 parts not known
+22 / 75 parts not known
 
-Image sensors 37 of 50 cameras named, on the devices below
+Image sensors 37 of 53 cameras named, on the devices below
 
-OmniVision 19 SmartSens 15 Sony 3 not known 13
+OmniVision 19 SmartSens 15 Sony 3 not known 16
 
-IMU chips 16 of 21 IMUs named, on the devices below
+IMU chips 16 of 22 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 8 not known 5
+Bosch 8 TDK InvenSense 8 not known 6
 
 ### OmniVision
 
@@ -22519,13 +22687,13 @@ IMU chips · 8 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 13 cameras on 7 devices
-Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2
+Image sensors · 16 cameras on 8 devices
+Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2
 
 ### Not known
 
-IMU chips · 5 IMUs on 5 devices
-Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6
+IMU chips · 6 IMUs on 6 devices
+Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6
 Tracking modules
 Device | Image sensor | IMU chip |
 Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
@@ -22540,6 +22708,10 @@ RealSense D456 3 cameras · 1 IMU | OmniVision OV9782 ×3 D400 datasheet, Mar 20
 RealSense D435i 3 cameras · 1 IMU | OmniVision OV2740 D400 datasheet, Mar 2026 · RGB, rolling shutter
 OmniVision OV9282 ×2 D400 datasheet, Mar 2026 · IR pair, global shutter
 | Bosch BMI055 / BMI085 D400 datasheet · by production revision
+|
+Orbbec Gemini 2 3 cameras · 1 IMU | Camera not known ×2
+Camera not known
+| IMU not known
 |
 RoboBaton Neo 1 camera · 1 IMU | SmartSens SC132GS maker's device-config file, no public link
 | TDK InvenSense ICM-42670-P RoboBaton Neo docs
