@@ -207,6 +207,56 @@ sensors:
         baseline: {v: "50.1 mm, infrared pair", tag: measured, also: {v: "50 mm", tag: maker, src: "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"}}
         imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI055 or BMI085, by production revision", tag: maker, src: "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"}}
         output: {v: "USB-C, EuRoC mav0", tag: maker, src: "https://www.realsenseai.com/products/depth-camera-d435i/"}
+  orbbec-gemini2:
+    group: cameras
+    key: orbbec-gemini2
+    title: Orbbec Gemini 2
+    description: Depth camera with a global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU, calibrated with MVIS as three cameras + IMU on an AprilGrid recording.
+    lead: Depth camera from Orbbec with a 50 mm global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU. One hand-held recording, 102 s long, in front of a printed AprilGrid with the laser off, solved as left infrared + right infrared + RGB + IMU with the RGB rolling-shutter readout estimated. These are first results from one recording.
+    run_labels: [Recording 1]
+    card: {name: "Gemini 2", maker: Orbbec, tags: [Global + rolling shutter, 3 cameras, 200 Hz IMU]}
+    components:   # the maker has not published the image sensors or the IMU chip
+      cameras:
+        - {count: 2, note: "IR pair, global shutter"}
+        - {count: 1, note: "RGB, rolling shutter"}
+      imus:
+        - {count: 1}
+    hardware:
+      - [Maker, "Orbbec", Maker]
+      - [Depth method, "Active stereo: two infrared cameras and an 850 nm laser projector, depth computed on the camera's MX6600 chip", Maker]
+      - [Shutter, "Global on the infrared pair, rolling on the RGB camera", Maker]
+      - [Infrared pair, "91° × 66° depth field of view, 50 mm baseline, up to 1280×800 at 30 fps; recorded here at 1280×800, 30 Hz, laser off", Maker]
+      - [RGB camera, "86° × 55°, up to 1920×1080; recorded here at 1920×1080, 30 Hz, MJPEG", Maker]
+      - [IMU, "6-axis; gyro and accelerometer at 200 Hz on the same stamps in this recording", Measured]
+      - [IMU chip, "Not published", Maker]
+      - [Link, "USB-C, USB 3.0; 90 × 25 × 30 mm, 98 g", Maker]
+    dataset:
+      - [Recording, "1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples"]
+      - [Format, "ROS 1 bag from the maker's viewer, with the maker's own image and IMU message layouts; converted to EuRoC mav0 for the solve"]
+      - [Board, "AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3"]
+      - [Hosted, "Not hosted here: the recording was made by an owner of the camera and is not released"]
+    method: "Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is the MVIS default. Gravity is the local value of Wuxi, 9.794 $\\mathrm{m/s^2}$. Solved 2026-12-02."
+    limits:
+      - "First results from one recording. There is no second recording and no round-trip or digital-twin check yet."
+      - "The gyro scale is not settled by this recording: solved with the infrared pair alone it differs by up to 1 % from the three-camera solve shown here. The accelerometer scale and $t_{ga}$ agree between the two solves."
+      - "The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras, and 8 % of its corners are over 3 px."
+      - "The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.06 mm against the maker's 50 mm, which supports it. It scales every lever arm."
+      - "The infrared distortion comes out close to zero and the pair is parallel, as expected if the camera delivers rectified infrared images, so those values describe that output, not the bare lens."
+      - "The viewer recorded the infrared images mirrored left to right. They are flipped back before the solve, so the infrared intrinsics here refer to the unmirrored image."
+      - "The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. IMU noise is the MVIS default, not measured."
+    header:
+      type: "Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU"
+      maker: {name: Orbbec, url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
+      links: {product: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/", product_label: "Orbbec product page", more: [{label: SDK, url: "https://github.com/orbbec/OrbbecSDK_v2"}]}
+      image: {kind: photo, file: orbbec-gemini2.jpg, alt: "Orbbec Gemini 2 depth camera, front view", credit: "Photo: Orbbec, Gemini 2 product page", url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
+      foot: "Maker values from the Orbbec product page and Gemini 2 datasheet, read 2026-12-02 · 1 recording, 102 s"
+      key_specs:
+        cameras: {v: "IR stereo 1280 × 800 + RGB 1920 × 1080", tag: measured}
+        shutter: {v: "Global (IR pair), rolling (RGB)", tag: maker, src: "https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf"}
+        fov: {auto: fov, cams: {IR: 0, RGB: 2}, also: {v: "91° × 66° depth, 86° × 55° RGB", tag: maker, src: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}}
+        baseline: {v: "50.1 mm, infrared pair", tag: measured, also: {v: "50 mm", tag: maker, src: "https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf"}}
+        imu: {v: "200 Hz", tag: measured, also: {v: "6-axis, 100 to 1000 Hz", tag: maker, src: "https://www.orbbec.com/wp-content/uploads/2023/04/ORBBEC_Datasheet_Gemini-2-1.pdf"}}
+        output: {v: "USB-C; ROS 1 bag from the maker's viewer", tag: maker, src: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
   robobaton-neo:
     group: cameras
     key: robobaton-neo
