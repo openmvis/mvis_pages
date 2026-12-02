@@ -27,7 +27,7 @@ def test_t265_is_first_and_labels_keep_full_names(pub):
 
 def test_groups_follow_the_chosen_order(pub):
     assert [(g["title"], g["slugs"]) for g in sensor_groups(pub)] == [
-        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "robobaton-neo", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
+        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "orbbec-gemini2", "robobaton-neo", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
         ("Head-worn cameras", ["gi-ego1", "gi-ego1gs", "xq20"]),
         ("VR headsets", ["valve-index", "hp-reverb-g2", "samsung-odyssey-plus"]),
         ("360° cameras", ["insta360-one-rs-1inch-360", "insta360-x6"]),
@@ -64,12 +64,14 @@ def test_unknown_shutter_is_left_out_of_the_tags(pub):
 
 # Live without a demo or hosted data, at the user's request (alg-avs111c 2026-11-06; cyperstereo 2026-11-11, which has a demo since): no permission to host the bag.
 # insta360-one-rs-1inch-360 (2026-11-12): third-party recordings under CC BY-NC-SA, linked at their source and not re-hosted; no demo clip yet.
-NO_DEMO_NOT_HOSTED = ("insta360-one-rs-1inch-360",)   # alg-avs111c hosted since 2026-11-14; cyperstereo has a demo
+# orbbec-gemini2 (2026-12-02): an owner's recording, not released; results on the page only, no demo clip.
+NO_DEMO_NOT_HOSTED = ("insta360-one-rs-1inch-360", "orbbec-gemini2")   # alg-avs111c hosted since 2026-11-14; cyperstereo has a demo
 # zed2 (2026-11-17): no demo clip; the WHUVID authors' bag hosted unchanged in community (CC BY 4.0, per their paper).
 # insta360-x6 (2026-11-29): our own recordings, hosted in calibench-vi/datasets (not community); no demo clip.
 DATASETS_REPO_ONLY = ()   # the X6 moved to the community repo and got demo clips on 2026-11-29
 NO_DEMO = NO_DEMO_NOT_HOSTED + ("zed2",) + DATASETS_REPO_ONLY   # astra-s56 has a demo since 2026-11-27
 # realsense-d435i (2026-11-24): three-camera recordings to be hosted after the frame review; not hosted yet.
+NOTHING_RELEASED = ("orbbec-gemini2",)   # an owner's recording (2026-12-02): results on the page only, nothing on the Hub
 NOT_HOSTED = NO_DEMO_NOT_HOSTED   # robobaton-neo hosted since 2026-11-20, realsense-d435i since 2026-11-24
 # cyperstereo: results-only 2026-11-15; the maker's bag hosted unchanged since 2026-11-15 (CC BY-NC 4.0, 2026-11-17; CC BY 4.0 since 2026-11-25).
 RESULTS_ONLY = ()
@@ -154,6 +156,9 @@ def test_device_pages_link_the_licence_and_never_state_it(pub):
     link per License-page row; no licence name anywhere else in the page text."""
     for slug, p in pub["sensors"].items():
         rows = [b for a, b in p["dataset"] if a == "Licence"]
+        if slug in NOTHING_RELEASED:   # no recording, config or result of it is on the Hub, so there is no licence to link
+            assert rows == [] and "not released" in dict(p["dataset"])["Hosted"], slug
+            continue
         assert len(rows) == 1 and rows[0].startswith("__LICENCE:"), slug
         text = yaml.safe_dump(p, allow_unicode=True)
         assert not re.search(r"CC BY|commercial use|by request", text), slug
