@@ -12063,8 +12063,8 @@ Recordings | 4 recordings, 95, 73, 50 and 65 s, hand-held. RGB, left and right i
 Format | EuRoC mav0: PNG per camera and IMU CSV |
 Board | AprilGrid, 6×6 tags of 88 mm, spacing 0.3 |
 Exposure | Fixed: 3 ms on the RGB camera, 1.725 ms on the infrared pair; white balance fixed |
-Data | Calibench-VI community, realsense-d435i/data/ (access by automatic approval). The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs |
-Configs and results | Calibench-VI community, realsense-d435i/ (access by automatic approval) |
+Data | Calibench-VI community, realsense-d435i/data/ (access by automatic approval). The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs |
+Configs and results | Calibench-VI community, realsense-d435i/ (access by automatic approval). The config in config/lite/ reads the lite recording; the others read the full recordings, which this page's results come from |
 Licence | see License |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
@@ -12075,13 +12075,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the D435i folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01.bag" \
+- Download (about 0.7 GB) from the D435i folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/realsense-d435i
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Takes 2 to 4 run with config/take-2/cam_imu.yaml and so on, after downloading their recordings.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording of take 1: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.21 mm, 0.012 ms and 0.2 mrad. Takes 2 to 4 are under 1 GB and have no lite recording: they run with config/take-2/cam_imu.yaml and so on, after downloading their recordings.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -12843,8 +12843,8 @@ Source | WHUVID dataset (Wuhan University), calibration recording published by t
 Format | ROS 1 bag. Two IMU samples repeat the one before (same time and values) and are dropped |
 Board | AprilGrid 6×6, tag 20.8 mm, spacing 0.3 |
 Licence | see License. Cite the WHUVID paper (Chen et al., Remote Sensing 14(9) 2033, 2022) when you use the recording |
-Data | Calibench-VI community, zed2/data/ (access by automatic approval). The authors' calibration bag, unchanged (myCalibrate.bag, 2.7 GB), with a script that drops the two repeated IMU samples. Recorded by the WHUVID authors |
-Configs and results | Calibench-VI community, zed2/ (access by automatic approval) |
+Data | Calibench-VI community, zed2/data/ (access by automatic approval). Lite recording, the default download (myCalibrate_lite.bag, 0.4 GB): every frame as JPEG 95, every IMU sample. The authors' calibration bag, unchanged, is in data/full/ (myCalibrate.bag, 2.7 GB). A script drops the two repeated IMU samples. Recorded by the WHUVID authors |
+Configs and results | Calibench-VI community, zed2/ (access by automatic approval). The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from |
 
 AprilGrid 6 × 6, 156 × 156 mm. Standard pattern, to scale
 
@@ -12854,14 +12854,14 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 2.7 GB) from the ZED 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate.bag" --include "zed2/tools/*" \
+- Download (about 0.4 GB) from the ZED 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate_lite.bag" --include "zed2/tools/*" \
 --local-dir calibench-community
 cd calibench-community/zed2
 
-- Calibrate:python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag
-mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page.
+- Calibrate:python tools/dedup_imu.py data/myCalibrate_lite.bag data/myCalibrate_lite_imudedup.bag
+mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.7 GB, in data/full/); the lite solve differs from them by at most 0.56 mm, 0.10 ms and 0.08 mrad.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -13582,7 +13582,7 @@ Recordings | 2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB e
 Source | Maker's public download, files.dibuli.com |
 Board | AprilGrid 8×8, tag 70 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, dibuli-prism-a4l/ (access by automatic approval) |
+Hosted | Calibench-VI community, dibuli-prism-a4l/ (access by automatic approval). Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 
 AprilGrid 8 × 8, 707 × 707 mm. Standard pattern, to scale
 
@@ -13592,13 +13592,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us.bag" \
+- Download (about 0.6 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/dibuli-prism-a4l
 
-- Calibrate:mvis cam-imu -c config/exposure-1000us/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The 2000 µs recording runs with config/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us.bag.
+- Calibrate:mvis cam-imu -c config/lite/exposure-1000us/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with config/lite/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -13795,8 +13795,8 @@ Phone | +86 755 2721 8150 |
 Recordings | 3 recordings of 112, 144 and 148 s. Shown: the 148 s one, cam0 4,433 frames, cam1 4,432, IMU 29,516 samples |
 Format | ROS2 bag with compressed images, converted to EuRoC layout |
 Board | ChArUco 14×9 squares, 40 mm squares, 30 mm markers |
-Data | Calibench-VI community, alg-avs111c/data/ (access by automatic approval). All three recordings, normal frames: alg_avs111c_01.bag is the 148 s one shown here, alg_avs111c_02.bag and alg_avs111c_03.bag the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission. |
-Configs and results | Calibench-VI community, alg-avs111c/ (access by automatic approval) |
+Data | Calibench-VI community, alg-avs111c/data/ (access by automatic approval). All three recordings, normal frames, each as a lite recording, the default download (1.0 to 1.4 GB: every frame as JPEG 95, every IMU sample), and in full in data/full/ (2.6 to 3.4 GB): alg_avs111c_01 is the 148 s one shown here, alg_avs111c_02 and alg_avs111c_03 the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission. |
+Configs and results | Calibench-VI community, alg-avs111c/ (access by automatic approval). The configs in config/lite/ read the lite recordings; the others read the full recordings, which this page's results come from |
 Licence | see License |
 
 ChArUco 14 × 9 squares (13 × 8 inner corners), 40 mm squares, 30 mm DICT_5X5 markers, 560 × 360 mm, markers 0–62. To scale
@@ -13807,13 +13807,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 3.5 GB) from the AVS111C-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01.bag" \
+- Download (about 1.4 GB) from the AVS111C-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/alg-avs111c
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The other two takes run with config/take-083501/cam_imu.yaml and config/take-083706/cam_imu.yaml after downloading their recordings.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.4 GB, in data/full/); the lite solve differs from them by at most 0.04 mm, 0.001 ms and 0.01 mrad. The other two takes run with config/lite/take-083501/cam_imu.yaml and config/lite/take-083706/cam_imu.yaml after downloading their lite recordings.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -15017,7 +15017,7 @@ Recording 2 | 2026-07-24, 30.1 s. Frames kept: 895 of 899 on each camera |
 Frames | Everything except the board is blurred |
 Format | MCAP, H.265, 61 MB |
 Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
-Bags, configs and results | Calibench-VI community, gi-ego1gs/ (access by automatic approval) |
+Bags, configs and results | Calibench-VI community, gi-ego1gs/ (access by automatic approval). Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 Licence | see License: GiLabs examples · GI EGO1GS |
 Hosted | Calibench-VI, gilabs-examples/ (access by automatic approval) |
 
@@ -15029,13 +15029,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the GI EGO1GS folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01.bag" \
+- Download (about 0.6 GB) from the GI EGO1GS folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/gi-ego1gs
 
-- Calibrate:mvis cam-imu -c config/recording-1/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Recording 2 runs with config/recording-2/cam_imu.yaml after downloading data/gi_ego1gs_02_png.bag.
+- Calibrate:mvis cam-imu -c config/lite/recording-1/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/), solved with MVIS 0.4.1. The lite solve with MVIS 0.4.4 differs from them by 1.0 mm, 0.03 ms and 0.3 mrad; against the full recording solved with the same 0.4.4 it differs by 0.02 mm, so the JPEG images are not the cause. Recording 2 runs with config/lite/recording-2/cam_imu.yaml after downloading data/gi_ego1gs_02_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -15291,7 +15291,7 @@ Recordings | Unit A: 158 s, 4,736 frames. Unit B: 119 s, 3,573 frames |
 Format | MP4 plus per-segment IMU CSV, converted to EuRoC layout |
 Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, xq20/ (access by automatic approval) |
+Hosted | Calibench-VI community, xq20/ (access by automatic approval). Lite recordings are the default download (2.2 and 1.7 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
 
@@ -15301,13 +15301,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 4.5 GB) from the XQ20 stereo headset folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a.bag" \
+- Download (about 2.2 GB) from the XQ20 stereo headset folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/xq20
 
-- Calibrate:mvis cam-imu -c config/unit-a/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Unit B runs with config/unit-b/cam_imu.yaml after downloading data/xq20_unit_b.bag.
+- Calibrate:mvis cam-imu -c config/lite/unit-a/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (4.5 GB, in data/full/); the lite solve differs from them by at most 0.23 mm, 0.001 ms and 0.01 mrad. Unit B runs with config/lite/unit-b/cam_imu.yaml after downloading data/xq20_unit_b_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
