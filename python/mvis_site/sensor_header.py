@@ -319,16 +319,16 @@ TRY_PART = ("Calibrate it yourself", "calibrate-it-yourself")   # last, only on 
 
 
 def discussion_html(p: dict) -> str:
-    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs and an optional table each.
+    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs (`x` as code) and an optional table each.
     Shown under the solved rig, the same on every tab."""
     out = ""
     for d in p.get("discussion", []):
-        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{e(x)}</p>" for x in d.get("text", []))
+        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{ticks(x)}</p>" for x in d.get("text", []))
         if d.get("table"):
             t = d["table"]
             out += ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
                     + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
-        out += "".join(f"<p>{e(x)}</p>" for x in d.get("after", []))
+        out += "".join(f"<p>{ticks(x)}</p>" for x in d.get("after", []))
     return out
 
 

@@ -290,3 +290,5 @@ def test_discussion_blocks_are_escaped_and_optional():
     h = discussion_html({"discussion": [{"title": "A <b>", "text": ["one & two"], "table": {"head": ["x"], "rows": [["<1>"]]}, "after": ["end"]}]})
     assert "A &lt;b&gt;" in h and "one &amp; two" in h and "<td>&lt;1&gt;</td>" in h and h.endswith("<p>end</p>")
     assert h.index("one") < h.index("<table") < h.index("end")
+    c = discussion_html({"discussion": [{"title": "T", "text": ["Turn on `a: {b: <c>}`."], "after": ["`d`"]}]})
+    assert "<p>Turn on <code>a: {b: &lt;c&gt;}</code>.</p>" in c and c.endswith("<p><code>d</code></p>")
