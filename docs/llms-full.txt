@@ -12166,10 +12166,10 @@ URL: https://openmvis.com/devices/orbbec-gemini2/
 Depth camera from Orbbec with a 50 mm global-shutter infrared stereo pair, a rolling-shutter RGB camera and a 6-axis IMU. One hand-held recording, 102 s long, in front of a printed AprilGrid with the laser off, solved as left infrared + right infrared + RGB + IMU with the RGB rolling-shutter readout estimated. These are first results from one recording.
 The 3D scene MVIS recovered from this recording: the three cameras' views of the board, 15 s of the take.
 
-Reprojection median 0.26 px
+Reprojection median 0.27 px
 cam0–cam1 baseline 50.1 mm
-cam0 $t_d$ +18.27 ms
-cam0 lever arm 21.1 mm
+cam0 $t_d$ +18.34 ms
+cam0 lever arm 18.1 mm
 
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 First results from one recording. There is no second recording and no round-trip or digital-twin check yet.
@@ -12194,103 +12194,104 @@ From above
 From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | +2.2, +0.6, +20.9 | 21.1 | [−0.003, +0.004, −0.003] | +18.27 | 93° × 66° |
-cam1 | +52.3, +0.5, +20.7 | 56.2 | [−0.003, +0.005, −0.003] | +18.28 | 93° × 66° |
-cam2 | +16.6, +0.4, +22.5 | 28.0 | [−0.001, +0.005, −0.002] | +27.11 | 86° × 55° |
+cam0 | +0.6, −0.2, +18.1 | 18.1 | [−0.003, +0.005, −0.003] | +18.34 | 93° × 66° |
+cam1 | +50.7, −0.3, +17.8 | 53.7 | [−0.003, +0.005, −0.003] | +18.33 | 93° × 66° |
+cam2 | +15.0, −0.4, +19.5 | 24.6 | [−0.001, +0.005, −0.002] | +27.18 | 86° × 55° |
 
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
 ## Detailed results
 
 Lens Calibrated field of view
-Calibrated field of view, horizontal × vertical. cam0: 93° × 66°, corners reach 49° from the axis · cam1: 93° × 66°, corners reach 48° from the axis · cam2: 86° × 55°, corners reach 47° from the axis
+Calibrated field of view, horizontal × vertical. cam0: 93° × 66°, corners reach 49° from the axis · cam1: 93° × 66°, corners reach 49° from the axis · cam2: 86° × 55°, corners reach 47° from the axis
 
 cam0 cam1 cam2
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
-IMU Gyro–accel time offset $t_{ga}$ +1.90 ms
-Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +1.90 ± 0.37 ms.
-Gyro scale x+0.06 %
-Gyro scale y+0.31 %
-Gyro scale z+0.14 %
+IMU Gyro–accel time offset $t_{ga}$ +2.36 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +2.36 ± 0.04 ms.
+Gyro scale x+0.56 %
+Gyro scale y−0.09 %
+Gyro scale z+0.27 %
 Accel scale x+0.21 %
-Accel scale y+0.24 %
-Accel scale z+0.32 %
+Accel scale y+0.25 %
+Accel scale z+0.30 %
 −8 %0+8 %
 
-Timing cam0 $t_d$ +18.27 ms
+Timing cam0 $t_d$ +18.34 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
-cam0 $t_d$+18.27 ms
-cam1 $t_d$+18.28 ms
-cam2 $t_d$+27.11 ms
-IMU $t_{ga}$+1.90 ms
+cam0 $t_d$+18.34 ms
+cam1 $t_d$+18.33 ms
+cam2 $t_d$+27.18 ms
+IMU $t_{ga}$+2.36 ms
 −30 ms0+30 ms
 
-Board shape peak to peak 1.7 mm
+Board shape peak to peak 1.6 mm
 The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
-Height of each corner off the flat board: peak to peak 1.7 mm, rms 0.4 mm. Numbers are the tag column and row (row 0 at the bottom). Hover or tap a corner for its value.
+Height of each corner off the flat board: peak to peak 1.6 mm, rms 0.4 mm. Numbers are the tag column and row (row 0 at the bottom). Hover or tap a corner for its value.
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
 Parameter | MVIS |
 cam0 |
-fx px | 610.58 |
-fy px | 611.19 |
-cx px | 643.27 |
-cy px | 401.06 |
-k1 | 0.00706 |
-k2 | −0.00574 |
-k3 | −0.00016 |
-k4 | −0.00010 |
-Lever x mm | +2.21 |
-Lever y mm | +0.63 |
-Lever z mm | +20.95 |
-log(R) rad | [−0.0033, +0.0044, −0.0034] |
-$t_d$ ms | +18.273 |
-Reprojection px | 0.390 |
+fx px | 610.60 |
+fy px | 611.28 |
+cx px | 643.60 |
+cy px | 401.22 |
+k1 | 0.00659 |
+k2 | −0.00587 |
+k3 | −0.00010 |
+k4 | 0.00004 |
+Lever x mm | +0.60 |
+Lever y mm | −0.17 |
+Lever z mm | +18.05 |
+log(R) rad | [−0.0030, +0.0049, −0.0033] |
+$t_d$ ms | +18.338 |
+Reprojection px | 0.440 |
 cam1 |
-fx px | 611.39 |
-fy px | 612.00 |
-cx px | 643.08 |
-cy px | 400.40 |
-k1 | 0.00515 |
-k2 | −0.00352 |
-k3 | 0.00003 |
-k4 | 0.00011 |
-Lever x mm | +52.27 |
-Lever y mm | +0.48 |
-Lever z mm | +20.74 |
-log(R) rad | [−0.0032, +0.0045, −0.0034] |
-$t_d$ ms | +18.281 |
-Reprojection px | 0.289 |
+fx px | 611.43 |
+fy px | 612.06 |
+cx px | 643.58 |
+cy px | 400.43 |
+k1 | 0.00490 |
+k2 | −0.00380 |
+k3 | 0.00000 |
+k4 | 0.00022 |
+Lever x mm | +50.67 |
+Lever y mm | −0.31 |
+Lever z mm | +17.83 |
+log(R) rad | [−0.0027, +0.0052, −0.0033] |
+$t_d$ ms | +18.330 |
+Reprojection px | 0.469 |
 cam2 |
-fx px | 1039.36 |
-fy px | 1040.26 |
-cx px | 970.07 |
-cy px | 541.61 |
-k1 | −0.00384 |
-k2 | −0.01039 |
-k3 | −0.00078 |
-k4 | 0.00033 |
-Lever x mm | +16.63 |
-Lever y mm | +0.44 |
-Lever z mm | +22.50 |
-log(R) rad | [−0.0012, +0.0051, −0.0019] |
-$t_d$ ms | +27.106 |
-Reprojection px | 1.902 |
-Readout ms | +24.91 |
+fx px | 1039.88 |
+fy px | 1040.86 |
+cx px | 969.95 |
+cy px | 542.10 |
+k1 | −0.00397 |
+k2 | −0.01094 |
+k3 | −0.00061 |
+k4 | 0.00027 |
+Lever x mm | +15.00 |
+Lever y mm | −0.36 |
+Lever z mm | +19.52 |
+log(R) rad | [−0.0011, +0.0050, −0.0019] |
+$t_d$ ms | +27.184 |
+Reprojection px | 1.915 |
+Readout ms | +24.85 |
 IMU |
-$t_{ga}$ ms | +1.90 ± 0.37 |
+$t_{ga}$ ms | +2.36 ± 0.04 |
 
 ## Limits
 
 - First results from one recording. There is no second recording and no round-trip or digital-twin check yet.
-- The gyro scale is not settled by this recording: solved with the infrared pair alone it differs by up to 1 % from the three-camera solve shown here. The accelerometer scale and $t_{ga}$ agree between the two solves.
-- The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras, and 8 % of its corners are over 3 px.
-- The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.06 mm against the maker's 50 mm, which supports it. It scales every lever arm.
+- The values changed on 2026-12-03, when the IMU noise measured on this unit replaced the MVIS default: the camera position moved by 3.5 mm and $t_{ga}$ by 0.5 ms. With the measured noise, a solve with the infrared pair alone agrees with the three-camera solve shown here: gyro scale to 0.0002, camera position to 0.03 mm.
+- The gyro scale is checked only loosely: an IMU-only recording with hand-placed full turns gives 1.011, 1.003 and 1.004, each with a spread of 0.003 to 0.006, against 1.006, 0.999 and 1.003 here. The accelerometer scale agrees with that recording to 0.1 %.
+- The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras.
+- The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.07 mm against the maker's 50 mm, which supports it. It scales every lever arm.
 - The infrared distortion comes out close to zero and the pair is parallel, as expected if the camera delivers rectified infrared images, so those values describe that output, not the bare lens.
 - The viewer recorded the infrared images mirrored left to right. They are flipped back before the solve, so the infrared intrinsics here refer to the unmirrored image.
-- The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. IMU noise is the MVIS default, not measured.
+- The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. One IMU noise setting was tried (measured density times 2.5).
 
 ## Specifications
 
@@ -12308,14 +12309,14 @@ Calibrated field of view | cam0 93° × 66° · cam1 93° × 66° · cam2 86° �
 
 ## How it was run
 
-- Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is the MVIS default. Gravity is the local value of Wuxi, 9.794 $\mathrm{m/s^2}$. Solved 2026-12-02.
+- Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is measured on this unit: the noise density of a 14.3 h static recording, times 2.5. Gravity is the local value of Wuxi, 9.794 $\mathrm{m/s^2}$. Solved 2026-12-03.
 
 ## Dataset
 
 Recording | 1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples |
 Format | Recorded as a ROS 1 bag by the maker's viewer, which uses its own image and IMU message layouts; converted to EuRoC mav0 for the solve and to a standard ROS 1 bag for hosting |
 Board | AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3 |
-Data | Calibench-VI community, orbbec-gemini2/data/ (access by automatic approval). One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded by an owner of the camera |
+Data | Calibench-VI community, orbbec-gemini2/data/ (access by automatic approval). One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded for this project |
 Configs and results | Calibench-VI community, orbbec-gemini2/ (access by automatic approval) |
 Licence | see License |
 
