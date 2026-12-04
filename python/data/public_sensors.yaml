@@ -156,7 +156,7 @@ sensors:
         imu: {v: "6-axis, gyro 400 Hz, accel 200 Hz", tag: measured}
         output: {v: "USB-C, ROS bag", tag: maker, src: "https://www.realsenseai.com/products/d456-usb/"}
   realsense-d435i:
-    try_it: {"folder": "realsense-d435i", "config": "config/cam_imu.yaml", "data": "data/realsense_d435i_01.bag", "others": "Takes 2 to 4 run with `config/take-2/cam_imu.yaml` and so on, after downloading their recordings.", "size": "about 1.2 GB", "time": "about 45 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "realsense-d435i", "config": "config/lite/cam_imu.yaml", "data": "data/realsense_d435i_01_lite.bag", "others": "This is the lite recording of take 1: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`); the lite solve differs from them by at most 0.21 mm, 0.012 ms and 0.2 mrad. Takes 2 to 4 are under 1 GB and have no lite recording: they run with `config/take-2/cam_imu.yaml` and so on, after downloading their recordings.", "size": "about 0.7 GB", "time": "about 45 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     key: realsense-d435i
     title: RealSense D435i
@@ -184,8 +184,8 @@ sensors:
       - [Format, "EuRoC mav0: PNG per camera and IMU CSV"]
       - [Board, "AprilGrid, 6×6 tags of 88 mm, spacing 0.3"]
       - [Exposure, "Fixed: 3 ms on the RGB camera, 1.725 ms on the infrared pair; white balance fixed"]
-      - [Data, "__HUB:community/realsense-d435i/data/__. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs"]
-      - [Configs and results, "__HUB:community/realsense-d435i/__"]
+      - [Data, "__HUB:community/realsense-d435i/data/__. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs"]
+      - [Configs and results, "__HUB:community/realsense-d435i/__. The config in config/lite/ reads the lite recording; the others read the full recordings, which this page's results come from"]
       - [Licence, "__LICENCE:community-realsense-d435i__"]
     method: "Each camera first solved on its own, then the RGB and both infrared cameras with the IMU in one solve. The RGB camera is a rolling-shutter camera with the readout time estimated; the infrared pair is global shutter. Pinhole cameras with radial-tangential distortion, seeded from the single-camera solves and left free; the camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board shape is estimated per corner. IMU noise is the MVIS default, since no measured values exist for this unit. Gravity is the local value at the recording site, 9.7892 $\\mathrm{m/s^2}$ (UAE). Solved 2026-11-24."
     limits:
@@ -456,7 +456,7 @@ sensors:
           tag: maker
           src: https://www.sensing-world.com/en/h-col-132.html
   zed2:
-    try_it: {"folder": "zed2", "config": "config/cam_imu.yaml", "data": "data/myCalibrate.bag", "prep": "python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag", "size": "about 2.7 GB", "time": "about 25 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "zed2", "config": "config/lite/cam_imu.yaml", "data": "data/myCalibrate_lite.bag", "prep": "python tools/dedup_imu.py data/myCalibrate_lite.bag data/myCalibrate_lite_imudedup.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.7 GB, in `data/full/`); the lite solve differs from them by at most 0.56 mm, 0.10 ms and 0.08 mrad.", "size": "about 0.4 GB", "time": "about 25 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     key: zed2
     title: Stereolabs ZED 2
@@ -486,8 +486,8 @@ sensors:
       - [Format, "ROS 1 bag. Two IMU samples repeat the one before (same time and values) and are dropped"]
       - [Board, "AprilGrid 6×6, tag 20.8 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-zed2__. Cite the WHUVID paper (Chen et al., Remote Sensing 14(9) 2033, 2022) when you use the recording"]
-      - [Data, "__HUB:community/zed2/data/__. The authors' calibration bag, unchanged (myCalibrate.bag, 2.7 GB), with a script that drops the two repeated IMU samples. Recorded by the WHUVID authors"]
-      - [Configs and results, "__HUB:community/zed2/__"]
+      - [Data, "__HUB:community/zed2/data/__. Lite recording, the default download (myCalibrate_lite.bag, 0.4 GB): every frame as JPEG 95, every IMU sample. The authors' calibration bag, unchanged, is in data/full/ (myCalibrate.bag, 2.7 GB). A script drops the two repeated IMU samples. Recorded by the WHUVID authors"]
+      - [Configs and results, "__HUB:community/zed2/__. The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from"]
     method: "Both cameras and the IMU together. Camera intrinsics (pinhole with radial-tangential distortion, as in the authors' calibration) start from a camera-only solve and stay free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ are estimated. IMU noise from the authors' IMU file. Gravity 9.7936 $\\mathrm{m/s^2}$, Wuhan's local value. Solved 2026-11-25."
     limits:
       - "No independent reference. The authors publish a Kalibr calibration from the same recording with a global-shutter camera model; it isn't an independent check."
@@ -571,7 +571,7 @@ sensors:
         imu: {v: "BMI088, 6-axis, 400 Hz", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-ros-native-bringup-guide/v2-1-4"}
         output: {v: "USB-C 3.1; ROS 2 or UVC", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-uvc-bringup-guide/v2-1-4"}
   dibuli-prism-a4l:
-    try_it: {"folder": "dibuli-prism-a4l", "config": "config/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us.bag", "others": "The 2000 µs recording runs with `config/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us.bag`.", "size": "about 1.2 GB", "time": "about 10 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "dibuli-prism-a4l", "config": "config/lite/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with `config/lite/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us_lite.bag`.", "size": "about 0.6 GB", "time": "about 10 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     title: Dibuli Prism-A4L
     description: Multi-sensor capture box with four global-shutter fisheye cameras and a 6-axis IMU, calibrated with MVIS from the maker's public example data.
@@ -593,7 +593,7 @@ sensors:
       - [Source, "Maker's public download, files.dibuli.com"]
       - [Board, "AprilGrid 8×8, tag 70 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-dibuli-prism-a4l__"]
-      - [Hosted, "__HUB:community/dibuli-prism-a4l/__"]
+      - [Hosted, "__HUB:community/dibuli-prism-a4l/__. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them"]
     method: "EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0."
     limits:
       - No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
@@ -612,7 +612,7 @@ sensors:
         imu: {v: "ICM-45686 by default, 6-axis", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
         output: {v: "USB 3.x; TF card; ROS bag export", tag: maker, src: "https://dibuli.com/index.html"}
   alg-avs111c:
-    try_it: {"folder": "alg-avs111c", "config": "config/cam_imu.yaml", "data": "data/alg_avs111c_01.bag", "others": "The other two takes run with `config/take-083501/cam_imu.yaml` and `config/take-083706/cam_imu.yaml` after downloading their recordings.", "size": "about 3.5 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "alg-avs111c", "config": "config/lite/cam_imu.yaml", "data": "data/alg_avs111c_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.4 GB, in `data/full/`); the lite solve differs from them by at most 0.04 mm, 0.001 ms and 0.01 mrad. The other two takes run with `config/lite/take-083501/cam_imu.yaml` and `config/lite/take-083706/cam_imu.yaml` after downloading their lite recordings.", "size": "about 1.4 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     key: alg-avs111c
     title: ALG AVS111C-Y stereo module
@@ -637,8 +637,8 @@ sensors:
       - [Recordings, "3 recordings of 112, 144 and 148 s. Shown: the 148 s one, cam0 4,433 frames, cam1 4,432, IMU 29,516 samples"]
       - [Format, "ROS2 bag with compressed images, converted to EuRoC layout"]
       - [Board, "ChArUco 14×9 squares, 40 mm squares, 30 mm markers"]
-      - [Data, "__HUB:community/alg-avs111c/data/__. All three recordings, normal frames: alg_avs111c_01.bag is the 148 s one shown here, alg_avs111c_02.bag and alg_avs111c_03.bag the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission."]
-      - [Configs and results, "__HUB:community/alg-avs111c/__"]
+      - [Data, "__HUB:community/alg-avs111c/data/__. All three recordings, normal frames, each as a lite recording, the default download (1.0 to 1.4 GB: every frame as JPEG 95, every IMU sample), and in full in data/full/ (2.6 to 3.4 GB): alg_avs111c_01 is the 148 s one shown here, alg_avs111c_02 and alg_avs111c_03 the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission."]
+      - [Configs and results, "__HUB:community/alg-avs111c/__. The configs in config/lite/ read the lite recordings; the others read the full recordings, which this page's results come from"]
       - [Licence, "__LICENCE:community-alg-avs111c__"]
     method: "Both cameras and the IMU, global shutter, default IMU noise, $t_{ga}$ estimated, camera intrinsics free. The IMU stored accel 4× and gyro 2× too small; both were scaled before solving. Solved 2026-11-21 with MVIS 0.3.0, which reads the ChArUco board natively; cx and cy are about 0.45 px lower than in the first solve of 2026-11-11."
     limits:
@@ -866,7 +866,7 @@ sensors:
         imu: {v: "9-DoF, 200 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
         output: {v: "One .mcap file, H.265", tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}
   gi-ego1gs:
-    try_it: {"folder": "gi-ego1gs", "config": "config/recording-1/cam_imu.yaml", "data": "data/gi_ego1gs_01.bag", "others": "Recording 2 runs with `config/recording-2/cam_imu.yaml` after downloading `data/gi_ego1gs_02_png.bag`.", "size": "about 1.2 GB", "time": "about 5 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "gi-ego1gs", "config": "config/lite/recording-1/cam_imu.yaml", "data": "data/gi_ego1gs_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`), solved with MVIS 0.4.1. The lite solve with MVIS 0.4.4 differs from them by 1.0 mm, 0.03 ms and 0.3 mrad; against the full recording solved with the same 0.4.4 it differs by 0.02 mm, so the JPEG images are not the cause. Recording 2 runs with `config/lite/recording-2/cam_imu.yaml` after downloading `data/gi_ego1gs_02_lite.bag`.", "size": "about 0.6 GB", "time": "about 5 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: head-worn
     title: GI EGO1GS
     description: Head-worn global-shutter fisheye stereo with an IMU published at 400 Hz (471 and 477 Hz in these recordings), calibrated with MVIS on two recordings.
@@ -893,7 +893,7 @@ sensors:
       - [Frames, "Everything except the board is blurred"]
       - [Format, "MCAP, H.265, 61 MB"]
       - [Board, "AprilGrid 6×6, tag 35.2 mm, spacing 0.3"]
-      - ["Bags, configs and results", "__HUB:community/gi-ego1gs/__"]
+      - ["Bags, configs and results", "__HUB:community/gi-ego1gs/__. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them"]
       - [Licence, "__LICENCE:gilabs-examples,community-gi-ego1gs__"]
     folder: gilabs-examples/
     method: "Recording converted to EuRoC layout, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated. Batch of 2026-11-03."
@@ -930,7 +930,7 @@ sensors:
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
   xq20:
-    try_it: {"folder": "xq20", "config": "config/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a.bag", "others": "Unit B runs with `config/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b.bag`.", "size": "about 4.5 GB", "time": "about 35 minutes on a desktop"}   # published values re-solved from the Hub bags in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "xq20", "config": "config/lite/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (4.5 GB, in `data/full/`); the lite solve differs from them by at most 0.23 mm, 0.001 ms and 0.01 mrad. Unit B runs with `config/lite/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b_lite.bag`.", "size": "about 2.2 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: head-worn
     title: XQ20 stereo headset
     description: Head-worn stereo camera with a 300 Hz IMU, calibrated with MVIS on two units.
@@ -962,7 +962,7 @@ sensors:
       - [Format, "MP4 plus per-segment IMU CSV, converted to EuRoC layout"]
       - [Board, "AprilGrid 6×6, tag 35.2 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-xq20__"]
-      - [Hosted, "__HUB:community/xq20/__"]
+      - [Hosted, "__HUB:community/xq20/__. Lite recordings are the default download (2.2 and 1.7 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them"]
     method: "cam0 at 30 Hz, cam1 at 10 Hz, $t_{ga}$ estimated, camera intrinsics free, IMU intrinsics pinned. IMU noise padded from the measured noise: gyro 6e-4 $\\mathrm{rad/s/\\sqrt{Hz}}$, accel 0.015 $\\mathrm{m/s^2/\\sqrt{Hz}}$. Batch of 2026-11-07."
     limits:
       - No independent reference. These values show what MVIS solved, not how close they are to the truth.
