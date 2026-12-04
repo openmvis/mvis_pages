@@ -236,6 +236,22 @@ def test_try_box_downloads_one_take_and_a_recording_kept_elsewhere():
     assert "tools/*" not in html
 
 
+def test_site_files_download_only_the_recording_and_curl_the_configs():
+    """site_files (a Hub folder of recordings only): the Hub download is the data file alone; the configs come from /try/."""
+    c = H.try_commands({"folder": "x", "config": "config/a.yaml", "data": "data/a.bag", "site_files": ["config/a.yaml", "config/b.yaml"]})
+    assert '--include "x/data/a.bag"' in c["download"] and "README.md" not in c["download"] and "config/*" not in c["download"]
+    assert c["download"].endswith("cd calibench-community/x\ncurl -fsSL --create-dirs -o config/a.yaml https://openmvis.com/try/x/config/a.yaml\n"
+                                  "curl -fsSL --create-dirs -o config/b.yaml https://openmvis.com/try/x/config/b.yaml")
+
+
+def test_every_site_file_is_served():
+    import yaml
+    from mvis_site import DATA, SITE
+    sensors = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]
+    want = [(s, x) for s, p in sensors.items() for x in (p.get("try_it") or {}).get("site_files", ())]
+    assert want and [w for w in want if not (SITE / "public" / "try" / w[0] / w[1]).is_file()] == []
+
+
 def test_a_pending_replay_shows_no_box_button_or_section():
     from mvis_site import site_files as S
     p = {"title": "X", "description": "x", "card": {"name": "X"}, "header": {"type": "x"},
