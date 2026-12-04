@@ -17,7 +17,7 @@ from pathlib import Path
 HUB = "https://huggingface.co"
 REPOS = {"datasets": "calibench-vi/datasets", "community": "calibench-vi/community"}
 SKIP = {".gitattributes"}
-COLUMNS = ("folder", "path", "bytes", "sha256", "url", "url_fixed")
+COLUMNS = ("folder", "path", "bytes", "sha256", "url", "url_fixed", "kind")
 
 
 def _get(url: str, opener=urllib.request.urlopen):
@@ -41,18 +41,41 @@ def hub_state(repo: str, opener=urllib.request.urlopen) -> tuple[str, list[dict]
     return commit, tree
 
 
+def _moved_to_full(tree: list[dict]) -> set[str]:
+    """Old paths of recordings that now live in their dataset's full/ folder. A set's full recordings are copied to
+    <dataset>/full/ first and the old paths are removed about a week later; between the two, the same file (same
+    SHA-256) is at both paths. The lists name only the full/ one, so no link in them breaks when the old path goes.
+    Once the old paths are gone this matches nothing."""
+    sha = {x["path"]: x.get("lfs", {}).get("oid") for x in tree if x["type"] == "file"}
+    return {p for p, oid in sha.items()
+            if oid and "/" in p and sha.get("{}/full/{}".format(*p.split("/", 1))) == oid}
+
+
+def kind(path: str) -> str:
+    """"lite" for a lite recording (<dataset>/<name>_lite.bag), "full" for a full recording (<dataset>/full/<name>.bag),
+    "" for every other file. Only bags directly in those two folders count, so one folder filtered by kind gives exactly
+    its recordings: the sweep and sample bags, which also end in _lite.bag, stay ""."""
+    parts = path.split("/")
+    if len(parts) == 2 and parts[1].endswith("_lite.bag"):
+        return "lite"
+    if len(parts) == 3 and parts[1] == "full" and parts[2].endswith(".bag"):
+        return "full"
+    return ""
+
+
 def rows(repo: str, commit: str, tree: list[dict]) -> list[dict]:
     """One row per file, sorted by path. sha256 is the Hub's LFS checksum; a small text file kept in git has none ("",
     so every row has the same fields and MATLAB reads the list as one struct array)."""
-    out = []
+    out, moved = [], _moved_to_full(tree)
     for x in tree:
         path = x["path"]
-        if x["type"] != "file" or path in SKIP:
+        if x["type"] != "file" or path in SKIP or path in moved:
             continue
         q = urllib.parse.quote(path)
         out.append({"folder": path.split("/")[0] if "/" in path else "", "path": path, "bytes": x["size"],
                     "sha256": x.get("lfs", {}).get("oid", ""),
-                    "url": f"{HUB}/datasets/{repo}/resolve/main/{q}", "url_fixed": f"{HUB}/datasets/{repo}/resolve/{commit}/{q}"})
+                    "url": f"{HUB}/datasets/{repo}/resolve/main/{q}", "url_fixed": f"{HUB}/datasets/{repo}/resolve/{commit}/{q}",
+                    "kind": kind(path)})
     return sorted(out, key=lambda r: r["path"])
 
 
@@ -81,7 +104,8 @@ def _size(url: str, opener=urllib.request.urlopen) -> int:
 def check(site: Path, opener=urllib.request.urlopen) -> list[str]:
     """What is wrong with the published lists, seen with no token: a repository that is gated again, or a link that
     no longer answers with the listed size. One link per folder is tried, its largest file (the recording, not the
-    README), so a moved or removed folder shows up without a request per file."""
+    README), so a moved or removed folder shows up without a request per file. A folder with lite recordings also
+    gets its largest lite one tried: the largest file there is a full recording, and lite is the default download."""
     bad = []
     for name, repo in REPOS.items():
         try:
@@ -94,8 +118,9 @@ def check(site: Path, opener=urllib.request.urlopen) -> list[str]:
             continue
         largest = {}
         for f in json.loads((site / "site" / "public" / "downloads" / f"{name}.json").read_text())["files"]:
-            if f["bytes"] > largest.get(f["folder"], {"bytes": -1})["bytes"]:
-                largest[f["folder"]] = f
+            for key in [f["folder"]] + ([f["folder"] + " lite"] if f.get("kind") == "lite" else []):
+                if f["bytes"] > largest.get(key, {"bytes": -1})["bytes"]:
+                    largest[key] = f
         for f in largest.values():
             try:
                 got = _size(f["url"], opener)

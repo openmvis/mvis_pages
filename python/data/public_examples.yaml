@@ -33,7 +33,7 @@ examples:
     dataset: {url: /datasets/virig-4imus-3cams/, label: VI-Rig 4 IMUs + 3 cams dataset page}
     eval: {slug: virig-4imus-3cams, label: All 10 recordings and three tools}
     data:
-      - "Recording april_01, one of the 10 recordings of this rig. MVIS picks the 80 s window with the most motion."
+      - "Recording april_01, the full recording (raw images), one of the 10 recordings of this rig. MVIS picks the 80 s window with the most motion."
       - "Cameras: a Blackfly S (pinhole with radial-tangential distortion) and the two T265 fisheye cameras (equidistant lens model)."
       - "IMUs: the Xsens MTi is the base IMU; the two MicroStrain units and the T265's own IMU are solved against it."
       - "Board: AprilGrid 6×6, tag 88 mm, spacing 0.3, t36h11."
@@ -77,7 +77,7 @@ examples:
     dataset: {url: /datasets/virig-4imus-4cams/, label: VI-Rig 4 IMUs + 4 cams dataset page}
     eval: {slug: virig-4imus-4cams, label: All 15 recordings and tools}
     data:
-      - "Recording 4imus_4cams_01, one of the 15 recordings of this rig. MVIS picks the 80 s window with the most motion."
+      - "Recording 4imus_4cams_01, the full recording (raw images), one of the 15 recordings of this rig. MVIS picks the 80 s window with the most motion."
       - "Cameras: the two T265 fisheye cameras (global shutter) and the ELP stereo pair (rolling shutter), all with the equidistant lens model."
       - "IMUs: the Xsens MTi is the base IMU; the two MicroStrain units and the T265's own IMU are solved against it."
       - "Board: AprilGrid 6×6, tag 88 mm, spacing 0.3, t36h11."
@@ -121,7 +121,7 @@ examples:
     dataset: {url: /datasets/virig-5imus-4cams/, label: VI-Rig 5 IMUs + 4 cams dataset page}
     eval: {slug: virig-5imus-4cams, label: All 7 recordings}
     data:
-      - "Recording 5imus_4cams_01, one of the 7 recordings of this rig. It is about 59 s long, shorter than the 80 s window MVIS asks for, so the whole recording is used."
+      - "Recording 5imus_4cams_01, the full recording (raw images), one of the 7 recordings of this rig. It is about 59 s long, shorter than the 80 s window MVIS asks for, so the whole recording is used."
       - "Cameras: the fisheye pairs of two T265 units, all global shutter, with the equidistant lens model. Each pair is synced inside its unit, but the two units are not synced to each other; their time offsets are solved against the base IMU."
       - "IMUs: the Xsens MTi is the base IMU; the two MicroStrain units and the two T265 IMUs are solved against it."
       - "Board: AprilGrid 6×6, tag 88 mm, spacing 0.3, t36h11."

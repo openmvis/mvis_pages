@@ -11,7 +11,7 @@ groups:
 # The order below is the order on the site: sidebar and Sensors overview. Every sensor needs a group.
 sensors:
   intel-t265:
-    try_it: {"folder": "intel-t265", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "VI-Rig dataset", "files": ["virig-4imus-3cams/virig_4imus_3cams_april_01.bag"]}, "size": "about 6.9 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "intel-t265", "config": "config/cam_imu.yaml", "fetch": {"repo": "calibench-vi/datasets", "label": "VI-Rig dataset", "files": ["virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag"]}, "prep": "mv virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag virig-4imus-3cams/", "size": "about 6.9 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: intel-t265
     title: Intel RealSense T265
@@ -30,7 +30,7 @@ sensors:
       - [IMU, "gyro at 200 Hz, accel at 62.5 Hz", Measured]
       - [IMU chip, Bosch BMI055, Maker]
     dataset:
-      - [Recording, "VI-Rig, recording 1, 80 s window chosen by motion"]
+      - [Recording, "VI-Rig, recording 1, full recording (raw images), 80 s window chosen by motion"]
       - [Format, ROS bag]
       - [Board, "AprilGrid 6×6, tag 88 mm, spacing 0.3, t36h11"]
       - [Configs and results, "__HUB:community/intel-t265/__"]

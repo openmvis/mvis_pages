@@ -8,6 +8,7 @@ pageType: reference
 wide: true
 ---
 
+import DownloadLink from '../../../components/DownloadLink.astro';
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
 
@@ -31,12 +32,15 @@ recorded as ROS1 bags (one bag per recording) while we move the rig in front of 
 
 <Image src={viRig} alt="The VI-Rig: a FLIR Blackfly camera, a RealSense T265, an ELP stereo module and four IMUs on one white frame" width="420" />
 
+Three of these sets come as lite recordings (the default download) and as full recordings; each dataset page has
+both.
+
 | Dataset | Cameras | IMUs | Board | Recordings | Size | Results |
 |---|---|---|---|---|---|---|
-| [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/) | Blackfly + T265 pair, all global shutter | 4, 100–500 Hz | AprilGrid | 10, 131–161 s | 76 GB | [results](/benchmark/results/virig-4imus-3cams/) · [example](/benchmark/examples/virig-4imus-3cams/) |
+| [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/) | Blackfly + T265 pair, all global shutter | 4, 100–500 Hz | AprilGrid | 10, 131–161 s | 12.5 GB lite (75.9 GB full) | [results](/benchmark/results/virig-4imus-3cams/) · [example](/benchmark/examples/virig-4imus-3cams/) |
 | [4 IMUs + 3 cameras, ArUco](/datasets/virig-4imus-3cams-aruco/) | same 3 cameras | 4 IMUs (3 in recordings 11–17) | ArUco tags | 17, 102–139 s | 117 GB | not benchmarked |
-| [4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/) | T265 pair (global) + ELP stereo (rolling) | 4, 100–500 Hz | AprilGrid | 15, 131–152 s | 113 GB | [results](/benchmark/results/virig-4imus-4cams/) · [example](/benchmark/examples/virig-4imus-4cams/) |
-| [5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/) | two T265 pairs, all global shutter | 5, 100–500 Hz | AprilGrid | 7, 41–64 s | 28 GB | [results](/benchmark/results/virig-5imus-4cams/) · [example](/benchmark/examples/virig-5imus-4cams/) |
+| [4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/) | T265 pair (global) + ELP stereo (rolling) | 4, 100–500 Hz | AprilGrid | 15, 131–152 s | 20.4 GB lite (112.5 GB full) | [results](/benchmark/results/virig-4imus-4cams/) · [example](/benchmark/examples/virig-4imus-4cams/) |
+| [5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/) | two T265 pairs, all global shutter | 5, 100–500 Hz | AprilGrid | 7, 41–64 s | 7.7 GB lite (27.8 GB full) | [results](/benchmark/results/virig-5imus-4cams/) · [example](/benchmark/examples/virig-5imus-4cams/) |
 
 Terms used in the table:
 
@@ -44,6 +48,9 @@ Terms used in the table:
 - **Rolling shutter:** the camera reads the image out row by row, so each row has its own capture time.
 - **AprilGrid:** a printed grid of AprilTags, square codes that the software finds and identifies in each image.
 - **ArUco:** another family of square marker tags.
+- **Lite:** a smaller copy of a recording for a quick download: images as JPEG quality 95, and for the two 4-IMU
+  sets the 100 s with the most motion. Each dataset page says how close its calibration is to the full recording
+  and when to take the full one.
 
 ### Licence and access
 
@@ -55,10 +62,17 @@ Terms used in the table:
 
 You need no Hugging Face account.
 
+**One file, no install:**
+<DownloadLink repo="datasets" path="virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag" />, a lite recording of
+VI-Rig 4 IMUs + 3 cameras.
+
 ```bash
 mvis datasets list                                          # every dataset key, recording and size
-mvis datasets download --select mvis_4imus_3cams/april_01   # one recording, 6.9 GB
+mvis datasets download --select mvis_4imus_3cams/april_01   # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
 ```
+
+- **Full recordings:** add `_full` to the dataset key (`mvis_4imus_3cams_full/april_01`), or open the full table
+  on the dataset page. OpenMVIS 0.4.3 and earlier fetch the full recording with the command above.
 
 - **Where files land:** in `$MVIS_DATASETS` (default `~/Datasets`). The example configs refer to the data as
   `${MVIS_DATASETS}/...`.

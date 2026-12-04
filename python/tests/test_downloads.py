@@ -45,8 +45,28 @@ def test_rows_give_plain_and_fixed_links_and_skip_what_is_not_a_download():
     bag = r[1]
     assert bag == {"folder": "rig", "path": "rig/take 1.bag", "bytes": 5, "sha256": "ab12",
                    "url": "https://huggingface.co/datasets/o/r/resolve/main/rig/take%201.bag",
-                   "url_fixed": "https://huggingface.co/datasets/o/r/resolve/c0ffee/rig/take%201.bag"}
+                   "url_fixed": "https://huggingface.co/datasets/o/r/resolve/c0ffee/rig/take%201.bag", "kind": ""}
     assert r[0]["folder"] == "" and r[0]["sha256"] == ""                          # a root file kept in git: same fields
+
+
+def test_a_recording_copied_to_full_is_listed_there_only():
+    f = lambda path, oid=None: {"type": "file", "path": path, "size": 5, **({"lfs": {"oid": oid}} if oid else {})}
+    tree = [f("rig/a.bag", "aa"), f("rig/full/a.bag", "aa"),                       # copied: the old path is left out
+            f("rig/sweep/b.bag", "bb"), f("rig/full/sweep/b.bag", "bb"),          # the same one folder down
+            f("rig/c.bag", "cc"), f("rig/full/c.bag", "c2"),                       # same name, other bytes: both stay
+            f("rig/README.md"), f("rig/full/README.md"),                           # small git files have no checksum: both stay
+            f("a_lite.bag", "aa")]                                                 # a root file has no dataset folder
+    assert [x["path"] for x in D.rows("o/r", "c0ffee", tree)] == [
+        "a_lite.bag", "rig/README.md", "rig/c.bag", "rig/full/README.md", "rig/full/a.bag", "rig/full/c.bag", "rig/full/sweep/b.bag"]
+
+
+def test_kind_marks_only_the_recordings_directly_in_the_dataset_folder_and_in_full():
+    assert D.kind("x/a_lite.bag") == "lite"
+    assert D.kind("x/full/a.bag") == D.kind("x/full/a_raw.bag") == "full"
+    for other in ("x/tga-sweep/b_lite.bag", "x/full/tga-sweep/b.bag", "x/samples/a_sample_lite.bag",
+                  "x/a_lite.bag.shrink.json", "x/a.bag", "x/april.yaml", "x/full/README.md", "README.md", "a_lite.bag"):
+        assert D.kind(other) == "", other
+    assert D.as_csv([]).strip().endswith(",kind")                                  # last column: readers by position keep working
 
 
 def test_hub_state_follows_pages_at_one_commit_and_sends_no_token():
@@ -95,6 +115,25 @@ def test_check_tries_the_largest_file_of_each_folder_with_no_token(tmp_path):
     assert D.check(tmp_path, opener) == []
     assert len(asked) == 4 and all(a is None for _, a in asked)                   # 2 lists x (root README, the bag)
     assert not any("rig/README" in u for u, _ in asked)
+
+
+def test_check_also_tries_the_largest_lite_recording_of_a_folder(tmp_path):
+    row = lambda path, n, kind: {"folder": "rig", "path": path, "bytes": n, "url": "http://u/" + path, "kind": kind}
+    files = [row("rig/full/a.bag", 9, "full"), row("rig/a_lite.bag", 2, "lite"), row("rig/b_lite.bag", 3, "lite"),
+             {"folder": "old", "path": "old/a.bag", "bytes": 4, "url": "http://u/old/a.bag", "kind": ""}]
+    for name, repo in D.REPOS.items():
+        D.write(tmp_path, name, repo, "c0ffee", files)
+    asked = []
+
+    def opener(req, timeout):
+        if req.get_method() != "HEAD":
+            return Reply({"sha": "c0ffee"})
+        asked.append(req.full_url)
+        r = Reply({})
+        r.headers = {"Content-Length": str({"http://u/rig/full/a.bag": 9, "http://u/rig/b_lite.bag": 3, "http://u/old/a.bag": 4}[req.full_url])}
+        return r
+    assert D.check(tmp_path, opener) == []
+    assert sorted(set(asked)) == ["http://u/old/a.bag", "http://u/rig/b_lite.bag", "http://u/rig/full/a.bag"]   # the full one and the largest lite one
 
 
 def test_check_reports_a_gate_a_missing_file_and_a_changed_size(tmp_path):
