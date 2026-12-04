@@ -2,24 +2,31 @@
 // The files of one folder of a Hub dataset repository, each with a plain download link (no account needed).
 // Data: site/public/downloads/<repo>.json, written by site/scripts/export_downloads.py (python/mvis_site/downloads.py).
 // Folded, because a folder can hold a hundred files; `open` shows it unfolded.
-const all = import.meta.glob('../../public/downloads/*.json', { eager: true }) as Record<string, { default: any }>;
-interface Props { repo: 'datasets' | 'community'; folder: string; open?: boolean }
-const { repo, folder, open = false } = Astro.props;
-const list = all[`../../public/downloads/${repo}.json`]?.default;
-if (!list) throw new Error(`no download list ${repo}`);
-const files = list.files.filter((f: any) => f.path.startsWith(folder + '/'));
-if (!files.length) throw new Error(`no files under ${folder}/ in the ${repo} download list`);
-const size = (b: number) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : b >= 1e3 ? `${(b / 1e3).toFixed(1)} kB` : `${b} B`);
+// `only` splits a dataset folder that holds lite and full recordings into separate tables:
+//   "recordings" = the .bag files directly in `folder` (the lite ones in <set>, the full ones in <set>/full),
+//   "other"      = every file under `folder` that is not a .bag (board file, configs, check files).
+// Which file is lite or full is the list's `kind` field; a recordings table that would mix lite with anything else
+// stops the build.
+import { files as listed, size, type Repo } from './downloads';
+interface Props { repo: Repo; folder: string; open?: boolean; only?: 'recordings' | 'other'; title?: string }
+const { repo, folder, open = false, only, title } = Astro.props;
+if (only && !title) throw new Error(`DownloadTable ${folder}: \`only\` needs a \`title\``);
+const rest = (f: any) => f.path.slice(folder.length + 1);
+const keep = (f: any) => (only === 'recordings' ? /^[^/]+\.bag$/.test(rest(f)) : only === 'other' ? !f.path.endsWith('.bag') : true);
+const files = listed(repo).filter((f: any) => f.path.startsWith(folder + '/') && keep(f));
+if (!files.length) throw new Error(`no ${only ?? 'files'} under ${folder}/ in the ${repo} download list`);
+if (only === 'recordings' && files.some((f: any) => f.kind === 'lite') && files.some((f: any) => f.kind !== 'lite'))
+  throw new Error(`lite and other recordings mixed in ${folder}/: move the originals to full/ or run export_downloads.py`);
 const total = files.reduce((s: number, f: any) => s + f.bytes, 0);
 ---
 
 <details class="dl" open={open}>
-  <summary>{files.length} files, {size(total)}: direct links</summary>
+  <summary>{title ? `${title}: ${files.length} files, ${size(total)}` : `${files.length} files, ${size(total)}: direct links`}</summary>
   <table>
     <thead><tr><th>File</th><th>Size</th></tr></thead>
     <tbody>
       {files.map((f: any) => (
-        <tr><td><a href={f.url} data-goatcounter-click={`dl-${repo}-${folder}`}>{f.path.slice(folder.length + 1)}</a></td><td>{size(f.bytes)}</td></tr>
+        <tr><td><a href={f.url} data-goatcounter-click={`dl-${repo}-${folder}`}>{rest(f)}</a></td><td>{size(f.bytes)}</td></tr>
       ))}
     </tbody>
   </table>

@@ -194,6 +194,10 @@ The sectioned shape also accepts `solve.corner_subsample`; the top-level key win
 
 The three cameras of the [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/) set.
 
+The file named below is the full recording: download it with
+`mvis datasets download --select mvis_4imus_3cams_full/april_01`. For the lite recording use the file
+`virig_4imus_3cams_april_01_lite.bag`; camera-only calibration was not compared on the lite recordings.
+
 ```yaml title="virig_3cams_cam.yaml"
 mode: cam
 input:
@@ -253,7 +257,7 @@ Camera–IMU calibration is two steps:
 | `imu_topics` | `["/imu0"]` | IMU topics. The first is the **base IMU**; the rest are auxiliary IMUs |
 | `imus` | empty | Per-IMU options, in `imu_topics` order. `{gyro_only: true}` calibrates an auxiliary IMU from its gyroscope alone; not allowed on the base IMU |
 | `window_mode` | `motion` | `motion` picks the `segment_length` seconds with the most IMU motion; `manual` uses `t0` and `window` |
-| `segment_length` | `80.0` | Window length in `motion` mode (s). A shorter recording falls back to `manual` |
+| `segment_length` | `80.0` | Window length in `motion` mode (s). A shorter recording falls back to `manual`. Set it to the length the images cover: `100.0` for the lite VI-Rig recordings of the two 4-IMU sets |
 | `t0` | `3.0` | Window start in `manual` mode (s from the start) |
 | `window` | `0.0` | Window length in `manual` mode (s); `0` = to the end |
 | `min_obs` | `4` | Fewest board corners for a frame to be kept |
@@ -383,6 +387,10 @@ The HTML report and `mvis verdict -c` read it. It is a consistency check, not gr
 All three cameras and four IMUs of the
 [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/) set, with the camera result of the
 example above as the prior.
+
+The file named below is the full recording: download it with
+`mvis datasets download --select mvis_4imus_3cams_full/april_01`. For the lite recording use the file
+`virig_4imus_3cams_april_01_lite.bag` and set `segment_length: 100.0`.
 
 ```yaml title="virig_3cams_cam_imu.yaml"
 gravity: 9.8013   # m/s², Newark, Delaware

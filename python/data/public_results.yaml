@@ -37,7 +37,7 @@ datasets:
     title: "VI-Rig: 4 IMUs + 3 cameras"
     ours: true
     licence: CC BY 4.0
-    intro: "Our rig: a FLIR Blackfly and a RealSense T265 fisheye pair, all global shutter, with four IMUs from 100 to 500 Hz."
+    intro: "Our rig: a FLIR Blackfly and a RealSense T265 fisheye pair, all global shutter, with four IMUs from 100 to 500 Hz. The values below were computed on the full recordings, the camera + IMU runs with an 80 s window; the lite recordings are a smaller download and were not used here."
     chips: ["3 global-shutter cameras", "4 IMUs, 100–500 Hz"]
     image: {src: /media/hero/vi_rig.jpg, alt: "The VI-Rig: a Blackfly camera, a RealSense T265 and four IMUs on one plate", credit: "Photo: OpenMVIS"}
     links:
@@ -70,7 +70,7 @@ datasets:
     title: "VI-Rig: 4 IMUs + 4 cameras"
     ours: true
     licence: CC BY 4.0
-    intro: "Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter)."
+    intro: "Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter). The values below were computed on the full recordings, the camera + IMU runs with an 80 s window; the lite recordings are a smaller download and were not used here."
     chips: ["2 global-shutter + 2 rolling-shutter cameras"]
     image: {src: /media/hero/hero_virig4_960.jpg, alt: "MVIS solving a VI-Rig 4-camera recording: board, camera path and one T265 fisheye frame", credit: "MVIS solve view, from the homepage"}
     links:
@@ -110,7 +110,7 @@ datasets:
     not_run: "not run on this set"
     study_note: "Separate study (batch 2026-11-30), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
     licence: CC BY 4.0
-    intro: "Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it."
+    intro: "Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it. The values below were computed on the full recordings."
     chips: ["4 global-shutter fisheye cameras", "5 IMUs, 100–500 Hz", "7 recordings", "MVIS only"]
     links:
       dataset: /datasets/virig-5imus-4cams/

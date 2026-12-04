@@ -14,6 +14,23 @@ in the datasets. Notable changes come newest first.
 - **Site changes:** see the
   [site repository](https://github.com/openmvis/mvis_pages).
 
+## Datasets: lite recordings are the default download (2026-12-03)
+
+- **Lite recordings:** the three AprilGrid VI-Rig sets now offer each recording as a lite bag of 0.9 to 1.5 GB:
+  images as JPEG quality 95 and every IMU message. The two 4-IMU sets keep the 100 s with the most motion; the
+  5-IMU set keeps the whole recording. The dataset pages, the download page and the file lists lead with them.
+- **Full recordings moved:** the recordings as we recorded them are now in a `full/` folder inside each dataset
+  folder, for example `virig-4imus-3cams/full/`. The original time-offset sweep is in
+  `virig-4imus-3cams/full/tga-sweep/`. Same files, same SHA-256.
+- **If you have an old link:** put `full/` after the dataset folder. The copies at the old paths will be removed
+  about 2026-12-10. A link fixed to a commit (`url_fixed` in the file lists) keeps working as it is.
+- **Toolbox:** from OpenMVIS 0.4.4, `mvis datasets download` fetches the lite recordings; the full ones are the
+  keys ending in `_full`.
+- **Results:** unchanged. Every published table was computed on the full recordings.
+- **File lists:** `/downloads/datasets.json` and `.csv` have a new field `kind` (`lite`, `full` or empty).
+- **How close lite is:** see each dataset page, starting with
+  [VI-Rig 4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/#how-close-the-lite-calibration-is).
+
 ## Datasets: downloads need no account (2026-12-01)
 
 - **Open access:** `calibench-vi/datasets` and `calibench-vi/community` on

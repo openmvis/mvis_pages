@@ -16,7 +16,7 @@ You need:
 - **MVIS installed from source,** with the `apriltag` and `ros1` extras. Run
   every command below from the root of the `openmvis` checkout. See
   [Installation](/getting-started/installation/).
-- **About 7 GB of free disk** for the recording.
+- **About 2 GB of free disk** for the recording, and OpenMVIS 0.4.4 or later.
 
 ## 1. Get the recording
 
@@ -27,7 +27,7 @@ AprilGrid.
 
 <Image src={viRig} alt="The VI-Rig: several cameras and IMUs on one rigid frame" width="320" />
 
-Download recording `april_01` from
+Download recording `april_01` as a lite recording (1.2 GB) from
 [calibench-vi/datasets](https://huggingface.co/datasets/calibench-vi/datasets) on
 Hugging Face. You need no account:
 
@@ -36,9 +36,12 @@ mvis datasets list --dataset mvis_4imus_3cams
 mvis datasets download --select mvis_4imus_3cams/april_01
 ```
 
-- **Where it goes:** `$MVIS_DATASETS/mvis_4imus_3cams/virig_4imus_3cams_april_01.bag`.
+- **Where it goes:** `$MVIS_DATASETS/mvis_4imus_3cams/virig_4imus_3cams_april_01_lite.bag`.
   `MVIS_DATASETS` defaults to `~/Datasets`. Configs refer to it as
   `${MVIS_DATASETS}`.
+- **Lite:** the lite recording holds the 100 s with the most motion, with the images as JPEG quality 95 and every
+  IMU message. The full recording (6.9 GB, raw images) is `mvis_4imus_3cams_full/april_01`; the
+  [dataset page](/datasets/virig-4imus-3cams/#recordings) compares the two.
 - **Checked:** the download is verified against the checksum in the catalog.
 - **Licence:** see [License](/about/license/#datasets).
   If you publish with it, cite Calibench-VI and the MVIS paper; see
@@ -58,7 +61,7 @@ input:
     - camera_id: 0
       name: Blackfly
       source_type: rosbag_topic
-      source_path: ${MVIS_DATASETS}/mvis_4imus_3cams/virig_4imus_3cams_april_01.bag
+      source_path: ${MVIS_DATASETS}/mvis_4imus_3cams/virig_4imus_3cams_april_01_lite.bag
       topic: /blackfly/image_raw
       distortion_model: radtan
       shutter_type: global
@@ -95,7 +98,7 @@ mvis check -c quickstart/blackfly_cam.yaml
 mvis cam -c quickstart/blackfly_cam.yaml -o results/quickstart/blackfly
 ```
 
-On our Linux test machine this took about 7 minutes, mostly board detection.
+On our Linux test machine this took about 4 minutes, mostly board detection.
 The run folder `results/quickstart/blackfly` then holds:
 
 | File | Use |
@@ -112,26 +115,27 @@ result to `output.path`.
 The repository ships a camera–IMU config for this recording. Run it as it is:
 
 ```bash
-mvis cam-imu -c examples/configs/tga_mvis/tga_mti_01.yaml
+mvis cam-imu -c examples/quickstart/cam_imu_virig_april_01_lite.yaml
 ```
 
 - **Sensors:** all three cameras and all four IMUs. The Xsens MTi-100
   (`/imu/data`) is the base IMU; the others are solved relative to it.
 - **Camera starting point:** `camera_input.path` reads
-  `examples/configs/tga_mvis/mvis_4imus_3cams_calib.yaml`, the median of ten
-  camera-only solves per camera on this dataset. The lenses are held fixed
-  (`estimate.camera.intrinsics: false`). To use your own camera result,
+  `examples/quickstart/mvis_4imus_3cams_calib.yaml`, the median of ten
+  camera-only solves per camera on this dataset. The run refines the lenses
+  (`estimate.camera.intrinsics: true`). To use your own camera result,
   point `camera_input.path` at its `_calib.yaml`.
-- **Solved:** camera–IMU extrinsics and time offsets, IMU-to-IMU extrinsics
+- **Solved:** the camera intrinsics, camera–IMU extrinsics and time offsets, IMU-to-IMU extrinsics
   and time offsets, the IMU intrinsics `Dw` and `Da` in the `calyx`
   convention, the biases, and each IMU's gyro–accel offset $t_{ga}$.
-- **Window:** `window_mode: motion` picks the 80 s with the most motion.
+- **Window:** `window_mode: motion` with `segment_length: 100` picks the 100 s with the most motion, the
+  stretch the lite recording holds images for.
 - **Gravity:** for your own data, set the local gravity where you recorded as the first
   line of the config, for example `gravity: 9.8013   # m/s², Newark, Delaware`; the
   [Local gravity](/reference/local-gravity/) page has a calculator.
 - **Time:** about 13 minutes on our Linux test machine.
 
-It writes next to `output.path` (`results/tga_mvis/mti_01/`):
+It writes next to `output.path` (`results/quickstart/virig_april_01_lite/`):
 
 | File | Use |
 |---|---|
@@ -156,14 +160,14 @@ Open the HTML files in a browser.
 
 ```bash
 mvis verdict results/quickstart/blackfly.yaml
-mvis verdict results/tga_mvis/mti_01/cam_imu.json
+mvis verdict results/quickstart/virig_april_01_lite/cam_imu.json
 ```
 
 GREEN means every check passed; it does not mean the recording pinned every
 parameter. [Round-trip validation](/guides/roundtrip/) is the stronger test.
 
 The [Examples](/benchmark/examples/virig-4imus-3cams/) page shows our run of
-this dataset, and its [results page](/benchmark/results/virig-4imus-3cams/)
+this dataset on the full recording, and its [results page](/benchmark/results/virig-4imus-3cams/)
 compares it with Kalibr and Basalt.
 
 ## Next

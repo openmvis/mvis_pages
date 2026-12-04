@@ -308,12 +308,13 @@ See [Datasets](/datasets/).
 ```bash
 mvis datasets list
 mvis datasets list --dataset mvis_4imus_3cams
-mvis datasets download --select mvis_4imus_3cams/april_01    # about 7 GB
+mvis datasets download --select mvis_4imus_3cams/april_01    # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later; earlier versions fetch the full one, 6.9 GB)
 mvis datasets download --selection smoke
 mvis datasets verify --dataset mvis_4imus_3cams
 ```
 
-`mvis_4imus_3cams` is the catalog key of [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/).
+`mvis_4imus_3cams` is the catalog key of [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/). The full
+recordings have their own keys: `mvis_4imus_3cams_full`, `mvis_4imus_4cams_full`, `vi_sensor_rigs_5imus_full`.
 
 | Action | What it does |
 |---|---|

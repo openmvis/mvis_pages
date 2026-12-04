@@ -3,7 +3,7 @@ sidebar:
   order: 1
   label: VI-Rig 4 IMUs + 3 cams
 title: "VI-Rig: 4 IMUs + 3 cameras"
-description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face.
+description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag and as the full bag.
 pageType: reference
 wide: true
 ---
@@ -11,6 +11,7 @@ wide: true
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
 import DownloadTable from '../../../components/DownloadTable.astro';
+import DownloadLink from '../../../components/DownloadLink.astro';
 
 Three global-shutter cameras and four IMUs on one frame, recorded in front of an AprilGrid. The
 [Quickstart](/getting-started/quickstart/) uses this set.
@@ -21,6 +22,48 @@ Three global-shutter cameras and four IMUs on one frame, recorded in front of an
   [worked example](/benchmark/examples/virig-4imus-3cams/)
 
 <Image src={viRig} alt="The VI-Rig: the Blackfly camera at top right, the T265 at bottom right and the IMUs on the plate" width="420" />
+
+## Download
+
+**Start with one file:**
+<DownloadLink repo="datasets" path="virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag" />.
+No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
+quality 95, every IMU message. [What lite means](#recordings).
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="recordings" title="Lite recordings" open />
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams/full" only="recordings" title="Full recordings (raw images)" />
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="other" title="Board file, configs and check files" />
+
+- **Take a full recording when** you need the original pixels, the whole recording, a tool that reads only raw
+  images (Basalt), or the exact numbers of our results tables.
+  [More](#when-to-take-the-full-recording).
+- **To solve a lite recording:** use OpenMVIS 0.4.4 or later and a 100 s window. A config to start from, run from an
+  OpenMVIS checkout: [`cam_imu_lite.yaml`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/virig-4imus-3cams/cam_imu_lite.yaml).
+
+### With a command
+
+```bash
+# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
+mvis datasets list --dataset mvis_4imus_3cams
+mvis datasets download --select mvis_4imus_3cams/april_01        # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_3cams                # all 10 lite recordings, 12.5 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams_full/april_01   # one full recording, 6.9 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_3cams_full           # all 10 full recordings, 75.9 GB (0.4.4 or later)
+```
+
+OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
+`_full` keys.
+
+```bash
+# with the Hugging Face CLI: the 10 lite recordings, the board file and the lite config
+hf download calibench-vi/datasets --repo-type dataset \
+  --include "virig-4imus-3cams/virig_*_lite.bag*" "virig-4imus-3cams/april.yaml" "virig-4imus-3cams/cam_imu_lite.yaml" \
+  --local-dir ./calibench
+```
+
+For the full recordings use `--include "virig-4imus-3cams/full/virig_*.bag"`.
 
 ## The rig
 
@@ -46,45 +89,105 @@ Rates are measured from the bags. Shutter: every camera here is global shutter.
 
 ## Recordings
 
-- **Count:** 10 ROS1 bags, `virig_4imus_3cams_april_01.bag` to `virig_4imus_3cams_april_10.bag`.
-- **Length:** 131 to 161 s each, 24 minutes in total.
-- **Size:** 6.9 to 8.5 GB each, 76 GB in total.
+10 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
+bag as we recorded it.
+
+| | Lite (default) | Full |
+|---|---|---|
+| Files | `virig_4imus_3cams_april_NN_lite.bag` | `full/virig_4imus_3cams_april_NN.bag` |
+| Images | the 100 s with the most motion, every frame (about 3000 per camera), JPEG quality 95 | the whole recording, raw pixels |
+| IMU data | every message of the whole recording, unchanged | every message |
+| Message type | `sensor_msgs/CompressedImage`, same topic names and time stamps | `sensor_msgs/Image` |
+
+Sizes are in the tables under [Download](#download).
+
+- **Length:** the full recordings are 131 to 161 s each, 24 minutes in total.
+- **How we made the lite recordings:** with the toolbox, from each full bag:
+  `mvis datasets shrink --window auto --segment-length 100 --codec jpeg --jpeg-quality 95`. The 100 s are chosen
+  from the IMU data the same way MVIS chooses its calibration window. A `.shrink.json` file beside each lite bag
+  records the SHA-256 of the full bag, the window and the frame counts.
+
+### How close the lite calibration is
+
+We solved each recording twice with MVIS, from the full bag and from the lite bag: camera + IMU, the same config,
+the same 100 s. The table gives the calibrated parameter that changed most, as a ratio: the change divided by the
+spread of that parameter between the 10 recordings (its standard deviation). A ratio of 1 means the lite bag moved
+the value as much as one typical step from one recording to the next.
+
+| Recording | Largest change, as a ratio of the spread |
+|---|---|
+| april_01 | 0.26 |
+| april_02 | 0.91 |
+| april_03 | 0.33 |
+| april_04 | 0.82 |
+| april_05 | 0.24 |
+| april_06 | 1.76 |
+| april_07 | 1.06 |
+| april_08 | 1.25 |
+| april_09 | 1.02 |
+| april_10 | 1.37 |
+
+- **In short:** the lite result is not identical to the full one. It stays about as close as two recordings of
+  the same rig are to each other. On five recordings one parameter moves by 1.0 to 1.8 times the spread. We found
+  no shift in one direction.
+- **Largest changes over the 10 recordings:** focal length 0.18 px, principal point 0.38 px, camera-to-camera
+  translation 0.41 mm, camera-to-IMU translation 0.59 mm, camera time offset 0.15 ms. The rotations between the
+  sensors change by less than 0.9 mrad (the angle of $\log(R)$ between the two results).
+- **No ground truth:** the full-bag solve is the reference here. This shows how well a lite bag repeats the full
+  bag, not that either is right.
+
+### When to take the full recording
+
+- **You want the numbers of our tables.** The [results page](/benchmark/results/virig-4imus-3cams/) and the
+  [worked example](/benchmark/examples/virig-4imus-3cams/) were computed on the full recordings with an 80 s
+  window. Their numbers stay. A lite solve will not repeat those rows exactly.
+- **Your tool reads only raw images.** Basalt reads only `sensor_msgs/Image`. Kalibr reads the compressed
+  messages.
+- **You calibrate the cameras alone.** A lite bag has images for 100 s only, and camera-only calibration was not
+  compared on the lite bags.
+- **You need the original pixels.** The lite images are JPEG.
+- **You work in MATLAB and the lite bag does not open.** We have not confirmed that MATLAB reads these JPEG
+  `CompressedImage` messages. The folder [`samples/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/samples) holds the same 5 s
+  of recording 01 as JPEG, as PNG and as raw images, to test a reader:
+
+<DownloadTable repo="datasets" folder="virig-4imus-3cams/samples" title="Samples for testing a reader" />
+
+- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+  [`virig-4imus-3cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/full).
+
+### How to solve a lite recording
+
+- **Use a 100 s window:** set `input.segment_length: 100`, or start from the folder's config
+  [`cam_imu_lite.yaml`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/virig-4imus-3cams/cam_imu_lite.yaml) (it runs from an OpenMVIS checkout).
+  With an 80 s window MVIS can pick a stretch that the lite bag covers only partly with images.
+- **Use OpenMVIS 0.4.4 or later.**
 
 ### Time-offset sweep
 
 The folder also holds [`tga-sweep/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/tga-sweep):
-11 versions of recording 01, cut to a shorter window, with the T265 accelerometer delayed by a known amount (−50 to +50 ms). They test whether
-a tool can find the delay between gyroscope and accelerometer ($t_{ga}$). Each copy is 3.3 GB. A README, the MVIS
-calibration used for the correction and a `provenance.json` are beside them. See
-[Why calibrate $t_{ga}$](/why/tga/).
+11 versions of recording 01, cut to an 80 s window, with the T265 accelerometer delayed by a known amount (−50 to +50 ms). They test whether
+a tool can find the delay between gyroscope and accelerometer ($t_{ga}$). See [Why calibrate $t_{ga}$](/why/tga/).
 
-## Download
+- **Lite sweep (default):** the images are stored as JPEG quality 95. The window, the frames, the time stamps, the
+  IMU data and the injected delay are unchanged. MVIS recovers the injected delay from the lite bags within
+  0.021 ms of the full bags, at all 11 delays.
 
-The files are on the [Hub page](https://huggingface.co/datasets/calibench-vi/datasets). You need no
-account. Either:
+<DownloadTable repo="datasets" folder="virig-4imus-3cams/tga-sweep" only="recordings" title="Lite sweep" />
 
-```bash
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
-mvis datasets list --dataset mvis_4imus_3cams
-mvis datasets download --select mvis_4imus_3cams/april_01   # one recording, 6.9 GB
-mvis datasets download --dataset mvis_4imus_3cams           # all 10, 76 GB
-```
+- **Full sweep (raw images):** the Kalibr and Basalt numbers of the sweep were computed on these. Basalt needs
+  them.
 
-```bash
-# with the Hugging Face CLI: the 10 recordings and the board file, without the sweep
-hf download calibench-vi/datasets --repo-type dataset \
-  --include "virig-4imus-3cams/virig_*.bag" "virig-4imus-3cams/april.yaml" \
-  --local-dir ./calibench
-```
+<DownloadTable repo="datasets" folder="virig-4imus-3cams/full/tga-sweep" only="recordings" title="Full sweep (raw images)" />
 
-Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
-
-<DownloadTable repo="datasets" folder="virig-4imus-3cams" />
+- **Beside them:** a README with the value at each delay, the MVIS calibration used for the correction, and the
+  provenance files. They are in the "Board file, configs and check files" table under [Download](#download).
 
 ## Results
 
 We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-[results page](/benchmark/results/virig-4imus-3cams/) shows every value and its spread.
+[results page](/benchmark/results/virig-4imus-3cams/) shows every value and its spread. These results were computed on
+the [full recordings](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/full), the
+camera + IMU runs with an 80 s window.
 
 | Run | Recordings solved |
 |---|---|
@@ -115,8 +218,12 @@ the one the other sensors are referred to.
 
 ## Run it yourself
 
-- **Start here:** the [worked example](/benchmark/examples/virig-4imus-3cams/) has the camera + IMU config we ran.
-- **Steps:** a camera-only run first (`mvis cam -c <config>`), then camera + IMU (`mvis cam-imu -c <config>`). See
+- **Start here:** the [worked example](/benchmark/examples/virig-4imus-3cams/) has the camera + IMU config we ran
+  on the full recording. For a lite recording use
+  [`cam_imu_lite.yaml`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/virig-4imus-3cams/cam_imu_lite.yaml),
+  the same set-up with a 100 s window.
+- **Steps:** a camera-only run first (`mvis cam -c <config>`, on a full recording: camera-only calibration was not
+  compared on the lite bags), then camera + IMU (`mvis cam-imu -c <config>`). See
   [Camera-only calibration](/guides/camera-calibration/) and
   [Camera–IMU calibration](/guides/camera-imu-calibration/).
 

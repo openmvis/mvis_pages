@@ -1,0 +1,10 @@
+---
+// One file of a Hub dataset repository as a plain download link with its size, both taken from the generated list,
+// so a "start with this file" link cannot go stale: the build fails when the path leaves the list.
+import { files, size, type Repo } from './downloads';
+interface Props { repo: Repo; path: string }
+const { repo, path } = Astro.props;
+const f = files(repo).find((x: any) => x.path === path);
+if (!f) throw new Error(`${path} is not in the ${repo} download list`);
+---
+<a href={f.url} data-goatcounter-click={`dl-${repo}-${f.folder}`}>{path.split('/').pop()}</a> ({size(f.bytes)})
