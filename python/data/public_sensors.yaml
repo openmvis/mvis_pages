@@ -236,18 +236,19 @@ sensors:
       - [Recording, "1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples"]
       - [Format, "Recorded as a ROS 1 bag by the maker's viewer, which uses its own image and IMU message layouts; converted to EuRoC mav0 for the solve and to a standard ROS 1 bag for hosting"]
       - [Board, "AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3"]
-      - [Data, "__HUB:community/orbbec-gemini2/data/__. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded by an owner of the camera"]
+      - [Data, "__HUB:community/orbbec-gemini2/data/__. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded for this project"]
       - [Configs and results, "__HUB:community/orbbec-gemini2/__"]
       - [Licence, "__LICENCE:community-orbbec-gemini2__"]
-    method: "Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is the MVIS default. Gravity is the local value of Wuxi, 9.794 $\\mathrm{m/s^2}$. Solved 2026-12-02."
+    method: "Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is measured on this unit: the noise density of a 14.3 h static recording, times 2.5. Gravity is the local value of Wuxi, 9.794 $\\mathrm{m/s^2}$. Solved 2026-12-03."
     limits:
       - "First results from one recording. There is no second recording and no round-trip or digital-twin check yet."
-      - "The gyro scale is not settled by this recording: solved with the infrared pair alone it differs by up to 1 % from the three-camera solve shown here. The accelerometer scale and $t_{ga}$ agree between the two solves."
-      - "The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras, and 8 % of its corners are over 3 px."
-      - "The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.06 mm against the maker's 50 mm, which supports it. It scales every lever arm."
+      - "The values changed on 2026-12-03, when the IMU noise measured on this unit replaced the MVIS default: the camera position moved by 3.5 mm and $t_{ga}$ by 0.5 ms. With the measured noise, a solve with the infrared pair alone agrees with the three-camera solve shown here: gyro scale to 0.0002, camera position to 0.03 mm."
+      - "The gyro scale is checked only loosely: an IMU-only recording with hand-placed full turns gives 1.011, 1.003 and 1.004, each with a spread of 0.003 to 0.006, against 1.006, 0.999 and 1.003 here. The accelerometer scale agrees with that recording to 0.1 %."
+      - "The RGB camera is the weak one: its median reprojection error is 1.1 px against 0.2 px on the infrared cameras."
+      - "The tag size, 17.3 mm, is the nominal size of the print, not measured. The infrared baseline comes out at 50.07 mm against the maker's 50 mm, which supports it. It scales every lever arm."
       - "The infrared distortion comes out close to zero and the pair is parallel, as expected if the camera delivers rectified infrared images, so those values describe that output, not the bare lens."
       - "The viewer recorded the infrared images mirrored left to right. They are flipped back before the solve, so the infrared intrinsics here refer to the unmirrored image."
-      - "The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. IMU noise is the MVIS default, not measured."
+      - "The recording carries no IMU correction and no camera-to-IMU values from the maker, so there is no maker calibration of those to compare with. One IMU noise setting was tried (measured density times 2.5)."
     header:
       type: "Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU"
       maker: {name: Orbbec, url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
