@@ -718,7 +718,7 @@ sensors:
         imu: {v: "6-axis, 200 Hz here", tag: measured}
         output: {v: "ROS2 bag", tag: measured, also: {v: "GMSL", tag: maker, src: "https://docs.alg-tech.com/en/camera-products/stereo-cameras/avs115d-y-stereo-camera"}}
   cyperstereo:
-    try_it: {"folder": "cyperstereo", "config": "config/cam_imu.yaml", "data": "data/cyperstereo_imu_calibra2.bag", "size": "about 9.3 GB", "time": "about 20 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "cyperstereo", "config": "config/lite/cam_imu.yaml", "data": "data/cyperstereo_imu_calibra2_lite.bag", "size": "about 0.7 GB", "time": "about 8 minutes on a desktop", "others": "This is the lite recording: every frame as colour JPEG 95, every IMU sample. The values on this page come from the full recording (9.3 GB, in `data/full/`); the lite solve differs from them by at most 0.04 mm, 0.004 ms and 0.04 mrad."}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     key: cyperstereo
     title: CyperStereo four-camera module
@@ -746,8 +746,8 @@ sensors:
       - [Format, ROS1 bag]
       - [Board, "AprilGrid 6×6, tag 55 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-cyperstereo__"]
-      - [Data, "__HUB:community/cyperstereo/data/__. The maker's bag, unchanged (cyperstereo_imu_calibra2.bag, 9.3 GB), normal frames; hosted with Tujian's agreement. Recorded by Tujian"]
-      - [Configs and results, "__HUB:community/cyperstereo/__. The configs, the starting calibration and this page's results; the configs read the recording in data/"]
+      - [Data, "__HUB:community/cyperstereo/data/__. Lite recording, the default download (cyperstereo_imu_calibra2_lite.bag, 0.7 GB): every frame as colour JPEG 95, every IMU sample. The maker's bag, unchanged, is in data/full/ (cyperstereo_imu_calibra2.bag, 9.3 GB). Normal frames; hosted with Tujian's agreement. Recorded by Tujian"]
+      - [Configs and results, "__HUB:community/cyperstereo/__. The configs, the starting calibration and this page's results. The configs in config/lite/ read the lite recording; the others read the full recording, which this page's results come from"]
     method: "All four cameras and the IMU together. Camera intrinsics (Kannala–Brandt kb4) from four single-camera solves of the same recording, then held fixed; IMU scale and misalignment, gyro-to-accel offset $t_{ga}$ and camera time offsets estimated. IMU noise from the BMI088 datasheet, about 2.5× wider. Solved 2026-11-15."
     limits:
       - No independent reference, so these values show what MVIS solved, not how close they are to the truth.
