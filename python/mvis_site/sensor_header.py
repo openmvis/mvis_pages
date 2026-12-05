@@ -174,7 +174,7 @@ PCHIPS = ('<div class=pchips><span><i style="background:#9333ea"></i>Board corne
           '<span><i style="background:#16a34a"></i>Start</span><span><i style="background:#f59e0b"></i>Current position</span></div>')
 
 # Hardware tag -> group title, in the order the groups appear. The maker's name is in the header, so no Maker group.
-SPEC_GROUPS = {"Maker": "Published by the maker", "File": "Stored in the video file by the camera", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
+SPEC_GROUPS = {"Maker": "Published by the maker", "File": "Stored in the video file by the camera", "Scanner": "Stored in the scanner's calibration files", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
                "Dataset": "From the dataset", "Catalog": "From our catalog", "Measured": "Measured in these recordings",
                "Unknown": "Not published"}
 NOT_GIVEN = ("Not published", "Not given", "Not recorded", "Not stated", "Not confirmed")
@@ -261,12 +261,16 @@ def try_commands(t: dict) -> dict[str, str]:
     folder the config reads (download only that, plus README.md and config/, instead of every take; not results/, which the
     public-page lint reads as an internal path); fetch: a recording kept
     in another Hub dataset ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder;
-    extras: pip extras (default apriltag,ros1); prep: a command to run before the solve (its tools/ folder comes too)."""
-    folder, f = t["folder"], t.get("fetch")
-    picks = [f"{folder}/*"] if not t.get("data") else [f"{folder}/{x}" for x in ("README.md", "config/*", t["data"])
-                                                    + (("tools/*",) if t.get("prep") else ())]
+    extras: pip extras (default apriltag,ros1); prep: a command to run before the solve (its tools/ folder comes too);
+    site_files: config files served from this site under /try/<folder>/ instead of the Hub (a folder whose Hub copy holds
+    only recordings): the Hub download is then the data file alone, and curl fetches these into the folder."""
+    folder, f, site = t["folder"], t.get("fetch"), t.get("site_files")
+    picks = ([f"{folder}/{t['data']}"] if site else [f"{folder}/*"] if not t.get("data")
+             else [f"{folder}/{x}" for x in ("README.md", "config/*", t["data"]) + (("tools/*",) if t.get("prep") else ())])
     get = ("hf download calibench-vi/community --repo-type dataset \\\n  " + " ".join(f'--include "{x}"' for x in picks)
            + f" \\\n  --local-dir calibench-community\ncd calibench-community/{folder}")
+    for x in site or ():
+        get += f"\ncurl -fsSL --create-dirs -o {x} https://openmvis.com/try/{folder}/{x}"
     if f:
         what = " ".join(f["files"]) if "files" in f else f'--include "{f["include"]}"'
         get += f"\nhf download {f['repo']} {what} \\\n  --repo-type dataset --local-dir ."
@@ -315,16 +319,16 @@ TRY_PART = ("Calibrate it yourself", "calibrate-it-yourself")   # last, only on 
 
 
 def discussion_html(p: dict) -> str:
-    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs and an optional table each.
+    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs (`x` as code) and an optional table each.
     Shown under the solved rig, the same on every tab."""
     out = ""
     for d in p.get("discussion", []):
-        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{e(x)}</p>" for x in d.get("text", []))
+        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{ticks(x)}</p>" for x in d.get("text", []))
         if d.get("table"):
             t = d["table"]
             out += ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
                     + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
-        out += "".join(f"<p>{e(x)}</p>" for x in d.get("after", []))
+        out += "".join(f"<p>{ticks(x)}</p>" for x in d.get("after", []))
     return out
 
 
