@@ -1336,6 +1336,20 @@ sensors:
       - title: Edge views
         text:
           - "A fisheye squeezes the board near the rim of the image, and the plain AprilGrid detector loses it there. MVIS renders virtual pinhole views pointing 65° and 85° from each lens axis and detects the board in those, then maps the corners back. On these recordings that finds the board out to about 100° from the lens axis. Turn it on with `board.detection.edge_views: {enabled: true, preset: l2pro}`."
+          - "To see what they change, we solved both lite recordings again with edge views off, on the same MVIS version and settings. Lever arms are in the IMU frame; values are from the lite bags, so they differ slightly from the tables above."
+        table:
+          head: ["", "Recording 1, off", "Recording 1, on", "Recording 2, off", "Recording 2, on"]
+          rows:
+            - ["Corners used", "29,024", "62,128", "85,672", "146,824"]
+            - ["Farthest corner from the lens axis, left / right", "96.0° / 97.0°", "100.0° / 100.5°", "97.6° / 98.6°", "100.5° / 101.0°"]
+            - ["Reprojection median", "0.55 px", "0.37 px", "0.54 px", "0.40 px"]
+            - ["Reprojection RMS", "1.98 px", "1.08 px", "2.03 px", "1.35 px"]
+            - ["Focal length, left / right", "959.2 / 964.6 px", "958.7 / 961.6 px", "961.5 / 962.1 px", "958.4 / 960.4 px"]
+            - ["Left lever arm (mm)", "(45.80, -8.22, 2.82)", "(48.13, -7.69, 2.58)", "(45.23, -9.31, 2.00)", "(47.14, -8.94, 2.05)"]
+            - ["Distance between the cameras", "97.33 mm", "100.69 mm", "97.11 mm", "100.57 mm"]
+        after:
+          - "With edge views on, the solves use 2.1 times (recording 1) and 1.7 times (recording 2) the corners. In recording 1 the detected corners grow 1.6 to 1.8 times within 60° of the lens axis, 4.6 to 6 times between 75° and 90°, and 13 to 32 times between 90° and 105°. The error goes down while far more rim corners go in, so the added corners fit the lens model. Without edge views, recording 2 misses the 2 px RMS limit of its config and the solve is marked failed."
+          - "The values move too. The focal lengths of the two recordings agree within 1.2 px with edge views and within 2.5 px without, and with edge views the two lenses get nearly the same distortion in both recordings (without them they differ in recording 1). The distance between the cameras grows by about 3.4 mm, toward the 104.64 mm stored in the scanner; the rest of that gap is not explained (see Limits)."
     header:
       type: "Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU"
       maker: {name: XGRIDS, url: "https://www.xgrids.com/"}
