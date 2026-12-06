@@ -48,9 +48,9 @@ websave("virig_4imus_3cams_april_01_lite.bag", url, weboptions("Timeout", Inf));
 This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not confirmed that MATLAB
 reads the JPEG `CompressedImage` messages of a lite recording; the full recordings hold raw images.
 
-**Need the full recording?** Put `full/` after the dataset folder and drop `_lite`:
+**Need the full recording?** Take its link from the Full column of the table on the [dataset page](/datasets/),
+which also says when you need it, or the `form` field of the file lists below. For this recording it is
 `https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag`.
-Each [dataset page](/datasets/) says when you need it.
 
 ## The file lists
 
@@ -69,7 +69,9 @@ Each row has:
 - **`url`:** the link to the newest version of the file.
 - **`url_fixed`:** the link to the file as it was when the list was made. Use it when your results must not
   change if we correct a file later. The JSON names that version as `commit`.
-- **`kind`:** `lite` or `full` for the recordings of a set that has both forms; empty for every other file.
+- **`kind`:** an older field, kept for scripts that use it: `lite` or `full` for the recordings of the three VI-Rig
+  AprilGrid sets (their `_raw` twins also say `full`); empty for every other file, the sweep and ROS 2 files too.
+  Use `form` instead.
 - **`form`:** which form of a recording the file is: `full`, `lite`, `ros2` (the lite recording as one ROS 2
   `.mcap` file) or `raw` (the as-recorded twin of a full recording); empty for every file that is not a recording.
 - **`set`, `recording`:** the set and the recording the file belongs to, the same for all forms of one recording

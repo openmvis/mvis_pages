@@ -192,7 +192,7 @@ export default defineConfig({
           items: [{ label: 'Overview', link: '/devices/' }, { label: 'Cameras and IMUs', link: '/devices/components/' }, ...sensorGroups],
         },
         {
-          // Own section since 2026-11-12; pages order by frontmatter sidebar.order.
+          // Own section since 2026-11-12; the order is this list (the pages' frontmatter sidebar.order is not used here).
           label: 'Datasets',
           collapsed: true,
           items: [

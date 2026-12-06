@@ -93,8 +93,8 @@ Rates are measured from the bags. Shutter: every camera here is global shutter.
 
 ## Recordings
 
-10 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
-bag as we recorded it.
+10 recordings. The **lite** recording is the default download. The **full** recording is the bag as we recorded it.
+The table under [Download](#download) also has the ROS 2 form: the lite recording as one `.mcap` file.
 
 | | Lite (default) | Full |
 |---|---|---|
@@ -211,7 +211,7 @@ The [worked example](/benchmark/examples/virig-4imus-3cams/) shows one full run 
 
 ### Sensor order in the results files
 
-The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) (CC BY 4.0) hold one
+The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) hold one
 file per tool, batch and run (for example `MVIS/2026-11-30a/T6.json`) and the configs behind them in `configs/T6/`
 (camera + IMU) and `configs/T6c/` (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
 the one the other sensors are referred to.

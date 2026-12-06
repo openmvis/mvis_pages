@@ -92,8 +92,8 @@ Rates are measured from the bags. Every camera is a global-shutter fisheye.
 
 ## Recordings
 
-7 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
-bag as we recorded it.
+7 recordings. The **lite** recording is the default download. The **full** recording is the bag as we recorded it.
+The table under [Download](#download) also has the ROS 2 form: the lite recording as one `.mcap` file.
 
 | | Lite (default) | Full |
 |---|---|---|
@@ -133,7 +133,7 @@ change is given as a ratio: the change divided by the spread of that parameter b
 - **You need the original pixels.** The lite images are JPEG.
 - **You work in MATLAB and the lite bag does not open.** We have not confirmed that MATLAB reads these JPEG
   `CompressedImage` messages.
-- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+- **Where the full recordings are:** the Full column of the table under [Download](#download), or the folder
   [`virig-5imus-4cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams/full).
 
 ### How to solve a lite recording
@@ -142,7 +142,8 @@ change is given as a ratio: the change divided by the spread of that parameter b
 
 ## Results
 
-This set has a separate study (2026-11-02), outside the leaderboard batch. We ran MVIS only; Kalibr and Basalt
+This set has a separate study, outside the leaderboard batch: run on 2026-11-02 and re-run with the same configs on
+2026-11-30 on a newer MVIS. The values below are from the 2026-11-02 run. We ran MVIS only; Kalibr and Basalt
 were not run on it, so nothing is compared. These results were computed on the
 [full recordings](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams/full).
 
@@ -158,7 +159,8 @@ were not run on it, so nothing is compared. These results were computed on the
   [`calibench-vi/results` → `runs/virig-5imus-4cams/2026-11-30/`](https://huggingface.co/datasets/calibench-vi/results/tree/main/runs/virig-5imus-4cams/2026-11-30)
   holds the run configs, the camera-only calibrations, the camera intrinsics prior and, per recording, the camera +
   IMU result (`cam_imu.json`, the calibration YAML, a Kalibr-style camchain and the estimated board shape). It has
-  numbers only, no images, under CC BY 4.0.
+  numbers only, no images. The 2026-11-02 run, which the values below come from, is in
+  [`2026-11-02/`](https://huggingface.co/datasets/calibench-vi/results/tree/main/runs/virig-5imus-4cams/2026-11-02) next to it.
 
 A few MVIS values from the camera + IMU runs. Each is the median over the 7 recordings, ± the standard deviation
 between recordings. This shows how well MVIS repeats, not that it is right.
