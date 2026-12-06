@@ -16679,20 +16679,23 @@ No account needed. File list: JSON · CSV.
 
 URL: https://openmvis.com/datasets/
 
-This page lists every dataset we use to test and benchmark MVIS and where to get it. The licence of each one is on License.
+Every dataset we use to test and benchmark MVIS, and where to get it. Three Hugging Face repositories hold the
+data; you need no account for any of them.
 
-- Where the data lives: the calibench-vi/datasets
-repository on Hugging Face. Calibench-VI is our visual-inertial calibration benchmark.
+- calibench-vi/datasets: the sets with a page here
+and an MVIS key, plus the third-party sets we host. Calibench-VI is our visual-inertial calibration benchmark;
+this repository carries its DOI.
 
-- What it hosts: our own VI-Rig recordings, recordings from two partners, and third-party sets whose licence
-allows us to share them again. Our calibration results are in a separate repository,
-calibench-vi/results.
+- calibench-vi/community: one folder per device, the
+recordings behind the Device wiki.
 
-- What it does not host: all other third-party sets. For those, a download recipe fetches the files from the
-original site.
+- calibench-vi/results: our calibration results only,
+shown on the Leaderboard.
 
-- Results: the reference results for each set are on the Leaderboard and in
-calibench-vi/results.
+- Licence: every set’s row is on License.
+
+- Forms and names: what lite, full, ROS 2 and raw mean is under Forms; how a set is named in each
+place is under Names.
 
 ## VI-Rig: our own recordings
 
@@ -16700,8 +16703,8 @@ We built the VI-Rig to research calibration of rigs with several cameras and sev
 measurement unit) is a gyroscope plus an accelerometer. Each dataset below is one sensor setup on the same frame,
 recorded as ROS1 bags (one bag per recording) while we move the rig in front of a calibration board.
 
-Three of these sets come as lite recordings (the default download), as full recordings and as ROS 2 copies of the
-lite recordings (one .mcap file each); each dataset page has a download table with all of them.
+Three of these sets come in lite, full and ROS 2 forms (see Forms); each dataset page has a download
+table with all of them.
 
 Dataset | Cameras | IMUs | Board | Recordings | Size | Results |
 4 IMUs + 3 cameras | Blackfly + T265 pair, all global shutter | 4, 100–500 Hz | AprilGrid | 10, 131–161 s | 12.5 GB lite (75.9 GB full) | results · example |
@@ -16719,44 +16722,6 @@ Terms used in the table:
 
 - ArUco: another family of square marker tags.
 
-- Lite: a smaller copy of a recording for a quick download: images as JPEG quality 95, and for the two 4-IMU
-sets the 100 s with the most motion. Each dataset page says how close its calibration is to the full recording
-and when to take the full one.
-
-### Licence and access
-
-- Licence: see License, the one list for every dataset.
-
-- Access: open. Every file on the
-dataset page downloads with no account.
-
-### Download
-
-You need no Hugging Face account.
-
-One file, no install:
-virig_4imus_3cams_april_01_lite.bag (1.2 GB), a lite recording of
-VI-Rig 4 IMUs + 3 cameras.
-
-mvis datasets list # every dataset key, recording and size
-
-mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
-
--
-Full recordings: add _full to the dataset key (mvis_4imus_3cams_full/april_01), or open the full table
-on the dataset page. OpenMVIS 0.4.3 and earlier fetch the full recording with the command above.
-
--
-Where files land: in $MVIS_DATASETS (default ~/Datasets). The example configs refer to the data as
-${MVIS_DATASETS}/....
-
--
-Checks: mvis datasets checks each file’s size and SHA-256 checksum.
-
--
-Without MVIS: use the Hugging Face CLI; each dataset page gives the exact command. Or use a plain link
-per file: see Download without an account.
-
 ## Partner recordings on the Hub
 
 Two partners share their recordings on the Hub. Please acknowledge Looper Robotics and GiLabs when
@@ -16764,7 +16729,14 @@ you use them. Licence: see License.
 
 Dataset | Rig | Recordings | Hub folder | On this site |
 Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | looper-insight9 | dataset page · device · results · example |
-GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | GI Ego1 · GI EGO1GS |
+GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | files · GI Ego1 · GI EGO1GS |
+
+## Device recordings
+
+The calibench-vi/community repository has one folder
+per device: recordings people sent us and recordings of our own units, with their configs and MVIS results. Each
+page of the Device wiki shows its folder’s recordings in a download table. Some folders hold configs
+and results only.
 
 ## Third-party datasets
 
@@ -16785,10 +16757,10 @@ unchecked.
 
 Dataset | Rig | How to get it | Original source | On this site |
 TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys tum_vi_raw, tum_vi_standard_512 | TUM | results · example |
-Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic · key tum_mic | Collabora | device · results |
-Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc · key monado_mgc | Collabora | device · results · example |
-Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc · key monado_moc | Collabora | device · results |
-TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event · key tum_event | TUM | – |
+Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic (files) · key tum_mic | Collabora | device · results |
+Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc (files) · key monado_mgc | Collabora | device · results · example |
+Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc (files) · key monado_moc | Collabora | device · results |
+TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event (files) · key tum_event | TUM | – |
 UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys uzh_fpv_davis, uzh_fpv_snapdragon | UZH | results · example |
 TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key tum_fisheye | TUM | Why kb4 · MVIS results on the Hub |
 TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key tum_rgbd_bag | TUM | – |
@@ -16804,6 +16776,73 @@ recipes/SOURCES.md on the
 Hub.
 
 - Add your own: see Submit a dataset.
+
+## Forms
+
+A recording comes in up to four forms. Each dataset page’s download table has one column per form it has.
+
+Form | What it is | Where it sits |
+Lite (the default) | images as JPEG quality 95, every IMU message; for the two 4-IMU AprilGrid sets only the 100 s with the most motion | the set folder (datasets) or data/ (community), name ends in _lite |
+Full | the recording as we recorded it, raw images | full/ inside that folder when a lite form exists; otherwise the set folder or data/ itself |
+ROS 2 | the lite recording as one .mcap file | next to the lite recording |
+Raw | the 4 IMUs + 4 cameras recordings with the original ELP time stamps | full/, name ends in _raw |
+
+- When to take full: each dataset page says how close the lite calibration is and when you need the full
+recording, for example for the original pixels.
+
+- Full only: Looper Insight 9, the ArUco set and the third-party sets have no lite form, so their recordings
+sit in the set folder. The time-offset sweeps follow the same rule (tga-sweep/ and full/tga-sweep/).
+
+### With MVIS
+
+mvis datasets list # every dataset key, recording and size
+
+mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB
+
+mvis datasets download --select mvis_4imus_3cams_full/april_01 # the same recording, full
+
+- Version: OpenMVIS 0.4.4 or later fetches the lite form; 0.4.3 and earlier fetch the full recording with
+the plain key.
+
+- Where files land: in $MVIS_DATASETS (default ~/Datasets). The example configs refer to the data as
+${MVIS_DATASETS}/....
+
+- Checks: mvis datasets checks each file’s size and SHA-256 checksum.
+
+- Without MVIS: each dataset page gives the Hugging Face CLI command, and every table cell is a plain link.
+Scripts and the file lists are on the download page.
+
+## Names
+
+A set has a different name in each place. This table puts them side by side, for the first recording of each set.
+File names are shown without the ending (_lite.bag, .bag, _lite.mcap).
+
+Set and Hub folder | File name | MVIS: one recording |
+4 IMUs + 3 cameras
+virig-4imus-3cams | virig_4imus_3cams_april_01 | mvis_4imus_3cams/april_01 |
+ArUco
+virig-4imus-3cams-aruco | virig_4imus_3cams_aurco_01 | mvis_4imus_3cams_aruco/aruco_01 |
+4 IMUs + 4 cameras
+virig-4imus-4cams | 4imus_4cams_01 | mvis_4imus_4cams/bag_01 |
+5 IMUs + 4 cameras
+virig-5imus-4cams | 5imus_4cams_01 | vi_sensor_rigs_5imus/bag_01 |
+Looper Insight 9
+looper-insight9 | looper_1 | looper_insight9/bag_1 |
+Monado MIC
+converted/tum_mic | MIC01 | tum_mic/MIC01 |
+
+- Full recordings in MVIS: add _full to the key of the three sets with a lite form, for example
+mvis_4imus_3cams_full/april_01.
+
+- aurco: the ArUco file names spell it so; we kept them as recorded.
+
+- No virig_ prefix: the 4-camera and 5-IMU file names lack it; we kept them as recorded.
+
+- Looper: the recording numbers have no leading zero.
+
+- tum_mic: an older key and folder name for the Monado MIC set (Valve Index), kept so existing configs work.
+
+- GiLabs: folders are named by device serial and recording time.
 
 ## Citation
 
