@@ -215,10 +215,10 @@ datasets:
     licence: CC BY 4.0
     intro: "Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics."
     chips: ["2 global-shutter + 1 rolling-shutter camera", "MEMS IMU, 400 Hz", "AprilGrid 6×6, 55 mm"]
-    image: {src: /media/sensors/looper-insight9/looper-insight9.jpg, alt: "LooperRobotics Insight 9, front view", credit: "Photo: LooperRobotics, Insight 9 product page"}
+    image: {src: /media/sensors/looper-insight9/looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page"}
     links:
       example: /benchmark/examples/looper-insight9/
-      dataset: /datasets/#partner-recordings-on-the-hub
+      dataset: /datasets/looper-insight9/
       sensor: /devices/looper-insight9/
     components:   # what this evaluation calibrated, by chip; same fields as public_sensors.yaml, plus device: the device it sits on
       cameras:

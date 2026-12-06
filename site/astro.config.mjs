@@ -201,6 +201,7 @@ export default defineConfig({
             { label: 'VI-Rig 4 IMUs + 3 cams, ArUco', link: '/datasets/virig-4imus-3cams-aruco/' },
             { label: 'VI-Rig 4 IMUs + 4 cams', link: '/datasets/virig-4imus-4cams/' },
             { label: 'VI-Rig 5 IMUs + 4 cams', link: '/datasets/virig-5imus-4cams/' },
+            { label: 'Looper Insight 9', link: '/datasets/looper-insight9/' },
             { label: 'Download without an account', link: '/datasets/download/' },
             { label: 'Licences', link: '/about/license/#datasets' },
           ],

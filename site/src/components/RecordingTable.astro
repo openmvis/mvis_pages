@@ -3,12 +3,13 @@
 // The link text is the size; the file name is in title and aria-label. Logic: recordings.mjs. Data: the download list.
 // `note`: the key line under the table, one sentence per drawn column (this component drops the sentences of the
 // columns that are not drawn, so a note can be written once for the set). `code` in a note is shown as code; no
-// other markup. The table opts out of Starlight's content styles (not-content) so five columns fit 360 px.
+// other markup. `prefix`: only the recordings whose name starts with it (groups sharing a folder). The table opts out
+// of Starlight's content styles (not-content) so five columns fit 360 px.
 import { files, size, type Repo } from './downloads';
 import { table, HEAD, clickName } from './recordings.mjs';
-interface Props { repo: Repo; set: string; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
-const { repo, set, note } = Astro.props;
-const t = table(files(repo), set);
+interface Props { repo: Repo; set: string; prefix?: string; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
+const { repo, set, prefix = '', note } = Astro.props;
+const t = table(files(repo), set, prefix);
 const name = (f: any) => f.path.split('/').pop();
 const hub = `https://huggingface.co/datasets/calibench-vi/${repo}/tree/main/${set}`;
 const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 === 1, x }));

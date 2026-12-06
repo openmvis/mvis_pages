@@ -28,7 +28,21 @@ test('rows are in natural order and labelled by the part the names do not share'
 });
 
 test('a set with no recordings stops the build', () => {
-  assert.throws(() => table([f('v/full/a.bag', 'full', 'v', 'a')], 'nope'), /no recordings of nope/);
+  assert.throws(() => table([f('v/full/a.bag', 'full', 'v', 'a')], 'nope'), /no recordings \* of nope/);
+});
+
+test('a prefix keeps one group of a shared folder: the Looper arm and chessboard takes', () => {
+  const files = JSON.parse(readFileSync(new URL('../public/downloads/community.json', import.meta.url))).files;
+  const arm = table(files, 'looper-insight9/data', 'looper_robot_arm_');
+  const board = table(files, 'looper-insight9/data', 'looper_chessboard_');
+  assert.deepEqual([arm.count, board.count], [2, 4]);
+  assert.deepEqual(board.rows.map((r) => r.label), ['01', '02', '03', '04']);
+  assert.throws(() => table(files, 'looper-insight9/data', 'looper_hand_'), /no recordings looper_hand_\* of/);
+});
+
+test('a sweep is in order of its offsets', () => {
+  const t = table(['+0ms', '-10ms', '+2ms', '-2ms', '+10ms'].map((o) => f(`s/x_tga_${o}.bag`, 'full', 's', `x_tga_${o}`)), 's');
+  assert.deepEqual(t.rows.map((r) => r.label), ['-10ms', '-2ms', '+0ms', '+2ms', '+10ms']);
 });
 
 test('clicks keep the folded tables\' names; ROS 2 gets its own', () => {
