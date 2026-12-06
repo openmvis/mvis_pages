@@ -136,13 +136,14 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+23 devices from 17 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - Dibuli Prism-A4L
 - Looper Robotics Insight 9
 - Intel RealSense T265
 - Valve Index
+- XGRIDS Lixel L2 Pro
 - General Intelligence Labs GI Ego1
 - General Intelligence Labs GI EGO1GS
 - Stereolabs ZED 2
@@ -186,6 +187,8 @@ Insta360
 
 - Stereolabs
 -
+
+- XGRIDS
 
 ## How to cite
 
@@ -347,6 +350,7 @@ RealSense D456 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 CyperStereo four-camera module | CC BY 4.0 | CyperStereo | 2026-11-25 |
 RoboBaton Neo | CC BY 4.0 | Shared by the maker | 2026-11-25 |
 SENSING Astra S56 | CC BY 4.0 | Shared by the maker | 2026-11-27 |
+XGRIDS Lixel L2 Pro | CC BY 4.0 | Shared by an owner of the scanner | 2026-12-04 |
 Orbbec Gemini 2 | CC BY 4.0 | OpenMVIS | 2026-12-02 |
 Dibuli Prism-A4L | CC BY 4.0 | Dibuli, public example data | 2026-11-26 |
 XQ20 | CC BY 4.0 | Feekass | 2026-11-26 |
@@ -11267,7 +11271,7 @@ Cameras, IMUs and rigs we calibrated with MVIS, one page per device. Each page h
 
 - Dataset
 
-Tracking modules · Head-worn cameras · VR headsets · 360° cameras
+Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handheld scanners
 
 ## Tracking modules
 
@@ -11320,6 +11324,10 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras
 - Insta360 ONE RS 1-Inch 360 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Sony IMX283 ×2 TDK InvenSense ICM-40609 Rolling shutter 2 cameras 1 kHz IMU
 
 - Insta360 X6 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 1 kHz IMU
+
+## Handheld scanners
+
+- XGRIDS Lixel L2 Pro Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 200 Hz IMU
 
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
@@ -16725,6 +16733,266 @@ results/front_06/cam_imu_camchain-imucam.yaml | 772 B |
 results/front_06/cam_imu_report.html | 4.5 MB |
 
 No account needed. File list: JSON · CSV.
+
+
+---
+
+# XGRIDS Lixel L2 Pro camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/xgrids-lixel-l2-pro/
+
+## Demo and values
+
+Handheld LiDAR scanner from XGRIDS with a spinning LiDAR, two back-to-back fisheye cameras of about 190° each and a 200 Hz IMU. Two hand-held recordings in front of an AprilGrid shown on a TV, solved as both fisheyes + IMU in one solve. MVIS's fisheye edge views detect the board out to about 100° from each lens axis, where the plain detector loses it. Each tab is one recording.
+The 3D scene MVIS recovered from recording 2, 250–265 s, with both fisheyes.
+
+Reprojection median 0.37 px
+cam0–cam1 baseline 100.2 mm
+cam0 $t_d$, first row −16.29 ms −0.05 ms at mid-frame
+cam0 lever arm 47.5 mm
+
+Reprojection median 0.34 px
+cam0–cam1 baseline 100.4 mm
+cam0 $t_d$, first row −16.77 ms −0.27 ms at mid-frame
+cam0 lever arm 48.6 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +46.6, −9.2, +1.9 | 47.5 | [−1.234, +1.192, −1.155] | −16.29 | past the fit × ~210° |
+cam1 | −53.5, −14.7, +3.5 | 55.5 | [−1.172, −1.238, +1.243] | −16.18 | past the fit × ~208° |
+
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +47.9, −7.6, +2.9 | 48.6 | [−1.235, +1.192, −1.155] | −16.77 | past the fit × ~210° |
+cam1 | −52.4, −13.4, +4.5 | 54.2 | [−1.172, −1.238, +1.243] | −16.61 | past the fit × ~209° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+### The two recordings compared
+
+Both recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right.
+Camera | Recording | Lever arm (mm) | Focal length (px) | Centre (px) | Time offset (ms) | Corners |
+Left | 2 (473 s) | (46.60, -9.17, 1.89) | 959.11 | (1993.5, 1510.5) | -16.29 | 50,424 |
+Left | 1 (198 s) | (47.88, -7.64, 2.86) | 958.86 | (1992.8, 1510.6) | -16.77 | 17,276 |
+Right | 2 (473 s) | (-53.45, -14.65, 3.48) | 960.42 | (1994.9, 1509.4) | -16.18 | 89,672 |
+Right | 1 (198 s) | (-52.35, -13.38, 4.55) | 961.79 | (1994.7, 1509.5) | -16.61 | 41,868 |
+
+Focal lengths agree within 1.4 px and image centres within 0.7 px. Lever arms differ by up to 1.5 mm; the longer recording has more than twice the corners. The distance between the cameras is 100.21 mm and 100.41 mm.
+
+### Compared with the calibration stored in the scanner
+
+The scanner stores its own calibration: kb4 intrinsics per camera, the right camera relative to the left, and each camera and the IMU relative to the LiDAR motor. Chaining the motor transforms gives each camera in the IMU frame. Lever arms are in the IMU frame.
+Camera | Source | Lever arm (mm) | Focal length (px) | Centre (px) | Rotation vs stored |
+Left | Stored in the scanner | (48.88, -8.25, 3.97) | 959.92 | (1991.6, 1507.4) | – |
+Left | Recording 2 | (46.60, -9.17, 1.89) | 959.11 | (1993.5, 1510.5) | 0.38° |
+Left | Recording 1 | (47.88, -7.64, 2.86) | 958.86 | (1992.8, 1510.6) | 0.39° |
+Right | Stored in the scanner | (-55.56, -14.66, 4.98) | 963.32 | (1991.7, 1508.8) | – |
+Right | Recording 2 | (-53.45, -14.65, 3.48) | 960.42 | (1994.9, 1509.4) | 0.18° |
+Right | Recording 1 | (-52.35, -13.38, 4.55) | 961.79 | (1994.7, 1509.5) | 0.20° |
+
+Rotations agree within 0.4°, and the rotation between the two cameras within 0.2°. Lever arms differ by 1.6 to 3.5 mm, mostly along x and z, and the distance between the cameras is 4.2 to 4.4 mm shorter than the stored value. The focal lengths come out 0.8 to 2.9 px lower and the image centres up to 3 px lower in the image. The stored calibration has no time offset or rolling-shutter readout, so those have nothing to compare with.
+
+### Edge views
+
+A fisheye squeezes the board near the rim of the image, and the plain AprilGrid detector loses it there. MVIS renders virtual pinhole views pointing 65° and 85° from each lens axis and detects the board in those, then maps the corners back; where the full image and a view disagree on a tag, it keeps the corners that fit the neighbouring tags. On these recordings that finds the board out to about 100° from the lens axis. Turn it on with board.detection.edge_views: {enabled: true, preset: l2pro}.
+To see what they change, we solved both lite recordings again with edge views off, on the same MVIS version and settings. Lever arms are in the IMU frame; values are from the lite bags, so they differ slightly from the tables above.
+| Recording 1, off | Recording 1, on | Recording 2, off | Recording 2, on |
+Corners used | 29,024 | 59,180 | 85,672 | 139,688 |
+Farthest corner from the lens axis, left / right | 96.0° / 97.0° | 99.5° / 99.8° | 97.6° / 98.6° | 99.9° / 100.2° |
+Reprojection median | 0.55 px | 0.34 px | 0.54 px | 0.37 px |
+Reprojection RMS | 1.98 px | 0.88 px | 2.03 px | 1.02 px |
+Focal length, left / right | 959.2 / 964.6 px | 958.9 / 961.8 px | 961.6 / 962.1 px | 959.1 / 960.4 px |
+Left lever arm (mm) | (45.80, -8.22, 2.82) | (47.75, -7.74, 2.60) | (45.22, -9.31, 2.00) | (46.64, -9.10, 1.96) |
+Distance between the cameras | 97.33 mm | 100.39 mm | 97.09 mm | 100.18 mm |
+
+With edge views on, the solves use 2.0 times (recording 1) and 1.6 times (recording 2) the corners. In recording 1 the detected corners grow 1.5 to 1.8 times within 60° of the lens axis, 4.2 to 5.1 times between 75° and 90°, and 5 to 14 times between 90° and 105°. The error goes down while far more rim corners go in, so the added corners fit the lens model. Without edge views, recording 2 misses the 2 px RMS limit of its config and the solve is marked failed.
+The values move too. The focal lengths of the two recordings agree within 1.4 px with edge views and within 2.5 px without, and with edge views the two lenses get similar distortion (without them they differ sharply in recording 1). The distance between the cameras grows by about 3.1 mm, toward the 104.64 mm stored in the scanner; the rest of that gap is not explained (see Limits).
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: past the fit × ~210°, corners reach 101° from the axis · cam1: past the fit × ~208°, corners reach 100° from the axis
+
+Calibrated field of view, horizontal × vertical. cam0: past the fit × ~210°, corners reach 100° from the axis · cam1: past the fit × ~209°, corners reach 100° from the axis
+
+cam0 cam1
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ −0.36 ms Gyro–accel time offset $t_{ga}$ +0.02 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.36 ± 0.26 ms.
+Gyro scale x+0.07 %
+Gyro scale y−0.25 %
+Gyro scale z−0.16 %
+Accel scale x+0.10 %
+Accel scale y+0.04 %
+Accel scale z+0.19 %
+−8 %0+8 %
+
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.02 ± 0.33 ms.
+Gyro scale x+0.11 %
+Gyro scale y−0.21 %
+Gyro scale z−0.15 %
+Accel scale x+0.05 %
+Accel scale y+0.05 %
+Accel scale z+0.19 %
+−8 %0+8 %
+
+Timing cam0 $t_d$, first row −16.29 ms cam0 $t_d$, first row −16.77 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$−16.29 ms
+cam1 $t_d$−16.18 ms
+IMU $t_{ga}$−0.36 ms
+−20 ms0+20 ms
+
+cam0 $t_d$−16.77 ms
+cam1 $t_d$−16.61 ms
+IMU $t_{ga}$+0.02 ms
+−20 ms0+20 ms
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 959.11 |
+fy px | 958.88 |
+cx px | 1993.52 |
+cy px | 1510.53 |
+k1 | −0.02741 |
+k2 | −0.00291 |
+k3 | −0.00007 |
+k4 | −0.00014 |
+Lever x mm | +46.60 |
+Lever y mm | −9.17 |
+Lever z mm | +1.89 |
+log(R) rad | [−1.2342, +1.1915, −1.1549] |
+$t_d$ ms | −16.288 |
+Reprojection px | 1.072 |
+Readout ms | +32.48 |
+cam1 |
+fx px | 960.42 |
+fy px | 959.98 |
+cx px | 1994.91 |
+cy px | 1509.36 |
+k1 | −0.02639 |
+k2 | −0.00375 |
+k3 | 0.00032 |
+k4 | −0.00020 |
+Lever x mm | −53.45 |
+Lever y mm | −14.65 |
+Lever z mm | +3.48 |
+log(R) rad | [−1.1722, −1.2380, +1.2428] |
+$t_d$ ms | −16.181 |
+Reprojection px | 0.989 |
+Readout ms | +32.37 |
+IMU |
+$t_{ga}$ ms | −0.36 ± 0.26 |
+
+Parameter | MVIS |
+cam0 |
+fx px | 958.86 |
+fy px | 958.78 |
+cx px | 1992.78 |
+cy px | 1510.60 |
+k1 | −0.02817 |
+k2 | −0.00242 |
+k3 | −0.00015 |
+k4 | −0.00014 |
+Lever x mm | +47.88 |
+Lever y mm | −7.64 |
+Lever z mm | +2.86 |
+log(R) rad | [−1.2349, +1.1916, −1.1548] |
+$t_d$ ms | −16.772 |
+Reprojection px | 0.934 |
+Readout ms | +33.00 |
+cam1 |
+fx px | 961.79 |
+fy px | 961.44 |
+cx px | 1994.71 |
+cy px | 1509.51 |
+k1 | −0.02857 |
+k2 | −0.00220 |
+k3 | −0.00016 |
+k4 | −0.00015 |
+Lever x mm | −52.35 |
+Lever y mm | −13.38 |
+Lever z mm | +4.55 |
+log(R) rad | [−1.1724, −1.2376, +1.2427] |
+$t_d$ ms | −16.610 |
+Reprojection px | 0.861 |
+Readout ms | +32.42 |
+IMU |
+$t_{ga}$ ms | +0.02 ± 0.33 |
+
+## Limits
+
+- One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+- The distance between the two cameras comes out at 100.2 and 100.4 mm in the two recordings, against 104.64 mm in the calibration stored in the scanner. The tag size, measured at 65.4 ± 0.5 mm, does not explain the gap; we have not found the cause. We do not know how the stored calibration was made.
+- The rows under Stored in the scanner's calibration files are our reading of its calibration files (camera.yaml, extrinsic_camera_motor.yaml, extrinsic_imu_motor.yaml, version V3.1.1). The maker has not documented them, and we chain the motor transforms ourselves.
+- Each lens sees the board near its rim mostly on the side facing the other lens, so the lens model on the far side and at the bottom is less constrained.
+- The cameras run at about 3 Hz, so the two recordings hold 595 and 1,420 frames per camera; many frames show motion blur, which raises the P95 error.
+- The board is shown on a TV. Gravity is the MVIS default, not the local value; a wrong gravity value goes into the accelerometer scale by the same ratio.
+- Not affiliated with or endorsed by XGRIDS.
+
+## Specifications
+
+Published by the maker |
+Maker | XGRIDS |
+Cameras | 2 panoramic cameras, 48 MP each, about 190° × 190°; a third 1 MP positioning camera is not recorded in these files |
+Stored in the scanner's calibration files |
+LiDAR | Hesai PandarXT-32 on a motor, not used here |
+Distance between the cameras | 104.64 mm; right camera in the left camera frame (0.70, 0.38, -104.64) mm (solved here: 100.21 and 100.41 mm) |
+Left camera | focal length 959.92 / 960.23 px, centre (1991.6, 1507.4) px (solved here: 959.11 / 958.88 px, (1993.5, 1510.5)) |
+Right camera | focal length 963.32 / 963.36 px, centre (1991.7, 1508.8) px (solved here: 960.42 / 959.98 px, (1994.9, 1509.4)) |
+Cameras and IMU | Each given relative to the LiDAR motor; chained, the left camera sits at (48.88, -8.25, 3.97) mm and the right at (-55.56, -14.66, 4.98) mm in the IMU frame |
+Measured in these recordings |
+Images in these recordings | 2 × 4000×3000 grey at about 3 Hz, stored by the scanner as H.264 all-intra; the two cameras fire within 18 µs |
+Lenses | 2 fisheye lenses, back to back; the board is seen out to about 100° from each lens axis |
+Shutter | Rolling; readout 32.4 ms top to bottom, solved here |
+IMU | 6-axis, 200 Hz |
+Calibrated field of view | cam0 past the fit × ~210° · cam1 past the fit × ~208° |
+
+## How it was run
+
+- Both fisheyes with the IMU in one solve. Kannala-Brandt fisheye model (kb4), seeded from per-camera values and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Board corners are detected in the full image and in virtual pinhole views at 65° and 85° from each lens axis (MVIS edge views, preset l2pro), which find the board near the rim where the fisheye squeezes it; where the full image and a view disagree on a tag, the corners that fit the neighbouring tags are kept (board fit). Camera states at 30 Hz. Gravity is the MVIS default, 9.81 $\mathrm{m/s^2}$. Solved 2026-12-06 from the published lossless bags.
+
+## Dataset
+
+Recordings | 2 recordings, hand-held in front of the board: 198 s (595 frames per camera, 39,800 IMU samples) and 473 s (1,420 frames per camera, 95,000 IMU samples) |
+Format | ROS1 bags converted from the scanner's own file. Lite: every frame as JPEG 95 (2.0 and 4.7 GB). Full: every frame as lossless PNG (4.3 and 10.4 GB) |
+Board | AprilGrid 6×6, tag 65 mm (measured with a tape on the screen), spacing 0.3, family t36h11, shown on a TV |
+Data | Calibench-VI community, xgrids-lixel-l2-pro/data/. Recorded for this project; frames as recorded |
+Configs and results | Calibench-VI community, xgrids-lixel-l2-pro/ |
+Licence | see License |
+
+AprilGrid 6 × 6, 488 × 488 mm. Standard pattern, to scale
 
 
 ---
@@ -23119,18 +23387,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-22 devices calibrated
-53 + 22 cameras + IMUs on them
+23 devices calibrated
+55 + 23 cameras + IMUs on them
 5 chip makers named
-22 / 75 parts not known
+25 / 78 parts not known
 
-Image sensors 37 of 53 cameras named, on the devices below
+Image sensors 37 of 55 cameras named, on the devices below
 
-OmniVision 19 SmartSens 15 Sony 3 not known 16
+OmniVision 19 SmartSens 15 Sony 3 not known 18
 
-IMU chips 16 of 22 IMUs named, on the devices below
+IMU chips 16 of 23 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 8 not known 6
+Bosch 8 TDK InvenSense 8 not known 7
 
 ### OmniVision
 
@@ -23198,13 +23466,13 @@ IMU chips · 8 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 16 cameras on 8 devices
-Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2
+Image sensors · 18 cameras on 9 devices
+Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2
 
 ### Not known
 
-IMU chips · 6 IMUs on 6 devices
-Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6
+IMU chips · 7 IMUs on 7 devices
+Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro
 Tracking modules
 Device | Image sensor | IMU chip |
 Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
@@ -23283,6 +23551,12 @@ Insta360 ONE RS 1-Inch 360 Edition 2 cameras · 1 IMU | Sony IMX283 ×2 ONE RS f
 | TDK InvenSense ICM-40609 gyro type in the metadata of a 1-Inch 360 sample video (360 Rumors) · the camera writes its gyro type into every video; the ONE RS firmware supports ICM-20948 and ICM-40609
 |
 Insta360 X6 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+
+Handheld scanners
+Device | Image sensor | IMU chip |
+XGRIDS Lixel L2 Pro 2 cameras · 1 IMU | Camera not known ×2
 | IMU not known
 |
 
