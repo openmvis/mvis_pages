@@ -14892,6 +14892,13 @@ results/report.html | 7.3 MB |
 
 No account needed. File list: JSON · CSV.
 
+GiLabs example recording (calibench-vi/datasets): 2 files, 53.8 MB
+File | Size |
+20260717_102313/manifest.json | 317 B |
+20260717_102313/recording.mcap | 53.8 MB |
+
+No account needed. File list: JSON · CSV.
+
 
 ---
 
@@ -15177,6 +15184,20 @@ results/recording-2/cam_imu.json | 4.9 kB |
 results/recording-2/cam_imu_calib.yaml | 5.2 kB |
 results/recording-2/camchain-imucam.yaml | 1.9 kB |
 results/recording-2/report.html | 7.7 MB |
+
+No account needed. File list: JSON · CSV.
+
+GiLabs example recording 1 (calibench-vi/datasets): 2 files, 67.6 MB
+File | Size |
+20260724_180045/manifest.json | 340 B |
+20260724_180045/recording.mcap | 67.6 MB |
+
+No account needed. File list: JSON · CSV.
+
+GiLabs example recording 2 (calibench-vi/datasets): 2 files, 57.3 MB
+File | Size |
+20260723_153548/manifest.json | 323 B |
+20260723_153548/recording.mcap | 57.3 MB |
 
 No account needed. File list: JSON · CSV.
 
@@ -16747,7 +16768,7 @@ you use them. Licence: see License.
 
 Dataset | Rig | Recordings | Hub folder | On this site |
 Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | looper-insight9 | dataset page · device · results · example |
-GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | files · GI Ego1 · GI EGO1GS |
+GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | GI Ego1 · GI EGO1GS (files on the device pages) |
 
 ## Device recordings
 
@@ -16789,6 +16810,199 @@ TUM RS (rolling shutter) | rolling- and global-shutter cameras + IMU | Hub recip
 Hilti 2022 | multi-camera + IMU | Hub recipe only | Hilti | – |
 Hilti 2023 handheld | multi-camera + IMU | Hub recipe only | Hilti | – |
 
+### Hosted third-party files
+
+The converted recordings we host, with their provenance files. Each opens on a click.
+
+Monado SLAM, MGC (HP Reverb G2)
+Recording | Full | Results |
+MGC01_camcalib01_1 | 813.0 MB | – |
+MGC02_camcalib02_1 | 1.1 GB | cam0: result · config cam2: result · config |
+MGC03_camcalib13_1 | 946.0 MB | cam1: result · config cam3: result · config |
+MGC04_imucalib01_1 | 1.1 GB | result · config (OpenMVIS 0.3.0) |
+MGC05_imucalib02_1 | 1.4 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
+MGC06_imucalib13_1 | 1.3 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
+MGC07_magcalib_1 | 1.7 GB | – |
+MGC08_camcalib01_2 | 933.5 MB | – |
+MGC09_camcalib02_2 | 1.2 GB | cam0: result · config cam2: result · config |
+MGC10_camcalib13_2 | 847.1 MB | cam1: result · config cam3: result · config |
+MGC11_imucalib01_2 | 1.5 GB | – |
+MGC12_imucalib02_2 | 1.1 GB | result · config |
+MGC13_imucalib13_2 | 1.5 GB | result · config |
+MGC14_magcalib_2 | 1.6 GB | – |
+MGC15_camcalib01_3 | 1.2 GB | – |
+MGC16_camcalib02_3 | 1.4 GB | cam0: result · config cam2: result · config |
+MGC17_camcalib13_3 | 1.3 GB | cam1: result · config cam3: result · config |
+MGC18_imucalib01_3 | 1.4 GB | – |
+MGC19_imucalib02_3 | 1.4 GB | result · config |
+MGC20_imucalib13_3 | 1.7 GB | result · config |
+MGC21_magcalib_3 | 1.6 GB | – |
+MGC22_camcalib01_4 | 997.0 MB | – |
+MGC23_camcalib02_4 | 614.9 MB | cam0: result · config cam2: result · config |
+MGC24_camcalib13_4 | 826.2 MB | cam1: result · config cam3: result · config |
+MGC25_imucalib01_4 | 1.2 GB | – |
+MGC26_imucalib02_4 | 1.2 GB | result · config |
+MGC27_imucalib13_4 | 1.3 GB | result · config |
+MGC28_magcalib_4 | 1.4 GB | – |
+All 28 | 34.6 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 29 files, 22.5 kB
+File | Size |
+MGC01_camcalib01_1.provenance.json | 715 B |
+MGC02_camcalib02_1.provenance.json | 719 B |
+MGC03_camcalib13_1.provenance.json | 719 B |
+MGC04_imucalib01_1.provenance.json | 719 B |
+MGC05_imucalib02_1.provenance.json | 719 B |
+MGC06_imucalib13_1.provenance.json | 719 B |
+MGC07_magcalib_1.provenance.json | 715 B |
+MGC08_camcalib01_2.provenance.json | 719 B |
+MGC09_camcalib02_2.provenance.json | 719 B |
+MGC10_camcalib13_2.provenance.json | 719 B |
+MGC11_imucalib01_2.provenance.json | 719 B |
+MGC12_imucalib02_2.provenance.json | 719 B |
+MGC13_imucalib13_2.provenance.json | 719 B |
+MGC14_magcalib_2.provenance.json | 715 B |
+MGC15_camcalib01_3.provenance.json | 719 B |
+MGC16_camcalib02_3.provenance.json | 719 B |
+MGC17_camcalib13_3.provenance.json | 719 B |
+MGC18_imucalib01_3.provenance.json | 719 B |
+MGC19_imucalib02_3.provenance.json | 719 B |
+MGC20_imucalib13_3.provenance.json | 719 B |
+MGC21_magcalib_3.provenance.json | 715 B |
+MGC22_camcalib01_4.provenance.json | 719 B |
+MGC23_camcalib02_4.provenance.json | 715 B |
+MGC24_camcalib13_4.provenance.json | 715 B |
+MGC25_imucalib01_4.provenance.json | 719 B |
+MGC26_imucalib02_4.provenance.json | 719 B |
+MGC27_imucalib13_4.provenance.json | 719 B |
+MGC28_magcalib_4.provenance.json | 715 B |
+README.md | 2.4 kB |
+
+No account needed. File list: JSON · CSV.
+
+Monado SLAM, MOC (Samsung Odyssey+)
+Recording | Full | Results |
+MOC01_camcalib_1 | 723.0 MB | result · config |
+MOC02_imucalib_1 | 586.4 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC03_magcalib_1 | 806.4 MB | – |
+MOC04_camcalib_2 | 990.1 MB | result · config |
+MOC05_imucalib_2 | 842.7 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC06_magcalib_2 | 1.1 GB | – |
+MOC07_camcalib_3 | 1.0 GB | result · config |
+MOC08_imucalib_3 | 625.5 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC09_magcalib_3 | 1.0 GB | – |
+MOC10_camcalib_4 | 1.1 GB | result · config |
+MOC11_imucalib_4 | 638.9 MB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
+MOC12_magcalib_4 | 922.5 MB | – |
+All 12 | 10.3 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 13 files, 9.2 kB
+File | Size |
+MOC01_camcalib_1.provenance.json | 644 B |
+MOC02_imucalib_1.provenance.json | 644 B |
+MOC03_magcalib_1.provenance.json | 644 B |
+MOC04_camcalib_2.provenance.json | 644 B |
+MOC05_imucalib_2.provenance.json | 644 B |
+MOC06_magcalib_2.provenance.json | 644 B |
+MOC07_camcalib_3.provenance.json | 644 B |
+MOC08_imucalib_3.provenance.json | 644 B |
+MOC09_magcalib_3.provenance.json | 644 B |
+MOC10_camcalib_4.provenance.json | 644 B |
+MOC11_imucalib_4.provenance.json | 644 B |
+MOC12_magcalib_4.provenance.json | 644 B |
+README.md | 1.5 kB |
+
+No account needed. File list: JSON · CSV.
+
+Monado SLAM, MIC (Valve Index)
+Recording | Full | Results |
+MIC01 | 2.0 GB | result · config |
+MIC02 | 3.1 GB | result · config |
+MIC03 | 2.5 GB | result · config |
+MIC04 | 5.1 GB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
+MIC05 | 4.4 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC06 | 4.1 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC07 | 2.4 GB | result · config |
+MIC08 | 2.8 GB | result · config |
+MIC09 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC10 | 5.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC11 | 1.9 GB | result · config |
+MIC12 | 4.2 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC13 | 2.5 GB | result · config |
+MIC14 | 3.1 GB | result · config |
+MIC15 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC16 | 4.7 GB | default IMU model: result · config Kalibr IMU model: result · config |
+All 16 | 55.6 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 17 files, 11.6 kB
+File | Size |
+MIC01.provenance.json | 628 B |
+MIC02.provenance.json | 628 B |
+MIC03.provenance.json | 628 B |
+MIC04.provenance.json | 628 B |
+MIC05.provenance.json | 628 B |
+MIC06.provenance.json | 628 B |
+MIC07.provenance.json | 628 B |
+MIC08.provenance.json | 628 B |
+MIC09.provenance.json | 628 B |
+MIC10.provenance.json | 629 B |
+MIC11.provenance.json | 628 B |
+MIC12.provenance.json | 628 B |
+MIC13.provenance.json | 628 B |
+MIC14.provenance.json | 628 B |
+MIC15.provenance.json | 628 B |
+MIC16.provenance.json | 628 B |
+README.md | 1.5 kB |
+
+No account needed. File list: JSON · CSV.
+
+TUM-VIE, frame cameras
+Recording | Full |
+calibA1 | 6.3 GB |
+calibA2 | 4.7 GB |
+calibB1 | 6.1 GB |
+calibB2 | 5.5 GB |
+imu_calibA1 | 1.8 GB |
+imu_calibB1 | 2.2 GB |
+imu_calibB2 | 2.2 GB |
+All 7 | 28.8 GB |
+
+Full: the converted recording (ROS 1 bag).
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 8 files, 5.5 kB
+File | Size |
+README.md | 1.2 kB |
+calibA1.provenance.json | 615 B |
+calibA2.provenance.json | 615 B |
+calibB1.provenance.json | 615 B |
+calibB2.provenance.json | 615 B |
+imu_calibA1.provenance.json | 627 B |
+imu_calibB1.provenance.json | 627 B |
+imu_calibB2.provenance.json | 627 B |
+
+No account needed. File list: JSON · CSV.
+
 - Exact sources: see
 recipes/SOURCES.md on the
 Hub.
@@ -16828,7 +17042,7 @@ ${MVIS_DATASETS}/....
 - Checks: mvis datasets checks each file’s size and SHA-256 checksum.
 
 - Without MVIS: each dataset page gives the Hugging Face CLI command, and every table cell is a plain link.
-Scripts and the file lists are on the download page.
+For scripts: File lists.
 
 ## Names
 
@@ -17878,352 +18092,6 @@ not checked for accuracy.
 
 Please cite Calibench-VI and acknowledge Looper Robotics. The BibTeX is on the
 overview page.
-
-
----
-
-# Download without an account | OpenMVIS
-
-URL: https://openmvis.com/datasets/download/
-
-Every file of the Calibench-VI datasets has a plain link. You need no Hugging Face account and no token. This
-page shows the link form, the file lists for scripts, and the files of the sets that have no page of their own.
-
-## The link
-
-The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
-the file’s path:
-
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
-
-https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
-
-- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
-
-- calibench-vi/community: one folder per device, with its recordings, configs and results.
-
-- Licence: see License. Please cite the datasets you use.
-
-## Get one file
-
-curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
-
-import urllib.request
-
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
-
-urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
-
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
-
-websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
-
-This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not confirmed that MATLAB
-reads the JPEG CompressedImage messages of a lite recording; the full recordings hold raw images.
-
-Need the full recording? Take its link from the Full column of the table on the dataset page,
-which also says when you need it, or the form field of the file lists below. For this recording it is
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
-
-## The file lists
-
-Two lists name every file, for scripts:
-
-List | JSON | CSV |
-calibench-vi/datasets | datasets.json | datasets.csv |
-calibench-vi/community | community.json | community.csv |
-
-Each row has:
-
-- folder, path: where the file is in the repository.
-
-- bytes: its size.
-
-- sha256: its checksum. Small text files have none.
-
-- url: the link to the newest version of the file.
-
-- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
-change if we correct a file later. The JSON names that version as commit.
-
-- kind: an older field, kept for scripts that use it: lite or full for the recordings of the three VI-Rig
-AprilGrid sets (their _raw twins also say full); empty for every other file, the sweep and ROS 2 files too.
-Use form instead.
-
-- form: which form of a recording the file is: full, lite, ros2 (the lite recording as one ROS 2
-.mcap file) or raw (the as-recorded twin of a full recording); empty for every file that is not a recording.
-
-- set, recording: the set and the recording the file belongs to, the same for all forms of one recording
-(the row of the download table on the dataset page); empty for every file that is not a recording.
-
-Download one folder from the list:
-
-list = webread( " https://openmvis.com/downloads/datasets.json " );
-
-files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ismember({list.files.form}, { ' lite ' , '' }));
-
-opts = weboptions( " Timeout " , Inf );
-
-for k = 1 :numel(files)
-
-[~, name, ext] = fileparts(files(k).path);
-
-websave([name ext], files(k).url_fixed, opts);
-
-end
-
-import json, os, urllib.request
-
-files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
-
-for f in files:
-
-if f[ " folder " ] == " virig-5imus-4cams " and f[ " form " ] in ( " lite " , "" ):
-
-urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
-
-This fetches the 7 lite recordings and the small files, 7.7 GB, and not the full recordings (27.8 GB) or the ROS 2
-files (7.7 GB). For those, test for form equal to full or ros2.
-
-With MVIS installed, mvis datasets download does the same and checks every file; see
-Datasets.
-
-## Limits
-
-- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
-meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
-
-- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
-resumes.
-
-## Files by dataset
-
-Sets with their own page have their download table there:
-VI-Rig 4 IMUs + 3 cameras ·
-ArUco ·
-VI-Rig 4 IMUs + 4 cameras ·
-VI-Rig 5 IMUs + 4 cameras ·
-Looper Insight 9.
-The sets below have no page of their own.
-
-### GiLabs examples
-
-GI Ego1 · GI EGO1GS
-
-7 files, 178.8 MB: direct links
-File | Size |
-0b8a40322ea8908e/20260724_180045/manifest.json | 340 B |
-0b8a40322ea8908e/20260724_180045/recording.mcap | 67.6 MB |
-4bc4f9dedb1c3a3e/20260723_153548/manifest.json | 323 B |
-4bc4f9dedb1c3a3e/20260723_153548/recording.mcap | 57.3 MB |
-README.md | 1.5 kB |
-da86d455ffc2ec00/20260717_102313/manifest.json | 317 B |
-da86d455ffc2ec00/20260717_102313/recording.mcap | 53.8 MB |
-
-No account needed. File list: JSON · CSV.
-
-### Converted third-party sets
-
-These come from other groups; we host a converted copy. Cite the original authors; see
-License.
-
-Monado SLAM, MGC (HP Reverb G2)
-
-Recording | Full | Results |
-MGC01_camcalib01_1 | 813.0 MB | – |
-MGC02_camcalib02_1 | 1.1 GB | cam0: result · config cam2: result · config |
-MGC03_camcalib13_1 | 946.0 MB | cam1: result · config cam3: result · config |
-MGC04_imucalib01_1 | 1.1 GB | result · config (OpenMVIS 0.3.0) |
-MGC05_imucalib02_1 | 1.4 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
-MGC06_imucalib13_1 | 1.3 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
-MGC07_magcalib_1 | 1.7 GB | – |
-MGC08_camcalib01_2 | 933.5 MB | – |
-MGC09_camcalib02_2 | 1.2 GB | cam0: result · config cam2: result · config |
-MGC10_camcalib13_2 | 847.1 MB | cam1: result · config cam3: result · config |
-MGC11_imucalib01_2 | 1.5 GB | – |
-MGC12_imucalib02_2 | 1.1 GB | result · config |
-MGC13_imucalib13_2 | 1.5 GB | result · config |
-MGC14_magcalib_2 | 1.6 GB | – |
-MGC15_camcalib01_3 | 1.2 GB | – |
-MGC16_camcalib02_3 | 1.4 GB | cam0: result · config cam2: result · config |
-MGC17_camcalib13_3 | 1.3 GB | cam1: result · config cam3: result · config |
-MGC18_imucalib01_3 | 1.4 GB | – |
-MGC19_imucalib02_3 | 1.4 GB | result · config |
-MGC20_imucalib13_3 | 1.7 GB | result · config |
-MGC21_magcalib_3 | 1.6 GB | – |
-MGC22_camcalib01_4 | 997.0 MB | – |
-MGC23_camcalib02_4 | 614.9 MB | cam0: result · config cam2: result · config |
-MGC24_camcalib13_4 | 826.2 MB | cam1: result · config cam3: result · config |
-MGC25_imucalib01_4 | 1.2 GB | – |
-MGC26_imucalib02_4 | 1.2 GB | result · config |
-MGC27_imucalib13_4 | 1.3 GB | result · config |
-MGC28_magcalib_4 | 1.4 GB | – |
-All 28 | 34.6 GB | results page |
-
-Full: the converted recording (ROS 1 bag).
-Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
-
-No account needed. File list: JSON · CSV.
-Browse this folder on the Hub.
-
-Provenance files: 29 files, 22.5 kB
-File | Size |
-MGC01_camcalib01_1.provenance.json | 715 B |
-MGC02_camcalib02_1.provenance.json | 719 B |
-MGC03_camcalib13_1.provenance.json | 719 B |
-MGC04_imucalib01_1.provenance.json | 719 B |
-MGC05_imucalib02_1.provenance.json | 719 B |
-MGC06_imucalib13_1.provenance.json | 719 B |
-MGC07_magcalib_1.provenance.json | 715 B |
-MGC08_camcalib01_2.provenance.json | 719 B |
-MGC09_camcalib02_2.provenance.json | 719 B |
-MGC10_camcalib13_2.provenance.json | 719 B |
-MGC11_imucalib01_2.provenance.json | 719 B |
-MGC12_imucalib02_2.provenance.json | 719 B |
-MGC13_imucalib13_2.provenance.json | 719 B |
-MGC14_magcalib_2.provenance.json | 715 B |
-MGC15_camcalib01_3.provenance.json | 719 B |
-MGC16_camcalib02_3.provenance.json | 719 B |
-MGC17_camcalib13_3.provenance.json | 719 B |
-MGC18_imucalib01_3.provenance.json | 719 B |
-MGC19_imucalib02_3.provenance.json | 719 B |
-MGC20_imucalib13_3.provenance.json | 719 B |
-MGC21_magcalib_3.provenance.json | 715 B |
-MGC22_camcalib01_4.provenance.json | 719 B |
-MGC23_camcalib02_4.provenance.json | 715 B |
-MGC24_camcalib13_4.provenance.json | 715 B |
-MGC25_imucalib01_4.provenance.json | 719 B |
-MGC26_imucalib02_4.provenance.json | 719 B |
-MGC27_imucalib13_4.provenance.json | 719 B |
-MGC28_magcalib_4.provenance.json | 715 B |
-README.md | 2.4 kB |
-
-No account needed. File list: JSON · CSV.
-
-Monado SLAM, MOC (Samsung Odyssey+)
-
-Recording | Full | Results |
-MOC01_camcalib_1 | 723.0 MB | result · config |
-MOC02_imucalib_1 | 586.4 MB | default IMU model: result · config Kalibr IMU model: result · config |
-MOC03_magcalib_1 | 806.4 MB | – |
-MOC04_camcalib_2 | 990.1 MB | result · config |
-MOC05_imucalib_2 | 842.7 MB | default IMU model: result · config Kalibr IMU model: result · config |
-MOC06_magcalib_2 | 1.1 GB | – |
-MOC07_camcalib_3 | 1.0 GB | result · config |
-MOC08_imucalib_3 | 625.5 MB | default IMU model: result · config Kalibr IMU model: result · config |
-MOC09_magcalib_3 | 1.0 GB | – |
-MOC10_camcalib_4 | 1.1 GB | result · config |
-MOC11_imucalib_4 | 638.9 MB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
-MOC12_magcalib_4 | 922.5 MB | – |
-All 12 | 10.3 GB | results page |
-
-Full: the converted recording (ROS 1 bag).
-Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
-
-No account needed. File list: JSON · CSV.
-Browse this folder on the Hub.
-
-Provenance files: 13 files, 9.2 kB
-File | Size |
-MOC01_camcalib_1.provenance.json | 644 B |
-MOC02_imucalib_1.provenance.json | 644 B |
-MOC03_magcalib_1.provenance.json | 644 B |
-MOC04_camcalib_2.provenance.json | 644 B |
-MOC05_imucalib_2.provenance.json | 644 B |
-MOC06_magcalib_2.provenance.json | 644 B |
-MOC07_camcalib_3.provenance.json | 644 B |
-MOC08_imucalib_3.provenance.json | 644 B |
-MOC09_magcalib_3.provenance.json | 644 B |
-MOC10_camcalib_4.provenance.json | 644 B |
-MOC11_imucalib_4.provenance.json | 644 B |
-MOC12_magcalib_4.provenance.json | 644 B |
-README.md | 1.5 kB |
-
-No account needed. File list: JSON · CSV.
-
-Monado SLAM, MIC (Valve Index)
-
-Recording | Full | Results |
-MIC01 | 2.0 GB | result · config |
-MIC02 | 3.1 GB | result · config |
-MIC03 | 2.5 GB | result · config |
-MIC04 | 5.1 GB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
-MIC05 | 4.4 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC06 | 4.1 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC07 | 2.4 GB | result · config |
-MIC08 | 2.8 GB | result · config |
-MIC09 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC10 | 5.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC11 | 1.9 GB | result · config |
-MIC12 | 4.2 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC13 | 2.5 GB | result · config |
-MIC14 | 3.1 GB | result · config |
-MIC15 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
-MIC16 | 4.7 GB | default IMU model: result · config Kalibr IMU model: result · config |
-All 16 | 55.6 GB | results page |
-
-Full: the converted recording (ROS 1 bag).
-Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
-
-No account needed. File list: JSON · CSV.
-Browse this folder on the Hub.
-
-Provenance files: 17 files, 11.6 kB
-File | Size |
-MIC01.provenance.json | 628 B |
-MIC02.provenance.json | 628 B |
-MIC03.provenance.json | 628 B |
-MIC04.provenance.json | 628 B |
-MIC05.provenance.json | 628 B |
-MIC06.provenance.json | 628 B |
-MIC07.provenance.json | 628 B |
-MIC08.provenance.json | 628 B |
-MIC09.provenance.json | 628 B |
-MIC10.provenance.json | 629 B |
-MIC11.provenance.json | 628 B |
-MIC12.provenance.json | 628 B |
-MIC13.provenance.json | 628 B |
-MIC14.provenance.json | 628 B |
-MIC15.provenance.json | 628 B |
-MIC16.provenance.json | 628 B |
-README.md | 1.5 kB |
-
-No account needed. File list: JSON · CSV.
-
-TUM-VIE, frame cameras
-
-Recording | Full |
-calibA1 | 6.3 GB |
-calibA2 | 4.7 GB |
-calibB1 | 6.1 GB |
-calibB2 | 5.5 GB |
-imu_calibA1 | 1.8 GB |
-imu_calibB1 | 2.2 GB |
-imu_calibB2 | 2.2 GB |
-All 7 | 28.8 GB |
-
-Full: the converted recording (ROS 1 bag).
-
-No account needed. File list: JSON · CSV.
-Browse this folder on the Hub.
-
-Provenance files: 8 files, 5.5 kB
-File | Size |
-README.md | 1.2 kB |
-calibA1.provenance.json | 615 B |
-calibA2.provenance.json | 615 B |
-calibB1.provenance.json | 615 B |
-calibB2.provenance.json | 615 B |
-imu_calibA1.provenance.json | 627 B |
-imu_calibB1.provenance.json | 627 B |
-imu_calibB2.provenance.json | 627 B |
-
-No account needed. File list: JSON · CSV.
-
-### Device recordings
-
-Each page of the Device wiki ends with the files of that device’s folder in
-calibench-vi/community. The whole repository is in community.json.
 
 
 ---
@@ -23528,6 +23396,125 @@ IMUs
 
 - TDK InvenSense MPU-6500 iniVation mDAVIS346
 - TDK InvenSense MPU-9250 Snapdragon Flight
+
+
+---
+
+# File lists | OpenMVIS
+
+URL: https://openmvis.com/reference/file-lists/
+
+Every file of the Calibench-VI datasets has a plain link, and two file lists name them all. This page is for scripts:
+the link form, one file with curl, Python or MATLAB, the fields of the lists and a folder download. To browse a set’s
+files, use the download table on its dataset page or device page.
+
+## The link
+
+The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
+the file’s path:
+
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+
+https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+
+- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
+
+- calibench-vi/community: one folder per device, with its recordings, configs and results.
+
+- Licence: see License. Please cite the datasets you use.
+
+## Get one file
+
+curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
+
+import urllib.request
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
+
+urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
+
+websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
+
+This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
+this page ourselves, and we have not confirmed that MATLAB reads the JPEG CompressedImage messages of a lite
+recording; the full recordings hold raw images.
+
+Need the full recording? Take its link from the Full column of the table on the dataset page,
+which also says when you need it, or the form field of the file lists below. For this recording it is
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
+
+## The file lists
+
+Two lists name every file, for scripts:
+
+List | JSON | CSV |
+calibench-vi/datasets | datasets.json | datasets.csv |
+calibench-vi/community | community.json | community.csv |
+
+Each row has:
+
+- folder, path: where the file is in the repository.
+
+- bytes: its size.
+
+- sha256: its checksum. Small text files have none.
+
+- url: the link to the newest version of the file.
+
+- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
+change if we correct a file later. The JSON names that version as commit.
+
+- kind: an older field, kept for scripts that use it: lite or full for the recordings of the three VI-Rig
+AprilGrid sets (their _raw twins also say full); empty for every other file, the sweep and ROS 2 files too.
+Use form instead.
+
+- form: which form of a recording the file is: full, lite, ros2 (the lite recording as one ROS 2
+.mcap file) or raw (the as-recorded twin of a full recording); empty for every file that is not a recording.
+
+- set, recording: the set and the recording the file belongs to, the same for all forms of one recording
+(the row of the download table on the dataset page); empty for every file that is not a recording.
+
+Download one folder from the list:
+
+list = webread( " https://openmvis.com/downloads/datasets.json " );
+
+files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ismember({list.files.form}, { ' lite ' , '' }));
+
+opts = weboptions( " Timeout " , Inf );
+
+for k = 1 :numel(files)
+
+[~, name, ext] = fileparts(files(k).path);
+
+websave([name ext], files(k).url_fixed, opts);
+
+end
+
+import json, os, urllib.request
+
+files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
+
+for f in files:
+
+if f[ " folder " ] == " virig-5imus-4cams " and f[ " form " ] in ( " lite " , "" ):
+
+urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
+
+This fetches the 7 lite recordings and the small files, 7.7 GB, and not the full recordings (27.8 GB) or the ROS 2
+files (7.7 GB). For those, test for form equal to full or ros2.
+
+With MVIS installed, mvis datasets download does the same and checks every file; see
+Datasets.
+
+## Limits
+
+- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
+meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
+
+- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
+resumes.
 
 
 ---
