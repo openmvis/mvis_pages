@@ -8,7 +8,7 @@ pageType: reference
 wide: true
 ---
 
-import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 
 The same rig as [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/), recorded in front of printed ArUco tags
 instead of one AprilGrid. ArUco tags are square marker codes, like AprilTags, from another family. The tags are
@@ -68,7 +68,7 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams-aruco" />
+<RecordingTable repo="datasets" set="virig-4imus-3cams-aruco" note={{ full: "the whole recording, raw images. There is no lite copy." }} />
 
 ## Cite
 

@@ -3,7 +3,7 @@ sidebar:
   order: 1
   label: VI-Rig 4 IMUs + 3 cams
 title: "VI-Rig: 4 IMUs + 3 cameras"
-description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag and as the full bag.
+description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag, as the full bag and as a ROS 2 file.
 pageType: reference
 wide: true
 ---
@@ -11,6 +11,7 @@ wide: true
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
 import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
 
 Three global-shutter cameras and four IMUs on one frame, recorded in front of an AprilGrid. The
@@ -30,9 +31,11 @@ Three global-shutter cameras and four IMUs on one frame, recorded in front of an
 No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
 quality 95, every IMU message. [What lite means](#recordings).
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="recordings" title="Lite recordings" open />
-
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/full" only="recordings" title="Full recordings (raw images)" />
+<RecordingTable repo="datasets" set="virig-4imus-3cams" note={{
+  full: "the whole recording, raw images.",
+  lite: "the 100 s with the most motion, JPEG quality 95, every IMU message.",
+  ros2: "the lite recording as one ROS 2 file (`.mcap`; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap`).",
+}} />
 
 <DownloadTable repo="datasets" folder="virig-4imus-3cams" only="other" title="Board file, configs and check files" />
 
@@ -63,7 +66,8 @@ hf download calibench-vi/datasets --repo-type dataset \
   --local-dir ./calibench
 ```
 
-For the full recordings use `--include "virig-4imus-3cams/full/virig_*.bag"`.
+For the full recordings use `--include "virig-4imus-3cams/full/virig_*.bag"`; for the ROS 2 files,
+`--include "virig-4imus-3cams/*_lite.mcap"`.
 
 ## The rig
 
@@ -152,7 +156,7 @@ the value as much as one typical step from one recording to the next.
 
 <DownloadTable repo="datasets" folder="virig-4imus-3cams/samples" title="Samples for testing a reader" />
 
-- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+- **Where the full recordings are:** the Full column of the table under [Download](#download), or the folder
   [`virig-4imus-3cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/full).
 
 ### How to solve a lite recording
@@ -172,12 +176,13 @@ a tool can find the delay between gyroscope and accelerometer ($t_{ga}$). See [W
   IMU data and the injected delay are unchanged. MVIS recovers the injected delay from the lite bags within
   0.021 ms of the full bags, at all 11 delays.
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/tga-sweep" only="recordings" title="Lite sweep" />
-
 - **Full sweep (raw images):** the Kalibr and Basalt numbers of the sweep were computed on these. Basalt needs
   them.
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/full/tga-sweep" only="recordings" title="Full sweep (raw images)" />
+<RecordingTable repo="datasets" set="virig-4imus-3cams/tga-sweep" note={{
+  full: "the 80 s window, raw images.",
+  lite: "the same window, JPEG quality 95.",
+}} />
 
 - **Beside them:** a README with the value at each delay, the MVIS calibration used for the correction, and the
   provenance files. They are in the "Board file, configs and check files" table under [Download](#download).

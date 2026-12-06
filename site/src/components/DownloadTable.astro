@@ -2,21 +2,16 @@
 // The files of one folder of a Hub dataset repository, each with a plain download link (no account needed).
 // Data: site/public/downloads/<repo>.json, written by site/scripts/export_downloads.py (python/mvis_site/downloads.py).
 // Folded, because a folder can hold a hundred files; `open` shows it unfolded.
-// `only` splits a dataset folder that holds lite and full recordings into separate tables:
-//   "recordings" = the .bag files directly in `folder` (the lite ones in <set>, the full ones in <set>/full),
-//   "other"      = every file under `folder` that is not a .bag (board file, configs, check files).
-// Which file is lite or full is the list's `kind` field; a recordings table that would mix lite with anything else
-// stops the build.
+// `only="other"`: every file under `folder` that is not a recording (not a .bag, not a ROS 2 .mcap): board file,
+// configs, check files. The recordings of a set are in RecordingTable.
 import { files as listed, size, type Repo } from './downloads';
-interface Props { repo: Repo; folder: string; open?: boolean; only?: 'recordings' | 'other'; title?: string }
+interface Props { repo: Repo; folder: string; open?: boolean; only?: 'other'; title?: string }
 const { repo, folder, open = false, only, title } = Astro.props;
 if (only && !title) throw new Error(`DownloadTable ${folder}: \`only\` needs a \`title\``);
 const rest = (f: any) => f.path.slice(folder.length + 1);
-const keep = (f: any) => (only === 'recordings' ? /^[^/]+\.bag$/.test(rest(f)) : only === 'other' ? !f.path.endsWith('.bag') : true);
+const keep = (f: any) => only !== 'other' || !/\.(bag|mcap)$/.test(f.path);
 const files = listed(repo).filter((f: any) => f.path.startsWith(folder + '/') && keep(f));
 if (!files.length) throw new Error(`no ${only ?? 'files'} under ${folder}/ in the ${repo} download list`);
-if (only === 'recordings' && files.some((f: any) => f.kind === 'lite') && files.some((f: any) => f.kind !== 'lite'))
-  throw new Error(`lite and other recordings mixed in ${folder}/: move the originals to full/ or run export_downloads.py`);
 const total = files.reduce((s: number, f: any) => s + f.bytes, 0);
 ---
 
@@ -31,9 +26,7 @@ const total = files.reduce((s: number, f: any) => s + f.bytes, 0);
     </tbody>
   </table>
   <p>
-    Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-    <a href={`/downloads/${repo}.json`}>{repo}.json</a>, <a href={`/downloads/${repo}.csv`}>{repo}.csv</a>.
-    See <a href="/datasets/download/">Download without an account</a>.
+    No account needed. File list: <a href={`/downloads/${repo}.json`}>JSON</a> · <a href={`/downloads/${repo}.csv`}>CSV</a>.
   </p>
 </details>
 

@@ -1,0 +1,5 @@
+# Recordings whose files do not pair by name in the download table (python/mvis_site/downloads.py):
+# per list, "<set>/<name from the file>": "<recording>". export_downloads.py stops on a lite, ROS 2 or raw file
+# with no full partner; an entry here pairs it.
+community:
+  gi-ego1gs/data/gi_ego1gs_02_png: gi_ego1gs_02     # full bag kept its PNG name; lite is gi_ego1gs_02_lite.bag

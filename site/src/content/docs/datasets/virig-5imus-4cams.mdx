@@ -3,12 +3,13 @@ sidebar:
   order: 4
   label: VI-Rig 5 IMUs + 4 cams
 title: "VI-Rig: 5 IMUs + 4 cameras"
-description: Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face, each recording as a small lite bag and as the full bag.
+description: Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face, each recording as a small lite bag, as the full bag and as a ROS 2 file.
 pageType: reference
 wide: true
 ---
 
 import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
 
 Two RealSense T265 units and five IMUs on one frame, recorded in front of an AprilGrid. The two units are not
@@ -29,9 +30,11 @@ a test of time offsets across many sensors.
 No account, no install. It is recording 01 as a lite recording: the whole recording, images as JPEG quality 95,
 every IMU message. [What lite means](#recordings).
 
-<DownloadTable repo="datasets" folder="virig-5imus-4cams" only="recordings" title="Lite recordings" open />
-
-<DownloadTable repo="datasets" folder="virig-5imus-4cams/full" only="recordings" title="Full recordings (raw images)" />
+<RecordingTable repo="datasets" set="virig-5imus-4cams" note={{
+  full: "the whole recording, raw images.",
+  lite: "the whole recording, JPEG quality 95, every IMU message.",
+  ros2: "the lite recording as one ROS 2 file (`.mcap`; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap`).",
+}} />
 
 <DownloadTable repo="datasets" folder="virig-5imus-4cams" only="other" title="Board file and check files" />
 
@@ -60,7 +63,8 @@ hf download calibench-vi/datasets --repo-type dataset \
   --local-dir ./calibench
 ```
 
-For the full recordings use `--include "virig-5imus-4cams/full/*.bag"`.
+For the full recordings use `--include "virig-5imus-4cams/full/*.bag"`; for the ROS 2 files,
+`--include "virig-5imus-4cams/*_lite.mcap"`.
 
 ## The rig
 

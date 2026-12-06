@@ -1,0 +1,62 @@
+---
+// One download table for a recording set: a row per recording, a column per form (Full, Lite, ROS 2, Raw), totals.
+// The link text is the size; the file name is in title and aria-label. Logic: recordings.mjs. Data: the download list.
+// `note`: the key line under the table, one sentence per drawn column (this component drops the sentences of the
+// columns that are not drawn, so a note can be written once for the set). `code` in a note is shown as code; no
+// other markup. The table opts out of Starlight's content styles (not-content) so five columns fit 360 px.
+import { files, size, type Repo } from './downloads';
+import { table, HEAD, clickName } from './recordings.mjs';
+interface Props { repo: Repo; set: string; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
+const { repo, set, note } = Astro.props;
+const t = table(files(repo), set);
+const name = (f: any) => f.path.split('/').pop();
+const hub = `https://huggingface.co/datasets/calibench-vi/${repo}/tree/main/${set}`;
+const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 === 1, x }));
+---
+
+<div class="rt not-content">
+  <table>
+    <thead><tr><th scope="col">Recording</th>{t.cols.map((c) => <th scope="col">{HEAD[c]}</th>)}</tr></thead>
+    <tbody>
+      {t.rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          {t.cols.map((c) => {
+            const f = r.cells[c];
+            return f
+              ? <td><a href={f.url} title={name(f)} aria-label={`${name(f)}, ${size(f.bytes)}`}
+                       data-goatcounter-click={clickName(repo, f)}>{size(f.bytes)}</a></td>
+              : <td class="na" aria-label="none">–</td>;
+          })}
+        </tr>
+      ))}
+      <tr class="tot"><th scope="row">All {t.count}</th>{t.cols.map((c) => <td>{size(t.totals[c])}</td>)}</tr>
+    </tbody>
+  </table>
+</div>
+<p class="rt-key">
+  {t.cols.filter((c) => note[c]).map((c) => (
+    <span class="rt-n"><b>{HEAD[c]}:</b>{' '}{parts(note[c]!).map((p) => (p.code ? <code>{p.x}</code> : p.x))}{' '}</span>
+  ))}
+</p>
+<p class="rt-key">
+  No account needed. File list: <a href={`/downloads/${repo}.json`}>JSON</a> · <a href={`/downloads/${repo}.csv`}>CSV</a>.
+  <a href={hub}>Browse this folder on the Hub</a>.
+</p>
+
+<style>
+  .rt { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
+  .rt table { width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
+  .rt th, .rt td { padding: 0 0.4rem; white-space: nowrap; border-bottom: 1px solid var(--sl-color-gray-6); }
+  @media (max-width: 380px) { .rt th, .rt td { padding: 0 0.2rem; } .rt thead th { letter-spacing: 0; } }
+  .rt thead th { font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: 0.03em;
+    color: var(--sl-color-gray-2); background: var(--sl-color-gray-7, var(--sl-color-gray-6)); line-height: 2.25rem; }
+  .rt thead th, .rt td { text-align: right; }
+  .rt th:first-child { text-align: left; }
+  .rt tbody th { font-weight: 500; }
+  .rt td a { display: inline-block; min-height: 2.5rem; line-height: 2.5rem; color: var(--sl-color-text-accent); }
+  .rt tbody th { line-height: 2.5rem; background: transparent; }
+  .rt td.na { color: var(--sl-color-gray-3); }
+  .rt tr.tot th, .rt tr.tot td { font-weight: 600; border-bottom: 0; line-height: 2.5rem; }
+  .rt-key { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); margin-top: 0.5rem; }
+</style>
