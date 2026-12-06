@@ -1,8 +1,8 @@
 ---
 sidebar:
   order: 6
-  label: Download without an account
-title: Download without an account
+  label: Files and scripts
+title: Files and scripts
 description: Every Calibench-VI file has a plain download link that needs no Hugging Face account; file lists with sizes and SHA-256 for curl, Python and MATLAB websave.
 pageType: reference
 ---
@@ -45,8 +45,9 @@ url = "https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-
 websave("virig_4imus_3cams_april_01_lite.bag", url, weboptions("Timeout", Inf));
 ```
 
-This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not confirmed that MATLAB
-reads the JPEG `CompressedImage` messages of a lite recording; the full recordings hold raw images.
+This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
+this page ourselves, and we have not confirmed that MATLAB reads the JPEG `CompressedImage` messages of a lite
+recording; the full recordings hold raw images.
 
 **Need the full recording?** Take its link from the Full column of the table on the [dataset page](/datasets/),
 which also says when you need it, or the `form` field of the file lists below. For this recording it is

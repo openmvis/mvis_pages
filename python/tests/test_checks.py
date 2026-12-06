@@ -25,7 +25,7 @@ def _sidebar(**kw):
 
 def test_sidebar_has_benchmark_then_sensor_wiki():
     assert C.SECTIONS.index("Device wiki") == C.SECTIONS.index("Benchmark") + 1
-    assert C.BENCHMARK == ["Leaderboard", "Methodology", "Datasets eval", "Examples"]
+    assert C.BENCHMARK == ["Leaderboard", "Methodology", "Results by dataset", "Examples"]
     assert C.sidebar_problems(_sidebar(), NAV) == []
 
 
@@ -33,23 +33,23 @@ RNAV = [{"label": "VI-Rig 4 IMUs + 3 cams", "link": "/benchmark/results/virig-4i
 
 
 def test_datasets_eval_holds_one_page_per_results_nav_entry():
-    paths = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "TUM-VI"]}
+    paths = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "TUM-VI"]}
     assert C.sidebar_problems(_sidebar(paths=paths), NAV, RNAV) == []
-    swapped = {"Benchmark › Datasets eval": ["TUM-VI", "VI-Rig 4 IMUs + 3 cams"]}
+    swapped = {"Benchmark › Results by dataset": ["TUM-VI", "VI-Rig 4 IMUs + 3 cams"]}
     assert C.sidebar_problems(_sidebar(paths=swapped), NAV, RNAV) == [
-        "Benchmark › Datasets eval holds ['TUM-VI', 'VI-Rig 4 IMUs + 3 cams'], want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
+        "Benchmark › Results by dataset holds ['TUM-VI', 'VI-Rig 4 IMUs + 3 cams'], want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
     assert C.sidebar_problems(_sidebar(), NAV, RNAV) == [
-        "Benchmark › Datasets eval holds None, want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
+        "Benchmark › Results by dataset holds None, want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
 
 
 def test_grouped_results_nav_entries_sit_in_one_subgroup_at_their_first_place():
     rnav = [*RNAV[:1], {"label": "Monado MIC", "link": "/benchmark/results/monado-mic/", "group": "Monado", "nav_label": "MIC"},
             {"label": "Monado MGC", "link": "/benchmark/results/monado-mgc/", "group": "Monado", "nav_label": "MGC"}, RNAV[1]]
-    want = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "Monado", "TUM-VI"],
-            "Benchmark › Datasets eval › Monado": ["MIC", "MGC"]}
+    want = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "Monado", "TUM-VI"],
+            "Benchmark › Results by dataset › Monado": ["MIC", "MGC"]}
     assert C.results_nav_paths(rnav) == want
     assert C.sidebar_problems(_sidebar(paths=want), NAV, rnav) == []
-    flat = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "Monado MIC", "Monado MGC", "TUM-VI"]}
+    flat = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "Monado MIC", "Monado MGC", "TUM-VI"]}
     assert len(C.sidebar_problems(_sidebar(paths=flat), NAV, rnav)) == 2
 
 
@@ -71,7 +71,7 @@ def test_sidebar_problems_name_what_is_wrong():
 
 def test_a_sensor_under_benchmark_fails():
     s = _sidebar(children={"Benchmark": [*C.BENCHMARK, "Sensors"], "Device wiki": [*C.DEVICE_TOP, "Tracking", "Head-worn"]})
-    assert C.sidebar_problems(s, NAV) == ["Benchmark holds ['Leaderboard', 'Methodology', 'Datasets eval', 'Examples', 'Sensors']"]
+    assert C.sidebar_problems(s, NAV) == ["Benchmark holds ['Leaderboard', 'Methodology', 'Results by dataset', 'Examples', 'Sensors']"]
 
 
 def test_a_sensor_missing_or_twice_in_the_groups_fails():
