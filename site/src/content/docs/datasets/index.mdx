@@ -8,21 +8,22 @@ pageType: reference
 wide: true
 ---
 
-import DownloadLink from '../../../components/DownloadLink.astro';
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
 
-This page lists every dataset we use to test and benchmark MVIS and where to get it. The licence of each one is on [License](/about/license/#datasets).
+Every dataset we use to test and benchmark MVIS, and where to get it. Three Hugging Face repositories hold the
+data; you need no account for any of them.
 
-- **Where the data lives:** the [`calibench-vi/datasets`](https://huggingface.co/datasets/calibench-vi/datasets)
-  repository on Hugging Face. Calibench-VI is our visual-inertial calibration benchmark.
-- **What it hosts:** our own VI-Rig recordings, recordings from two partners, and third-party sets whose licence
-  allows us to share them again. Our calibration results are in a separate repository,
-  [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results).
-- **What it does not host:** all other third-party sets. For those, a download recipe fetches the files from the
-  original site.
-- **Results:** the reference results for each set are on the [Leaderboard](/benchmark/results/) and in
-  [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results).
+- [`calibench-vi/datasets`](https://huggingface.co/datasets/calibench-vi/datasets): the sets with a page here
+  and an MVIS key, plus the third-party sets we host. Calibench-VI is our visual-inertial calibration benchmark;
+  this repository carries its DOI.
+- [`calibench-vi/community`](https://huggingface.co/datasets/calibench-vi/community): one folder per device, the
+  recordings behind the [Device wiki](/devices/).
+- [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results): our calibration results only,
+  shown on the [Leaderboard](/benchmark/results/).
+- **Licence:** every set's row is on [License](/about/license/#datasets).
+- **Forms and names:** what lite, full, ROS 2 and raw mean is under [Forms](#forms); how a set is named in each
+  place is under [Names](#names).
 
 ## VI-Rig: our own recordings
 
@@ -32,8 +33,8 @@ recorded as ROS1 bags (one bag per recording) while we move the rig in front of 
 
 <Image src={viRig} alt="The VI-Rig: a FLIR Blackfly camera, a RealSense T265, an ELP stereo module and four IMUs on one white frame" width="420" />
 
-Three of these sets come as lite recordings (the default download), as full recordings and as ROS 2 copies of the
-lite recordings (one `.mcap` file each); each dataset page has a download table with all of them.
+Three of these sets come in lite, full and ROS 2 forms (see [Forms](#forms)); each dataset page has a download
+table with all of them.
 
 | Dataset | Cameras | IMUs | Board | Recordings | Size | Results |
 |---|---|---|---|---|---|---|
@@ -48,37 +49,6 @@ Terms used in the table:
 - **Rolling shutter:** the camera reads the image out row by row, so each row has its own capture time.
 - **AprilGrid:** a printed grid of AprilTags, square codes that the software finds and identifies in each image.
 - **ArUco:** another family of square marker tags.
-- **Lite:** a smaller copy of a recording for a quick download: images as JPEG quality 95, and for the two 4-IMU
-  sets the 100 s with the most motion. Each dataset page says how close its calibration is to the full recording
-  and when to take the full one.
-
-### Licence and access
-
-- **Licence:** see [License](/about/license/#datasets), the one list for every dataset.
-- **Access:** open. Every file on the
-  [dataset page](https://huggingface.co/datasets/calibench-vi/datasets) downloads with no account.
-
-### Download
-
-You need no Hugging Face account.
-
-**One file, no install:**
-<DownloadLink repo="datasets" path="virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag" />, a lite recording of
-VI-Rig 4 IMUs + 3 cameras.
-
-```bash
-mvis datasets list                                          # every dataset key, recording and size
-mvis datasets download --select mvis_4imus_3cams/april_01   # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
-```
-
-- **Full recordings:** add `_full` to the dataset key (`mvis_4imus_3cams_full/april_01`), or open the full table
-  on the dataset page. OpenMVIS 0.4.3 and earlier fetch the full recording with the command above.
-
-- **Where files land:** in `$MVIS_DATASETS` (default `~/Datasets`). The example configs refer to the data as
-  `${MVIS_DATASETS}/...`.
-- **Checks:** `mvis datasets` checks each file's size and SHA-256 checksum.
-- **Without MVIS:** use the Hugging Face CLI; each dataset page gives the exact command. Or use a plain link
-  per file: see [Download without an account](/datasets/download/).
 
 ## Partner recordings on the Hub
 
@@ -88,7 +58,14 @@ you use them. Licence: see [License](/about/license/#datasets).
 | Dataset | Rig | Recordings | Hub folder | On this site |
 |---|---|---|---|---|
 | Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | [`looper-insight9`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9) | [dataset page](/datasets/looper-insight9/) · [device](/devices/looper-insight9/) · [results](/benchmark/results/looper-insight9/) · [example](/benchmark/examples/looper-insight9/) |
-| GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | [`gilabs-examples`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/gilabs-examples) | [GI Ego1](/devices/gi-ego1/) · [GI EGO1GS](/devices/gi-ego1gs/) |
+| GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | [`gilabs-examples`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/gilabs-examples) | [files](/datasets/download/#gilabs-examples) · [GI Ego1](/devices/gi-ego1/) · [GI EGO1GS](/devices/gi-ego1gs/) |
+
+## Device recordings
+
+The [`calibench-vi/community`](https://huggingface.co/datasets/calibench-vi/community) repository has one folder
+per device: recordings people sent us and recordings of our own units, with their configs and MVIS results. Each
+page of the [Device wiki](/devices/) shows its folder's recordings in a download table. Some folders hold configs
+and results only.
 
 ## Third-party datasets
 
@@ -108,10 +85,10 @@ These sets come from other groups. Each keeps its own licence, listed on
 | Dataset | Rig | How to get it | Original source | On this site |
 |---|---|---|---|---|
 | TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys `tum_vi_raw`, `tum_vi_standard_512` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset) | [results](/benchmark/results/tum-vi/) · [example](/benchmark/examples/tum-vi/) |
-| Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: [`converted/tum_mic`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic) · key `tum_mic` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/valve-index/) · [results](/benchmark/results/monado-mic/) |
-| Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: [`converted/monado_mgc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_mgc) · key `monado_mgc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/hp-reverb-g2/) · [results](/benchmark/results/monado-mgc/) · [example](/benchmark/examples/monado/) |
-| Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: [`converted/monado_moc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_moc) · key `monado_moc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/samsung-odyssey-plus/) · [results](/benchmark/results/monado-moc/) |
-| TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: [`converted/tum_event`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_event) · key `tum_event` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset) | – |
+| Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: [`converted/tum_mic`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic) ([files](/datasets/download/#converted-third-party-sets)) · key `tum_mic` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/valve-index/) · [results](/benchmark/results/monado-mic/) |
+| Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: [`converted/monado_mgc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_mgc) ([files](/datasets/download/#converted-third-party-sets)) · key `monado_mgc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/hp-reverb-g2/) · [results](/benchmark/results/monado-mgc/) · [example](/benchmark/examples/monado/) |
+| Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: [`converted/monado_moc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_moc) ([files](/datasets/download/#converted-third-party-sets)) · key `monado_moc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/samsung-odyssey-plus/) · [results](/benchmark/results/monado-moc/) |
+| TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: [`converted/tum_event`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_event) ([files](/datasets/download/#converted-third-party-sets)) · key `tum_event` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset) | – |
 | UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys `uzh_fpv_davis`, `uzh_fpv_snapdragon` | [UZH](https://fpv.ifi.uzh.ch/) | [results](/benchmark/results/uzh-fpv/) · [example](/benchmark/examples/uzh-fpv/) |
 | TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key `tum_fisheye` | [TUM](https://cvg.cit.tum.de/research/vslam/double-sphere) | [Why kb4](/why/kb4/) · [MVIS results on the Hub](https://huggingface.co/datasets/calibench-vi/results/tree/main/runs/tum-fisheye/2026-11-04) |
 | TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key `tum_rgbd_bag` | [TUM](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) | – |
@@ -126,6 +103,60 @@ These sets come from other groups. Each keeps its own licence, listed on
   [`recipes/SOURCES.md`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/recipes/SOURCES.md) on the
   Hub.
 - **Add your own:** see [Submit a dataset](/contribute/submit-dataset/).
+
+## Forms
+
+A recording comes in up to four forms. Each dataset page's download table has one column per form it has.
+
+| Form | What it is | Where it sits |
+|---|---|---|
+| **Lite** (the default) | images as JPEG quality 95, every IMU message; for the two 4-IMU AprilGrid sets only the 100 s with the most motion | the set folder (`datasets`) or `data/` (`community`), name ends in `_lite` |
+| **Full** | the recording as we recorded it, raw images | `full/` inside that folder when a lite form exists; otherwise the set folder or `data/` itself |
+| **ROS 2** | the lite recording as one `.mcap` file | next to the lite recording |
+| **Raw** | the 4 IMUs + 4 cameras recordings with the original ELP time stamps | `full/`, name ends in `_raw` |
+
+- **When to take full:** each dataset page says how close the lite calibration is and when you need the full
+  recording, for example for the original pixels.
+- **Full only:** Looper Insight 9, the ArUco set and the third-party sets have no lite form, so their recordings
+  sit in the set folder. The time-offset sweeps follow the same rule (`tga-sweep/` and `full/tga-sweep/`).
+
+### With MVIS
+
+```bash
+mvis datasets list                                          # every dataset key, recording and size
+mvis datasets download --select mvis_4imus_3cams/april_01   # one lite recording, 1.2 GB
+mvis datasets download --select mvis_4imus_3cams_full/april_01   # the same recording, full
+```
+
+- **Version:** OpenMVIS 0.4.4 or later fetches the lite form; 0.4.3 and earlier fetch the full recording with
+  the plain key.
+- **Where files land:** in `$MVIS_DATASETS` (default `~/Datasets`). The example configs refer to the data as
+  `${MVIS_DATASETS}/...`.
+- **Checks:** `mvis datasets` checks each file's size and SHA-256 checksum.
+- **Without MVIS:** each dataset page gives the Hugging Face CLI command, and every table cell is a plain link.
+  Scripts and the file lists are on the [download page](/datasets/download/).
+
+## Names
+
+A set has a different name in each place. This table puts them side by side, for the first recording of each set.
+File names are shown without the ending (`_lite.bag`, `.bag`, `_lite.mcap`).
+
+| Set and Hub folder | File name | MVIS: one recording |
+|---|---|---|
+| [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/)<br />`virig-4imus-3cams` | `virig_4imus_3cams_april_01` | `mvis_4imus_3cams/april_01` |
+| [ArUco](/datasets/virig-4imus-3cams-aruco/)<br />`virig-4imus-3cams-aruco` | `virig_4imus_3cams_aurco_01` | `mvis_4imus_3cams_aruco/aruco_01` |
+| [4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/)<br />`virig-4imus-4cams` | `4imus_4cams_01` | `mvis_4imus_4cams/bag_01` |
+| [5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/)<br />`virig-5imus-4cams` | `5imus_4cams_01` | `vi_sensor_rigs_5imus/bag_01` |
+| [Looper Insight 9](/datasets/looper-insight9/)<br />`looper-insight9` | `looper_1` | `looper_insight9/bag_1` |
+| Monado MIC<br />`converted/tum_mic` | `MIC01` | `tum_mic/MIC01` |
+
+- **Full recordings in MVIS:** add `_full` to the key of the three sets with a lite form, for example
+  `mvis_4imus_3cams_full/april_01`.
+- **`aurco`:** the ArUco file names spell it so; we kept them as recorded.
+- **No `virig_` prefix:** the 4-camera and 5-IMU file names lack it; we kept them as recorded.
+- **Looper:** the recording numbers have no leading zero.
+- **`tum_mic`:** an older key and folder name for the Monado MIC set (Valve Index), kept so existing configs work.
+- **GiLabs:** folders are named by device serial and recording time.
 
 ## Citation
 
