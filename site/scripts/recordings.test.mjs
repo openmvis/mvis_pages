@@ -95,3 +95,12 @@ test('every recording in recording_results.json is a row of a download table', (
     }
   }
 });
+
+test('every datasets folder a device page shows exists in the download list', () => {
+  const extra = JSON.parse(readFileSync(new URL('../src/data/device-datasets.json', import.meta.url), 'utf8'));
+  const list = JSON.parse(readFileSync(new URL('../public/downloads/datasets.json', import.meta.url), 'utf8')).files;
+  for (const [dev, folders] of Object.entries(extra)) {
+    if (dev.startsWith('_')) continue;
+    for (const d of folders) assert.ok(list.some((f) => f.path.startsWith(d + '/')), `${dev}: ${d}`);
+  }
+});

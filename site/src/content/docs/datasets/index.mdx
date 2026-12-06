@@ -9,6 +9,8 @@ wide: true
 ---
 
 import { Image } from 'astro:assets';
+import RecordingTable from '../../../components/RecordingTable.astro';
+import DownloadTable from '../../../components/DownloadTable.astro';
 import viRig from '../../../assets/vi_rig.jpg';
 
 Every dataset we use to test and benchmark MVIS, and where to get it. Three Hugging Face repositories hold the
@@ -58,7 +60,7 @@ you use them. Licence: see [License](/about/license/#datasets).
 | Dataset | Rig | Recordings | Hub folder | On this site |
 |---|---|---|---|---|
 | Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | [`looper-insight9`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9) | [dataset page](/datasets/looper-insight9/) · [device](/devices/looper-insight9/) · [results](/benchmark/results/looper-insight9/) · [example](/benchmark/examples/looper-insight9/) |
-| GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | [`gilabs-examples`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/gilabs-examples) | [files](/datasets/download/#gilabs-examples) · [GI Ego1](/devices/gi-ego1/) · [GI EGO1GS](/devices/gi-ego1gs/) |
+| GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | [`gilabs-examples`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/gilabs-examples) | [GI Ego1](/devices/gi-ego1/#download) · [GI EGO1GS](/devices/gi-ego1gs/#download) (files on the device pages) |
 
 ## Device recordings
 
@@ -85,10 +87,10 @@ These sets come from other groups. Each keeps its own licence, listed on
 | Dataset | Rig | How to get it | Original source | On this site |
 |---|---|---|---|---|
 | TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys `tum_vi_raw`, `tum_vi_standard_512` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset) | [results](/benchmark/results/tum-vi/) · [example](/benchmark/examples/tum-vi/) |
-| Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: [`converted/tum_mic`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic) ([files](/datasets/download/#converted-third-party-sets)) · key `tum_mic` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/valve-index/) · [results](/benchmark/results/monado-mic/) |
-| Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: [`converted/monado_mgc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_mgc) ([files](/datasets/download/#converted-third-party-sets)) · key `monado_mgc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/hp-reverb-g2/) · [results](/benchmark/results/monado-mgc/) · [example](/benchmark/examples/monado/) |
-| Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: [`converted/monado_moc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_moc) ([files](/datasets/download/#converted-third-party-sets)) · key `monado_moc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/samsung-odyssey-plus/) · [results](/benchmark/results/monado-moc/) |
-| TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: [`converted/tum_event`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_event) ([files](/datasets/download/#converted-third-party-sets)) · key `tum_event` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset) | – |
+| Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: [`converted/tum_mic`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic) ([files](#hosted-third-party-files)) · key `tum_mic` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/valve-index/) · [results](/benchmark/results/monado-mic/) |
+| Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: [`converted/monado_mgc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_mgc) ([files](#hosted-third-party-files)) · key `monado_mgc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/hp-reverb-g2/) · [results](/benchmark/results/monado-mgc/) · [example](/benchmark/examples/monado/) |
+| Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: [`converted/monado_moc`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/monado_moc) ([files](#hosted-third-party-files)) · key `monado_moc` | [Collabora](https://huggingface.co/datasets/collabora/monado-slam-datasets) | [device](/devices/samsung-odyssey-plus/) · [results](/benchmark/results/monado-moc/) |
+| TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: [`converted/tum_event`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_event) ([files](#hosted-third-party-files)) · key `tum_event` | [TUM](https://cvg.cit.tum.de/data/datasets/visual-inertial-event-dataset) | – |
 | UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys `uzh_fpv_davis`, `uzh_fpv_snapdragon` | [UZH](https://fpv.ifi.uzh.ch/) | [results](/benchmark/results/uzh-fpv/) · [example](/benchmark/examples/uzh-fpv/) |
 | TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key `tum_fisheye` | [TUM](https://cvg.cit.tum.de/research/vslam/double-sphere) | [Why kb4](/why/kb4/) · [MVIS results on the Hub](https://huggingface.co/datasets/calibench-vi/results/tree/main/runs/tum-fisheye/2026-11-04) |
 | TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key `tum_rgbd_bag` | [TUM](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) | – |
@@ -98,6 +100,46 @@ These sets come from other groups. Each keeps its own licence, listed on
 | TUM RS (rolling shutter) | rolling- and global-shutter cameras + IMU | Hub recipe only | [TUM](https://cvg.cit.tum.de/data/datasets/rolling-shutter-dataset) | – |
 | Hilti 2022 | multi-camera + IMU | Hub recipe only | [Hilti](https://hilti-challenge.com/dataset-2022.html) | – |
 | Hilti 2023 handheld | multi-camera + IMU | Hub recipe only | [Hilti](https://hilti-challenge.com/dataset-2023.html) | – |
+
+### Hosted third-party files
+
+The converted recordings we host, with their provenance files. Each opens on a click.
+
+<details>
+<summary>Monado SLAM, MGC (HP Reverb G2)</summary>
+
+<RecordingTable repo="datasets" set="converted/monado_mgc" note={{ full: "the converted recording (ROS 1 bag)." }} />
+
+<DownloadTable repo="datasets" folder="converted/monado_mgc" only="other" title="Provenance files" />
+
+</details>
+
+<details>
+<summary>Monado SLAM, MOC (Samsung Odyssey+)</summary>
+
+<RecordingTable repo="datasets" set="converted/monado_moc" note={{ full: "the converted recording (ROS 1 bag)." }} />
+
+<DownloadTable repo="datasets" folder="converted/monado_moc" only="other" title="Provenance files" />
+
+</details>
+
+<details>
+<summary>Monado SLAM, MIC (Valve Index)</summary>
+
+<RecordingTable repo="datasets" set="converted/tum_mic" note={{ full: "the converted recording (ROS 1 bag)." }} />
+
+<DownloadTable repo="datasets" folder="converted/tum_mic" only="other" title="Provenance files" />
+
+</details>
+
+<details>
+<summary>TUM-VIE, frame cameras</summary>
+
+<RecordingTable repo="datasets" set="converted/tum_event" note={{ full: "the converted recording (ROS 1 bag)." }} />
+
+<DownloadTable repo="datasets" folder="converted/tum_event" only="other" title="Provenance files" />
+
+</details>
 
 - **Exact sources:** see
   [`recipes/SOURCES.md`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/recipes/SOURCES.md) on the
@@ -134,7 +176,7 @@ mvis datasets download --select mvis_4imus_3cams_full/april_01   # the same reco
   `${MVIS_DATASETS}/...`.
 - **Checks:** `mvis datasets` checks each file's size and SHA-256 checksum.
 - **Without MVIS:** each dataset page gives the Hugging Face CLI command, and every table cell is a plain link.
-  Scripts and the file lists are on the [download page](/datasets/download/).
+  For scripts: [File lists](/reference/file-lists/).
 
 ## Names
 

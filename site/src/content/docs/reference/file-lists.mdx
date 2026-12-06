@@ -1,17 +1,12 @@
 ---
-sidebar:
-  order: 6
-  label: Download without an account
-title: Download without an account
-description: Every Calibench-VI file has a plain download link that needs no Hugging Face account; file lists with sizes and SHA-256 for curl, Python and MATLAB websave.
+title: File lists
+description: Every Calibench-VI file has a plain download link; the file lists (JSON and CSV) name each file with its size, SHA-256 and links, for curl, Python and MATLAB scripts.
 pageType: reference
 ---
 
-import DownloadTable from '../../../components/DownloadTable.astro';
-import RecordingTable from '../../../components/RecordingTable.astro';
-
-Every file of the Calibench-VI datasets has a plain link. You need no Hugging Face account and no token. This
-page shows the link form, the file lists for scripts, and the files of the sets that have no page of their own.
+Every file of the Calibench-VI datasets has a plain link, and two file lists name them all. This page is for scripts:
+the link form, one file with curl, Python or MATLAB, the fields of the lists and a folder download. To browse a set's
+files, use the download table on its [dataset page](/datasets/) or [device page](/devices/).
 
 ## The link
 
@@ -45,8 +40,9 @@ url = "https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-
 websave("virig_4imus_3cams_april_01_lite.bag", url, weboptions("Timeout", Inf));
 ```
 
-This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not confirmed that MATLAB
-reads the JPEG `CompressedImage` messages of a lite recording; the full recordings hold raw images.
+This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
+this page ourselves, and we have not confirmed that MATLAB reads the JPEG `CompressedImage` messages of a lite
+recording; the full recordings hold raw images.
 
 **Need the full recording?** Take its link from the Full column of the table on the [dataset page](/datasets/),
 which also says when you need it, or the `form` field of the file lists below. For this recording it is
@@ -110,53 +106,3 @@ With MVIS installed, `mvis datasets download` does the same and checks every fil
   meets the limit. A script that pulls hundreds of files may be slowed. A free account's token raises the limit.
 - **Resume:** a broken download of a large file starts again unless your tool resumes. `curl -C - -L -O <link>`
   resumes.
-
-## Files by dataset
-
-Sets with their own page have their download table there:
-[VI-Rig 4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/#download) ·
-[ArUco](/datasets/virig-4imus-3cams-aruco/#download) ·
-[VI-Rig 4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/#download) ·
-[VI-Rig 5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/#download) ·
-[Looper Insight 9](/datasets/looper-insight9/#download).
-The sets below have no page of their own.
-
-### GiLabs examples
-
-[GI Ego1](/devices/gi-ego1/) · [GI EGO1GS](/devices/gi-ego1gs/)
-
-<DownloadTable repo="datasets" folder="gilabs-examples" />
-
-### Converted third-party sets
-
-These come from other groups; we host a converted copy. Cite the original authors; see
-[License](/about/license/#datasets).
-
-**Monado SLAM, MGC (HP Reverb G2)**
-
-<RecordingTable repo="datasets" set="converted/monado_mgc" note={{ full: "the converted recording (ROS 1 bag)." }} />
-
-<DownloadTable repo="datasets" folder="converted/monado_mgc" only="other" title="Provenance files" />
-
-**Monado SLAM, MOC (Samsung Odyssey+)**
-
-<RecordingTable repo="datasets" set="converted/monado_moc" note={{ full: "the converted recording (ROS 1 bag)." }} />
-
-<DownloadTable repo="datasets" folder="converted/monado_moc" only="other" title="Provenance files" />
-
-**Monado SLAM, MIC (Valve Index)**
-
-<RecordingTable repo="datasets" set="converted/tum_mic" note={{ full: "the converted recording (ROS 1 bag)." }} />
-
-<DownloadTable repo="datasets" folder="converted/tum_mic" only="other" title="Provenance files" />
-
-**TUM-VIE, frame cameras**
-
-<RecordingTable repo="datasets" set="converted/tum_event" note={{ full: "the converted recording (ROS 1 bag)." }} />
-
-<DownloadTable repo="datasets" folder="converted/tum_event" only="other" title="Provenance files" />
-
-### Device recordings
-
-Each page of the [Device wiki](/devices/) ends with the files of that device's folder in
-`calibench-vi/community`. The whole repository is in [`community.json`](/downloads/community.json).
