@@ -151,6 +151,8 @@ def test_looper_data_rows_keep_the_three_groups_and_link_one_licence_row(pub):
     assert rows["Hand-held data"] == "__LINK__" and p["folder"] == "looper-insight9/"
     html = dataset_rows(p, "https://x")
     assert "<td>Hosted</td>" not in html and html.count('href="/about/license/#') == 3
+    # the dataset page has every recording; the device page links it (plan download-table, 2026-12-05)
+    assert '<td>All recordings</td><td><a href="/datasets/looper-insight9/">Looper Insight 9 dataset page</a>: all 16' in html
 
 
 def test_device_pages_link_the_licence_and_never_state_it(pub):

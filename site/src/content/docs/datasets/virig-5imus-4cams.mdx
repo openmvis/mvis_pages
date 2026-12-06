@@ -3,12 +3,13 @@ sidebar:
   order: 4
   label: VI-Rig 5 IMUs + 4 cams
 title: "VI-Rig: 5 IMUs + 4 cameras"
-description: Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face, each recording as a small lite bag and as the full bag.
+description: Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face, each recording as a small lite bag, as the full bag and as a ROS 2 file.
 pageType: reference
 wide: true
 ---
 
 import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
 
 Two RealSense T265 units and five IMUs on one frame, recorded in front of an AprilGrid. The two units are not
@@ -16,9 +17,9 @@ synced to each other, so the only link between their clocks is the motion that e
 a test of time offsets across many sensors.
 
 - **Hub folder:** [`calibench-vi/datasets` → `virig-5imus-4cams`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams)
-- **Licence and access:** see [License](/about/license/#datasets).
-- **Results:** [results page](/benchmark/results/virig-5imus-4cams/) ·
-  [worked example](/benchmark/examples/virig-5imus-4cams/)
+- **Licence:** see [License](/about/license/#datasets).
+- **Results:** the [results page](/benchmark/results/virig-5imus-4cams/) (a separate MVIS-only study, re-run 2026-11-30, on the
+  full recordings) and the [worked example](/benchmark/examples/virig-5imus-4cams/)
 
 ![MVIS solving a VI-Rig 5-IMU recording: the board corners, the rig path and the four camera frames](/media/hero/hero_virig5_960.jpg)
 
@@ -26,32 +27,28 @@ a test of time offsets across many sensors.
 
 **Start with one file:**
 <DownloadLink repo="datasets" path="virig-5imus-4cams/5imus_4cams_01_lite.bag" />.
-No account, no install. It is recording 01 as a lite recording: the whole recording, images as JPEG quality 95,
-every IMU message. [What lite means](#recordings).
+It is recording 01 in the lite form ([what the forms are](/datasets/#forms); [when to take the full
+recording](#when-to-take-the-full-recording)).
 
-<DownloadTable repo="datasets" folder="virig-5imus-4cams" only="recordings" title="Lite recordings" open />
+<RecordingTable repo="datasets" set="virig-5imus-4cams" note={{
+  full: "the whole recording, raw images.",
+  lite: "the whole recording, JPEG quality 95, every IMU message.",
+  ros2: "the lite recording as one ROS 2 file (`.mcap`; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap`).",
+}} />
 
-<DownloadTable repo="datasets" folder="virig-5imus-4cams/full" only="recordings" title="Full recordings (raw images)" />
-
-<DownloadTable repo="datasets" folder="virig-5imus-4cams" only="other" title="Board file and check files" />
-
-- **Take a full recording when** you need the original pixels, a tool that reads only raw images (Basalt), or the
-  exact numbers of our results tables. [More](#when-to-take-the-full-recording).
-- **To solve a lite recording:** use OpenMVIS 0.4.4 or later.
+<DownloadTable repo="datasets" folder="virig-5imus-4cams" only="other" title="Configs and check files" />
 
 ### With a command
 
 ```bash
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+# checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
 mvis datasets list --dataset vi_sensor_rigs_5imus
-mvis datasets download --select vi_sensor_rigs_5imus/bag_01        # one lite recording, 1.5 GB (OpenMVIS 0.4.4 or later)
-mvis datasets download --dataset vi_sensor_rigs_5imus              # all 7 lite recordings, 7.7 GB (0.4.4 or later)
-mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01   # one full recording, 5.2 GB (0.4.4 or later)
-mvis datasets download --dataset vi_sensor_rigs_5imus_full         # all 7 full recordings, 27.8 GB (0.4.4 or later)
+mvis datasets download --select vi_sensor_rigs_5imus/bag_01        # one lite recording, 1.5 GB
+mvis datasets download --dataset vi_sensor_rigs_5imus              # all 7 lite recordings, 7.7 GB
+mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01   # one full recording, 5.2 GB
+mvis datasets download --dataset vi_sensor_rigs_5imus_full         # all 7 full recordings, 27.8 GB
 ```
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-`_full` key.
 
 ```bash
 # with the Hugging Face CLI: the 7 lite recordings and the board file
@@ -60,7 +57,8 @@ hf download calibench-vi/datasets --repo-type dataset \
   --local-dir ./calibench
 ```
 
-For the full recordings use `--include "virig-5imus-4cams/full/*.bag"`.
+For the full recordings use `--include "virig-5imus-4cams/full/*.bag"`; for the ROS 2 files,
+`--include "virig-5imus-4cams/*_lite.mcap"`.
 
 ## The rig
 
@@ -88,17 +86,7 @@ Rates are measured from the bags. Every camera is a global-shutter fisheye.
 
 ## Recordings
 
-7 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
-bag as we recorded it.
-
-| | Lite (default) | Full |
-|---|---|---|
-| Files | `5imus_4cams_NN_lite.bag` | `full/5imus_4cams_NN.bag` |
-| Images | the whole recording (41 to 64 s), every frame, JPEG quality 95 | the whole recording, raw pixels |
-| IMU data | every message, unchanged | every message |
-| Message type | `sensor_msgs/CompressedImage`, same topic names and time stamps | `sensor_msgs/Image` |
-
-Sizes are in the tables under [Download](#download).
+7 recordings in lite, full and ROS 2 form; [Forms](/datasets/#forms) says what each holds and where it sits.
 
 - **Length:** 41 to 64 s each, about 6 minutes in total. The recordings are short, so the lite bags keep all of it.
 - **How we made the lite recordings:** with the toolbox, from each full bag:
@@ -129,41 +117,12 @@ change is given as a ratio: the change divided by the spread of that parameter b
 - **You need the original pixels.** The lite images are JPEG.
 - **You work in MATLAB and the lite bag does not open.** We have not confirmed that MATLAB reads these JPEG
   `CompressedImage` messages.
-- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+- **Where the full recordings are:** the Full column of the table under [Download](#download), or the folder
   [`virig-5imus-4cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams/full).
 
 ### How to solve a lite recording
 
-- **Use OpenMVIS 0.4.4 or later.** No window setting is needed: the lite bag holds the whole recording.
-
-## Results
-
-This set has a separate study (2026-11-02), outside the leaderboard batch. We ran MVIS only; Kalibr and Basalt
-were not run on it, so nothing is compared. These results were computed on the
-[full recordings](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams/full).
-
-| Run | Recordings solved |
-|---|---|
-| Camera only, one T265 pair per run | MVIS 7 of 7 (each pair) |
-| Camera + IMU, 4 cameras + 5 IMUs in one run | MVIS 7 of 7 |
-
-- **How we ran it:** each camera-only run holds one T265 pair, with no time offset, because the two units share
-  no clock. The camera + IMU runs hold all four cameras and all five IMUs, with the Xsens as base IMU. Their
-  camera intrinsics start from the median of the 7 camera-only runs.
-- **Results files on the Hub:** the folder
-  [`calibench-vi/results` → `runs/virig-5imus-4cams/2026-11-30/`](https://huggingface.co/datasets/calibench-vi/results/tree/main/runs/virig-5imus-4cams/2026-11-30)
-  holds the run configs, the camera-only calibrations, the camera intrinsics prior and, per recording, the camera +
-  IMU result (`cam_imu.json`, the calibration YAML, a Kalibr-style camchain and the estimated board shape). It has
-  numbers only, no images, under CC BY 4.0.
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 7 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- **Gyro-to-accelerometer delay $t_{ga}$ of the T265 IMUs:** −6.59 ± 0.08 ms (unit A), −6.65 ± 0.10 ms (unit B).
-  The other three IMUs stay within 0.6 ms of zero. The T265 delay depends on how fast the rig moves, so read it as
-  a compromise value; see [Why calibrate $t_{ga}$](/why/tga/).
-- **T265 unit A stereo baseline:** 63.66 ± 0.12 mm
-- **Reprojection error, median:** 0.21 to 0.23 px over the four cameras
+- **No window setting is needed:** the lite bag holds the whole recording.
 
 ## Run it yourself
 

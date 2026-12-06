@@ -136,11 +136,11 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - Dibuli Prism-A4L
-- LooperRobotics Insight 9
+- Looper Robotics Insight 9
 - Intel RealSense T265
 - Valve Index
 - General Intelligence Labs GI Ego1
@@ -320,7 +320,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-02.
+- Last change: 2026-12-06.
 
 ### Hosted recordings
 
@@ -341,13 +341,13 @@ Insta360 X6, our own recordings | CC BY 4.0 | OpenMVIS | 2026-11-29 |
 GI Ego1 | CC BY 4.0 | GiLabs | 2026-11-25 |
 GI EGO1GS | CC BY 4.0 | GiLabs | 2026-11-25 |
 Intel RealSense T265 | CC BY 4.0; the recording is the VI-Rig one in calibench-vi/datasets | OpenMVIS | 2026-11-25 |
-RealSense D435i | CC BY 4.0 | Shared by a contributor | 2026-11-25 |
+RealSense D435i | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 RealSense D455 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 RealSense D456 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 CyperStereo four-camera module | CC BY 4.0 | CyperStereo | 2026-11-25 |
 RoboBaton Neo | CC BY 4.0 | Shared by the maker | 2026-11-25 |
 SENSING Astra S56 | CC BY 4.0 | Shared by the maker | 2026-11-27 |
-Orbbec Gemini 2 | CC BY 4.0 | Shared by an owner of the camera | 2026-12-02 |
+Orbbec Gemini 2 | CC BY 4.0 | OpenMVIS | 2026-12-02 |
 Dibuli Prism-A4L | CC BY 4.0 | Dibuli, public example data | 2026-11-26 |
 XQ20 | CC BY 4.0 | Feekass | 2026-11-26 |
 Hampo stereo module | CC BY 4.0 | Hampo | 2026-11-26 |
@@ -7596,7 +7596,7 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/looper-insight9/
 
-Photo: LooperRobotics, Insight 9 product page
+Photo: Looper Robotics, Insight 9 product page
 
 Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics.
 2 global-shutter + 1 rolling-shutter camera MEMS IMU, 400 Hz AprilGrid 6×6, 55 mm
@@ -9877,8 +9877,8 @@ Format: EuRoC mav0
 Shows: A consumer headset from public data, vs Monado's own calibration
 2 cam · 1 IMU sensors 41.6 s window 0.13 px reproj median −1.22 ms cam0 $t_d$ 2 cameras 1 kHz IMU
 
-- Photo: LooperRobotics, Insight 9 product page
-LooperRobotics Looper Insight 9 Rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
+- Photo: Looper Robotics, Insight 9 product page
+Looper Robotics Looper Insight 9 Rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
 Format: ROS1 bag (run on EuRoC mav0)
 Shows: The rolling-shutter readout solved alongside the global-shutter cameras
 3 cam · 1 IMU sensors 66.4 s window 0.17 px reproj median +1.24 ms cam0 $t_d$ Global + rolling shutter 3 cameras 400 Hz IMU
@@ -11069,7 +11069,7 @@ This is the config of the run on this page, with every path cut to its file name
 The solve took about 4 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
 MVIS: MVIS 0.4.2, re-solve of 2026-11-30
 Run date: 2026-11-30
-Data: Calibench-VI, looper-insight9/
+Data: Looper Insight 9 dataset page
 Config: looper_insight9_bag1_cam_imu.yaml, above
 Command: mvis cam-imu -c looper_insight9_bag1_cam_imu.yaml
 
@@ -11078,15 +11078,14 @@ Command: mvis cam-imu -c looper_insight9_bag1_cam_imu.yaml
 - Hand-held recording 1 of 10, about 66 s. The run uses the whole recording.
 - Cameras: two 544 × 640 global-shutter mono cameras at 20 Hz and a 1920 × 1088 rolling-shutter colour camera at about 4.3 Hz, all fitted with the equidistant lens model. IMU at 400 Hz.
 - Board: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11.
-- Access is by automatic approval on the Hub.
 - Solve window: 66.4 s.
-Download: Calibench-VI, looper-insight9/ The recordings are listed there, not copied here.
+Download: Looper Insight 9 dataset page The recordings are listed there, not copied here.
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
 
 ## More on this data
 
-- Calibench-VI, looper-insight9/
+- Looper Insight 9 dataset page
 - All 10 recordings and tools: results page
 - Looper Insight 9 in the Device wiki
 Chessboard and robot-arm recordings Device wiki
@@ -11288,7 +11287,7 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras
 
 - Stereolabs ZED 2 Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU OmniVision OV4689 ×2 Bosch BMI270 Rolling shutter 2 cameras 400 Hz IMU
 
-- LooperRobotics Insight 9 Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO SmartSens SC132GS ×2 Sony IMX415 Bosch BMI088 Global + rolling shutter 3 cameras 400 Hz IMU
+- Looper Robotics Insight 9 Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO SmartSens SC132GS ×2 Sony IMX415 Bosch BMI088 Global + rolling shutter 3 cameras 400 Hz IMU
 
 - Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU
 
@@ -11462,9 +11461,9 @@ Calibrated field of view | cam0 past the fit · cam1 past the fit |
 Recording | VI-Rig, recording 1, full recording (raw images), 80 s window chosen by motion |
 Format | ROS bag |
 Board | AprilGrid 6×6, tag 88 mm, spacing 0.3, t36h11 |
-Configs and results | Calibench-VI community, intel-t265/ (access by automatic approval) |
+Configs and results | Calibench-VI community, intel-t265/ |
 Licence | see License |
-Hosted | Calibench-VI, virig-4imus-3cams/ (access by automatic approval) |
+Hosted | Calibench-VI, virig-4imus-3cams/ |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
 
@@ -11487,13 +11486,13 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-9 files, 9.4 MB: direct links
+Configs, results and other files: 9 files, 9.4 MB
 File | Size |
 README.md | 2.2 kB |
 april.yaml | 76 B |
-config/cam_imu.yaml | 810 B |
+config/cam_imu.yaml | 815 B |
 config/camera_input.yaml | 3.0 kB |
 config/provenance.json | 1.0 kB |
 results/cam_imu.json | 4.9 kB |
@@ -11501,9 +11500,7 @@ results/cam_imu_calib.yaml | 5.2 kB |
 results/camchain-imucam.yaml | 1.9 kB |
 results/report.html | 9.4 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -11659,8 +11656,8 @@ Recording | 1 recording, 90 s, hand-held. About 2,700 frames per infrared camera
 Format | ROS1 bag |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
 Exposure | Fixed, about 2 ms on all three cameras; no auto exposure |
-Data | Calibench-VI community, realsense-d455/data/ (access by automatic approval). Everything except the chessboard is blurred. |
-Configs and results | Calibench-VI community, realsense-d455/ (access by automatic approval) |
+Data | Calibench-VI community, realsense-d455/data/. Everything except the chessboard is blurred. |
+Configs and results | Calibench-VI community, realsense-d455/ |
 Licence | see License |
 
 Chessboard 10 × 7 squares (9 × 6 inner corners), 75 mm squares, 750 × 525 mm. To scale
@@ -11681,11 +11678,21 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-14 files, 621.7 MB: direct links
+Recording | Full | Results |
+realsense_d455_01 | 614.6 MB | result · config |
+All 1 | 614.6 MB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.4.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 13 files, 7.1 MB
 File | Size |
-README.md | 2.2 kB |
+README.md | 2.3 kB |
 checkerboard.yaml | 102 B |
 config/cam_imu.yaml | 802 B |
 config/cam_only_cam0.yaml | 537 B |
@@ -11693,16 +11700,13 @@ config/cam_only_cam1.yaml | 537 B |
 config/cam_only_cam2.yaml | 537 B |
 config/camera_input.yaml | 1.2 kB |
 config/provenance.json | 1.7 kB |
-data/realsense_d455_01.bag | 614.6 MB |
 data/realsense_d455_01.provenance.json | 992 B |
 results/cam_imu.json | 6.4 kB |
 results/cam_imu_calib.yaml | 6.7 kB |
 results/camchain-imucam.yaml | 3.0 kB |
 results/report.html | 7.0 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -11859,8 +11863,8 @@ Recording | 1 recording, 90 s, hand-held. 2,700 frames per infrared camera, 2,69
 Format | ROS1 bag |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
 Exposure | Fixed, about 2 ms on all three cameras; no auto exposure |
-Data | Calibench-VI community, realsense-d456/data/ (access by automatic approval). Everything except the chessboard is blurred. |
-Configs and results | Calibench-VI community, realsense-d456/ (access by automatic approval) |
+Data | Calibench-VI community, realsense-d456/data/. Everything except the chessboard is blurred. |
+Configs and results | Calibench-VI community, realsense-d456/ |
 Licence | see License |
 
 Chessboard 10 × 7 squares (9 × 6 inner corners), 75 mm squares, 750 × 525 mm. To scale
@@ -11881,11 +11885,21 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-14 files, 692.5 MB: direct links
+Recording | Full | Results |
+realsense_d456_02 | 683.5 MB | result · config |
+All 1 | 683.5 MB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.4.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 13 files, 8.9 MB
 File | Size |
-README.md | 2.2 kB |
+README.md | 2.3 kB |
 checkerboard.yaml | 102 B |
 config/cam_imu.yaml | 802 B |
 config/cam_only_cam0.yaml | 537 B |
@@ -11893,16 +11907,13 @@ config/cam_only_cam1.yaml | 537 B |
 config/cam_only_cam2.yaml | 537 B |
 config/camera_input.yaml | 1.2 kB |
 config/provenance.json | 1.7 kB |
-data/realsense_d456_02.bag | 683.5 MB |
 data/realsense_d456_02.provenance.json | 992 B |
 results/cam_imu.json | 6.4 kB |
 results/cam_imu_calib.yaml | 6.7 kB |
 results/camchain-imucam.yaml | 3.0 kB |
 results/report.html | 8.9 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -12063,8 +12074,8 @@ Recordings | 4 recordings, 95, 73, 50 and 65 s, hand-held. RGB, left and right i
 Format | EuRoC mav0: PNG per camera and IMU CSV |
 Board | AprilGrid, 6×6 tags of 88 mm, spacing 0.3 |
 Exposure | Fixed: 3 ms on the RGB camera, 1.725 ms on the infrared pair; white balance fixed |
-Data | Calibench-VI community, realsense-d435i/data/ (access by automatic approval). The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs |
-Configs and results | Calibench-VI community, realsense-d435i/ (access by automatic approval) |
+Data | Calibench-VI community, realsense-d435i/data/. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs |
+Configs and results | Calibench-VI community, realsense-d435i/. The config in config/lite/ reads the lite recording; the others read the full recordings, which this page's results come from |
 Licence | see License |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
@@ -12075,21 +12086,34 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the D435i folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01.bag" \
+- Download (about 0.7 GB) from the D435i folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "realsense-d435i/README.md" --include "realsense-d435i/config/*" --include "realsense-d435i/data/realsense_d435i_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/realsense-d435i
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Takes 2 to 4 run with config/take-2/cam_imu.yaml and so on, after downloading their recordings.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording of take 1: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.21 mm, 0.012 ms and 0.2 mrad. Takes 2 to 4 are under 1 GB and have no lite recording: they run with config/take-2/cam_imu.yaml and so on, after downloading their recordings.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-71 files, 5.3 GB: direct links
+Recording | Full | Lite | Results |
+01 | 1.2 GB | 650.4 MB | full: result · config (OpenMVIS 0.3.0) lite: result · config (OpenMVIS 0.4.4) |
+02 | 895.6 MB | – | result · config |
+03 | 617.7 MB | – | result · config |
+04 | 786.3 MB | – | result · config |
+All 4 | 3.4 GB | 650.4 MB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.4.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 65 files, 79.1 MB
 File | Size |
-README.md | 6.1 kB |
+README.md | 6.3 kB |
 april.yaml | 76 B |
 config/cam_imu.yaml | 916 B |
 config/cam_only_cam0.yaml | 633 B |
@@ -12118,24 +12142,18 @@ config/take-4/cam_only_cam1.yaml | 611 B |
 config/take-4/cam_only_cam2.yaml | 611 B |
 config/take-4/camera_input.yaml | 1.3 kB |
 config/take-4/provenance.json | 1.7 kB |
-data/full/realsense_d435i_01.bag | 1.2 GB |
 data/full/realsense_d435i_01.provenance.json | 992 B |
-data/realsense_d435i_01.bag | 1.2 GB |
-data/realsense_d435i_01.provenance.json | 992 B |
-data/realsense_d435i_01_lite.bag | 650.4 MB |
 data/realsense_d435i_01_lite.bag.shrink.json | 905 B |
 data/realsense_d435i_01_lite.provenance.json | 659 B |
-data/realsense_d435i_02.bag | 895.6 MB |
 data/realsense_d435i_02.provenance.json | 991 B |
-data/realsense_d435i_03.bag | 617.7 MB |
 data/realsense_d435i_03.provenance.json | 991 B |
-data/realsense_d435i_04.bag | 786.3 MB |
 data/realsense_d435i_04.provenance.json | 991 B |
 report-four-takes.html | 44.0 kB |
 results/board_shape.yaml | 10.2 kB |
 results/cam_imu.json | 6.6 kB |
 results/cam_imu_calib.yaml | 6.7 kB |
 results/camchain-imucam.yaml | 3.0 kB |
+results/lite/cam_imu.json | 6.9 kB |
 results/lite/cam_imu_calib.yaml | 6.8 kB |
 results/lite/camchain-imucam.yaml | 3.0 kB |
 results/lite/report.html | 14.0 MB |
@@ -12161,9 +12179,7 @@ results/take-4/cam_imu_calib.yaml | 6.7 kB |
 results/take-4/camchain-imucam.yaml | 3.0 kB |
 results/take-4/report.html | 14.2 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -12327,8 +12343,8 @@ Calibrated field of view | cam0 93° × 66° · cam1 93° × 66° · cam2 86° �
 Recording | 1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples |
 Format | Recorded as a ROS 1 bag by the maker's viewer, which uses its own image and IMU message layouts; converted to EuRoC mav0 for the solve and to a standard ROS 1 bag for hosting |
 Board | AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3 |
-Data | Calibench-VI community, orbbec-gemini2/data/ (access by automatic approval). One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded for this project |
-Configs and results | Calibench-VI community, orbbec-gemini2/ (access by automatic approval) |
+Data | Calibench-VI community, orbbec-gemini2/data/. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Lite recording, the default download (2.5 GB: every frame as JPEG 95, every IMU sample); the full bag (5.5 GB) is in data/full/. Recorded for this project |
+Configs and results | Calibench-VI community, orbbec-gemini2/. The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from |
 Licence | see License |
 
 AprilGrid 6 × 6, 130 × 130 mm. Standard pattern, to scale
@@ -12339,37 +12355,54 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 5.5 GB) from the Gemini 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "orbbec-gemini2/README.md" --include "orbbec-gemini2/config/*" --include "orbbec-gemini2/data/orbbec_gemini2_01.bag" \
+- Download (about 2.5 GB) from the Gemini 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "orbbec-gemini2/README.md" --include "orbbec-gemini2/config/*" --include "orbbec-gemini2/data/orbbec_gemini2_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/orbbec-gemini2
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (5.5 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.005 ms and 0.05 mrad.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-13 files, 5.5 GB: direct links
+Recording | Full | Lite | Results |
+orbbec_gemini2_01 | 5.5 GB | 2.4 GB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+All 1 | 5.5 GB | 2.4 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.4.2 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 22 files, 26.2 MB
 File | Size |
-README.md | 2.8 kB |
+README.md | 4.5 kB |
 april.yaml | 80 B |
-config/cam_imu.yaml | 876 B |
-config/cam_only_color.yaml | 632 B |
-config/cam_only_ir.yaml | 792 B |
+config/cam_imu.yaml | 881 B |
+config/cam_only_color.yaml | 637 B |
+config/cam_only_ir.yaml | 802 B |
 config/camera_input.yaml | 1.3 kB |
+config/lite/cam_imu.yaml | 891 B |
+config/lite/camera_input.yaml | 1.3 kB |
+config/lite/provenance.json | 247 B |
 config/provenance.json | 2.3 kB |
-data/orbbec_gemini2_01.bag | 5.5 GB |
+data/full/orbbec_gemini2_01.provenance.json | 1.1 kB |
 data/orbbec_gemini2_01.provenance.json | 1.1 kB |
+data/orbbec_gemini2_01_lite.bag.shrink.json | 904 B |
+data/orbbec_gemini2_01_lite.provenance.json | 658 B |
 results/cam_imu.json | 6.8 kB |
 results/cam_imu_calib.yaml | 6.7 kB |
 results/camchain-imucam.yaml | 3.0 kB |
+results/lite/cam_imu.json | 6.8 kB |
+results/lite/cam_imu_calib.yaml | 6.7 kB |
+results/lite/camchain-imucam.yaml | 3.0 kB |
+results/lite/report.html | 12.7 MB |
 results/report.html | 13.5 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -12492,8 +12525,8 @@ Calibrated field of view | cam0 126° × ~147° |
 Recording | 1 recording, 77 s, hand-held. 386 frames at 5 Hz, IMU at 200 Hz |
 Format | EuRoC mav0: PNG and IMU CSV, written by the module's capture tool |
 Board | AprilGrid, 6×6 tags of 25 mm, spacing 0.3, shown on a monitor |
-Data | Calibench-VI community, robobaton-neo/data/ (access by automatic approval). The recording as a ROS1 bag: every frame unchanged, the IMU rows of the camera window. Recorded by RoboBaton with the module's capture tool. |
-Configs and results | Calibench-VI community, robobaton-neo/ (access by automatic approval) |
+Data | Calibench-VI community, robobaton-neo/data/. The recording as a ROS1 bag: every frame unchanged, the IMU rows of the camera window. Recorded by RoboBaton with the module's capture tool. |
+Configs and results | Calibench-VI community, robobaton-neo/ |
 Licence | see License |
 
 AprilGrid 6 × 6, 188 × 188 mm. Standard pattern, to scale
@@ -12515,26 +12548,33 @@ Your own device, or another module
 Have your own Neo? Record the board with the Neo's capture tool, then in config/cam_imu.yaml set input.format: euroc and input.path to the mav0 folder inside your recording, or pass a ROS1 bag with --bag. See Calibration motion for how to move.
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-12 files, 99.9 MB: direct links
+Recording | Full | Results |
+robobaton_neo_01 | 93.9 MB | result · config |
+All 1 | 93.9 MB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 11 files, 6.1 MB
 File | Size |
-README.md | 2.0 kB |
+README.md | 2.1 kB |
 april.yaml | 76 B |
 config/cam_imu.yaml | 899 B |
 config/cam_only.yaml | 594 B |
 config/camera_input.yaml | 7.7 kB |
 config/provenance.json | 1.4 kB |
-data/robobaton_neo_01.bag | 93.9 MB |
 data/robobaton_neo_01.provenance.json | 881 B |
 results/cam_imu.json | 3.5 kB |
 results/cam_imu_calib.yaml | 3.8 kB |
 results/camchain-imucam.yaml | 751 B |
 results/report.html | 6.0 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -12656,8 +12696,8 @@ Calibrated field of view | cam0 154° × 116° |
 Recording | 1 recording, 58 s. 1169 frames at 20 Hz, IMU at 400 Hz |
 Format | ROS 1 bag: JPEG images and IMU |
 Board | AprilGrid, 6×6 tags, lit, in a dark room. Tag size 88 mm and spacing 0.3 assumed |
-Data | Calibench-VI community, astra-s56/data/ (access by automatic approval). The maker's ROS1 bag, unchanged. Recorded by SENSING TECH. |
-Configs and results | Calibench-VI community, astra-s56/ (access by automatic approval) |
+Data | Calibench-VI community, astra-s56/data/. The maker's ROS1 bag, unchanged. Recorded by SENSING TECH. |
+Configs and results | Calibench-VI community, astra-s56/ |
 Licence | see License |
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
@@ -12678,26 +12718,33 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-12 files, 746.4 MB: direct links
+Recording | Full | Results |
+astra_s56_01 | 741.9 MB | result · config |
+All 1 | 741.9 MB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 11 files, 4.6 MB
 File | Size |
-README.md | 1.9 kB |
+README.md | 2.0 kB |
 april.yaml | 76 B |
 config/cam_imu.yaml | 731 B |
 config/cam_only.yaml | 568 B |
 config/camera_input.yaml | 1.8 kB |
 config/provenance.json | 1.1 kB |
-data/astra_s56_01.bag | 741.9 MB |
 data/astra_s56_01.provenance.json | 570 B |
 results/cam_imu.json | 3.2 kB |
 results/cam_imu_calib.yaml | 3.9 kB |
 results/camchain-imucam.yaml | 776 B |
 results/report.html | 4.5 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -12843,8 +12890,8 @@ Source | WHUVID dataset (Wuhan University), calibration recording published by t
 Format | ROS 1 bag. Two IMU samples repeat the one before (same time and values) and are dropped |
 Board | AprilGrid 6×6, tag 20.8 mm, spacing 0.3 |
 Licence | see License. Cite the WHUVID paper (Chen et al., Remote Sensing 14(9) 2033, 2022) when you use the recording |
-Data | Calibench-VI community, zed2/data/ (access by automatic approval). The authors' calibration bag, unchanged (myCalibrate.bag, 2.7 GB), with a script that drops the two repeated IMU samples. Recorded by the WHUVID authors |
-Configs and results | Calibench-VI community, zed2/ (access by automatic approval) |
+Data | Calibench-VI community, zed2/data/. Lite recording, the default download (myCalibrate_lite.bag, 0.4 GB): every frame as JPEG 95, every IMU sample. The authors' calibration bag, unchanged, is in data/full/ (myCalibrate.bag, 2.7 GB). A script drops the two repeated IMU samples. Recorded by the WHUVID authors |
+Configs and results | Calibench-VI community, zed2/. The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from |
 
 AprilGrid 6 × 6, 156 × 156 mm. Standard pattern, to scale
 
@@ -12854,20 +12901,30 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 2.7 GB) from the ZED 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate.bag" --include "zed2/tools/*" \
+- Download (about 0.4 GB) from the ZED 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "zed2/README.md" --include "zed2/config/*" --include "zed2/data/myCalibrate_lite.bag" --include "zed2/tools/*" \
 --local-dir calibench-community
 cd calibench-community/zed2
 
-- Calibrate:python tools/dedup_imu.py data/myCalibrate.bag data/myCalibrate_imudedup.bag
-mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page.
+- Calibrate:python tools/dedup_imu.py data/myCalibrate_lite.bag data/myCalibrate_lite_imudedup.bag
+mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.7 GB, in data/full/); the lite solve differs from them by at most 0.56 mm, 0.10 ms and 0.08 mrad.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-23 files, 5.8 GB: direct links
+Recording | Full | Lite | Results |
+myCalibrate | 2.7 GB | 380.1 MB | full: result · config lite: result · config (version not recorded) |
+All 1 | 2.7 GB | 380.1 MB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32fe05d8, 0.4.1 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 19 files, 47.5 kB
 File | Size |
 README.md | 4.1 kB |
 april.yaml | 77 B |
@@ -12878,11 +12935,7 @@ config/lite/cam_imu.yaml | 753 B |
 config/lite/camera_input.yaml | 5.9 kB |
 config/lite/provenance.json | 241 B |
 config/provenance.json | 737 B |
-data/full/myCalibrate.bag | 2.7 GB |
 data/full/myCalibrate.provenance.json | 874 B |
-data/myCalibrate.bag | 2.7 GB |
-data/myCalibrate.provenance.json | 874 B |
-data/myCalibrate_lite.bag | 380.1 MB |
 data/myCalibrate_lite.bag.shrink.json | 641 B |
 data/myCalibrate_lite.provenance.json | 645 B |
 results/cam_imu.json | 4.8 kB |
@@ -12893,14 +12946,12 @@ results/lite/cam_imu_calib.yaml | 5.2 kB |
 results/lite/camchain-imucam.yaml | 1.9 kB |
 tools/dedup_imu.py | 2.2 kB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
 
-# LooperRobotics Insight 9 camera–IMU calibration | OpenMVIS
+# Looper Robotics Insight 9 camera–IMU calibration | OpenMVIS
 
 URL: https://openmvis.com/devices/looper-insight9/
 
@@ -13222,14 +13273,15 @@ Calibrated field of view | cam0 96° × 113° · cam1 96° × 113° · cam2 ~149
 
 ## Dataset
 
+All recordings | Looper Insight 9 dataset page: all 16 recordings and the time-offset sweep, a table per group with direct links |
 Chessboard | 4 recordings of 36 to 61 s, our own unit: takes 01 to 03 warm (41 to 43 °C), take 04 at 55 °C. This page shows take 04 |
-Chessboard data | Calibench-VI community, looper-insight9/data/ (access by automatic approval), takes 01 to 04 (this page shows take 04). Everything except the board is blurred. |
-Hand-held | 10 of about 66 s, 15.0 GB in all |
-Hand-held data | Calibench-VI, looper-insight9/ (access by automatic approval) |
+Chessboard data | Calibench-VI community, looper-insight9/data/, takes 01 to 04 (this page shows take 04). Everything except the board is blurred. |
+Hand-held | 10 of about 66 s, 15.4 GB in all |
+Hand-held data | Calibench-VI, looper-insight9/ |
 Robot arm | 2 of about 58 s, same program in both |
-Robot-arm data | Calibench-VI community, looper-insight9/data/ (access by automatic approval). Normal frames. |
+Robot-arm data | Calibench-VI community, looper-insight9/data/. Normal frames. |
 Board | Chessboard: 10×7 squares (9×6 inner corners), 43.47 mm, shown on a monitor. Hand-held and robot arm: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11 |
-Configs and results | Calibench-VI community, looper-insight9/ (access by automatic approval) |
+Configs and results | Calibench-VI community, looper-insight9/ |
 Licence | see License: hand-held recordings · robot-arm recordings · chessboard recordings |
 Worked example | Looper Insight 9 |
 
@@ -13251,11 +13303,26 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-76 files, 3.4 GB: direct links
+Recording | Full | Results |
+chessboard_01 | 719.9 MB | result · config |
+chessboard_02 | 474.2 MB | result · config |
+chessboard_03 | 411.6 MB | result · config |
+chessboard_04 | 495.5 MB | result · config |
+robot_arm_1 | 607.8 MB | result · config (OpenMVIS 0.3.0) |
+robot_arm_2 | 607.3 MB | result · config (OpenMVIS 0.3.0) |
+All 6 | 3.3 GB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.1.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 70 files, 56.0 MB
 File | Size |
-README.md | 6.0 kB |
+README.md | 6.2 kB |
 april.yaml | 76 B |
 checkerboard.yaml | 106 B |
 config/cam_imu.yaml | 1.0 kB |
@@ -13291,17 +13358,11 @@ config/robot-arm-1/provenance.json | 1.1 kB |
 config/robot-arm-2/cam_imu.yaml | 996 B |
 config/robot-arm-2/camera_input.yaml | 1.2 kB |
 config/robot-arm-2/provenance.json | 1.1 kB |
-data/looper_chessboard_01.bag | 719.9 MB |
 data/looper_chessboard_01.provenance.json | 995 B |
-data/looper_chessboard_02.bag | 474.2 MB |
 data/looper_chessboard_02.provenance.json | 989 B |
-data/looper_chessboard_03.bag | 411.6 MB |
 data/looper_chessboard_03.provenance.json | 988 B |
-data/looper_chessboard_04.bag | 495.5 MB |
 data/looper_chessboard_04.provenance.json | 989 B |
-data/looper_robot_arm_1.bag | 607.8 MB |
 data/looper_robot_arm_1.provenance.json | 988 B |
-data/looper_robot_arm_2.bag | 607.3 MB |
 data/looper_robot_arm_2.provenance.json | 988 B |
 results/cam_imu.json | 6.4 kB |
 results/cam_imu_calib.yaml | 6.8 kB |
@@ -13332,9 +13393,7 @@ results/robot-arm-2/cam_imu_calib.yaml | 6.8 kB |
 results/robot-arm-2/camchain-imucam.yaml | 3.0 kB |
 results/robot-arm-2/report.html | 12.7 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -13578,11 +13637,11 @@ Calibrated field of view | cam0 168° × 131° · cam1 167° × 131° · cam2 16
 
 ## Dataset
 
-Recordings | 2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each |
+Recordings | 2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each as downloaded from the maker |
 Source | Maker's public download, files.dibuli.com |
 Board | AprilGrid 8×8, tag 70 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, dibuli-prism-a4l/ (access by automatic approval) |
+Hosted | Calibench-VI community, dibuli-prism-a4l/. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 
 AprilGrid 8 × 8, 707 × 707 mm. Standard pattern, to scale
 
@@ -13592,19 +13651,30 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us.bag" \
+- Download (about 0.6 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/dibuli-prism-a4l
 
-- Calibrate:mvis cam-imu -c config/exposure-1000us/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The 2000 µs recording runs with config/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us.bag.
+- Calibrate:mvis cam-imu -c config/lite/exposure-1000us/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with config/lite/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-44 files, 6.2 GB: direct links
+Recording | Full | Lite | Results |
+1000us | 1.2 GB | 597.3 MB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+2000us | 1.3 GB | 613.5 MB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+All 2 | 2.5 GB | 1.2 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.3.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 36 files, 50.8 MB
 File | Size |
 README.md | 4.5 kB |
 april.yaml | 75 B |
@@ -13620,19 +13690,11 @@ config/lite/exposure-1000us/provenance.json | 285 B |
 config/lite/exposure-2000us/cam_imu.yaml | 992 B |
 config/lite/exposure-2000us/camera_input.yaml | 1.5 kB |
 config/lite/exposure-2000us/provenance.json | 285 B |
-data/dibuli_prism_a4l_1000us.bag | 1.2 GB |
-data/dibuli_prism_a4l_1000us.provenance.json | 1.1 kB |
-data/dibuli_prism_a4l_1000us_lite.bag | 597.3 MB |
 data/dibuli_prism_a4l_1000us_lite.bag.shrink.json | 1.1 kB |
 data/dibuli_prism_a4l_1000us_lite.provenance.json | 669 B |
-data/dibuli_prism_a4l_2000us.bag | 1.3 GB |
-data/dibuli_prism_a4l_2000us.provenance.json | 1.1 kB |
-data/dibuli_prism_a4l_2000us_lite.bag | 613.5 MB |
 data/dibuli_prism_a4l_2000us_lite.bag.shrink.json | 1.1 kB |
 data/dibuli_prism_a4l_2000us_lite.provenance.json | 669 B |
-data/full/dibuli_prism_a4l_1000us.bag | 1.2 GB |
 data/full/dibuli_prism_a4l_1000us.provenance.json | 1.1 kB |
-data/full/dibuli_prism_a4l_2000us.bag | 1.3 GB |
 data/full/dibuli_prism_a4l_2000us.provenance.json | 1.1 kB |
 results/exposure-1000us/cam_imu.json | 7.6 kB |
 results/exposure-1000us/cam_imu_calib.yaml | 7.3 kB |
@@ -13651,9 +13713,7 @@ results/lite/exposure-2000us/cam_imu_calib.yaml | 7.3 kB |
 results/lite/exposure-2000us/camchain-imucam.yaml | 3.9 kB |
 results/lite/exposure-2000us/report.html | 11.0 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -13795,8 +13855,8 @@ Phone | +86 755 2721 8150 |
 Recordings | 3 recordings of 112, 144 and 148 s. Shown: the 148 s one, cam0 4,433 frames, cam1 4,432, IMU 29,516 samples |
 Format | ROS2 bag with compressed images, converted to EuRoC layout |
 Board | ChArUco 14×9 squares, 40 mm squares, 30 mm markers |
-Data | Calibench-VI community, alg-avs111c/data/ (access by automatic approval). All three recordings, normal frames: alg_avs111c_01.bag is the 148 s one shown here, alg_avs111c_02.bag and alg_avs111c_03.bag the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission. |
-Configs and results | Calibench-VI community, alg-avs111c/ (access by automatic approval) |
+Data | Calibench-VI community, alg-avs111c/data/. All three recordings, normal frames, each as a lite recording, the default download (1.0 to 1.4 GB: every frame as JPEG 95, every IMU sample), and in full in data/full/ (2.6 to 3.4 GB): alg_avs111c_01 is the 148 s one shown here, alg_avs111c_02 and alg_avs111c_03 the 112 s and 144 s ones, with the IMU already corrected for the accel 4× and gyro 2× scale. Recorded by ALG Tech and hosted with their permission. |
+Configs and results | Calibench-VI community, alg-avs111c/. The configs in config/lite/ read the lite recordings; the others read the full recordings, which this page's results come from |
 Licence | see License |
 
 ChArUco 14 × 9 squares (13 × 8 inner corners), 40 mm squares, 30 mm DICT_5X5 markers, 560 × 360 mm, markers 0–62. To scale
@@ -13807,21 +13867,33 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 3.5 GB) from the AVS111C-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01.bag" \
+- Download (about 1.4 GB) from the AVS111C-Y stereo folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "alg-avs111c/README.md" --include "alg-avs111c/config/*" --include "alg-avs111c/data/alg_avs111c_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/alg-avs111c
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The other two takes run with config/take-083501/cam_imu.yaml and config/take-083706/cam_imu.yaml after downloading their recordings.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.4 GB, in data/full/); the lite solve differs from them by at most 0.04 mm, 0.001 ms and 0.01 mrad. The other two takes run with config/lite/take-083501/cam_imu.yaml and config/lite/take-083706/cam_imu.yaml after downloading their lite recordings.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-65 files, 22.5 GB: direct links
+Recording | Full | Lite | Results |
+01 | 3.4 GB | 1.4 GB | full: result · config (OpenMVIS 0.3.0) lite: result · config |
+02 | 2.6 GB | 1.0 GB | full: result · config (OpenMVIS 0.4.0) lite: result · config |
+03 | 3.3 GB | 1.4 GB | full: result · config (OpenMVIS 0.4.0) lite: result · config |
+All 3 | 9.3 GB | 3.8 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.4.4 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 53 files, 61.6 MB
 File | Size |
-README.md | 5.1 kB |
+README.md | 5.2 kB |
 charuco.yaml | 143 B |
 config/cam_imu.yaml | 745 B |
 config/camera_input.yaml | 1.1 kB |
@@ -13841,26 +13913,14 @@ config/take-083501/provenance.json | 1.4 kB |
 config/take-083706/cam_imu.yaml | 769 B |
 config/take-083706/camera_input.yaml | 1.1 kB |
 config/take-083706/provenance.json | 1.4 kB |
-data/alg_avs111c_01.bag | 3.4 GB |
-data/alg_avs111c_01.provenance.json | 937 B |
-data/alg_avs111c_01_lite.bag | 1.4 GB |
 data/alg_avs111c_01_lite.bag.shrink.json | 744 B |
 data/alg_avs111c_01_lite.provenance.json | 652 B |
-data/alg_avs111c_02.bag | 2.6 GB |
-data/alg_avs111c_02.provenance.json | 937 B |
-data/alg_avs111c_02_lite.bag | 1.0 GB |
 data/alg_avs111c_02_lite.bag.shrink.json | 744 B |
 data/alg_avs111c_02_lite.provenance.json | 652 B |
-data/alg_avs111c_03.bag | 3.3 GB |
-data/alg_avs111c_03.provenance.json | 937 B |
-data/alg_avs111c_03_lite.bag | 1.4 GB |
 data/alg_avs111c_03_lite.bag.shrink.json | 744 B |
 data/alg_avs111c_03_lite.provenance.json | 652 B |
-data/full/alg_avs111c_01.bag | 3.4 GB |
 data/full/alg_avs111c_01.provenance.json | 937 B |
-data/full/alg_avs111c_02.bag | 2.6 GB |
 data/full/alg_avs111c_02.provenance.json | 937 B |
-data/full/alg_avs111c_03.bag | 3.3 GB |
 data/full/alg_avs111c_03.provenance.json | 937 B |
 results/cam_imu.json | 4.9 kB |
 results/cam_imu_calib.yaml | 5.2 kB |
@@ -13887,9 +13947,7 @@ results/take-083706/cam_imu_calib.yaml | 5.3 kB |
 results/take-083706/camchain-imucam.yaml | 1.9 kB |
 results/take-083706/report.html | 10.9 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -14099,8 +14157,8 @@ Phone | +86 755 2721 8150 |
 Recordings | 2 hand-held recordings. Recording 1 (2026-11-13): 163 s, cam0 4,900 frames, cam1 4,899, IMU 32,664 samples. Recording 2 (2026-11-14, stronger light, shorter exposure): 101 s, 3,024 frames per camera, IMU 20,164 samples |
 Format | ROS2 bag with compressed images, converted to EuRoC layout |
 Board | ChArUco 14×9 squares, 40 mm squares, 30 mm markers |
-Data | Calibench-VI community, alg-avs115d/data/ (access by automatic approval). Both recordings, every frame, normal frames: alg_avs115d_01.bag is recording 1 and alg_avs115d_02.bag recording 2, with the IMU already corrected for the accel 4× and gyro 2× scale; the blurred pairs left out of each solve are listed next to its bag. Recorded by ALG Tech and hosted with their permission. |
-Configs and results | Calibench-VI community, alg-avs115d/ (access by automatic approval) |
+Data | Calibench-VI community, alg-avs115d/data/. Both recordings, every frame, normal frames: alg_avs115d_01.bag is recording 1 and alg_avs115d_02.bag recording 2, with the IMU already corrected for the accel 4× and gyro 2× scale; the blurred pairs left out of each solve are listed next to its bag. Recorded by ALG Tech and hosted with their permission. |
+Configs and results | Calibench-VI community, alg-avs115d/ |
 Licence | see License |
 
 ChArUco 14 × 9 squares (13 × 8 inner corners), 40 mm squares, 30 mm DICT_5X5 markers, 560 × 360 mm, markers 0–62. To scale
@@ -14122,11 +14180,22 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-32 files, 8.6 GB: direct links
+Recording | Full | Results |
+01 | 2.6 GB | result · config |
+02 | 1.6 GB | result · config |
+All 2 | 4.2 GB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 30 files, 4.4 GB
 File | Size |
-README.md | 3.2 kB |
+README.md | 4.0 kB |
 charuco.yaml | 143 B |
 config/cam_imu.yaml | 825 B |
 config/camera_input.yaml | 1.1 kB |
@@ -14134,10 +14203,8 @@ config/provenance.json | 1.4 kB |
 config/recording-2/cam_imu.yaml | 849 B |
 config/recording-2/camera_input.yaml | 1.1 kB |
 config/recording-2/provenance.json | 1.4 kB |
-data/alg_avs115d_01.bag | 2.6 GB |
 data/alg_avs115d_01.blurred_pairs.csv | 33.6 kB |
 data/alg_avs115d_01.provenance.json | 948 B |
-data/alg_avs115d_02.bag | 1.6 GB |
 data/alg_avs115d_02.blurred_pairs.csv | 713 B |
 data/alg_avs115d_02.provenance.json | 948 B |
 imu/multipose/provenance.json | 2.5 kB |
@@ -14159,9 +14226,7 @@ results/recording-2/report.html | 10.2 MB |
 results/report.html | 11.0 MB |
 tools/drop_pairs.py | 2.6 kB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -14339,8 +14404,8 @@ Recordings | 1 recording, 39.5 s, hand-held. 593 frames per camera, 7,893 IMU sa
 Format | ROS1 bag |
 Board | AprilGrid 6×6, tag 55 mm, spacing 0.3 |
 Licence | see License |
-Data | Calibench-VI community, cyperstereo/data/ (access by automatic approval). Lite recording, the default download (cyperstereo_imu_calibra2_lite.bag, 0.7 GB): every frame as colour JPEG 95, every IMU sample. The maker's bag, unchanged, is in data/full/ (cyperstereo_imu_calibra2.bag, 9.3 GB). Normal frames; hosted with Tujian's agreement. Recorded by Tujian |
-Configs and results | Calibench-VI community, cyperstereo/ (access by automatic approval). The configs, the starting calibration and this page's results. The configs in config/lite/ read the lite recording; the others read the full recording, which this page's results come from |
+Data | Calibench-VI community, cyperstereo/data/. Lite recording, the default download (cyperstereo_imu_calibra2_lite.bag, 0.7 GB): every frame as colour JPEG 95, every IMU sample. The maker's bag, unchanged, is in data/full/ (cyperstereo_imu_calibra2.bag, 9.3 GB). Normal frames; hosted with Tujian's agreement. Recorded by Tujian |
+Configs and results | Calibench-VI community, cyperstereo/. The configs, the starting calibration and this page's results. The configs in config/lite/ read the lite recording; the others read the full recording, which this page's results come from |
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
 
@@ -14360,9 +14425,19 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-27 files, 19.4 GB: direct links
+Recording | Full | Lite | Results |
+cyperstereo_imu_calibra2 | 9.3 GB | 671.8 MB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+All 1 | 9.3 GB | 671.8 MB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.1.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 23 files, 25.4 MB
 File | Size |
 README.md | 3.3 kB |
 april.yaml | 76 B |
@@ -14376,12 +14451,8 @@ config/lite/cam_imu.yaml | 763 B |
 config/lite/camera_input.yaml | 2.4 kB |
 config/lite/provenance.json | 254 B |
 config/provenance.json | 1.1 kB |
-data/cyperstereo_imu_calibra2.bag | 9.3 GB |
-data/cyperstereo_imu_calibra2.provenance.json | 638 B |
-data/cyperstereo_imu_calibra2_lite.bag | 671.8 MB |
 data/cyperstereo_imu_calibra2_lite.bag.shrink.json | 870 B |
 data/cyperstereo_imu_calibra2_lite.provenance.json | 671 B |
-data/full/cyperstereo_imu_calibra2.bag | 9.3 GB |
 data/full/cyperstereo_imu_calibra2.provenance.json | 638 B |
 results/cam_imu.json | 5.7 kB |
 results/cam_imu_calib.yaml | 8.3 kB |
@@ -14392,9 +14463,7 @@ results/lite/camchain-imucam.yaml | 4.1 kB |
 results/lite/report.html | 11.4 MB |
 results/report.html | 14.0 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -14581,7 +14650,7 @@ Recordings | 1 recording. cam0 107.8 s, 3,235 frames. cam1 stops at 57.6 s, 1,72
 Format | Unfinalised MP4s, rebuilt, then converted to EuRoC layout |
 Board | AprilGrid 8×6, tag 50 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, hampo/ (access by automatic approval) |
+Hosted | Calibench-VI community, hampo/. Lite recording, the default download (2.2 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recording (3.7 GB) is in data/full/, and this page's results come from it |
 
 AprilGrid 8 × 6, 375 × 505 mm. Standard pattern, to scale
 
@@ -14591,44 +14660,68 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 3.7 GB) from the Stereo module folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01.bag" \
+- Download (about 2.2 GB) from the Stereo module folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/hampo
 
-- Calibrate:mvis cam-imu -c config/stereo/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The single-camera solve runs on the same recording with config/cam0/cam_imu.yaml.
+- Calibrate:mvis cam-imu -c config/lite/stereo/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.7 GB, in data/full/); the lite solve differs from them by at most 0.11 mm, 0.009 ms and 0.03 mrad. The single-camera solve runs on the same recording with config/lite/cam0/cam_imu.yaml.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-20 files, 3.7 GB: direct links
+Recording | Full | Lite | Results |
+hampo_01 | 3.7 GB | 2.2 GB | cam0: result · config stereo: result · config lite cam0: result · config (OpenMVIS 0.4.4) lite stereo: result · config (OpenMVIS 0.4.4) |
+All 1 | 3.7 GB | 2.2 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.3.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 36 files, 33.1 MB
 File | Size |
-README.md | 2.8 kB |
+README.md | 4.6 kB |
 april.yaml | 75 B |
-config/cam0/cam_imu.yaml | 755 B |
-config/cam0/cam_only.yaml | 695 B |
+config/cam0/cam_imu.yaml | 760 B |
+config/cam0/cam_only.yaml | 700 B |
 config/cam0/camera_input.yaml | 873 B |
 config/cam0/provenance.json | 1.6 kB |
-config/stereo/cam_imu.yaml | 799 B |
+config/lite/cam0/cam_imu.yaml | 770 B |
+config/lite/cam0/camera_input.yaml | 873 B |
+config/lite/cam0/provenance.json | 248 B |
+config/lite/stereo/cam_imu.yaml | 814 B |
+config/lite/stereo/camera_input.yaml | 2.1 kB |
+config/lite/stereo/provenance.json | 252 B |
+config/stereo/cam_imu.yaml | 804 B |
 config/stereo/cam_only.yaml | 1.0 kB |
 config/stereo/camera_input.yaml | 2.1 kB |
 config/stereo/provenance.json | 1.6 kB |
-data/hampo_01.bag | 3.7 GB |
+data/full/hampo_01.provenance.json | 933 B |
 data/hampo_01.provenance.json | 933 B |
+data/hampo_01_lite.bag.shrink.json | 733 B |
+data/hampo_01_lite.provenance.json | 640 B |
 results/cam0/cam_imu.json | 3.3 kB |
 results/cam0/cam_imu_calib.yaml | 3.7 kB |
 results/cam0/camchain-imucam.yaml | 751 B |
 results/cam0/report.html | 7.5 MB |
+results/lite/cam0/cam_imu.json | 3.6 kB |
+results/lite/cam0/cam_imu_calib.yaml | 3.7 kB |
+results/lite/cam0/camchain-imucam.yaml | 763 B |
+results/lite/cam0/report.html | 6.0 MB |
+results/lite/stereo/cam_imu.json | 5.2 kB |
+results/lite/stereo/cam_imu_calib.yaml | 5.2 kB |
+results/lite/stereo/camchain-imucam.yaml | 1.9 kB |
+results/lite/stereo/report.html | 9.0 MB |
 results/stereo/cam_imu.json | 4.9 kB |
 results/stereo/cam_imu_calib.yaml | 5.2 kB |
 results/stereo/camchain-imucam.yaml | 1.9 kB |
 results/stereo/report.html | 10.5 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -14767,9 +14860,9 @@ Format | MCAP, H.265 |
 Frames | Everything except the board is blurred |
 Frames kept at decode | cam0 889 of 900, cam1 about 859 |
 Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
-Bags, configs and results | Calibench-VI community, gi-ego1/ (access by automatic approval) |
+Bags, configs and results | Calibench-VI community, gi-ego1/ |
 Licence | see License: GiLabs examples · GI Ego1 |
-Hosted | Calibench-VI, gilabs-examples/ (access by automatic approval) |
+Hosted | Calibench-VI, gilabs-examples/ |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
 
@@ -14789,9 +14882,19 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-13 files, 982.1 MB: direct links
+Recording | Full | Results |
+gi_ego1_01 | 974.8 MB | result · config |
+All 1 | 974.8 MB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 12 files, 7.3 MB
 File | Size |
 README.md | 2.7 kB |
 april.yaml | 77 B |
@@ -14800,16 +14903,20 @@ config/cam_only_cam0.yaml | 568 B |
 config/cam_only_cam1.yaml | 568 B |
 config/camera_input.yaml | 858 B |
 config/provenance.json | 1.7 kB |
-data/gi_ego1_01.bag | 974.8 MB |
 data/gi_ego1_01.provenance.json | 924 B |
 results/cam_imu.json | 4.9 kB |
 results/cam_imu_calib.yaml | 5.2 kB |
 results/camchain-imucam.yaml | 1.9 kB |
 results/report.html | 7.3 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
+
+GiLabs example recording (calibench-vi/datasets): 2 files, 53.8 MB
+File | Size |
+20260717_102313/manifest.json | 317 B |
+20260717_102313/recording.mcap | 53.8 MB |
+
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -15017,9 +15124,9 @@ Recording 2 | 2026-07-24, 30.1 s. Frames kept: 895 of 899 on each camera |
 Frames | Everything except the board is blurred |
 Format | MCAP, H.265, 61 MB |
 Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
-Bags, configs and results | Calibench-VI community, gi-ego1gs/ (access by automatic approval) |
+Bags, configs and results | Calibench-VI community, gi-ego1gs/. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 Licence | see License: GiLabs examples · GI EGO1GS |
-Hosted | Calibench-VI, gilabs-examples/ (access by automatic approval) |
+Hosted | Calibench-VI, gilabs-examples/ |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
 
@@ -15029,19 +15136,30 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 1.2 GB) from the GI EGO1GS folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01.bag" \
+- Download (about 0.6 GB) from the GI EGO1GS folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "gi-ego1gs/README.md" --include "gi-ego1gs/config/*" --include "gi-ego1gs/data/gi_ego1gs_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/gi-ego1gs
 
-- Calibrate:mvis cam-imu -c config/recording-1/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Recording 2 runs with config/recording-2/cam_imu.yaml after downloading data/gi_ego1gs_02_png.bag.
+- Calibrate:mvis cam-imu -c config/lite/recording-1/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/), solved with MVIS 0.4.1. The lite solve with MVIS 0.4.4 differs from them by 1.0 mm, 0.03 ms and 0.3 mrad; against the full recording solved with the same 0.4.4 it differs by 0.02 mm, so the JPEG images are not the cause. Recording 2 runs with config/lite/recording-2/cam_imu.yaml after downloading data/gi_ego1gs_02_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-48 files, 6.1 GB: direct links
+Recording | Full | Lite | Results |
+01 | 1.2 GB | 557.0 MB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+02 | 1.3 GB | 620.4 MB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+All 2 | 2.5 GB | 1.2 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.3.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 40 files, 28.3 MB
 File | Size |
 README.md | 5.4 kB |
 april.yaml | 77 B |
@@ -15061,20 +15179,12 @@ config/recording-2/cam_only_cam0.yaml | 591 B |
 config/recording-2/cam_only_cam1.yaml | 591 B |
 config/recording-2/camera_input.yaml | 862 B |
 config/recording-2/provenance.json | 1.7 kB |
-data/full/gi_ego1gs_01.bag | 1.2 GB |
 data/full/gi_ego1gs_01.provenance.json | 929 B |
-data/full/gi_ego1gs_02_png.bag | 1.3 GB |
 data/full/gi_ego1gs_02_png.provenance.json | 933 B |
-data/gi_ego1gs_01.bag | 1.2 GB |
-data/gi_ego1gs_01.provenance.json | 929 B |
-data/gi_ego1gs_01_lite.bag | 557.0 MB |
 data/gi_ego1gs_01_lite.bag.shrink.json | 735 B |
 data/gi_ego1gs_01_lite.provenance.json | 647 B |
-data/gi_ego1gs_02_lite.bag | 620.4 MB |
 data/gi_ego1gs_02_lite.bag.shrink.json | 739 B |
 data/gi_ego1gs_02_lite.provenance.json | 651 B |
-data/gi_ego1gs_02_png.bag | 1.3 GB |
-data/gi_ego1gs_02_png.provenance.json | 933 B |
 results/lite/recording-1/cam_imu.json | 5.1 kB |
 results/lite/recording-1/cam_imu_calib.yaml | 5.2 kB |
 results/lite/recording-1/camchain-imucam.yaml | 1.9 kB |
@@ -15092,9 +15202,21 @@ results/recording-2/cam_imu_calib.yaml | 5.2 kB |
 results/recording-2/camchain-imucam.yaml | 1.9 kB |
 results/recording-2/report.html | 7.7 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
+
+GiLabs example recording 1 (calibench-vi/datasets): 2 files, 67.6 MB
+File | Size |
+20260724_180045/manifest.json | 340 B |
+20260724_180045/recording.mcap | 67.6 MB |
+
+No account needed. File list: JSON · CSV.
+
+GiLabs example recording 2 (calibench-vi/datasets): 2 files, 57.3 MB
+File | Size |
+20260723_153548/manifest.json | 323 B |
+20260723_153548/recording.mcap | 57.3 MB |
+
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -15291,7 +15413,7 @@ Recordings | Unit A: 158 s, 4,736 frames. Unit B: 119 s, 3,573 frames |
 Format | MP4 plus per-segment IMU CSV, converted to EuRoC layout |
 Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, xq20/ (access by automatic approval) |
+Hosted | Calibench-VI community, xq20/. Lite recordings are the default download (2.2 and 1.7 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
 
@@ -15301,19 +15423,30 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 4.5 GB) from the XQ20 stereo headset folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a.bag" \
+- Download (about 2.2 GB) from the XQ20 stereo headset folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "xq20/README.md" --include "xq20/config/*" --include "xq20/data/xq20_unit_a_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/xq20
 
-- Calibrate:mvis cam-imu -c config/unit-a/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. Unit B runs with config/unit-b/cam_imu.yaml after downloading data/xq20_unit_b.bag.
+- Calibrate:mvis cam-imu -c config/lite/unit-a/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (4.5 GB, in data/full/); the lite solve differs from them by at most 0.23 mm, 0.001 ms and 0.01 mrad. Unit B runs with config/lite/unit-b/cam_imu.yaml after downloading data/xq20_unit_b_lite.bag.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-46 files, 20.3 GB: direct links
+Recording | Full | Lite | Results |
+a | 4.5 GB | 2.2 GB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+b | 3.6 GB | 1.7 GB | full: result · config lite: result · config (OpenMVIS 0.4.4) |
+All 2 | 8.1 GB | 4.0 GB | |
+
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.4.1 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 38 files, 45.9 MB
 File | Size |
 README.md | 4.7 kB |
 april.yaml | 77 B |
@@ -15331,18 +15464,10 @@ config/unit-b/cam_imu.yaml | 793 B |
 config/unit-b/cam_only.yaml | 1.0 kB |
 config/unit-b/camera_input.yaml | 2.1 kB |
 config/unit-b/provenance.json | 1.3 kB |
-data/full/xq20_unit_a.bag | 4.5 GB |
 data/full/xq20_unit_a.provenance.json | 934 B |
-data/full/xq20_unit_b.bag | 3.6 GB |
 data/full/xq20_unit_b.provenance.json | 934 B |
-data/xq20_unit_a.bag | 4.5 GB |
-data/xq20_unit_a.provenance.json | 934 B |
-data/xq20_unit_a_lite.bag | 2.2 GB |
 data/xq20_unit_a_lite.bag.shrink.json | 738 B |
 data/xq20_unit_a_lite.provenance.json | 646 B |
-data/xq20_unit_b.bag | 3.6 GB |
-data/xq20_unit_b.provenance.json | 934 B |
-data/xq20_unit_b_lite.bag | 1.7 GB |
 data/xq20_unit_b_lite.bag.shrink.json | 738 B |
 data/xq20_unit_b_lite.provenance.json | 646 B |
 results/lite/unit-a/cam_imu.json | 4.9 kB |
@@ -15362,9 +15487,7 @@ results/unit-b/cam_imu_calib.yaml | 5.1 kB |
 results/unit-b/camchain-imucam.yaml | 1.9 kB |
 results/unit-b/report.html | 10.7 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -15500,8 +15623,8 @@ Recording | Monado MIC, imucalib1 |
 Source | Monado SLAM Datasets, Collabora |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
-Hosted copy | Calibench-VI, converted/tum_mic/ (access by automatic approval) |
-Configs and results | Calibench-VI community, valve-index/ (access by automatic approval) |
+Hosted copy | Calibench-VI, converted/tum_mic/ |
+Configs and results | Calibench-VI community, valve-index/ |
 Data | Monado SLAM Datasets |
 Worked example | Monado example, run on the HP Reverb G2 |
 
@@ -15525,9 +15648,9 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-9 files, 12.5 MB: direct links
+Configs, results and other files: 9 files, 12.5 MB
 File | Size |
 README.md | 2.1 kB |
 april.yaml | 75 B |
@@ -15539,9 +15662,7 @@ results/cam_imu_calib.yaml | 5.2 kB |
 results/camchain-imucam.yaml | 1.9 kB |
 results/report.html | 12.5 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -15709,8 +15830,8 @@ Recordings | Monado MGC round 1: imucalib01, 02 and 13, one for each camera pair
 Source | Monado SLAM Datasets, Collabora |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
-Hosted copy | Calibench-VI, converted/monado_mgc/ (access by automatic approval) |
-Configs and results | Calibench-VI community, hp-reverb-g2/ (access by automatic approval) |
+Hosted copy | Calibench-VI, converted/monado_mgc/ |
+Configs and results | Calibench-VI community, hp-reverb-g2/ |
 Data | Monado SLAM Datasets |
 Worked example | Monado: HP Reverb G2 |
 
@@ -15734,11 +15855,11 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-26 files, 17.2 MB: direct links
+Configs, results and other files: 26 files, 17.2 MB
 File | Size |
-README.md | 4.0 kB |
+README.md | 4.1 kB |
 april.yaml | 75 B |
 config/pair01/cam_imu.yaml | 815 B |
 config/pair01/cam_only.yaml | 755 B |
@@ -15765,9 +15886,7 @@ results/pair13/report.html | 5.1 MB |
 results/stitched.json | 889 B |
 stitch.py | 2.8 kB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -15900,8 +16019,8 @@ Recording | Monado MOC, imucalib, round 4 |
 Source | Monado SLAM Datasets, Collabora |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
-Hosted copy | Calibench-VI, converted/monado_moc/ (access by automatic approval) |
-Configs and results | Calibench-VI community, samsung-odyssey-plus/ (access by automatic approval) |
+Hosted copy | Calibench-VI, converted/monado_moc/ |
+Configs and results | Calibench-VI community, samsung-odyssey-plus/ |
 Data | Monado SLAM Datasets |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
@@ -15924,11 +16043,11 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-9 files, 5.6 MB: direct links
+Configs, results and other files: 9 files, 5.6 MB
 File | Size |
-README.md | 2.1 kB |
+README.md | 2.2 kB |
 april.yaml | 75 B |
 config/cam_imu.yaml | 824 B |
 config/camera_input.yaml | 1.7 kB |
@@ -15938,9 +16057,7 @@ results/cam_imu_calib.yaml | 5.2 kB |
 results/camchain-imucam.yaml | 1.8 kB |
 results/report.html | 5.6 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -16187,7 +16304,7 @@ Format | ROS 2 bag (sqlite3), read directly |
 Boards | AprilGrid 7×12, tag 150 mm, spacing 0.25 (camera + IMU). AprilGrid 6×6, tag 80 mm, spacing 0.3 (camera pair) |
 Licence | see License: configs and results · Hilti-Trimble SLAM Challenge 2026 (Insta360 recordings) |
 Hosted | Not hosted here; download from the challenge dataset |
-Configs and results | Calibench-VI community, insta360-one-rs-1inch-360/ (access by automatic approval) |
+Configs and results | Calibench-VI community, insta360-one-rs-1inch-360/ |
 Data | Hilti-Trimble SLAM Challenge 2026: camera_calibration |
 
 AprilGrid 7 × 12, 2212 × 1275 mm. Standard pattern, to scale
@@ -16210,9 +16327,9 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-20 files, 17.8 MB: direct links
+Configs, results and other files: 20 files, 17.8 MB
 File | Size |
 README.md | 3.0 kB |
 config/back/cam_imu.yaml | 993 B |
@@ -16235,9 +16352,7 @@ results/front/camchain-imucam.yaml | 709 B |
 results/front/report.html | 9.1 MB |
 results/stitched.json | 370 B |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -16473,7 +16588,7 @@ Calibrated field of view | cam0 199° × 199° · cam1 199° × 200° |
 Recordings | 2 recordings with both lenses, 190 s and 165 s, hand-held in front of the board: one with the board facing the front lens, one facing the back lens |
 Format | ROS1 bag; grey images at 15 Hz, JPEG quality 95 |
 Board | AprilGrid 6×6, tag 43.47 mm, spacing 0.3, family t36h11, shown on a monitor |
-Data | Calibench-VI community, insta360-x6/ (access by automatic approval). Everything except the board is blurred; a detected tag is never blurred. |
+Data | Calibench-VI community, insta360-x6/. Everything except the board is blurred; a detected tag is never blurred. |
 Licence | see License |
 
 AprilGrid 6 × 6, 326 × 326 mm. Standard pattern, to scale
@@ -16494,14 +16609,46 @@ Your result and HTML report land in replay/. Compare them with the values on thi
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
-## All files
+## Download
 
-90 files, 21.4 GB: direct links
+Recordings in insta360-x6/
+Recording | Full | Results |
+back_01 | 1.3 GB | result · config |
+back_02 | 1.6 GB | result · config |
+back_03 | 1.7 GB | result · config |
+back_04 | 1.3 GB | result · config |
+back_05 | 1.5 GB | result · config |
+back_06 | 1.3 GB | result · config |
+front_01 | 1.3 GB | result · config |
+front_02 | 1.4 GB | result · config |
+front_03 | 1.5 GB | result · config |
+front_04 | 1.7 GB | result · config |
+front_05 | 1.9 GB | result · config |
+front_06 | 1.7 GB | result · config |
+All 12 | 18.2 GB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with version not recorded. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Recordings in both-lenses-1920/
+Recording | Full | Results |
+back_01 | 1.4 GB | result · config |
+front_01 | 1.8 GB | result · config |
+All 2 | 3.2 GB | |
+
+Full: the whole recording as hosted.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS main 32106f93. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 76 files, 70.4 MB
 File | Size |
-README.md | 8.0 kB |
+README.md | 8.1 kB |
 aprilgrid_6x6.yaml | 78 B |
-both-lenses-1920/insta360_x6_both_back_01.bag | 1.4 GB |
-both-lenses-1920/insta360_x6_both_front_01.bag | 1.8 GB |
 config/back_01.yaml | 850 B |
 config/back_02.yaml | 850 B |
 config/back_03.yaml | 850 B |
@@ -16520,18 +16667,6 @@ config/front_03.yaml | 853 B |
 config/front_04.yaml | 853 B |
 config/front_05.yaml | 853 B |
 config/front_06.yaml | 853 B |
-insta360_x6_back_01.bag | 1.3 GB |
-insta360_x6_back_02.bag | 1.6 GB |
-insta360_x6_back_03.bag | 1.7 GB |
-insta360_x6_back_04.bag | 1.3 GB |
-insta360_x6_back_05.bag | 1.5 GB |
-insta360_x6_back_06.bag | 1.3 GB |
-insta360_x6_front_01.bag | 1.3 GB |
-insta360_x6_front_02.bag | 1.4 GB |
-insta360_x6_front_03.bag | 1.5 GB |
-insta360_x6_front_04.bag | 1.7 GB |
-insta360_x6_front_05.bag | 1.9 GB |
-insta360_x6_front_06.bag | 1.7 GB |
 results/back_01/cam_imu.json | 3.4 kB |
 results/back_01/cam_imu_calib.yaml | 3.9 kB |
 results/back_01/cam_imu_camchain-imucam.yaml | 779 B |
@@ -16589,9 +16724,7 @@ results/front_06/cam_imu_calib.yaml | 3.9 kB |
 results/front_06/cam_imu_camchain-imucam.yaml | 772 B |
 results/front_06/cam_imu_report.html | 4.5 MB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-community.json, community.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
 
 ---
@@ -16600,20 +16733,23 @@ See Download without an account.
 
 URL: https://openmvis.com/datasets/
 
-This page lists every dataset we use to test and benchmark MVIS and where to get it. The licence of each one is on License.
+Every dataset we use to test and benchmark MVIS, and where to get it. Three Hugging Face repositories hold the
+data; you need no account for any of them.
 
-- Where the data lives: the calibench-vi/datasets
-repository on Hugging Face. Calibench-VI is our visual-inertial calibration benchmark.
+- calibench-vi/datasets: the sets with a page here
+and an MVIS key, plus the third-party sets we host. Calibench-VI is our visual-inertial calibration benchmark;
+this repository carries its DOI.
 
-- What it hosts: our own VI-Rig recordings, recordings from two partners, and third-party sets whose licence
-allows us to share them again. Our calibration results are in a separate repository,
-calibench-vi/results.
+- calibench-vi/community: one folder per device, the
+recordings behind the Device wiki.
 
-- What it does not host: all other third-party sets. For those, a download recipe fetches the files from the
-original site.
+- calibench-vi/results: our calibration results only,
+shown on the Leaderboard.
 
-- Results: the reference results for each set are on the Leaderboard and in
-calibench-vi/results.
+- Licence: every set’s row is on License.
+
+- Forms and names: what lite, full, ROS 2 and raw mean is under Forms; how a set is named in each
+place is under Names.
 
 ## VI-Rig: our own recordings
 
@@ -16621,8 +16757,8 @@ We built the VI-Rig to research calibration of rigs with several cameras and sev
 measurement unit) is a gyroscope plus an accelerometer. Each dataset below is one sensor setup on the same frame,
 recorded as ROS1 bags (one bag per recording) while we move the rig in front of a calibration board.
 
-Three of these sets come as lite recordings (the default download) and as full recordings; each dataset page has
-both.
+Three of these sets come in lite, full and ROS 2 forms (see Forms); each dataset page has a download
+table with all of them.
 
 Dataset | Cameras | IMUs | Board | Recordings | Size | Results |
 4 IMUs + 3 cameras | Blackfly + T265 pair, all global shutter | 4, 100–500 Hz | AprilGrid | 10, 131–161 s | 12.5 GB lite (75.9 GB full) | results · example |
@@ -16640,52 +16776,21 @@ Terms used in the table:
 
 - ArUco: another family of square marker tags.
 
-- Lite: a smaller copy of a recording for a quick download: images as JPEG quality 95, and for the two 4-IMU
-sets the 100 s with the most motion. Each dataset page says how close its calibration is to the full recording
-and when to take the full one.
-
-### Licence and access
-
-- Licence: see License, the one list for every dataset.
-
-- Access: open. Every file on the
-dataset page downloads with no account.
-
-### Download
-
-You need no Hugging Face account.
-
-One file, no install:
-virig_4imus_3cams_april_01_lite.bag (1.2 GB), a lite recording of
-VI-Rig 4 IMUs + 3 cameras.
-
-mvis datasets list # every dataset key, recording and size
-
-mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
-
--
-Full recordings: add _full to the dataset key (mvis_4imus_3cams_full/april_01), or open the full table
-on the dataset page. OpenMVIS 0.4.3 and earlier fetch the full recording with the command above.
-
--
-Where files land: in $MVIS_DATASETS (default ~/Datasets). The example configs refer to the data as
-${MVIS_DATASETS}/....
-
--
-Checks: mvis datasets checks each file’s size and SHA-256 checksum.
-
--
-Without MVIS: use the Hugging Face CLI; each dataset page gives the exact command. Or use a plain link
-per file: see Download without an account.
-
 ## Partner recordings on the Hub
 
-Two partners share their recordings in the same repository. Please acknowledge Looper Robotics and GiLabs when
+Two partners share their recordings on the Hub. Please acknowledge Looper Robotics and GiLabs when
 you use them. Licence: see License.
 
 Dataset | Rig | Recordings | Hub folder | On this site |
-Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 10 ROS1 bags, AprilGrid | looper-insight9 | device · results · example |
-GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | GI Ego1 · GI EGO1GS |
+Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | looper-insight9 | dataset page · device · results · example |
+GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | GI Ego1 · GI EGO1GS (files on the device pages) |
+
+## Device recordings
+
+The calibench-vi/community repository has one folder
+per device: recordings people sent us and recordings of our own units, with their configs and MVIS results. Each
+page of the Device wiki shows its folder’s recordings in a download table. Some folders hold configs
+and results only.
 
 ## Third-party datasets
 
@@ -16706,10 +16811,10 @@ unchecked.
 
 Dataset | Rig | How to get it | Original source | On this site |
 TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys tum_vi_raw, tum_vi_standard_512 | TUM | results · example |
-Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic · key tum_mic | Collabora | device · results |
-Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc · key monado_mgc | Collabora | device · results · example |
-Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc · key monado_moc | Collabora | device · results |
-TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event · key tum_event | TUM | – |
+Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic (files) · key tum_mic | Collabora | device · results |
+Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc (files) · key monado_mgc | Collabora | device · results · example |
+Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc (files) · key monado_moc | Collabora | device · results |
+TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event (files) · key tum_event | TUM | – |
 UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys uzh_fpv_davis, uzh_fpv_snapdragon | UZH | results · example |
 TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key tum_fisheye | TUM | Why kb4 · MVIS results on the Hub |
 TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key tum_rgbd_bag | TUM | – |
@@ -16720,11 +16825,271 @@ TUM RS (rolling shutter) | rolling- and global-shutter cameras + IMU | Hub recip
 Hilti 2022 | multi-camera + IMU | Hub recipe only | Hilti | – |
 Hilti 2023 handheld | multi-camera + IMU | Hub recipe only | Hilti | – |
 
+### Hosted third-party files
+
+The converted recordings we host, with their provenance files. Each opens on a click.
+
+Monado SLAM, MGC (HP Reverb G2)
+Recording | Full | Results |
+MGC01_camcalib01_1 | 813.0 MB | – |
+MGC02_camcalib02_1 | 1.1 GB | cam0: result · config cam2: result · config |
+MGC03_camcalib13_1 | 946.0 MB | cam1: result · config cam3: result · config |
+MGC04_imucalib01_1 | 1.1 GB | result · config (OpenMVIS 0.3.0) |
+MGC05_imucalib02_1 | 1.4 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
+MGC06_imucalib13_1 | 1.3 GB | result · config device run: result · config (OpenMVIS 0.3.0) |
+MGC07_magcalib_1 | 1.7 GB | – |
+MGC08_camcalib01_2 | 933.5 MB | – |
+MGC09_camcalib02_2 | 1.2 GB | cam0: result · config cam2: result · config |
+MGC10_camcalib13_2 | 847.1 MB | cam1: result · config cam3: result · config |
+MGC11_imucalib01_2 | 1.5 GB | – |
+MGC12_imucalib02_2 | 1.1 GB | result · config |
+MGC13_imucalib13_2 | 1.5 GB | result · config |
+MGC14_magcalib_2 | 1.6 GB | – |
+MGC15_camcalib01_3 | 1.2 GB | – |
+MGC16_camcalib02_3 | 1.4 GB | cam0: result · config cam2: result · config |
+MGC17_camcalib13_3 | 1.3 GB | cam1: result · config cam3: result · config |
+MGC18_imucalib01_3 | 1.4 GB | – |
+MGC19_imucalib02_3 | 1.4 GB | result · config |
+MGC20_imucalib13_3 | 1.7 GB | result · config |
+MGC21_magcalib_3 | 1.6 GB | – |
+MGC22_camcalib01_4 | 997.0 MB | – |
+MGC23_camcalib02_4 | 614.9 MB | cam0: result · config cam2: result · config |
+MGC24_camcalib13_4 | 826.2 MB | cam1: result · config cam3: result · config |
+MGC25_imucalib01_4 | 1.2 GB | – |
+MGC26_imucalib02_4 | 1.2 GB | result · config |
+MGC27_imucalib13_4 | 1.3 GB | result · config |
+MGC28_magcalib_4 | 1.4 GB | – |
+All 28 | 34.6 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 29 files, 22.7 kB
+File | Size |
+MGC01_camcalib01_1.provenance.json | 715 B |
+MGC02_camcalib02_1.provenance.json | 719 B |
+MGC03_camcalib13_1.provenance.json | 719 B |
+MGC04_imucalib01_1.provenance.json | 719 B |
+MGC05_imucalib02_1.provenance.json | 719 B |
+MGC06_imucalib13_1.provenance.json | 719 B |
+MGC07_magcalib_1.provenance.json | 715 B |
+MGC08_camcalib01_2.provenance.json | 719 B |
+MGC09_camcalib02_2.provenance.json | 719 B |
+MGC10_camcalib13_2.provenance.json | 719 B |
+MGC11_imucalib01_2.provenance.json | 719 B |
+MGC12_imucalib02_2.provenance.json | 719 B |
+MGC13_imucalib13_2.provenance.json | 719 B |
+MGC14_magcalib_2.provenance.json | 715 B |
+MGC15_camcalib01_3.provenance.json | 719 B |
+MGC16_camcalib02_3.provenance.json | 719 B |
+MGC17_camcalib13_3.provenance.json | 719 B |
+MGC18_imucalib01_3.provenance.json | 719 B |
+MGC19_imucalib02_3.provenance.json | 719 B |
+MGC20_imucalib13_3.provenance.json | 719 B |
+MGC21_magcalib_3.provenance.json | 715 B |
+MGC22_camcalib01_4.provenance.json | 719 B |
+MGC23_camcalib02_4.provenance.json | 715 B |
+MGC24_camcalib13_4.provenance.json | 715 B |
+MGC25_imucalib01_4.provenance.json | 719 B |
+MGC26_imucalib02_4.provenance.json | 719 B |
+MGC27_imucalib13_4.provenance.json | 719 B |
+MGC28_magcalib_4.provenance.json | 715 B |
+README.md | 2.6 kB |
+
+No account needed. File list: JSON · CSV.
+
+Monado SLAM, MOC (Samsung Odyssey+)
+Recording | Full | Results |
+MOC01_camcalib_1 | 723.0 MB | result · config |
+MOC02_imucalib_1 | 586.4 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC03_magcalib_1 | 806.4 MB | – |
+MOC04_camcalib_2 | 990.1 MB | result · config |
+MOC05_imucalib_2 | 842.7 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC06_magcalib_2 | 1.1 GB | – |
+MOC07_camcalib_3 | 1.0 GB | result · config |
+MOC08_imucalib_3 | 625.5 MB | default IMU model: result · config Kalibr IMU model: result · config |
+MOC09_magcalib_3 | 1.0 GB | – |
+MOC10_camcalib_4 | 1.1 GB | result · config |
+MOC11_imucalib_4 | 638.9 MB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
+MOC12_magcalib_4 | 922.5 MB | – |
+All 12 | 10.3 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 13 files, 9.3 kB
+File | Size |
+MOC01_camcalib_1.provenance.json | 644 B |
+MOC02_imucalib_1.provenance.json | 644 B |
+MOC03_magcalib_1.provenance.json | 644 B |
+MOC04_camcalib_2.provenance.json | 644 B |
+MOC05_imucalib_2.provenance.json | 644 B |
+MOC06_magcalib_2.provenance.json | 644 B |
+MOC07_camcalib_3.provenance.json | 644 B |
+MOC08_imucalib_3.provenance.json | 644 B |
+MOC09_magcalib_3.provenance.json | 644 B |
+MOC10_camcalib_4.provenance.json | 644 B |
+MOC11_imucalib_4.provenance.json | 644 B |
+MOC12_magcalib_4.provenance.json | 644 B |
+README.md | 1.6 kB |
+
+No account needed. File list: JSON · CSV.
+
+Monado SLAM, MIC (Valve Index)
+Recording | Full | Results |
+MIC01 | 2.0 GB | result · config |
+MIC02 | 3.1 GB | result · config |
+MIC03 | 2.5 GB | result · config |
+MIC04 | 5.1 GB | default IMU model: result · config Kalibr IMU model: result · config device run: result · config (OpenMVIS 0.3.0) |
+MIC05 | 4.4 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC06 | 4.1 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC07 | 2.4 GB | result · config |
+MIC08 | 2.8 GB | result · config |
+MIC09 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC10 | 5.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC11 | 1.9 GB | result · config |
+MIC12 | 4.2 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC13 | 2.5 GB | result · config |
+MIC14 | 3.1 GB | result · config |
+MIC15 | 3.6 GB | default IMU model: result · config Kalibr IMU model: result · config |
+MIC16 | 4.7 GB | default IMU model: result · config Kalibr IMU model: result · config |
+All 16 | 55.6 GB | results page |
+
+Full: the converted recording (ROS 1 bag).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 32106f93, 0.4.1 development version where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 17 files, 11.7 kB
+File | Size |
+MIC01.provenance.json | 628 B |
+MIC02.provenance.json | 628 B |
+MIC03.provenance.json | 628 B |
+MIC04.provenance.json | 628 B |
+MIC05.provenance.json | 628 B |
+MIC06.provenance.json | 628 B |
+MIC07.provenance.json | 628 B |
+MIC08.provenance.json | 628 B |
+MIC09.provenance.json | 628 B |
+MIC10.provenance.json | 629 B |
+MIC11.provenance.json | 628 B |
+MIC12.provenance.json | 628 B |
+MIC13.provenance.json | 628 B |
+MIC14.provenance.json | 628 B |
+MIC15.provenance.json | 628 B |
+MIC16.provenance.json | 628 B |
+README.md | 1.7 kB |
+
+No account needed. File list: JSON · CSV.
+
+TUM-VIE, frame cameras
+Recording | Full |
+calibA1 | 6.3 GB |
+calibA2 | 4.7 GB |
+calibB1 | 6.1 GB |
+calibB2 | 5.5 GB |
+imu_calibA1 | 1.8 GB |
+imu_calibB1 | 2.2 GB |
+imu_calibB2 | 2.2 GB |
+All 7 | 28.8 GB |
+
+Full: the converted recording (ROS 1 bag).
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Provenance files: 8 files, 5.7 kB
+File | Size |
+README.md | 1.3 kB |
+calibA1.provenance.json | 615 B |
+calibA2.provenance.json | 615 B |
+calibB1.provenance.json | 615 B |
+calibB2.provenance.json | 615 B |
+imu_calibA1.provenance.json | 627 B |
+imu_calibB1.provenance.json | 627 B |
+imu_calibB2.provenance.json | 627 B |
+
+No account needed. File list: JSON · CSV.
+
 - Exact sources: see
 recipes/SOURCES.md on the
 Hub.
 
 - Add your own: see Submit a dataset.
+
+## Forms
+
+A recording comes in up to four forms. Each dataset page’s download table has one column per form it has.
+
+Form | What it is | Where it sits |
+Lite (the default) | images as JPEG quality 95, every IMU message; for the two 4-IMU AprilGrid sets only the 100 s with the most motion | the set folder (datasets) or data/ (community), name ends in _lite |
+Full | the recording as we recorded it, raw images | full/ inside that folder when a lite form exists; otherwise the set folder or data/ itself |
+ROS 2 | the lite recording as one .mcap file | next to the lite recording |
+Raw | the 4 IMUs + 4 cameras recordings with the original ELP time stamps | full/, name ends in _raw |
+
+- When to take full: each dataset page says how close the lite calibration is and when you need the full
+recording, for example for the original pixels.
+
+- Full only: Looper Insight 9, the ArUco set and the third-party sets have no lite form, so their recordings
+sit in the set folder. The time-offset sweeps follow the same rule (tga-sweep/ and full/tga-sweep/).
+
+### With MVIS
+
+mvis datasets list # every dataset key, recording and size
+
+mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB
+
+mvis datasets download --select mvis_4imus_3cams_full/april_01 # the same recording, full
+
+- Version: OpenMVIS 0.4.4 or later fetches the lite form; 0.4.3 and earlier fetch the full recording with
+the plain key.
+
+- Where files land: in $MVIS_DATASETS (default ~/Datasets). The example configs refer to the data as
+${MVIS_DATASETS}/....
+
+- Checks: mvis datasets checks each file’s size and SHA-256 checksum.
+
+- Without MVIS: each dataset page gives the Hugging Face CLI command, and every table cell is a plain link.
+For scripts: File lists.
+
+## Names
+
+A set has a different name in each place. This table puts them side by side, for the first recording of each set.
+File names are shown without the ending (_lite.bag, .bag, _lite.mcap).
+
+Set and Hub folder | File name | MVIS: one recording |
+4 IMUs + 3 cameras
+virig-4imus-3cams | virig_4imus_3cams_april_01 | mvis_4imus_3cams/april_01 |
+ArUco
+virig-4imus-3cams-aruco | virig_4imus_3cams_aurco_01 | mvis_4imus_3cams_aruco/aruco_01 |
+4 IMUs + 4 cameras
+virig-4imus-4cams | 4imus_4cams_01 | mvis_4imus_4cams/bag_01 |
+5 IMUs + 4 cameras
+virig-5imus-4cams | 5imus_4cams_01 | vi_sensor_rigs_5imus/bag_01 |
+Looper Insight 9
+looper-insight9 | looper_1 | looper_insight9/bag_1 |
+Monado MIC
+converted/tum_mic | MIC01 | tum_mic/MIC01 |
+
+- Full recordings in MVIS: add _full to the key of the three sets with a lite form, for example
+mvis_4imus_3cams_full/april_01.
+
+- aurco: the ArUco file names spell it so; we kept them as recorded.
+
+- No virig_ prefix: the 4-camera and 5-IMU file names lack it; we kept them as recorded.
+
+- Looper: the recording numbers have no leading zero.
+
+- tum_mic: an older key and folder name for the Monado MIC set (Valve Index), kept so existing configs work.
+
+- GiLabs: folders are named by device serial and recording time.
 
 ## Citation
 
@@ -16787,64 +17152,49 @@ Quickstart uses this set.
 
 - Hub folder: calibench-vi/datasets → virig-4imus-3cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 virig_4imus_3cams_april_01_lite.bag (1.2 GB).
-No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
-quality 95, every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
-Lite recordings: 10 files, 12.5 GB
+Recording | Full | Lite | ROS 2 | Results |
+01 | 6.9 GB | 1.2 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 device run: result · config (OpenMVIS 0.4.0) |
+02 | 7.4 GB | 1.2 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 |
+03 | 7.4 GB | 1.2 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 |
+04 | 8.1 GB | 1.3 GB | 1.3 GB | results page · config T6 · T6c blackfly · T6c t265 |
+05 | 8.5 GB | 1.3 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 |
+06 | 7.8 GB | 1.3 GB | 1.3 GB | results page · config T6 · T6c blackfly · T6c t265 |
+07 | 7.6 GB | 1.2 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 |
+08 | 7.7 GB | 1.3 GB | 1.3 GB | results page · config T6 · T6c blackfly · T6c t265 |
+09 | 7.3 GB | 1.3 GB | 1.3 GB | results page · config T6 · T6c blackfly · T6c t265 |
+10 | 7.2 GB | 1.2 GB | 1.2 GB | results page · config T6 · T6c blackfly · T6c t265 |
+All 10 | 75.9 GB | 12.5 GB | 12.5 GB | results page |
+
+Full: the whole recording, raw images. Lite: the 100 s with the most motion, JPEG quality 95, every IMU message. ROS 2: the lite recording as one ROS 2 file (.mcap; ROS 2 Humble needs ros-humble-rosbag2-storage-mcap).
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 02e58594, batch 2026-11-30a where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs and check files: 34 files, 61.2 kB
 File | Size |
-virig_4imus_3cams_april_01_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_02_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_03_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_04_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_05_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_06_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_07_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_08_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_09_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_10_lite.bag | 1.2 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Full recordings (raw images): 10 files, 75.9 GB
-File | Size |
-virig_4imus_3cams_april_01.bag | 6.9 GB |
-virig_4imus_3cams_april_02.bag | 7.4 GB |
-virig_4imus_3cams_april_03.bag | 7.4 GB |
-virig_4imus_3cams_april_04.bag | 8.1 GB |
-virig_4imus_3cams_april_05.bag | 8.5 GB |
-virig_4imus_3cams_april_06.bag | 7.8 GB |
-virig_4imus_3cams_april_07.bag | 7.6 GB |
-virig_4imus_3cams_april_08.bag | 7.7 GB |
-virig_4imus_3cams_april_09.bag | 7.3 GB |
-virig_4imus_3cams_april_10.bag | 7.2 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Board file, configs and check files: 34 files, 62.0 kB
-File | Size |
-README.md | 6.9 kB |
+README.md | 8.8 kB |
 april.yaml | 254 B |
 cam_imu_lite.yaml | 2.5 kB |
-full/tga-sweep/README.md | 4.3 kB |
+full/tga-sweep/README.md | 4.9 kB |
 full/tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
 full/tga-sweep/provenance.json | 4.0 kB |
 samples/april_01_sample_lite.bag.shrink.json | 834 B |
 samples/april_01_sample_png.bag.shrink.json | 828 B |
 samples/april_01_sample_raw.bag.shrink.json | 810 B |
-tga-sweep/README.md | 6.4 kB |
+tga-sweep/README.md | 3.1 kB |
 tga-sweep/april_01_t265_tga_+0ms_lite.bag.shrink.json | 681 B |
 tga-sweep/april_01_t265_tga_+10ms_lite.bag.shrink.json | 683 B |
 tga-sweep/april_01_t265_tga_+20ms_lite.bag.shrink.json | 683 B |
@@ -16870,33 +17220,23 @@ virig_4imus_3cams_april_08_lite.bag.shrink.json | 956 B |
 virig_4imus_3cams_april_09_lite.bag.shrink.json | 954 B |
 virig_4imus_3cams_april_10_lite.bag.shrink.json | 956 B |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-- Take a full recording when you need the original pixels, the whole recording, a tool that reads only raw
-images (Basalt), or the exact numbers of our results tables.
-More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later and a 100 s window. A config to start from, run from an
-OpenMVIS checkout: cam_imu_lite.yaml.
+No account needed. File list: JSON · CSV.
 
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
 
 mvis datasets list --dataset mvis_4imus_3cams
 
-mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB
 
-mvis datasets download --dataset mvis_4imus_3cams # all 10 lite recordings, 12.5 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_3cams # all 10 lite recordings, 12.5 GB
 
-mvis datasets download --select mvis_4imus_3cams_full/april_01 # one full recording, 6.9 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams_full/april_01 # one full recording, 6.9 GB
 
-mvis datasets download --dataset mvis_4imus_3cams_full # all 10 full recordings, 75.9 GB (0.4.4 or later)
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-_full keys.
+mvis datasets download --dataset mvis_4imus_3cams_full # all 10 full recordings, 75.9 GB
 
 # with the Hugging Face CLI: the 10 lite recordings, the board file and the lite config
 
@@ -16906,7 +17246,8 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 --local-dir ./calibench
 
-For the full recordings use --include "virig-4imus-3cams/full/virig_*.bag".
+For the full recordings use --include "virig-4imus-3cams/full/virig_*.bag"; for the ROS 2 files,
+--include "virig-4imus-3cams/*_lite.mcap".
 
 ## The rig
 
@@ -16932,18 +17273,22 @@ Why calibrate the board shape.
 
 - More on the T265: device page.
 
+### Sensor order in the results files
+
+The reference results in calibench-vi/results hold one
+file per tool, batch and run (for example MVIS/2026-11-30a/T6.json) and the configs behind them in configs/T6/
+(camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
+the one the other sensors are referred to.
+
+Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
+Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
+MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+
 ## Recordings
 
-10 recordings, each in two forms. The lite recording is the default download. The full recording is the
-bag as we recorded it.
+10 recordings in lite, full and ROS 2 form; Forms says what each holds and where it sits.
 
-| Lite (default) | Full |
-Files | virig_4imus_3cams_april_NN_lite.bag | full/virig_4imus_3cams_april_NN.bag |
-Images | the 100 s with the most motion, every frame (about 3000 per camera), JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every message of the whole recording, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
-
-Sizes are in the tables under Download.
+- Lite images: the 100 s with the most motion, every frame (about 3000 per camera).
 
 - Length: the full recordings are 131 to 161 s each, 24 minutes in total.
 
@@ -17009,11 +17354,9 @@ april_01_sample_png.bag.shrink.json | 828 B |
 april_01_sample_raw.bag | 321.4 MB |
 april_01_sample_raw.bag.shrink.json | 810 B |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
-- Where the full recordings are: the folded table under Download, or the folder
+- Where the full recordings are: the Full column of the table under Download, or the folder
 virig-4imus-3cams/full/.
 
 ### How to solve a lite recording
@@ -17022,94 +17365,42 @@ virig-4imus-3cams/full/.
 cam_imu_lite.yaml (it runs from an OpenMVIS checkout).
 With an 80 s window MVIS can pick a stretch that the lite bag covers only partly with images.
 
-- Use OpenMVIS 0.4.4 or later.
-
 ### Time-offset sweep
 
 The folder also holds tga-sweep/:
 11 versions of recording 01, cut to an 80 s window, with the T265 accelerometer delayed by a known amount (−50 to +50 ms). They test whether
 a tool can find the delay between gyroscope and accelerometer ($t_{ga}$). See Why calibrate $t_{ga}$.
 
-- Lite sweep (default): the images are stored as JPEG quality 95. The window, the frames, the time stamps, the
+-
+Lite sweep (default): the images are stored as JPEG quality 95. The window, the frames, the time stamps, the
 IMU data and the injected delay are unchanged. MVIS recovers the injected delay from the lite bags within
 0.021 ms of the full bags, at all 11 delays.
 
-Lite sweep: 11 files, 7.9 GB
-File | Size |
-april_01_t265_tga_+0ms_lite.bag | 720.5 MB |
-april_01_t265_tga_+10ms_lite.bag | 720.5 MB |
-april_01_t265_tga_+20ms_lite.bag | 720.5 MB |
-april_01_t265_tga_+2ms_lite.bag | 720.5 MB |
-april_01_t265_tga_+50ms_lite.bag | 720.5 MB |
-april_01_t265_tga_+5ms_lite.bag | 720.5 MB |
-april_01_t265_tga_-10ms_lite.bag | 720.5 MB |
-april_01_t265_tga_-20ms_lite.bag | 720.5 MB |
-april_01_t265_tga_-2ms_lite.bag | 720.5 MB |
-april_01_t265_tga_-50ms_lite.bag | 720.5 MB |
-april_01_t265_tga_-5ms_lite.bag | 720.5 MB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-- Full sweep (raw images): the Kalibr and Basalt numbers of the sweep were computed on these. Basalt needs
+-
+Full sweep (raw images): the Kalibr and Basalt numbers of the sweep were computed on these. Basalt needs
 them.
 
-Full sweep (raw images): 11 files, 35.9 GB
-File | Size |
-april_01_t265_tga_+0ms.bag | 3.3 GB |
-april_01_t265_tga_+10ms.bag | 3.3 GB |
-april_01_t265_tga_+20ms.bag | 3.3 GB |
-april_01_t265_tga_+2ms.bag | 3.3 GB |
-april_01_t265_tga_+50ms.bag | 3.3 GB |
-april_01_t265_tga_+5ms.bag | 3.3 GB |
-april_01_t265_tga_-10ms.bag | 3.3 GB |
-april_01_t265_tga_-20ms.bag | 3.3 GB |
-april_01_t265_tga_-2ms.bag | 3.3 GB |
-april_01_t265_tga_-50ms.bag | 3.3 GB |
-april_01_t265_tga_-5ms.bag | 3.3 GB |
+Recording | Full | Lite |
+-50ms | 3.3 GB | 720.5 MB |
+-20ms | 3.3 GB | 720.5 MB |
+-10ms | 3.3 GB | 720.5 MB |
+-5ms | 3.3 GB | 720.5 MB |
+-2ms | 3.3 GB | 720.5 MB |
++0ms | 3.3 GB | 720.5 MB |
++2ms | 3.3 GB | 720.5 MB |
++5ms | 3.3 GB | 720.5 MB |
++10ms | 3.3 GB | 720.5 MB |
++20ms | 3.3 GB | 720.5 MB |
++50ms | 3.3 GB | 720.5 MB |
+All 11 | 35.9 GB | 7.9 GB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+Full: the 80 s window, raw images. Lite: the same window, JPEG quality 95.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
 - Beside them: a README with the value at each delay, the MVIS calibration used for the correction, and the
-provenance files. They are in the “Board file, configs and check files” table under Download.
-
-## Results
-
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-results page shows every value and its spread. These results were computed on
-the full recordings, the
-camera + IMU runs with an 80 s window.
-
-Run | Recordings solved |
-Camera only. Kalibr: the 3 cameras together. MVIS and Basalt: the Blackfly alone and the T265 pair, so no baseline to the Blackfly | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt 10 of 10 |
-Camera + IMU, 3 cameras + 4 IMUs | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt not run (one IMU per run) |
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 10 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- Blackfly focal length $f_u$: 448.30 ± 0.61 px
-
-- Lever arm of the GX3-25 from the Xsens: 131.31 ± 0.20 mm
-
-- Time offset of the T265 IMU to the Xsens: 2.83 ± 0.21 ms
-
-- Reprojection error, median: 0.35 px (Blackfly), 0.23 and 0.24 px (T265 pair)
-
-The worked example shows one full run with its config.
-
-### Sensor order in the results files
-
-The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-30a/T6.json) and the configs behind them in configs/T6/
-(camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
-the one the other sensors are referred to.
-
-Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
-Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
-MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+provenance files. They are in the “Configs and check files” table under Download.
 
 ## Run it yourself
 
@@ -17140,7 +17431,7 @@ printed on several boards set at different angles, so their corners spread in 3D
 
 - Hub folder: calibench-vi/datasets → virig-4imus-3cams-aruco
 
-- Licence and access: see License.
+- Licence: see License.
 
 - Results: none published. This set is not part of the benchmark.
 
@@ -17151,7 +17442,7 @@ estimates those positions together with the sensor parameters, as a visual-inert
 No board layout is used.
 
 - In MVIS: the MVIS dataset catalog lists this set for camera + IMU calibration in feature mode only.
-mvis cam-imu 0.1.0 has no feature mode. One-off study scripts in examples/experiments/ of the
+mvis cam-imu has no feature mode yet (OpenMVIS 0.4.4). One-off study scripts in examples/experiments/ of the
 repository used it (run_board_vs_feature.py,
 run_feature_ablation_aruco.py); they are kept to reproduce those studies and are not supported.
 
@@ -17197,29 +17488,30 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 Or fetch single files with a plain link (browser, curl, MATLAB websave):
 
-17 files, 116.7 GB: direct links
-File | Size |
-virig_4imus_3cams_aurco_01.bag | 6.6 GB |
-virig_4imus_3cams_aurco_02.bag | 6.8 GB |
-virig_4imus_3cams_aurco_03.bag | 7.0 GB |
-virig_4imus_3cams_aurco_04.bag | 7.1 GB |
-virig_4imus_3cams_aurco_05.bag | 7.0 GB |
-virig_4imus_3cams_aurco_06.bag | 7.0 GB |
-virig_4imus_3cams_aurco_07.bag | 7.2 GB |
-virig_4imus_3cams_aurco_08.bag | 7.2 GB |
-virig_4imus_3cams_aurco_09.bag | 7.2 GB |
-virig_4imus_3cams_aurco_10.bag | 7.3 GB |
-virig_4imus_3cams_aurco_11.bag | 5.4 GB |
-virig_4imus_3cams_aurco_12.bag | 6.8 GB |
-virig_4imus_3cams_aurco_13.bag | 7.3 GB |
-virig_4imus_3cams_aurco_14.bag | 6.6 GB |
-virig_4imus_3cams_aurco_15.bag | 6.8 GB |
-virig_4imus_3cams_aurco_16.bag | 6.7 GB |
-virig_4imus_3cams_aurco_17.bag | 6.7 GB |
+Recording | Full |
+01 | 6.6 GB |
+02 | 6.8 GB |
+03 | 7.0 GB |
+04 | 7.1 GB |
+05 | 7.0 GB |
+06 | 7.0 GB |
+07 | 7.2 GB |
+08 | 7.2 GB |
+09 | 7.2 GB |
+10 | 7.3 GB |
+11 | 5.4 GB |
+12 | 6.8 GB |
+13 | 7.3 GB |
+14 | 6.6 GB |
+15 | 6.8 GB |
+16 | 6.7 GB |
+17 | 6.7 GB |
+All 17 | 116.7 GB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+Full: the whole recording, raw images. There is no lite copy.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
 ## Cite
 
@@ -17238,80 +17530,45 @@ rolling shutter, several cameras and several IMUs.
 
 - Hub folder: calibench-vi/datasets → virig-4imus-4cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 4imus_4cams_01_lite.bag (1.3 GB).
-No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
-quality 95, every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
-Lite recordings: 15 files, 20.4 GB
-File | Size |
-4imus_4cams_01_lite.bag | 1.3 GB |
-4imus_4cams_02_lite.bag | 1.4 GB |
-4imus_4cams_03_lite.bag | 1.4 GB |
-4imus_4cams_04_lite.bag | 1.4 GB |
-4imus_4cams_05_lite.bag | 1.4 GB |
-4imus_4cams_06_lite.bag | 1.4 GB |
-4imus_4cams_07_lite.bag | 1.4 GB |
-4imus_4cams_08_lite.bag | 1.4 GB |
-4imus_4cams_09_lite.bag | 1.4 GB |
-4imus_4cams_10_lite.bag | 1.4 GB |
-4imus_4cams_11_lite.bag | 1.4 GB |
-4imus_4cams_12_lite.bag | 1.3 GB |
-4imus_4cams_13_lite.bag | 1.3 GB |
-4imus_4cams_14_lite.bag | 1.3 GB |
-4imus_4cams_15_lite.bag | 1.3 GB |
+Recording | Full | Lite | ROS 2 | Raw | Results |
+01 | 8.1 GB | 1.3 GB | 1.3 GB | 8.5 GB | results page · config T1 · T2 · T7 · T8 |
+02 | 7.8 GB | 1.4 GB | 1.4 GB | 8.1 GB | results page · config T1 · T2 · T7 · T8 |
+03 | 7.1 GB | 1.4 GB | 1.4 GB | 7.4 GB | results page · config T1 · T2 · T7 · T8 |
+04 | 7.7 GB | 1.4 GB | 1.4 GB | 7.9 GB | results page · config T1 · T2 · T7 · T8 |
+05 | 8.3 GB | 1.4 GB | 1.4 GB | 8.6 GB | results page · config T1 · T2 · T7 · T8 |
+06 | 7.5 GB | 1.4 GB | 1.4 GB | 7.8 GB | results page · config T1 · T2 · T7 · T8 |
+07 | 7.2 GB | 1.4 GB | 1.4 GB | 7.5 GB | results page · config T1 · T2 · T7 · T8 |
+08 | 7.7 GB | 1.4 GB | 1.4 GB | 8.2 GB | results page · config T1 · T2 · T7 · T8 |
+09 | 7.4 GB | 1.4 GB | 1.4 GB | 7.8 GB | results page · config T1 · T2 · T7 · T8 |
+10 | 7.6 GB | 1.4 GB | 1.4 GB | 8.1 GB | results page · config T1 · T2 · T7 · T8 |
+11 | 7.3 GB | 1.4 GB | 1.4 GB | 7.6 GB | results page · config T1 · T2 · T7 · T8 |
+12 | 7.2 GB | 1.3 GB | 1.3 GB | 7.5 GB | results page · config T1 · T2 · T7 · T8 |
+13 | 7.4 GB | 1.3 GB | 1.3 GB | 7.8 GB | results page · config T1 · T2 · T7 · T8 |
+14 | 7.1 GB | 1.3 GB | 1.3 GB | 7.5 GB | results page · config T1 · T2 · T7 · T8 |
+15 | 7.2 GB | 1.3 GB | 1.3 GB | 7.5 GB | results page · config T1 · T2 · T7 · T8 |
+All 15 | 112.5 GB | 20.4 GB | 20.4 GB | 117.8 GB | results page |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+Full: the whole recording, raw images, ELP frames restamped. Lite: the 100 s with the most motion, JPEG quality 95, every IMU message. ROS 2: the lite recording as one ROS 2 file (.mcap; ROS 2 Humble needs ros-humble-rosbag2-storage-mcap); the two T265 imu_info topics play only with realsense2_camera installed. Raw: as recorded, original ELP stamps.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS main 02e58594, batch 2026-11-30a. A version without "main" is the one the result's report names; a development build names the release before it.
 
-Full recordings (raw images), restamped and _raw: 30 files, 230.3 GB
-File | Size |
-4imus_4cams_01.bag | 8.1 GB |
-4imus_4cams_01_raw.bag | 8.5 GB |
-4imus_4cams_02.bag | 7.8 GB |
-4imus_4cams_02_raw.bag | 8.1 GB |
-4imus_4cams_03.bag | 7.1 GB |
-4imus_4cams_03_raw.bag | 7.4 GB |
-4imus_4cams_04.bag | 7.7 GB |
-4imus_4cams_04_raw.bag | 7.9 GB |
-4imus_4cams_05.bag | 8.3 GB |
-4imus_4cams_05_raw.bag | 8.6 GB |
-4imus_4cams_06.bag | 7.5 GB |
-4imus_4cams_06_raw.bag | 7.8 GB |
-4imus_4cams_07.bag | 7.2 GB |
-4imus_4cams_07_raw.bag | 7.5 GB |
-4imus_4cams_08.bag | 7.7 GB |
-4imus_4cams_08_raw.bag | 8.2 GB |
-4imus_4cams_09.bag | 7.4 GB |
-4imus_4cams_09_raw.bag | 7.8 GB |
-4imus_4cams_10.bag | 7.6 GB |
-4imus_4cams_10_raw.bag | 8.1 GB |
-4imus_4cams_11.bag | 7.3 GB |
-4imus_4cams_11_raw.bag | 7.6 GB |
-4imus_4cams_12.bag | 7.2 GB |
-4imus_4cams_12_raw.bag | 7.5 GB |
-4imus_4cams_13.bag | 7.4 GB |
-4imus_4cams_13_raw.bag | 7.8 GB |
-4imus_4cams_14.bag | 7.1 GB |
-4imus_4cams_14_raw.bag | 7.5 GB |
-4imus_4cams_15.bag | 7.2 GB |
-4imus_4cams_15_raw.bag | 7.5 GB |
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+Each full recording comes in two versions, restamped (Full) and as recorded (Raw); see Recordings.
 
-Each full recording comes in two versions; see Recordings.
-
-Board file and check files: 32 files, 52.9 kB
+Configs and check files: 32 files, 55.6 kB
 File | Size |
 4imus_4cams_01.bag.sensor_clock_provenance.yaml | 1.8 kB |
 4imus_4cams_01_lite.bag.shrink.json | 1.1 kB |
@@ -17343,35 +17600,28 @@ File | Size |
 4imus_4cams_14_lite.bag.shrink.json | 1.1 kB |
 4imus_4cams_15.bag.sensor_clock_provenance.yaml | 1.8 kB |
 4imus_4cams_15_lite.bag.shrink.json | 1.1 kB |
-README.md | 8.6 kB |
+README.md | 11.3 kB |
 april.yaml | 254 B |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-- Take a full recording when you need the original pixels, the whole recording, a tool that reads only raw
-images (Basalt), or the exact numbers of our results tables.
-More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later and set input.segment_length: 100.
+No account needed. File list: JSON · CSV.
 
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_4cams/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_4cams/
 
 mvis datasets list --dataset mvis_4imus_4cams
 
-mvis datasets download --select mvis_4imus_4cams/bag_01 # one lite recording, 1.3 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select mvis_4imus_4cams/bag_01 # one lite recording, 1.3 GB
 
-mvis datasets download --dataset mvis_4imus_4cams # all 15 lite recordings, 20.4 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_4cams # all 15 lite recordings, 20.4 GB
 
-mvis datasets download --select mvis_4imus_4cams_full/bag_01 # one full recording, 8.1 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_4cams_full/bag_01 # one full recording, 8.1 GB
 
-mvis datasets download --dataset mvis_4imus_4cams_full # the 15 restamped full recordings, 112.5 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_4cams_full # the 15 restamped full recordings, 112.5 GB
 
-OpenMVIS 0.4.3 and earlier fetch the full restamped recordings with the first two download commands and do not know
-the _full key. mvis datasets does not fetch the _raw bags.
+mvis datasets does not fetch the _raw bags.
 
 # with the Hugging Face CLI: the 15 lite recordings and the board file
 
@@ -17382,7 +17632,7 @@ hf download calibench-vi/datasets --repo-type dataset \
 --local-dir ./calibench
 
 For the full recordings use --include "virig-4imus-4cams/full/4imus_4cams_??.bag", and add
-"virig-4imus-4cams/full/*_raw.bag" for the raw ones.
+"virig-4imus-4cams/full/*_raw.bag" for the raw ones; for the ROS 2 files, --include "virig-4imus-4cams/*_lite.mcap".
 
 ## The rig
 
@@ -17408,35 +17658,55 @@ Why calibrate the board shape.
 
 - More on the T265: device page.
 
+### Sensor order in the results files
+
+The reference results in calibench-vi/results hold one
+file per tool, batch and run (for example MVIS/2026-11-30a/T8.json) and the configs behind them in
+configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
+other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
+
+Run (folder) | Cameras | IMUs |
+Camera only, T265 pair (T1) | cam0 T265 left, cam1 T265 right | – |
+Camera only, ELP pair (T2) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr: one ELP camera per run | – |
+Camera + IMU, T265 left + ELP left (T7) | cam0 T265 left, cam1 ELP left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
+Camera + IMU, ELP pair (T8) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr (earlier runs of recordings 1–3): cam0 T265 left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
+
+How we ran Kalibr on the rolling-shutter ELP cameras (stock Kalibr, Docker image kalibr:noetic):
+
+- Camera only: kalibr_calibrate_rs_cameras, one ELP camera at a time, so it gives no ELP stereo baseline.
+These runs predate the ELP restamping.
+
+- Camera + IMU: Kalibr’s camera + IMU solver is global-shutter only, so its runs treat ELP left as a
+global-shutter camera with readout time 0.
+
 ## Recordings
 
-15 recordings, each in two forms. The lite recording is the default download. The full recording is the
-bag as we recorded it, and it comes in two versions.
+15 recordings in lite, full, raw and ROS 2 form; Forms says what each holds and where it sits.
 
 The ELP stamps in the bags as recorded are the times the computer received each frame, not when the camera took
 it. Both ELP cameras run on one shared frame clock (about 29.6 Hz), and the driver delivers about 25 of those frames
 per second. So each full recording comes in two versions:
 
-- full/4imus_4cams_NN.bag (restamped, for board calibration): each ELP frame is moved onto the camera’s own frame
+-
+full/4imus_4cams_NN.bag (restamped, for board calibration): each ELP frame is moved onto the camera’s own frame
 clock, the same for both ELP cameras. The fit uses the board detections, so the tool removes the frames it
 cannot place: fit outliers, frames with no board detection and frames outside the solved window. About 20 to 22 frames
 per second are left. A 4imus_4cams_NN.bag.sensor_clock_provenance.yaml file in the dataset folder records the fit
 and the frames removed. Our benchmark runs use the restamped bags, and the lite recordings are made from them.
 
-- full/4imus_4cams_NN_raw.bag (as recorded): every frame, with the original ELP stamps. Use it for anything other
+-
+full/4imus_4cams_NN_raw.bag (as recorded): every frame, with the original ELP stamps. Use it for anything other
 than board calibration.
 
-| Lite (default) | Full |
-Files | 4imus_4cams_NN_lite.bag | full/4imus_4cams_NN.bag and full/4imus_4cams_NN_raw.bag |
-Images | the 100 s with the most motion, every frame (3000 per T265 camera, about 2300 to 2430 per ELP camera), JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every IMU and camera-info message of the whole recording, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
+-
+Lite images: the 100 s with the most motion, every frame (3000 per T265 camera, about 2300 to 2430 per ELP
+camera); every IMU and camera-info message of the whole recording.
 
-Sizes are in the tables under Download.
+-
+Length: the full recordings are 131 to 152 s each, 35 minutes in total.
 
-- Length: the full recordings are 131 to 152 s each, 35 minutes in total.
-
-- How we made the lite recordings: with the toolbox, from each restamped full bag:
+-
+How we made the lite recordings: with the toolbox, from each restamped full bag:
 mvis datasets shrink --window auto --segment-length 100 --codec jpeg --jpeg-quality 95. The 100 s are chosen
 from the IMU data the same way MVIS chooses its calibration window. A .shrink.json file beside each lite bag
 records the SHA-256 of the full bag, the window and the frame counts.
@@ -17473,7 +17743,7 @@ focal length and principal point changed by up to 0.5 px.
 - You work in MATLAB and the lite bag does not open. We have not confirmed that MATLAB reads these JPEG
 CompressedImage messages.
 
-- Where the full recordings are: the folded table under Download, or the folder
+- Where the full recordings are: the Full and Raw columns of the table under Download, or the folder
 virig-4imus-4cams/full/.
 
 ### How to solve a lite recording
@@ -17482,57 +17752,6 @@ virig-4imus-4cams/full/.
 
 - Use OpenMVIS 0.4.4 or later: the first /t265/imu messages of these recordings carry stale time stamps, and
 earlier versions can pick a window that starts before the first image.
-
-## Results
-
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-results page shows every value and its spread. These results were computed on
-the full recordings, the
-camera + IMU runs with an 80 s window.
-
-Run | Recordings solved |
-Camera only, T265 pair | MVIS 15 of 15 · Kalibr 15 of 15 · Basalt 15 of 15 |
-Camera only, ELP pair with readout time | MVIS 15 of 15 · Kalibr 15 of 15 on ELP left, 13 of 15 on ELP right, one camera at a time · Basalt 15 of 15 as global shutter, no readout time (shown only) |
-Camera + IMU, T265 left + ELP left, T265 IMU + Xsens | MVIS 15 of 15 · Kalibr 14 of 15 · Basalt not run (one IMU per run, no rolling-shutter model) |
-Camera + IMU, ELP pair, T265 IMU + Xsens | MVIS 15 of 15 · Kalibr 3 of 15, from earlier runs · Basalt not run (no rolling-shutter model) |
-
-A few MVIS values. Each is the median over the 15 recordings, ± the standard deviation between recordings. This
-shows how well MVIS repeats, not that it is right.
-
-- T265 stereo baseline (camera only): 63.667 ± 0.036 mm
-
-- ELP stereo baseline (camera + IMU, ELP pair): 59.21 ± 0.08 mm
-
-- ELP readout time (camera + IMU, ELP pair): 16.6 ± 0.1 ms. The readout time is how long the camera takes to
-read the image from the first row to the last. The camera-only runs give 14.6 ± 0.4 ms; the
-results page shows both.
-
-- Reprojection error, median (camera + IMU, ELP pair): 0.16 px (left), 0.18 px (right)
-
-The worked example shows one full run with its config.
-
-How we ran Kalibr on the rolling-shutter ELP cameras (stock Kalibr, Docker image kalibr:noetic):
-
-- Camera only: kalibr_calibrate_rs_cameras, one ELP camera at a time, so it gives no ELP stereo baseline.
-These runs predate the ELP restamping.
-
-- Camera + IMU: Kalibr’s camera + IMU solver is global-shutter only, so its runs treat ELP left as a
-global-shutter camera with readout time 0.
-
-See Methodology for how the tools are compared.
-
-### Sensor order in the results files
-
-The reference results in calibench-vi/results (CC BY 4.0) hold one
-file per tool, batch and run (for example MVIS/2026-11-30a/T8.json) and the configs behind them in
-configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
-other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
-
-Run (folder) | Cameras | IMUs |
-Camera only, T265 pair (T1) | cam0 T265 left, cam1 T265 right | – |
-Camera only, ELP pair (T2) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr: one ELP camera per run | – |
-Camera + IMU, T265 left + ELP left (T7) | cam0 T265 left, cam1 ELP left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
-Camera + IMU, ELP pair (T8) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr (earlier runs of recordings 1–3): cam0 T265 left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
 
 ## Run it yourself
 
@@ -17564,47 +17783,35 @@ a test of time offsets across many sensors.
 
 - Hub folder: calibench-vi/datasets → virig-5imus-4cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (a separate MVIS-only study, re-run 2026-11-30, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 5imus_4cams_01_lite.bag (1.5 GB).
-No account, no install. It is recording 01 as a lite recording: the whole recording, images as JPEG quality 95,
-every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
-Lite recordings: 7 files, 7.7 GB
-File | Size |
-5imus_4cams_01_lite.bag | 1.5 GB |
-5imus_4cams_02_lite.bag | 1.1 GB |
-5imus_4cams_03_lite.bag | 1.2 GB |
-5imus_4cams_04_lite.bag | 926.7 MB |
-5imus_4cams_05_lite.bag | 946.2 MB |
-5imus_4cams_06_lite.bag | 1.0 GB |
-5imus_4cams_07_lite.bag | 1.0 GB |
+Recording | Full | Lite | ROS 2 | Results |
+01 | 5.2 GB | 1.5 GB | 1.5 GB | result · config |
+02 | 4.0 GB | 1.1 GB | 1.1 GB | result · config |
+03 | 4.4 GB | 1.2 GB | 1.2 GB | result · config |
+04 | 3.3 GB | 926.7 MB | 925.8 MB | result · config |
+05 | 3.4 GB | 946.2 MB | 945.3 MB | result · config |
+06 | 3.8 GB | 1.0 GB | 1.0 GB | result · config |
+07 | 3.7 GB | 1.0 GB | 1.0 GB | result · config |
+All 7 | 27.8 GB | 7.7 GB | 7.7 GB | results page |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+Full: the whole recording, raw images. Lite: the whole recording, JPEG quality 95, every IMU message. ROS 2: the lite recording as one ROS 2 file (.mcap; ROS 2 Humble needs ros-humble-rosbag2-storage-mcap).
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS main 02e58594. A version without "main" is the one the result's report names; a development build names the release before it.
 
-Full recordings (raw images): 7 files, 27.8 GB
-File | Size |
-5imus_4cams_01.bag | 5.2 GB |
-5imus_4cams_02.bag | 4.0 GB |
-5imus_4cams_03.bag | 4.4 GB |
-5imus_4cams_04.bag | 3.3 GB |
-5imus_4cams_05.bag | 3.4 GB |
-5imus_4cams_06.bag | 3.8 GB |
-5imus_4cams_07.bag | 3.7 GB |
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Board file and check files: 9 files, 12.6 kB
+Configs and check files: 9 files, 13.9 kB
 File | Size |
 5imus_4cams_01_lite.bag.shrink.json | 908 B |
 5imus_4cams_02_lite.bag.shrink.json | 908 B |
@@ -17613,34 +17820,26 @@ File | Size |
 5imus_4cams_05_lite.bag.shrink.json | 907 B |
 5imus_4cams_06_lite.bag.shrink.json | 908 B |
 5imus_4cams_07_lite.bag.shrink.json | 908 B |
-README.md | 5.9 kB |
+README.md | 7.3 kB |
 april.yaml | 254 B |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-- Take a full recording when you need the original pixels, a tool that reads only raw images (Basalt), or the
-exact numbers of our results tables. More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later.
+No account needed. File list: JSON · CSV.
 
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
 
 mvis datasets list --dataset vi_sensor_rigs_5imus
 
-mvis datasets download --select vi_sensor_rigs_5imus/bag_01 # one lite recording, 1.5 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select vi_sensor_rigs_5imus/bag_01 # one lite recording, 1.5 GB
 
-mvis datasets download --dataset vi_sensor_rigs_5imus # all 7 lite recordings, 7.7 GB (0.4.4 or later)
+mvis datasets download --dataset vi_sensor_rigs_5imus # all 7 lite recordings, 7.7 GB
 
-mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01 # one full recording, 5.2 GB (0.4.4 or later)
+mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01 # one full recording, 5.2 GB
 
-mvis datasets download --dataset vi_sensor_rigs_5imus_full # all 7 full recordings, 27.8 GB (0.4.4 or later)
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-_full key.
+mvis datasets download --dataset vi_sensor_rigs_5imus_full # all 7 full recordings, 27.8 GB
 
 # with the Hugging Face CLI: the 7 lite recordings and the board file
 
@@ -17650,7 +17849,8 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 --local-dir ./calibench
 
-For the full recordings use --include "virig-5imus-4cams/full/*.bag".
+For the full recordings use --include "virig-5imus-4cams/full/*.bag"; for the ROS 2 files,
+--include "virig-5imus-4cams/*_lite.mcap".
 
 ## The rig
 
@@ -17680,16 +17880,7 @@ Why calibrate the board shape.
 
 ## Recordings
 
-7 recordings, each in two forms. The lite recording is the default download. The full recording is the
-bag as we recorded it.
-
-| Lite (default) | Full |
-Files | 5imus_4cams_NN_lite.bag | full/5imus_4cams_NN.bag |
-Images | the whole recording (41 to 64 s), every frame, JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every message, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
-
-Sizes are in the tables under Download.
+7 recordings in lite, full and ROS 2 form; Forms says what each holds and where it sits.
 
 - Length: 41 to 64 s each, about 6 minutes in total. The recordings are short, so the lite bags keep all of it.
 
@@ -17729,43 +17920,12 @@ messages.
 - You work in MATLAB and the lite bag does not open. We have not confirmed that MATLAB reads these JPEG
 CompressedImage messages.
 
-- Where the full recordings are: the folded table under Download, or the folder
+- Where the full recordings are: the Full column of the table under Download, or the folder
 virig-5imus-4cams/full/.
 
 ### How to solve a lite recording
 
-- Use OpenMVIS 0.4.4 or later. No window setting is needed: the lite bag holds the whole recording.
-
-## Results
-
-This set has a separate study (2026-11-02), outside the leaderboard batch. We ran MVIS only; Kalibr and Basalt
-were not run on it, so nothing is compared. These results were computed on the
-full recordings.
-
-Run | Recordings solved |
-Camera only, one T265 pair per run | MVIS 7 of 7 (each pair) |
-Camera + IMU, 4 cameras + 5 IMUs in one run | MVIS 7 of 7 |
-
-- How we ran it: each camera-only run holds one T265 pair, with no time offset, because the two units share
-no clock. The camera + IMU runs hold all four cameras and all five IMUs, with the Xsens as base IMU. Their
-camera intrinsics start from the median of the 7 camera-only runs.
-
-- Results files on the Hub: the folder
-calibench-vi/results → runs/virig-5imus-4cams/2026-11-30/
-holds the run configs, the camera-only calibrations, the camera intrinsics prior and, per recording, the camera +
-IMU result (cam_imu.json, the calibration YAML, a Kalibr-style camchain and the estimated board shape). It has
-numbers only, no images, under CC BY 4.0.
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 7 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- Gyro-to-accelerometer delay $t_{ga}$ of the T265 IMUs: −6.59 ± 0.08 ms (unit A), −6.65 ± 0.10 ms (unit B).
-The other three IMUs stay within 0.6 ms of zero. The T265 delay depends on how fast the rig moves, so read it as
-a compromise value; see Why calibrate $t_{ga}$.
-
-- T265 unit A stereo baseline: 63.66 ± 0.12 mm
-
-- Reprojection error, median: 0.21 to 0.23 px over the four cameras
+- No window setting is needed: the lite bag holds the whole recording.
 
 ## Run it yourself
 
@@ -17782,538 +17942,172 @@ This set has no paper yet. Please cite Calibench-VI; the BibTeX is on the overvi
 
 ---
 
-# Download without an account | OpenMVIS
+# Looper Insight 9 | OpenMVIS
 
-URL: https://openmvis.com/datasets/download/
+URL: https://openmvis.com/datasets/looper-insight9/
 
-Every file of the Calibench-VI datasets has a plain link. You need no Hugging Face account and no token. This
-page shows the link form, the file lists for scripts, and every dataset’s files.
+The Insight 9 from Looper Robotics: two 544 × 640 global-shutter mono cameras at 20 Hz, one 1920 × 1088
+rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 16 recordings in three groups: 10 hand-held and 2
+robot-arm recordings that Looper Robotics shared, and 4 chessboard recordings of our own unit. Please acknowledge
+Looper Robotics when you use their recordings.
 
-## The link
+- Hub folders: calibench-vi/datasets → looper-insight9
+(hand-held, sweep) · calibench-vi/community → looper-insight9
+(robot arm, chessboard, configs, results)
 
-The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
-the file’s path:
+- Licence: see License: hand-held ·
+robot arm ·
+chessboard.
 
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+- Results: device page · results page ·
+worked example
 
-https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+## Download
 
-- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
+Start with one file:
+looper_chessboard_04.bag (495.5 MB).
+No account, no install. It is chessboard take 04, the take the device page shows; its config is
+config/chessboard-04/cam_imu.yaml in the community folder.
 
-- calibench-vi/community: one folder per device, with its recordings, configs and results.
+Each group has its own table. The groups are never pooled, so there is no total across them. Every recording comes
+as one full ROS 1 bag; there is no lite or ROS 2 form yet.
 
-- Licence: see License. Please cite the datasets you use.
+Hand-held, AprilGrid
 
-## Get one file
+Recording | Full | Results |
+1 | 1.5 GB | results page · config T11 · T4 device run: result · config (OpenMVIS 0.3.0) |
+2 | 1.7 GB | results page · config T11 · T4 |
+3 | 1.7 GB | results page · config T11 · T4 |
+4 | 1.5 GB | results page · config T11 · T4 |
+5 | 1.6 GB | results page · config T11 · T4 |
+6 | 1.6 GB | results page · config T11 · T4 |
+7 | 1.4 GB | results page · config T11 · T4 |
+8 | 1.5 GB | results page · config T11 · T4 |
+9 | 1.4 GB | results page · config T11 · T4 |
+10 | 1.6 GB | results page · config T11 · T4 |
+All 10 | 15.4 GB | results page |
 
-curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
+Full: the whole recording, about 66 s, raw images.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS main 02e58594, batch 2026-11-30a where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
 
-import urllib.request
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
+Robot arm (UR5e), AprilGrid
 
-urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
+Recording | Full | Results |
+1 | 607.8 MB | result · config |
+2 | 607.3 MB | result · config |
+All 2 | 1.2 GB | |
 
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
+Full: the whole recording, about 58 s, the same arm program in both.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
 
-websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not confirmed that MATLAB
-reads the JPEG CompressedImage messages of a lite recording; the full recordings hold raw images.
+Chessboard, our own unit
 
-Need the full recording? Put full/ after the dataset folder and drop _lite:
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
-Each dataset page says when you need it.
+Recording | Full | Results |
+01 | 719.9 MB | result · config |
+02 | 474.2 MB | result · config |
+03 | 411.6 MB | result · config |
+04 | 495.5 MB | result · config |
+All 4 | 2.1 GB | |
 
-## The file lists
+Full: the whole recording, 36 to 61 s; everything except the board is blurred.
+Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.1.0. A version without "main" is the one the result's report names; a development build names the release before it.
 
-Two lists name every file, for scripts:
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-List | JSON | CSV |
-calibench-vi/datasets | datasets.json | datasets.csv |
-calibench-vi/community | community.json | community.csv |
+Time-offset sweep
 
-Each row has:
+Eleven copies of hand-held recording 1 with a known gyro-accel time offset injected, from −50 to +50 ms, to test
+whether a calibration tool recovers it. How they were made and what three tools find: the sweep’s
+README and
+Why calibrate $t_{ga}$.
 
-- folder, path: where the file is in the repository.
+Recording | Full |
+-50ms | 929.0 MB |
+-20ms | 929.0 MB |
+-10ms | 929.0 MB |
+-5ms | 929.0 MB |
+-2ms | 929.0 MB |
++0ms | 929.0 MB |
++2ms | 929.0 MB |
++5ms | 929.0 MB |
++10ms | 929.0 MB |
++20ms | 929.0 MB |
++50ms | 929.0 MB |
+All 11 | 10.2 GB |
 
-- bytes: its size.
+Full: hand-held recording 1, cameras cam0 and cam1 and the IMU, with the offset injected into the accel only.
 
-- sha256: its checksum. Small text files have none.
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
 
-- url: the link to the newest version of the file.
-
-- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
-change if we correct a file later. The JSON names that version as commit.
-
-- kind: lite or full for the recordings of a set that has both forms; empty for every other file.
-
-Download one folder from the list:
-
-list = webread( " https://openmvis.com/downloads/datasets.json " );
-
-files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ~strcmp({list.files.kind}, " full " ));
-
-opts = weboptions( " Timeout " , Inf );
-
-for k = 1 :numel(files)
-
-[~, name, ext] = fileparts(files(k).path);
-
-websave([name ext], files(k).url_fixed, opts);
-
-end
-
-import json, os, urllib.request
-
-files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
-
-for f in files:
-
-if f[ " folder " ] == " virig-5imus-4cams " and f[ " kind " ] != " full " :
-
-urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
-
-This fetches the 7 lite recordings and the small files, 7.7 GB, and not the 27.8 GB of full recordings. For those,
-test for kind equal to full.
-
-With MVIS installed, mvis datasets download does the same and checks every file; see
-Datasets.
-
-## Limits
-
-- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
-meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
-
-- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
-resumes.
-
-## Files by dataset
-
-### VI-Rig: 4 IMUs + 3 cameras
-
-Dataset page
-
-Lite recordings: 10 files, 12.5 GB
+Configs and check files: 5 files, 19.4 kB
 File | Size |
-virig_4imus_3cams_april_01_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_02_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_03_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_04_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_05_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_06_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_07_lite.bag | 1.2 GB |
-virig_4imus_3cams_april_08_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_09_lite.bag | 1.3 GB |
-virig_4imus_3cams_april_10_lite.bag | 1.2 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Board file, configs and check files: 34 files, 62.0 kB
-File | Size |
-README.md | 6.9 kB |
-april.yaml | 254 B |
-cam_imu_lite.yaml | 2.5 kB |
-full/tga-sweep/README.md | 4.3 kB |
-full/tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
-full/tga-sweep/provenance.json | 4.0 kB |
-samples/april_01_sample_lite.bag.shrink.json | 834 B |
-samples/april_01_sample_png.bag.shrink.json | 828 B |
-samples/april_01_sample_raw.bag.shrink.json | 810 B |
-tga-sweep/README.md | 6.4 kB |
-tga-sweep/april_01_t265_tga_+0ms_lite.bag.shrink.json | 681 B |
-tga-sweep/april_01_t265_tga_+10ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_+20ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_+2ms_lite.bag.shrink.json | 681 B |
-tga-sweep/april_01_t265_tga_+50ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_+5ms_lite.bag.shrink.json | 681 B |
-tga-sweep/april_01_t265_tga_-10ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_-20ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_-2ms_lite.bag.shrink.json | 681 B |
-tga-sweep/april_01_t265_tga_-50ms_lite.bag.shrink.json | 683 B |
-tga-sweep/april_01_t265_tga_-5ms_lite.bag.shrink.json | 681 B |
-tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
-tga-sweep/provenance.json | 4.0 kB |
-tga-sweep/provenance_lite.json | 4.3 kB |
-virig_4imus_3cams_april_01_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_02_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_03_lite.bag.shrink.json | 952 B |
-virig_4imus_3cams_april_04_lite.bag.shrink.json | 954 B |
-virig_4imus_3cams_april_05_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_06_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_07_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_08_lite.bag.shrink.json | 956 B |
-virig_4imus_3cams_april_09_lite.bag.shrink.json | 954 B |
-virig_4imus_3cams_april_10_lite.bag.shrink.json | 956 B |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Full recordings: the folded table on the dataset page and the time-offset sweep.
-
-### VI-Rig: 4 IMUs + 3 cameras, ArUco
-
-Dataset page
-
-17 files, 116.7 GB: direct links
-File | Size |
-virig_4imus_3cams_aurco_01.bag | 6.6 GB |
-virig_4imus_3cams_aurco_02.bag | 6.8 GB |
-virig_4imus_3cams_aurco_03.bag | 7.0 GB |
-virig_4imus_3cams_aurco_04.bag | 7.1 GB |
-virig_4imus_3cams_aurco_05.bag | 7.0 GB |
-virig_4imus_3cams_aurco_06.bag | 7.0 GB |
-virig_4imus_3cams_aurco_07.bag | 7.2 GB |
-virig_4imus_3cams_aurco_08.bag | 7.2 GB |
-virig_4imus_3cams_aurco_09.bag | 7.2 GB |
-virig_4imus_3cams_aurco_10.bag | 7.3 GB |
-virig_4imus_3cams_aurco_11.bag | 5.4 GB |
-virig_4imus_3cams_aurco_12.bag | 6.8 GB |
-virig_4imus_3cams_aurco_13.bag | 7.3 GB |
-virig_4imus_3cams_aurco_14.bag | 6.6 GB |
-virig_4imus_3cams_aurco_15.bag | 6.8 GB |
-virig_4imus_3cams_aurco_16.bag | 6.7 GB |
-virig_4imus_3cams_aurco_17.bag | 6.7 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-### VI-Rig: 4 IMUs + 4 cameras
-
-Dataset page
-
-Lite recordings: 15 files, 20.4 GB
-File | Size |
-4imus_4cams_01_lite.bag | 1.3 GB |
-4imus_4cams_02_lite.bag | 1.4 GB |
-4imus_4cams_03_lite.bag | 1.4 GB |
-4imus_4cams_04_lite.bag | 1.4 GB |
-4imus_4cams_05_lite.bag | 1.4 GB |
-4imus_4cams_06_lite.bag | 1.4 GB |
-4imus_4cams_07_lite.bag | 1.4 GB |
-4imus_4cams_08_lite.bag | 1.4 GB |
-4imus_4cams_09_lite.bag | 1.4 GB |
-4imus_4cams_10_lite.bag | 1.4 GB |
-4imus_4cams_11_lite.bag | 1.4 GB |
-4imus_4cams_12_lite.bag | 1.3 GB |
-4imus_4cams_13_lite.bag | 1.3 GB |
-4imus_4cams_14_lite.bag | 1.3 GB |
-4imus_4cams_15_lite.bag | 1.3 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Board file and check files: 32 files, 52.9 kB
-File | Size |
-4imus_4cams_01.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_01_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_02.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_02_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_03.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_03_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_04.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_04_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_05.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_05_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_06.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_06_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_07.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_07_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_08.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_08_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_09.bag.sensor_clock_provenance.yaml | 2.2 kB |
-4imus_4cams_09_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_10.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_10_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_11.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_11_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_12.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_12_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_13.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_13_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_14.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_14_lite.bag.shrink.json | 1.1 kB |
-4imus_4cams_15.bag.sensor_clock_provenance.yaml | 1.8 kB |
-4imus_4cams_15_lite.bag.shrink.json | 1.1 kB |
-README.md | 8.6 kB |
-april.yaml | 254 B |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Full recordings: the folded table on the dataset page.
-
-### VI-Rig: 5 IMUs + 4 cameras
-
-Dataset page
-
-Lite recordings: 7 files, 7.7 GB
-File | Size |
-5imus_4cams_01_lite.bag | 1.5 GB |
-5imus_4cams_02_lite.bag | 1.1 GB |
-5imus_4cams_03_lite.bag | 1.2 GB |
-5imus_4cams_04_lite.bag | 926.7 MB |
-5imus_4cams_05_lite.bag | 946.2 MB |
-5imus_4cams_06_lite.bag | 1.0 GB |
-5imus_4cams_07_lite.bag | 1.0 GB |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Board file and check files: 9 files, 12.6 kB
-File | Size |
-5imus_4cams_01_lite.bag.shrink.json | 908 B |
-5imus_4cams_02_lite.bag.shrink.json | 908 B |
-5imus_4cams_03_lite.bag.shrink.json | 908 B |
-5imus_4cams_04_lite.bag.shrink.json | 907 B |
-5imus_4cams_05_lite.bag.shrink.json | 907 B |
-5imus_4cams_06_lite.bag.shrink.json | 908 B |
-5imus_4cams_07_lite.bag.shrink.json | 908 B |
-README.md | 5.9 kB |
-april.yaml | 254 B |
-
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
-
-Full recordings: the folded table on the dataset page.
-
-### Looper Robotics Insight 9
-
-Device page
-
-25 files, 25.6 GB: direct links
-File | Size |
+README.md | 4.1 kB |
 april.yaml | 253 B |
-looper_1.bag | 1.5 GB |
-looper_10.bag | 1.6 GB |
-looper_2.bag | 1.7 GB |
-looper_3.bag | 1.7 GB |
-looper_4.bag | 1.5 GB |
-looper_5.bag | 1.6 GB |
-looper_6.bag | 1.6 GB |
-looper_7.bag | 1.4 GB |
-looper_8.bag | 1.5 GB |
-looper_9.bag | 1.4 GB |
-tga-sweep/README.md | 3.2 kB |
-tga-sweep/looper_1_tga_+0ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+10ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+20ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+2ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+50ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+5ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-10ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-20ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-2ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-50ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-5ms.bag | 929.0 MB |
+tga-sweep/README.md | 3.8 kB |
 tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
 tga-sweep/provenance.json | 6.3 kB |
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+No account needed. File list: JSON · CSV.
 
-### GiLabs examples
+The chessboard board file, the per-recording configs and the MVIS results are in the
+community folder; the
+device page lists them.
 
-GI Ego1 · GI EGO1GS
+### With a command
 
-7 files, 178.8 MB: direct links
-File | Size |
-0b8a40322ea8908e/20260724_180045/manifest.json | 340 B |
-0b8a40322ea8908e/20260724_180045/recording.mcap | 67.6 MB |
-4bc4f9dedb1c3a3e/20260723_153548/manifest.json | 323 B |
-4bc4f9dedb1c3a3e/20260723_153548/recording.mcap | 57.3 MB |
-README.md | 1.5 kB |
-da86d455ffc2ec00/20260717_102313/manifest.json | 317 B |
-da86d455ffc2ec00/20260717_102313/recording.mcap | 53.8 MB |
+# with MVIS: the 10 hand-held recordings; checks size and SHA-256, saves to $MVIS_DATASETS/looperrobotics/
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+mvis datasets download --select looper_insight9/bag_1 # one hand-held recording, 1.5 GB
 
-### Converted third-party sets
+mvis datasets download --dataset looper_insight9 # all 10 hand-held recordings, 15.4 GB
 
-These come from other groups; we host a converted copy. Cite the original authors; see
-License.
+# with the Hugging Face CLI: the 10 hand-held recordings and their board file
 
-Monado SLAM, MGC (HP Reverb G2)
+hf download calibench-vi/datasets --repo-type dataset \
 
-57 files, 34.6 GB: direct links
-File | Size |
-MGC01_camcalib01_1.bag | 813.0 MB |
-MGC01_camcalib01_1.provenance.json | 715 B |
-MGC02_camcalib02_1.bag | 1.1 GB |
-MGC02_camcalib02_1.provenance.json | 719 B |
-MGC03_camcalib13_1.bag | 946.0 MB |
-MGC03_camcalib13_1.provenance.json | 719 B |
-MGC04_imucalib01_1.bag | 1.1 GB |
-MGC04_imucalib01_1.provenance.json | 719 B |
-MGC05_imucalib02_1.bag | 1.4 GB |
-MGC05_imucalib02_1.provenance.json | 719 B |
-MGC06_imucalib13_1.bag | 1.3 GB |
-MGC06_imucalib13_1.provenance.json | 719 B |
-MGC07_magcalib_1.bag | 1.7 GB |
-MGC07_magcalib_1.provenance.json | 715 B |
-MGC08_camcalib01_2.bag | 933.5 MB |
-MGC08_camcalib01_2.provenance.json | 719 B |
-MGC09_camcalib02_2.bag | 1.2 GB |
-MGC09_camcalib02_2.provenance.json | 719 B |
-MGC10_camcalib13_2.bag | 847.1 MB |
-MGC10_camcalib13_2.provenance.json | 719 B |
-MGC11_imucalib01_2.bag | 1.5 GB |
-MGC11_imucalib01_2.provenance.json | 719 B |
-MGC12_imucalib02_2.bag | 1.1 GB |
-MGC12_imucalib02_2.provenance.json | 719 B |
-MGC13_imucalib13_2.bag | 1.5 GB |
-MGC13_imucalib13_2.provenance.json | 719 B |
-MGC14_magcalib_2.bag | 1.6 GB |
-MGC14_magcalib_2.provenance.json | 715 B |
-MGC15_camcalib01_3.bag | 1.2 GB |
-MGC15_camcalib01_3.provenance.json | 719 B |
-MGC16_camcalib02_3.bag | 1.4 GB |
-MGC16_camcalib02_3.provenance.json | 719 B |
-MGC17_camcalib13_3.bag | 1.3 GB |
-MGC17_camcalib13_3.provenance.json | 719 B |
-MGC18_imucalib01_3.bag | 1.4 GB |
-MGC18_imucalib01_3.provenance.json | 719 B |
-MGC19_imucalib02_3.bag | 1.4 GB |
-MGC19_imucalib02_3.provenance.json | 719 B |
-MGC20_imucalib13_3.bag | 1.7 GB |
-MGC20_imucalib13_3.provenance.json | 719 B |
-MGC21_magcalib_3.bag | 1.6 GB |
-MGC21_magcalib_3.provenance.json | 715 B |
-MGC22_camcalib01_4.bag | 997.0 MB |
-MGC22_camcalib01_4.provenance.json | 719 B |
-MGC23_camcalib02_4.bag | 614.9 MB |
-MGC23_camcalib02_4.provenance.json | 715 B |
-MGC24_camcalib13_4.bag | 826.2 MB |
-MGC24_camcalib13_4.provenance.json | 715 B |
-MGC25_imucalib01_4.bag | 1.2 GB |
-MGC25_imucalib01_4.provenance.json | 719 B |
-MGC26_imucalib02_4.bag | 1.2 GB |
-MGC26_imucalib02_4.provenance.json | 719 B |
-MGC27_imucalib13_4.bag | 1.3 GB |
-MGC27_imucalib13_4.provenance.json | 719 B |
-MGC28_magcalib_4.bag | 1.4 GB |
-MGC28_magcalib_4.provenance.json | 715 B |
-README.md | 2.4 kB |
+--include " looper-insight9/looper_*.bag " " looper-insight9/april.yaml " \
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+--local-dir ./calibench
 
-Monado SLAM, MOC (Samsung Odyssey+)
+# the robot-arm and chessboard recordings, their board files and configs
 
-25 files, 10.3 GB: direct links
-File | Size |
-MOC01_camcalib_1.bag | 723.0 MB |
-MOC01_camcalib_1.provenance.json | 644 B |
-MOC02_imucalib_1.bag | 586.4 MB |
-MOC02_imucalib_1.provenance.json | 644 B |
-MOC03_magcalib_1.bag | 806.4 MB |
-MOC03_magcalib_1.provenance.json | 644 B |
-MOC04_camcalib_2.bag | 990.1 MB |
-MOC04_camcalib_2.provenance.json | 644 B |
-MOC05_imucalib_2.bag | 842.7 MB |
-MOC05_imucalib_2.provenance.json | 644 B |
-MOC06_magcalib_2.bag | 1.1 GB |
-MOC06_magcalib_2.provenance.json | 644 B |
-MOC07_camcalib_3.bag | 1.0 GB |
-MOC07_camcalib_3.provenance.json | 644 B |
-MOC08_imucalib_3.bag | 625.5 MB |
-MOC08_imucalib_3.provenance.json | 644 B |
-MOC09_magcalib_3.bag | 1.0 GB |
-MOC09_magcalib_3.provenance.json | 644 B |
-MOC10_camcalib_4.bag | 1.1 GB |
-MOC10_camcalib_4.provenance.json | 644 B |
-MOC11_imucalib_4.bag | 638.9 MB |
-MOC11_imucalib_4.provenance.json | 644 B |
-MOC12_magcalib_4.bag | 922.5 MB |
-MOC12_magcalib_4.provenance.json | 644 B |
-README.md | 1.5 kB |
+hf download calibench-vi/community --repo-type dataset \
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+--include " looper-insight9/data/* " " looper-insight9/*.yaml " " looper-insight9/config/* " \
 
-Monado SLAM, MIC (Valve Index)
+--local-dir ./calibench-community
 
-33 files, 55.6 GB: direct links
-File | Size |
-MIC01.bag | 2.0 GB |
-MIC01.provenance.json | 628 B |
-MIC02.bag | 3.1 GB |
-MIC02.provenance.json | 628 B |
-MIC03.bag | 2.5 GB |
-MIC03.provenance.json | 628 B |
-MIC04.bag | 5.1 GB |
-MIC04.provenance.json | 628 B |
-MIC05.bag | 4.4 GB |
-MIC05.provenance.json | 628 B |
-MIC06.bag | 4.1 GB |
-MIC06.provenance.json | 628 B |
-MIC07.bag | 2.4 GB |
-MIC07.provenance.json | 628 B |
-MIC08.bag | 2.8 GB |
-MIC08.provenance.json | 628 B |
-MIC09.bag | 3.6 GB |
-MIC09.provenance.json | 628 B |
-MIC10.bag | 5.6 GB |
-MIC10.provenance.json | 629 B |
-MIC11.bag | 1.9 GB |
-MIC11.provenance.json | 628 B |
-MIC12.bag | 4.2 GB |
-MIC12.provenance.json | 628 B |
-MIC13.bag | 2.5 GB |
-MIC13.provenance.json | 628 B |
-MIC14.bag | 3.1 GB |
-MIC14.provenance.json | 628 B |
-MIC15.bag | 3.6 GB |
-MIC15.provenance.json | 628 B |
-MIC16.bag | 4.7 GB |
-MIC16.provenance.json | 628 B |
-README.md | 1.5 kB |
+For the sweep use --include "looper-insight9/tga-sweep/*".
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+## The three groups
 
-TUM-VIE, frame cameras
+Group | Recordings | Length | Frames | Unit | Board |
+Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
+Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
+Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
 
-15 files, 28.8 GB: direct links
-File | Size |
-README.md | 1.2 kB |
-calibA1.bag | 6.3 GB |
-calibA1.provenance.json | 615 B |
-calibA2.bag | 4.7 GB |
-calibA2.provenance.json | 615 B |
-calibB1.bag | 6.1 GB |
-calibB1.provenance.json | 615 B |
-calibB2.bag | 5.5 GB |
-calibB2.provenance.json | 615 B |
-imu_calibA1.bag | 1.8 GB |
-imu_calibA1.provenance.json | 627 B |
-imu_calibB1.bag | 2.2 GB |
-imu_calibB1.provenance.json | 627 B |
-imu_calibB2.bag | 2.2 GB |
-imu_calibB2.provenance.json | 627 B |
+## Limits
 
-Every link downloads with no account. The same list for scripts, with SHA-256 and links fixed to one commit:
-datasets.json, datasets.csv.
-See Download without an account.
+- The groups are shown apart and never pooled. They were solved in different batches and may not come from the same
+unit.
 
-### Device recordings
+- No reference calibration exists for these recordings, so values can be compared between tools and recordings,
+not checked for accuracy.
 
-Each page of the Device wiki ends with the files of that device’s folder in
-calibench-vi/community. The whole repository is in community.json.
+- The arm program rotates mostly about one axis, which leaves lever arms less well determined.
+
+## Cite
+
+Please cite Calibench-VI and acknowledge Looper Robotics. The BibTeX is on the
+overview page.
 
 
 ---
@@ -21822,9 +21616,8 @@ copy, it must also allow redistribution.
 
 - Hosted by us: recordings we host in the Hugging Face dataset
 calibench-vi/community
-use CC BY 4.0 (commercial use included, attribution required), like every
-recording listed on License. Downloads need no
-account.
+use the same licence as every recording listed on
+License. Downloads need no account.
 
 - Hosted by you: if your data must stay under another licence, keep it where
 it is. We add a download recipe that points to your copy.
@@ -22014,7 +21807,7 @@ We link to every other set at its original host.
 Thank you to the makers and partners who shared recordings of their devices. Each
 card links the device pages their recordings made possible.
 
-### LooperRobotics
+### Looper Robotics
 
 Hand-held and robot-arm recordings
 
@@ -23440,7 +23233,7 @@ SENSING Astra S56 1 camera · 1 IMU | Camera not known
 Stereolabs ZED 2 2 cameras · 1 IMU | OmniVision OV4689 ×2 Stereolabs open-source capture code (chip ID check, ZED 2 and 2i)
 | Bosch BMI270 ZED 2 sensor firmware in the ZED SDK · Bosch's BMI270 start-up file is in every ZED 2 sensor firmware; Stereolabs does not publish the part
 |
-LooperRobotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
+Looper Robotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
 Sony IMX415 Insight 9 product page · colour, rolling shutter
 | Bosch BMI088 Insight 9 product page
 |
@@ -23619,6 +23412,125 @@ IMUs
 
 - TDK InvenSense MPU-6500 iniVation mDAVIS346
 - TDK InvenSense MPU-9250 Snapdragon Flight
+
+
+---
+
+# File lists | OpenMVIS
+
+URL: https://openmvis.com/reference/file-lists/
+
+Every file of the Calibench-VI datasets has a plain link, and two file lists name them all. This page is for scripts:
+the link form, one file with curl, Python or MATLAB, the fields of the lists and a folder download. To browse a set’s
+files, use the download table on its dataset page or device page.
+
+## The link
+
+The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
+the file’s path:
+
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+
+https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+
+- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
+
+- calibench-vi/community: one folder per device, with its recordings, configs and results.
+
+- Licence: see License. Please cite the datasets you use.
+
+## Get one file
+
+curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
+
+import urllib.request
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
+
+urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
+
+websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
+
+This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
+this page ourselves, and we have not confirmed that MATLAB reads the JPEG CompressedImage messages of a lite
+recording; the full recordings hold raw images.
+
+Need the full recording? Take its link from the Full column of the table on the dataset page,
+which also says when you need it, or the form field of the file lists below. For this recording it is
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
+
+## The file lists
+
+Two lists name every file, for scripts:
+
+List | JSON | CSV |
+calibench-vi/datasets | datasets.json | datasets.csv |
+calibench-vi/community | community.json | community.csv |
+
+Each row has:
+
+- folder, path: where the file is in the repository.
+
+- bytes: its size.
+
+- sha256: its checksum. Small text files have none.
+
+- url: the link to the newest version of the file.
+
+- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
+change if we correct a file later. The JSON names that version as commit.
+
+- kind: an older field, kept for scripts that use it: lite or full for the recordings of the three VI-Rig
+AprilGrid sets (their _raw twins also say full); empty for every other file, the sweep and ROS 2 files too.
+Use form instead.
+
+- form: which form of a recording the file is: full, lite, ros2 (the lite recording as one ROS 2
+.mcap file) or raw (the as-recorded twin of a full recording); empty for every file that is not a recording.
+
+- set, recording: the set and the recording the file belongs to, the same for all forms of one recording
+(the row of the download table on the dataset page); empty for every file that is not a recording.
+
+Download one folder from the list:
+
+list = webread( " https://openmvis.com/downloads/datasets.json " );
+
+files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ismember({list.files.form}, { ' lite ' , '' }));
+
+opts = weboptions( " Timeout " , Inf );
+
+for k = 1 :numel(files)
+
+[~, name, ext] = fileparts(files(k).path);
+
+websave([name ext], files(k).url_fixed, opts);
+
+end
+
+import json, os, urllib.request
+
+files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
+
+for f in files:
+
+if f[ " folder " ] == " virig-5imus-4cams " and f[ " form " ] in ( " lite " , "" ):
+
+urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
+
+This fetches the 7 lite recordings and the small files, 7.7 GB, and not the full recordings (27.8 GB) or the ROS 2
+files (7.7 GB). For those, test for form equal to full or ros2.
+
+With MVIS installed, mvis datasets download does the same and checks every file; see
+Datasets.
+
+## Limits
+
+- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
+meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
+
+- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
+resumes.
 
 
 ---

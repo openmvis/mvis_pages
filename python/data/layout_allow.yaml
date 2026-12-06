@@ -1,0 +1,11 @@
+# What the Hub layout check (python/mvis_site/layout.py, run weekly by check_downloads.py) lets pass. Each entry says
+# why; "until" entries are expected to go when the named step is done (datasets cleanup, 2026-12-06).
+no_readme:
+  datasets:
+    converted: "one folder per converted set; each set's provenance files describe it"
+    recipes: "scripts and source lists, not a dataset"
+    wiki: "the Hub wiki pages"
+  community:
+    xgrids-lixel-l2-pro: "until its card, after the personal-items frame check (decision 3)"
+not_in_root_card:
+  xgrids-lixel-l2-pro: "until its card, after the frame check"

@@ -8,7 +8,7 @@ from urllib.parse import unquote
 
 # --- sidebar (nav_check) ---------------------------------------------------------------------------------------
 SECTIONS = ["Getting started", "Guides", "Why calibrate", "Benchmark", "Device wiki", "Datasets", "Concepts", "Reference", "Contribute", "About"]
-BENCHMARK = ["Leaderboard", "Methodology", "Datasets eval", "Examples"]
+BENCHMARK = ["Leaderboard", "Methodology", "Results by dataset", "Examples"]
 DEEP_PAGES = ["/devices/intel-t265/", "/benchmark/examples/monado/", "/benchmark/results/tum-vi/", "/concepts/notation/", "/reference/cli/", "/about/license/", "/why/tga/"]
 NOT_IN_SIDEBAR = {"/"}
 
@@ -27,7 +27,7 @@ DEVICE_TOP = ["Overview", "Cameras and IMUs"]   # the Device wiki's own pages, b
 
 
 def results_nav_paths(results_nav: list[dict]) -> dict:
-    """What Benchmark › Datasets eval should hold (astro.config.mjs): the pages in order, an entry with a group as that
+    """What Benchmark › Results by dataset should hold (astro.config.mjs): the pages in order, an entry with a group as that
     group's subgroup at its first entry, which lists its pages by nav_label."""
     top, groups = [], {}
     for n in results_nav:
@@ -39,12 +39,12 @@ def results_nav_paths(results_nav: list[dict]) -> dict:
             groups[g] = []
             top.append(g)
         groups[g].append(n.get("nav_label") or n["label"])
-    return {"Benchmark › Datasets eval": top, **{f"Benchmark › Datasets eval › {g}": v for g, v in groups.items()}}
+    return {"Benchmark › Results by dataset": top, **{f"Benchmark › Results by dataset › {g}": v for g, v in groups.items()}}
 
 
 def sidebar_problems(s: dict, nav: list[dict], results_nav: list[dict] | None = None) -> list[str]:
     """Top-level sections, Benchmark, and the Device wiki: Overview and Cameras and IMUs, then one subgroup per sensor-nav.json group in its
-    order, each holding its sensors once. With results_nav, Benchmark › Datasets eval holds one page per results-nav.json entry in its order. s is a measured sidebar
+    order, each holding its sensors once. With results_nav, Benchmark › Results by dataset holds one page per results-nav.json entry in its order. s is a measured sidebar
     {sections, children, groups, links, paths}; paths maps "A › B › C" to the labels inside that group."""
     out = []
     if results_nav is not None:

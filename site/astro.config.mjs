@@ -173,11 +173,11 @@ export default defineConfig({
         },
         {
           label: 'Benchmark',
-          // Order since 2026-11-11: Leaderboard, Methodology, Datasets eval, Examples.
+          // Order since 2026-11-11: Leaderboard, Methodology, Results by dataset (was "Datasets eval" until 2026-12-06), Examples.
           items: [
             { label: 'Leaderboard', link: '/benchmark/results/' },
             { label: 'Methodology', link: '/benchmark/methodology/' },
-            { label: 'Datasets eval', collapsed: true, items: resultsItems },
+            { label: 'Results by dataset', collapsed: true, items: resultsItems },
             {
               label: 'Examples',
               collapsed: true,
@@ -192,7 +192,7 @@ export default defineConfig({
           items: [{ label: 'Overview', link: '/devices/' }, { label: 'Cameras and IMUs', link: '/devices/components/' }, ...sensorGroups],
         },
         {
-          // Own section since 2026-11-12; pages order by frontmatter sidebar.order.
+          // Own section since 2026-11-12; the order is this list (the pages' frontmatter sidebar.order is not used here).
           label: 'Datasets',
           collapsed: true,
           items: [
@@ -201,8 +201,8 @@ export default defineConfig({
             { label: 'VI-Rig 4 IMUs + 3 cams, ArUco', link: '/datasets/virig-4imus-3cams-aruco/' },
             { label: 'VI-Rig 4 IMUs + 4 cams', link: '/datasets/virig-4imus-4cams/' },
             { label: 'VI-Rig 5 IMUs + 4 cams', link: '/datasets/virig-5imus-4cams/' },
-            { label: 'Download without an account', link: '/datasets/download/' },
-            { label: 'Licences', link: '/about/license/#datasets' },
+            { label: 'Looper Insight 9', link: '/datasets/looper-insight9/' },
+            { label: 'License', link: '/about/license/#datasets' },
           ],
         },
         {
@@ -234,6 +234,7 @@ export default defineConfig({
             { label: 'Local gravity', link: '/reference/local-gravity/' },
             { label: 'CLI', link: '/reference/cli/' },
             { label: 'Result formats', link: '/reference/result-formats/' },
+            { label: 'File lists', link: '/reference/file-lists/' },
             { label: 'Capture database', link: '/reference/database/' },
             { label: 'Evaluation & metrics', link: '/reference/evaluation/' },
             { label: 'Python API', link: '/reference/python-api/' },

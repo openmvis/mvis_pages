@@ -26,7 +26,7 @@ export type Partner = {
 
 export const partners: Partner[] = [
   {
-    name: 'LooperRobotics', site: 'https://looper-robotics.com/', logo: looper,
+    name: 'Looper Robotics', site: 'https://looper-robotics.com/', logo: looper,
     shared: 'Hand-held and robot-arm recordings',
     devices: [{ label: 'Insight 9', href: '/devices/looper-insight9/' }, { label: 'Looper example', href: '/benchmark/examples/looper-insight9/' }],
     people: ['<a href="https://www.linkedin.com/in/qinrui-yan-3625aa90">Qinrui Yan</a> and <a href="https://www.linkedin.com/in/junjie-tang-271b8033a">Junjie Tang</a>, who collected the recordings and supported sharing this work openly'],

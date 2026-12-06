@@ -49,13 +49,22 @@ def test_typed_sizes_on_the_dataset_page_and_the_index_follow_the_list(folder):
     one_lite, one_full = size(f"{folder}/{rec}_lite.bag"), size(f"{folder}/full/{rec}.bag")
     lines = (DOCS / f"datasets/{folder}.mdx").read_text(encoding="utf-8").splitlines()
     line = lambda start: next(x for x in lines if x.startswith(start))
-    assert f", {gb(one_lite)} (" in line(f"mvis datasets download --select {key}/")
-    assert f", {gb(lite)} (" in line(f"mvis datasets download --dataset {key} ")
-    assert f", {gb(one_full)} (" in line(f"mvis datasets download --select {key}_full/")
-    assert f", {gb(full)} (" in line(f"mvis datasets download --dataset {key}_full ")
+    assert line(f"mvis datasets download --select {key}/").endswith(f", {gb(one_lite)}")
+    assert line(f"mvis datasets download --dataset {key} ").endswith(f", {gb(lite)}")
+    assert line(f"mvis datasets download --select {key}_full/").endswith(f", {gb(one_full)}")
+    assert line(f"mvis datasets download --dataset {key}_full ").endswith(f", {gb(full)}")
     index = (DOCS / "datasets/index.mdx").read_text(encoding="utf-8")
     cell = next(x for x in index.splitlines() if x.startswith("|") and f"(/datasets/{folder}/)" in x)
     assert f"| {gb(lite)} lite ({gb(full)} full) |" in cell
+
+
+def test_typed_looper_sizes_follow_the_list():
+    bags = [f["bytes"] for f in FILES if re.fullmatch(r"looper-insight9/looper_\d+\.bag", f["path"])]
+    lines = (DOCS / "datasets/looper-insight9.mdx").read_text(encoding="utf-8").splitlines()
+    line = lambda start: next(x for x in lines if x.startswith(start))
+    assert len(bags) == 10
+    assert line("mvis datasets download --select looper_insight9/bag_1 ").endswith(f", {gb(size('looper-insight9/looper_1.bag'))}")
+    assert line("mvis datasets download --dataset looper_insight9 ").endswith(f", {gb(sum(bags))}")
 
 
 def test_every_hub_path_typed_on_a_page_or_in_a_try_it_box_exists():

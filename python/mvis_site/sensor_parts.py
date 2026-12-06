@@ -170,7 +170,7 @@ def hub_links(html: str) -> str:
     def link(m: re.Match) -> str:
         repo, path = m.group(1), m.group(2)
         name = "Calibench-VI community" if repo == "community" else "Calibench-VI"
-        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a> (access by automatic approval)'
+        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a>'
     return re.sub(r"__HUB:(community|datasets)/(.+?)__", link, html)
 
 
@@ -190,10 +190,15 @@ def licence_links(html: str) -> str:
     return re.sub(r"__LICENCE:([a-z0-9,-]+)__", link, html)
 
 
+def page_links(html: str) -> str:
+    """__PAGE:/datasets/x/|label__ becomes a link to that page of this site."""
+    return re.sub(r"__PAGE:(/[a-z0-9/-]+/)\|(.+?)__", r'<a href="\1">\2</a>', html)
+
+
 def dataset_rows(p: dict, data_url: str) -> str:
-    """Dataset table rows, with __HUB:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row unless it places
-    __LINK__ itself."""
-    return licence_links(hub_links(_dataset_rows(p, data_url)))
+    """Dataset table rows, with __HUB:…__, __PAGE:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row
+    unless it places __LINK__ itself."""
+    return licence_links(page_links(hub_links(_dataset_rows(p, data_url))))
 
 
 def _dataset_rows(p: dict, data_url: str) -> str:
@@ -202,7 +207,7 @@ def _dataset_rows(p: dict, data_url: str) -> str:
         link = f"{data_url}/{p['folder']}"
         if not any("__LINK__" in b for _, b in rows):
             rows += [["Hosted", "__LINK__"]]
-        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a> (access by automatic approval)')
+        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a>')
     if p.get("data_link"):
         rows.append(["Data", "__LINK__"])
     ds = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows)

@@ -265,8 +265,8 @@ examples:
     title: Looper Insight 9
     nav: Looper Insight 9
     description: One MVIS camera + IMU run on a hand-held Looper Insight 9 recording, with the rolling-shutter colour camera solved alongside the global-shutter pair.
-    maker: LooperRobotics
-    image: {file: looper-insight9.jpg, alt: "LooperRobotics Insight 9, front view", credit: "Photo: LooperRobotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
+    maker: Looper Robotics
+    image: {file: looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
     clip: looper
     card:
       rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
@@ -280,14 +280,13 @@ examples:
       - [Format, "ROS1 bag (this run reads the same recording as EuRoC mav0)"]
       - [Licence, "__LICENCE:looper-insight9__"]
     lead: "One MVIS camera + IMU run on hand-held recording 1: the two mono cameras, the rolling-shutter colour camera and its readout time, solved together."
-    dataset: {url: "https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9", label: "Calibench-VI, looper-insight9/"}
+    dataset: {url: /datasets/looper-insight9/, label: "Looper Insight 9 dataset page"}
     sensor: {url: /devices/looper-insight9/, label: Looper Insight 9 in the Device wiki}
     eval: {slug: looper-insight9, label: All 10 recordings and tools}
     data:
       - "Hand-held recording 1 of 10, about 66 s. The run uses the whole recording."
       - "Cameras: two 544 × 640 global-shutter mono cameras at 20 Hz and a 1920 × 1088 rolling-shutter colour camera at about 4.3 Hz, all fitted with the equidistant lens model. IMU at 400 Hz."
       - "Board: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11."
-      - "Access is by automatic approval on the Hub."
     config:
       name: looper_insight9_bag1_cam_imu.yaml
       why:

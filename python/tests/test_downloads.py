@@ -45,7 +45,8 @@ def test_rows_give_plain_and_fixed_links_and_skip_what_is_not_a_download():
     bag = r[1]
     assert bag == {"folder": "rig", "path": "rig/take 1.bag", "bytes": 5, "sha256": "ab12",
                    "url": "https://huggingface.co/datasets/o/r/resolve/main/rig/take%201.bag",
-                   "url_fixed": "https://huggingface.co/datasets/o/r/resolve/c0ffee/rig/take%201.bag", "kind": ""}
+                   "url_fixed": "https://huggingface.co/datasets/o/r/resolve/c0ffee/rig/take%201.bag", "kind": "",
+                   "form": "full", "set": "rig", "recording": "take 1"}
     assert r[0]["folder"] == "" and r[0]["sha256"] == ""                          # a root file kept in git: same fields
 
 
@@ -66,7 +67,7 @@ def test_kind_marks_only_the_recordings_directly_in_the_dataset_folder_and_in_fu
     for other in ("x/tga-sweep/b_lite.bag", "x/full/tga-sweep/b.bag", "x/samples/a_sample_lite.bag",
                   "x/a_lite.bag.shrink.json", "x/a.bag", "x/april.yaml", "x/full/README.md", "README.md", "a_lite.bag"):
         assert D.kind(other) == "", other
-    assert D.as_csv([]).strip().endswith(",kind")                                  # last column: readers by position keep working
+    assert D.as_csv([]).split(",")[:7] == ["folder", "path", "bytes", "sha256", "url", "url_fixed", "kind"]   # readers by position keep working
 
 
 def test_hub_state_follows_pages_at_one_commit_and_sends_no_token():
@@ -117,10 +118,10 @@ def test_check_tries_the_largest_file_of_each_folder_with_no_token(tmp_path):
     assert not any("rig/README" in u for u, _ in asked)
 
 
-def test_check_also_tries_the_largest_lite_recording_of_a_folder(tmp_path):
-    row = lambda path, n, kind: {"folder": "rig", "path": path, "bytes": n, "url": "http://u/" + path, "kind": kind}
+def test_check_also_tries_the_largest_file_of_each_form_in_a_folder(tmp_path):
+    row = lambda path, n, form: {"folder": "rig", "path": path, "bytes": n, "url": "http://u/" + path, "form": form}
     files = [row("rig/full/a.bag", 9, "full"), row("rig/a_lite.bag", 2, "lite"), row("rig/b_lite.bag", 3, "lite"),
-             {"folder": "old", "path": "old/a.bag", "bytes": 4, "url": "http://u/old/a.bag", "kind": ""}]
+             {"folder": "old", "path": "old/a.bag", "bytes": 4, "url": "http://u/old/a.bag", "form": ""}]
     for name, repo in D.REPOS.items():
         D.write(tmp_path, name, repo, "c0ffee", files)
     asked = []
@@ -141,3 +142,50 @@ def test_check_reports_a_gate_a_missing_file_and_a_changed_size(tmp_path):
     gone = D.check(tmp_path, checker(tmp_path, sizes=404)[0])
     assert len(gone) == 2 and "404" in gone[0] and "take%201.bag" in gone[0]
     assert "7 bytes, the list says 5" in D.check(tmp_path, checker(tmp_path, sizes={"bag": 7})[0])[0]
+
+
+def test_form_names_the_recording_form_at_any_depth():
+    assert D.form("x/a_lite.bag") == D.form("x/tga-sweep/b_lite.bag") == "lite"
+    assert D.form("x/a_lite.mcap") == "ros2" and D.form("x/full/a_raw.bag") == "raw"
+    assert D.form("x/full/a.bag") == D.form("dev/data/full/take.bag") == D.form("a.bag") == "full"
+    for other in ("x/samples/a_sample_lite.bag", "x/samples/a_sample_raw.bag", "x/a_lite.bag.shrink.json",
+                  "x/a_lite.mcap.json", "x/april.yaml", "README.md"):
+        assert D.form(other) == "", other
+    assert D.recording_of("v/full/4imus_4cams_01_raw.bag") == ("v", "4imus_4cams_01")
+    assert D.recording_of("v/full/tga-sweep/s_+5ms.bag") == D.recording_of("v/tga-sweep/s_+5ms_lite.bag") == ("v/tga-sweep", "s_+5ms")
+    assert D.recording_of("dev/data/x_lite.mcap") == ("dev/data", "x")
+
+
+def test_rows_pair_the_forms_of_a_recording_and_an_alias_pairs_an_odd_name():
+    f = lambda path, oid: {"type": "file", "path": path, "size": 5, "lfs": {"oid": oid}}
+    tree = [f("v/a_lite.bag", "1"), f("v/a_lite.mcap", "2"), f("v/full/a.bag", "3"), f("v/full/a_raw.bag", "4"),
+            f("d/data/g_png.bag", "5"), f("d/data/g_lite.bag", "6")]
+    r = D.rows("o/r", "c0ffee", tree, {"d/data/g_png": "g"})
+    assert {(x["set"], x["recording"], x["form"]) for x in r} == {
+        ("v", "a", "lite"), ("v", "a", "ros2"), ("v", "a", "full"), ("v", "a", "raw"), ("d/data", "g", "full"), ("d/data", "g", "lite")}
+    assert D.pairs_ok(r) == []
+    bad = D.pairs_ok(D.rows("o/r", "c0ffee", tree))                               # without the alias
+    assert bad == ["d/data/g: lite but no full recording (alias in download_aliases.yaml?)"]
+
+
+def test_two_files_in_one_cell_stop_the_export(tmp_path):
+    f = lambda path, oid: {"type": "file", "path": path, "size": 5, "lfs": {"oid": oid}}
+    r = D.rows("o/r", "c0ffee", [f("d/data/x.bag", "1"), f("d/data/full/x.bag", "2")])   # other bytes: not a copy
+    assert D.pairs_ok(r) == ["d/data/full/x.bag and d/data/x.bag: both full of d/data/x"]
+
+
+def test_a_community_copy_in_data_full_hides_the_old_path():
+    f = lambda path, oid: {"type": "file", "path": path, "size": 5, "lfs": {"oid": oid}}
+    r = D.rows("o/r", "c0ffee", [f("dev/data/x.bag", "1"), f("dev/data/full/x.bag", "1")])
+    assert [x["path"] for x in r] == ["dev/data/full/x.bag"]
+
+
+def test_main_stops_when_the_table_cannot_be_drawn(tmp_path, monkeypatch):
+    monkeypatch.setattr(D, "pairs_ok", lambda files: ["v/a: lite but no full recording"])
+    with pytest.raises(SystemExit, match="cannot be drawn"):
+        D.main(tmp_path, hub()[0])
+
+
+def test_the_alias_file_pairs_the_gi_ego1gs_png_recording():
+    assert D._aliases("community") == {"gi-ego1gs/data/gi_ego1gs_02_png": "gi_ego1gs_02"}
+    assert D._aliases("datasets") == {}

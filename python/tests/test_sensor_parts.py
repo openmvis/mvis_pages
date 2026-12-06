@@ -28,15 +28,15 @@ def test_single_clip_page_html_is_unchanged():
 
 def test_hub_rows_become_links_to_the_right_repo():
     html = S.dataset_rows({"dataset": [["Hosted", "__HUB:community/xq20/__"], ["Copy", "__HUB:datasets/converted/tum_mic/__. CC BY 4.0"]]}, "https://h")
-    assert '<a href="https://huggingface.co/datasets/calibench-vi/community/tree/main/xq20/">Calibench-VI community, xq20/</a> (access by automatic approval)' in html
-    assert '<a href="https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic/">Calibench-VI, converted/tum_mic/</a> (access by automatic approval). CC BY 4.0' in html
+    assert '<a href="https://huggingface.co/datasets/calibench-vi/community/tree/main/xq20/">Calibench-VI community, xq20/</a>' in html
+    assert '<a href="https://huggingface.co/datasets/calibench-vi/datasets/tree/main/converted/tum_mic/">Calibench-VI, converted/tum_mic/</a>. CC BY 4.0' in html
     assert "__HUB" not in html
 
 
 def test_dataset_rows_on_a_plain_folder_page_add_only_the_hosted_row():
     assert S.dataset_rows({"dataset": [["A", "B"]], "folder": "x/"}, "https://d") == (
         "<tr><td>A</td><td>B</td></tr>"
-        '<tr><td>Hosted</td><td><a href="https://d/x/">Calibench-VI, x/</a> (access by automatic approval)</td></tr>')
+        '<tr><td>Hosted</td><td><a href="https://d/x/">Calibench-VI, x/</a></td></tr>')
 
 
 def test_licence_marker_links_the_license_page_rows():
@@ -60,9 +60,10 @@ def test_dataset_rows_with_an_outside_link_or_none():
     assert S.dataset_rows({"dataset": [["A", "B"]]}, "https://d") == "<tr><td>A</td><td>B</td></tr>"
 
 
-def test_hosted_row_says_access_is_automatic_not_on_request():
+def test_hosted_row_names_no_access_step():
+    # both repositories need no account since 2026-12-01; the approval suffix went in stage C (user, 2026-12-05)
     html = S.dataset_rows({"dataset": [], "folder": "x/"}, "https://h")
-    assert "automatic approval" in html and "request" not in html
+    assert "approval" not in html and "request" not in html
 
 
 def test_example_row_links_the_example_and_is_empty_without_one():

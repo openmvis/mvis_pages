@@ -3,7 +3,7 @@ sidebar:
   order: 1
   label: VI-Rig 4 IMUs + 3 cams
 title: "VI-Rig: 4 IMUs + 3 cameras"
-description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag and as the full bag.
+description: Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag, as the full bag and as a ROS 2 file.
 pageType: reference
 wide: true
 ---
@@ -11,15 +11,16 @@ wide: true
 import { Image } from 'astro:assets';
 import viRig from '../../../assets/vi_rig.jpg';
 import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
 
 Three global-shutter cameras and four IMUs on one frame, recorded in front of an AprilGrid. The
 [Quickstart](/getting-started/quickstart/) uses this set.
 
 - **Hub folder:** [`calibench-vi/datasets` → `virig-4imus-3cams`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams)
-- **Licence and access:** see [License](/about/license/#datasets).
-- **Results:** [results page](/benchmark/results/virig-4imus-3cams/) ·
-  [worked example](/benchmark/examples/virig-4imus-3cams/)
+- **Licence:** see [License](/about/license/#datasets).
+- **Results:** the [results page](/benchmark/results/virig-4imus-3cams/) (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
+  full recordings) and the [worked example](/benchmark/examples/virig-4imus-3cams/)
 
 <Image src={viRig} alt="The VI-Rig: the Blackfly camera at top right, the T265 at bottom right and the IMUs on the plate" width="420" />
 
@@ -27,34 +28,28 @@ Three global-shutter cameras and four IMUs on one frame, recorded in front of an
 
 **Start with one file:**
 <DownloadLink repo="datasets" path="virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag" />.
-No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
-quality 95, every IMU message. [What lite means](#recordings).
+It is recording 01 in the lite form ([what the forms are](/datasets/#forms); [when to take the full
+recording](#when-to-take-the-full-recording)).
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="recordings" title="Lite recordings" open />
+<RecordingTable repo="datasets" set="virig-4imus-3cams" note={{
+  full: "the whole recording, raw images.",
+  lite: "the 100 s with the most motion, JPEG quality 95, every IMU message.",
+  ros2: "the lite recording as one ROS 2 file (`.mcap`; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap`).",
+}} />
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/full" only="recordings" title="Full recordings (raw images)" />
-
-<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="other" title="Board file, configs and check files" />
-
-- **Take a full recording when** you need the original pixels, the whole recording, a tool that reads only raw
-  images (Basalt), or the exact numbers of our results tables.
-  [More](#when-to-take-the-full-recording).
-- **To solve a lite recording:** use OpenMVIS 0.4.4 or later and a 100 s window. A config to start from, run from an
-  OpenMVIS checkout: [`cam_imu_lite.yaml`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/virig-4imus-3cams/cam_imu_lite.yaml).
+<DownloadTable repo="datasets" folder="virig-4imus-3cams" only="other" title="Configs and check files" />
 
 ### With a command
 
 ```bash
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+# checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
 mvis datasets list --dataset mvis_4imus_3cams
-mvis datasets download --select mvis_4imus_3cams/april_01        # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
-mvis datasets download --dataset mvis_4imus_3cams                # all 10 lite recordings, 12.5 GB (0.4.4 or later)
-mvis datasets download --select mvis_4imus_3cams_full/april_01   # one full recording, 6.9 GB (0.4.4 or later)
-mvis datasets download --dataset mvis_4imus_3cams_full           # all 10 full recordings, 75.9 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams/april_01        # one lite recording, 1.2 GB
+mvis datasets download --dataset mvis_4imus_3cams                # all 10 lite recordings, 12.5 GB
+mvis datasets download --select mvis_4imus_3cams_full/april_01   # one full recording, 6.9 GB
+mvis datasets download --dataset mvis_4imus_3cams_full           # all 10 full recordings, 75.9 GB
 ```
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-`_full` keys.
 
 ```bash
 # with the Hugging Face CLI: the 10 lite recordings, the board file and the lite config
@@ -63,7 +58,8 @@ hf download calibench-vi/datasets --repo-type dataset \
   --local-dir ./calibench
 ```
 
-For the full recordings use `--include "virig-4imus-3cams/full/virig_*.bag"`.
+For the full recordings use `--include "virig-4imus-3cams/full/virig_*.bag"`; for the ROS 2 files,
+`--include "virig-4imus-3cams/*_lite.mcap"`.
 
 ## The rig
 
@@ -87,20 +83,23 @@ Rates are measured from the bags. Shutter: every camera here is global shutter.
 - **Drivers:** we recorded with these [ROS drivers](https://github.com/yangyulin/multi_sensor_drivers).
 - **More on the T265:** [device page](/devices/intel-t265/).
 
+### Sensor order in the results files
+
+The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) hold one
+file per tool, batch and run (for example `MVIS/2026-11-30a/T6.json`) and the configs behind them in `configs/T6/`
+(camera + IMU) and `configs/T6c/` (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
+the one the other sensors are referred to.
+
+| Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
+|---|---|---|---|---|---|---|---|
+| Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
+| MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+
 ## Recordings
 
-10 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
-bag as we recorded it.
+10 recordings in lite, full and ROS 2 form; [Forms](/datasets/#forms) says what each holds and where it sits.
 
-| | Lite (default) | Full |
-|---|---|---|
-| Files | `virig_4imus_3cams_april_NN_lite.bag` | `full/virig_4imus_3cams_april_NN.bag` |
-| Images | the 100 s with the most motion, every frame (about 3000 per camera), JPEG quality 95 | the whole recording, raw pixels |
-| IMU data | every message of the whole recording, unchanged | every message |
-| Message type | `sensor_msgs/CompressedImage`, same topic names and time stamps | `sensor_msgs/Image` |
-
-Sizes are in the tables under [Download](#download).
-
+- **Lite images:** the 100 s with the most motion, every frame (about 3000 per camera).
 - **Length:** the full recordings are 131 to 161 s each, 24 minutes in total.
 - **How we made the lite recordings:** with the toolbox, from each full bag:
   `mvis datasets shrink --window auto --segment-length 100 --codec jpeg --jpeg-quality 95`. The 100 s are chosen
@@ -152,7 +151,7 @@ the value as much as one typical step from one recording to the next.
 
 <DownloadTable repo="datasets" folder="virig-4imus-3cams/samples" title="Samples for testing a reader" />
 
-- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+- **Where the full recordings are:** the Full column of the table under [Download](#download), or the folder
   [`virig-4imus-3cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/full).
 
 ### How to solve a lite recording
@@ -160,7 +159,6 @@ the value as much as one typical step from one recording to the next.
 - **Use a 100 s window:** set `input.segment_length: 100`, or start from the folder's config
   [`cam_imu_lite.yaml`](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/virig-4imus-3cams/cam_imu_lite.yaml) (it runs from an OpenMVIS checkout).
   With an 80 s window MVIS can pick a stretch that the lite bag covers only partly with images.
-- **Use OpenMVIS 0.4.4 or later.**
 
 ### Time-offset sweep
 
@@ -172,49 +170,16 @@ a tool can find the delay between gyroscope and accelerometer ($t_{ga}$). See [W
   IMU data and the injected delay are unchanged. MVIS recovers the injected delay from the lite bags within
   0.021 ms of the full bags, at all 11 delays.
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/tga-sweep" only="recordings" title="Lite sweep" />
-
 - **Full sweep (raw images):** the Kalibr and Basalt numbers of the sweep were computed on these. Basalt needs
   them.
 
-<DownloadTable repo="datasets" folder="virig-4imus-3cams/full/tga-sweep" only="recordings" title="Full sweep (raw images)" />
+<RecordingTable repo="datasets" set="virig-4imus-3cams/tga-sweep" note={{
+  full: "the 80 s window, raw images.",
+  lite: "the same window, JPEG quality 95.",
+}} />
 
 - **Beside them:** a README with the value at each delay, the MVIS calibration used for the correction, and the
-  provenance files. They are in the "Board file, configs and check files" table under [Download](#download).
-
-## Results
-
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-[results page](/benchmark/results/virig-4imus-3cams/) shows every value and its spread. These results were computed on
-the [full recordings](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams/full), the
-camera + IMU runs with an 80 s window.
-
-| Run | Recordings solved |
-|---|---|
-| Camera only. Kalibr: the 3 cameras together. MVIS and Basalt: the Blackfly alone and the T265 pair, so no baseline to the Blackfly | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt 10 of 10 |
-| Camera + IMU, 3 cameras + 4 IMUs | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt not run (one IMU per run) |
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 10 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- **Blackfly focal length $f_u$:** 448.30 ± 0.61 px
-- **Lever arm of the GX3-25 from the Xsens:** 131.31 ± 0.20 mm
-- **Time offset of the T265 IMU to the Xsens:** 2.83 ± 0.21 ms
-- **Reprojection error, median:** 0.35 px (Blackfly), 0.23 and 0.24 px (T265 pair)
-
-The [worked example](/benchmark/examples/virig-4imus-3cams/) shows one full run with its config.
-
-### Sensor order in the results files
-
-The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) (CC BY 4.0) hold one
-file per tool, batch and run (for example `MVIS/2026-11-30a/T6.json`) and the configs behind them in `configs/T6/`
-(camera + IMU) and `configs/T6c/` (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
-the one the other sensors are referred to.
-
-| Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
-|---|---|---|---|---|---|---|---|
-| Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
-| MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+  provenance files. They are in the "Configs and check files" table under [Download](#download).
 
 ## Run it yourself
 

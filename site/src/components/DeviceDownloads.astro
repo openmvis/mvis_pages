@@ -1,0 +1,33 @@
+---
+// A device page's downloads: one RecordingTable per recording folder under the device's folder in
+// calibench-vi/community (most have one, data/; Insta360 X6 has two; headsets and the T265 none, decided 2026-12-05),
+// then the other files in one fold.
+// The page generator (python/mvis_site/site_files.py) writes only the folder; the sets come from the download list.
+// Then the device's folders in calibench-vi/datasets, if any (data/device-datasets.json: the GiLabs examples, since
+// 2026-12-06, when /datasets/download/ was split up), each as one more file table.
+import { files } from './downloads';
+import RecordingTable from './RecordingTable.astro';
+import DownloadTable from './DownloadTable.astro';
+import { setsUnder } from './recordings.mjs';
+import extra from '../data/device-datasets.json';
+interface Props { folder: string }
+const { folder } = Astro.props;
+const more: string[] = (extra as Record<string, any>)[folder] ?? [];
+const sets = setsUnder(files('community'), folder);
+const name = (s: string) => (s === folder ? `${folder}/` : `${s.slice(folder.length + 1)}/`);
+const note = {
+  full: 'the whole recording as hosted.',
+  lite: 'the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.',
+};
+---
+
+{sets.map((s) => (
+  <>
+    {sets.length > 1 && <p><b>Recordings in <code>{name(s)}</code></b></p>}
+    <RecordingTable repo="community" set={s} note={note} />
+  </>
+))}
+<DownloadTable repo="community" folder={folder} only="other" title="Configs, results and other files" />
+{more.map((d, i) => (
+  <DownloadTable repo="datasets" folder={d} title={more.length > 1 ? `GiLabs example recording ${i + 1} (calibench-vi/datasets)` : 'GiLabs example recording (calibench-vi/datasets)'} />
+))}
