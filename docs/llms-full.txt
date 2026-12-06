@@ -136,11 +136,11 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, LooperRobotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+22 devices from 16 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - Dibuli Prism-A4L
-- LooperRobotics Insight 9
+- Looper Robotics Insight 9
 - Intel RealSense T265
 - Valve Index
 - General Intelligence Labs GI Ego1
@@ -7596,7 +7596,7 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/looper-insight9/
 
-Photo: LooperRobotics, Insight 9 product page
+Photo: Looper Robotics, Insight 9 product page
 
 Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics.
 2 global-shutter + 1 rolling-shutter camera MEMS IMU, 400 Hz AprilGrid 6×6, 55 mm
@@ -9877,8 +9877,8 @@ Format: EuRoC mav0
 Shows: A consumer headset from public data, vs Monado's own calibration
 2 cam · 1 IMU sensors 41.6 s window 0.13 px reproj median −1.22 ms cam0 $t_d$ 2 cameras 1 kHz IMU
 
-- Photo: LooperRobotics, Insight 9 product page
-LooperRobotics Looper Insight 9 Rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
+- Photo: Looper Robotics, Insight 9 product page
+Looper Robotics Looper Insight 9 Rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
 Format: ROS1 bag (run on EuRoC mav0)
 Shows: The rolling-shutter readout solved alongside the global-shutter cameras
 3 cam · 1 IMU sensors 66.4 s window 0.17 px reproj median +1.24 ms cam0 $t_d$ Global + rolling shutter 3 cameras 400 Hz IMU
@@ -11069,7 +11069,7 @@ This is the config of the run on this page, with every path cut to its file name
 The solve took about 4 min on one desktop. It writes cam_imu.json, a calibration YAML and a report beside the config.
 MVIS: MVIS 0.4.2, re-solve of 2026-11-30
 Run date: 2026-11-30
-Data: Calibench-VI, looper-insight9/
+Data: Looper Insight 9 dataset page
 Config: looper_insight9_bag1_cam_imu.yaml, above
 Command: mvis cam-imu -c looper_insight9_bag1_cam_imu.yaml
 
@@ -11078,15 +11078,14 @@ Command: mvis cam-imu -c looper_insight9_bag1_cam_imu.yaml
 - Hand-held recording 1 of 10, about 66 s. The run uses the whole recording.
 - Cameras: two 544 × 640 global-shutter mono cameras at 20 Hz and a 1920 × 1088 rolling-shutter colour camera at about 4.3 Hz, all fitted with the equidistant lens model. IMU at 400 Hz.
 - Board: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11.
-- Access is by automatic approval on the Hub.
 - Solve window: 66.4 s.
-Download: Calibench-VI, looper-insight9/ The recordings are listed there, not copied here.
+Download: Looper Insight 9 dataset page The recordings are listed there, not copied here.
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
 
 ## More on this data
 
-- Calibench-VI, looper-insight9/
+- Looper Insight 9 dataset page
 - All 10 recordings and tools: results page
 - Looper Insight 9 in the Device wiki
 Chessboard and robot-arm recordings Device wiki
@@ -11288,7 +11287,7 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras
 
 - Stereolabs ZED 2 Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU OmniVision OV4689 ×2 Bosch BMI270 Rolling shutter 2 cameras 400 Hz IMU
 
-- LooperRobotics Insight 9 Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO SmartSens SC132GS ×2 Sony IMX415 Bosch BMI088 Global + rolling shutter 3 cameras 400 Hz IMU
+- Looper Robotics Insight 9 Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO SmartSens SC132GS ×2 Sony IMX415 Bosch BMI088 Global + rolling shutter 3 cameras 400 Hz IMU
 
 - Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU
 
@@ -12883,7 +12882,7 @@ No account needed. File list: JSON · CSV.
 
 ---
 
-# LooperRobotics Insight 9 camera–IMU calibration | OpenMVIS
+# Looper Robotics Insight 9 camera–IMU calibration | OpenMVIS
 
 URL: https://openmvis.com/devices/looper-insight9/
 
@@ -13205,9 +13204,10 @@ Calibrated field of view | cam0 96° × 113° · cam1 96° × 113° · cam2 ~149
 
 ## Dataset
 
+All recordings | Looper Insight 9 dataset page: all 16 recordings and the time-offset sweep, a table per group with direct links |
 Chessboard | 4 recordings of 36 to 61 s, our own unit: takes 01 to 03 warm (41 to 43 °C), take 04 at 55 °C. This page shows take 04 |
 Chessboard data | Calibench-VI community, looper-insight9/data/ (access by automatic approval), takes 01 to 04 (this page shows take 04). Everything except the board is blurred. |
-Hand-held | 10 of about 66 s, 15.0 GB in all |
+Hand-held | 10 of about 66 s, 15.4 GB in all |
 Hand-held data | Calibench-VI, looper-insight9/ (access by automatic approval) |
 Robot arm | 2 of about 58 s, same program in both |
 Robot-arm data | Calibench-VI community, looper-insight9/data/ (access by automatic approval). Normal frames. |
@@ -16625,11 +16625,11 @@ per file: see Download without an account.
 
 ## Partner recordings on the Hub
 
-Two partners share their recordings in the same repository. Please acknowledge Looper Robotics and GiLabs when
+Two partners share their recordings on the Hub. Please acknowledge Looper Robotics and GiLabs when
 you use them. Licence: see License.
 
 Dataset | Rig | Recordings | Hub folder | On this site |
-Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 10 ROS1 bags, AprilGrid | looper-insight9 | device · results · example |
+Looper Robotics Insight 9 | 2 global-shutter mono cameras + 1 rolling-shutter colour camera + 400 Hz IMU | 16 ROS1 bags in three groups (hand-held, robot arm, chessboard) | looper-insight9 | dataset page · device · results · example |
 GiLabs examples | GI Ego1 and GI EGO1GS head-worn cameras: 2 cameras + IMU | 3 MCAP recordings, not in the benchmark | gilabs-examples | GI Ego1 · GI EGO1GS |
 
 ## Third-party datasets
@@ -16966,11 +16966,11 @@ Full sweep (raw images): the Kalibr and Basalt numbers of the sweep were compute
 them.
 
 Recording | Full | Lite |
--2ms | 3.3 GB | 720.5 MB |
--5ms | 3.3 GB | 720.5 MB |
--10ms | 3.3 GB | 720.5 MB |
--20ms | 3.3 GB | 720.5 MB |
 -50ms | 3.3 GB | 720.5 MB |
+-20ms | 3.3 GB | 720.5 MB |
+-10ms | 3.3 GB | 720.5 MB |
+-5ms | 3.3 GB | 720.5 MB |
+-2ms | 3.3 GB | 720.5 MB |
 +0ms | 3.3 GB | 720.5 MB |
 +2ms | 3.3 GB | 720.5 MB |
 +5ms | 3.3 GB | 720.5 MB |
@@ -17642,6 +17642,161 @@ This set has no paper yet. Please cite Calibench-VI; the BibTeX is on the overvi
 
 ---
 
+# Looper Insight 9 | OpenMVIS
+
+URL: https://openmvis.com/datasets/looper-insight9/
+
+The Insight 9 from Looper Robotics: two 544 × 640 global-shutter mono cameras at 20 Hz, one 1920 × 1088
+rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 16 recordings in three groups: 10 hand-held and 2
+robot-arm recordings that Looper Robotics shared, and 4 chessboard recordings of our own unit. Please acknowledge
+Looper Robotics when you use their recordings.
+
+- Hub folders: calibench-vi/datasets → looper-insight9
+(hand-held, sweep) · calibench-vi/community → looper-insight9
+(robot arm, chessboard, configs, results)
+
+- Licence and access: see License: hand-held ·
+robot arm ·
+chessboard.
+
+- Results: device page · results page ·
+worked example
+
+## Download
+
+Start with one file:
+looper_chessboard_04.bag (495.5 MB).
+No account, no install. It is chessboard take 04, the take the device page shows; its config is
+config/chessboard-04/cam_imu.yaml in the community folder.
+
+Each group has its own table. The groups are never pooled, so there is no total across them. Every recording comes
+as one full ROS 1 bag; there is no lite or ROS 2 form yet.
+
+Hand-held, AprilGrid
+
+Recording | Full |
+1 | 1.5 GB |
+2 | 1.7 GB |
+3 | 1.7 GB |
+4 | 1.5 GB |
+5 | 1.6 GB |
+6 | 1.6 GB |
+7 | 1.4 GB |
+8 | 1.5 GB |
+9 | 1.4 GB |
+10 | 1.6 GB |
+All 10 | 15.4 GB |
+
+Full: the whole recording, about 66 s, raw images.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Robot arm (UR5e), AprilGrid
+
+Recording | Full |
+1 | 607.8 MB |
+2 | 607.3 MB |
+All 2 | 1.2 GB |
+
+Full: the whole recording, about 58 s, the same arm program in both.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Chessboard, our own unit
+
+Recording | Full |
+01 | 719.9 MB |
+02 | 474.2 MB |
+03 | 411.6 MB |
+04 | 495.5 MB |
+All 4 | 2.1 GB |
+
+Full: the whole recording, 36 to 61 s; everything except the board is blurred.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Time-offset sweep
+
+Eleven copies of hand-held recording 1 with a known gyro-accel time offset injected, from −50 to +50 ms, to test
+whether a calibration tool recovers it. How they were made and what three tools find: the sweep’s
+README and
+Why calibrate $t_{ga}$.
+
+Recording | Full |
+-50ms | 929.0 MB |
+-20ms | 929.0 MB |
+-10ms | 929.0 MB |
+-5ms | 929.0 MB |
+-2ms | 929.0 MB |
++0ms | 929.0 MB |
++2ms | 929.0 MB |
++5ms | 929.0 MB |
++10ms | 929.0 MB |
++20ms | 929.0 MB |
++50ms | 929.0 MB |
+All 11 | 10.2 GB |
+
+Full: hand-held recording 1, cameras cam0 and cam1 and the IMU, with the offset injected into the accel only.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Board file and sweep files: 4 files, 14.7 kB
+File | Size |
+april.yaml | 253 B |
+tga-sweep/README.md | 3.2 kB |
+tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
+tga-sweep/provenance.json | 6.3 kB |
+
+No account needed. File list: JSON · CSV.
+
+The chessboard board file, the per-recording configs and the MVIS results are in the
+community folder; the
+device page lists them.
+
+### With a command
+
+# with the Hugging Face CLI: the 10 hand-held recordings and their board file
+
+hf download calibench-vi/datasets --repo-type dataset \
+
+--include " looper-insight9/looper_*.bag " " looper-insight9/april.yaml " \
+
+--local-dir ./calibench
+
+# the robot-arm and chessboard recordings, their board files and configs
+
+hf download calibench-vi/community --repo-type dataset \
+
+--include " looper-insight9/data/* " " looper-insight9/*.yaml " " looper-insight9/config/* " \
+
+--local-dir ./calibench-community
+
+For the sweep use --include "looper-insight9/tga-sweep/*".
+
+## The three groups
+
+Group | Recordings | Length | Frames | Unit | Board |
+Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
+Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
+Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
+
+## Limits
+
+- The groups are shown apart and never pooled. They were solved in different batches and may not come from the same
+unit.
+
+- No reference calibration exists for these recordings, so values can be compared between tools and recordings,
+not checked for accuracy.
+
+- The arm program rotates mostly about one axis, which leaves lever arms less well determined.
+
+
+---
+
 # Download without an account | OpenMVIS
 
 URL: https://openmvis.com/datasets/download/
@@ -17769,37 +17924,8 @@ Set | Recordings | Full | Lite | ROS 2 | Raw |
 
 ### Looper Robotics Insight 9
 
-Device page
-
-25 files, 25.6 GB: direct links
-File | Size |
-april.yaml | 253 B |
-looper_1.bag | 1.5 GB |
-looper_10.bag | 1.6 GB |
-looper_2.bag | 1.7 GB |
-looper_3.bag | 1.7 GB |
-looper_4.bag | 1.5 GB |
-looper_5.bag | 1.6 GB |
-looper_6.bag | 1.6 GB |
-looper_7.bag | 1.4 GB |
-looper_8.bag | 1.5 GB |
-looper_9.bag | 1.4 GB |
-tga-sweep/README.md | 3.2 kB |
-tga-sweep/looper_1_tga_+0ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+10ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+20ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+2ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+50ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_+5ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-10ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-20ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-2ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-50ms.bag | 929.0 MB |
-tga-sweep/looper_1_tga_-5ms.bag | 929.0 MB |
-tga-sweep/mvis_correction_calib.yaml | 4.9 kB |
-tga-sweep/provenance.json | 6.3 kB |
-
-No account needed. File list: JSON · CSV.
+All 16 recordings in their three groups and the time-offset sweep, a table per group with direct links:
+Looper Insight 9 dataset page.
 
 ### GiLabs examples
 
@@ -21716,7 +21842,7 @@ We link to every other set at its original host.
 Thank you to the makers and partners who shared recordings of their devices. Each
 card links the device pages their recordings made possible.
 
-### LooperRobotics
+### Looper Robotics
 
 Hand-held and robot-arm recordings
 
@@ -23142,7 +23268,7 @@ SENSING Astra S56 1 camera · 1 IMU | Camera not known
 Stereolabs ZED 2 2 cameras · 1 IMU | OmniVision OV4689 ×2 Stereolabs open-source capture code (chip ID check, ZED 2 and 2i)
 | Bosch BMI270 ZED 2 sensor firmware in the ZED SDK · Bosch's BMI270 start-up file is in every ZED 2 sensor firmware; Stereolabs does not publish the part
 |
-LooperRobotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
+Looper Robotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
 Sony IMX415 Insight 9 product page · colour, rolling shutter
 | Bosch BMI088 Insight 9 product page
 |
