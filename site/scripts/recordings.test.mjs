@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { table, labels, clickName } from '../src/components/recordings.mjs';
+import { table, labels, clickName, setsUnder } from '../src/components/recordings.mjs';
 
 const f = (path, form, set, recording, bytes = 10) => ({ path, form, set, recording, bytes, url: `u/${path}` });
 
@@ -57,4 +57,12 @@ test('the published list draws the three VI-Rig tables with their forms', () => 
   assert.deepEqual(table(files, 'virig-4imus-3cams').cols, ['full', 'lite', 'ros2']);
   assert.deepEqual(table(files, 'virig-4imus-3cams-aruco').cols, ['full']);
   assert.equal(table(files, 'virig-4imus-4cams').count, 15);
+});
+
+test('a device folder gives one table per recording folder: Insta360 X6 two, the others one', () => {
+  const files = JSON.parse(readFileSync(new URL('../public/downloads/community.json', import.meta.url))).files;
+  assert.deepEqual(setsUnder(files, 'insta360-x6'), ['insta360-x6', 'insta360-x6/both-lenses-1920']);
+  assert.deepEqual(setsUnder(files, 'xq20'), ['xq20/data']);
+  assert.deepEqual(table(files, 'xq20/data').cols, ['full', 'lite']);
+  assert.deepEqual(setsUnder(files, 'no-such-device'), []);
 });

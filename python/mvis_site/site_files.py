@@ -36,10 +36,10 @@ def mdx(slug: str, p: dict) -> str:
     q = lambda t: json.dumps(t, ensure_ascii=False)
     plist = (HEADER_PARTS + ([TRY_PART] if live_try(p) else [])) if p.get("header") else PARTS
     body = "".join(f'## {h}\n\n<SensorPage sensor="{slug}" part="{k}" />\n\n' for h, k in plist)
-    t = live_try(p) if p.get("header") else None   # with the try box comes the device's folder in calibench-vi/community: every file, with plain links
+    t = live_try(p) if p.get("header") else None   # with the try box comes the device's folder in calibench-vi/community: its recordings and files, with plain links
     folder = t["folder"] if t else None
-    files = f'## All files\n\n<DownloadTable repo="community" folder="{folder}" />\n\n' if folder else ""
-    more = "import DownloadTable from '../../../components/DownloadTable.astro';\n" if folder else ""
+    files = f'## Download\n\n<DeviceDownloads folder="{folder}" />\n\n' if folder else ""
+    more = "import DeviceDownloads from '../../../components/DeviceDownloads.astro';\n" if folder else ""
     if p.get("header"):
         head = f"head:\n  - tag: title\n    content: {q(p['title'] + ' camera–IMU calibration | OpenMVIS')}\n"
         meta = f"description: {q(page_description(p))}\npageType: example\nwide: true\nsensor: {slug}\n{head}"

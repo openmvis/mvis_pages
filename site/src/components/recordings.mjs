@@ -22,6 +22,10 @@ export function labels(names) {
 export const clickName = (repo, f) =>
   `dl-${repo}-${f.path.slice(0, f.path.lastIndexOf('/'))}${f.form === 'ros2' ? '-ros2' : ''}`;
 
+// The recording sets under one top folder of a repository (a device folder in calibench-vi/community), in natural order.
+export const setsUnder = (files, folder) =>
+  [...new Set(files.filter((f) => f.folder === folder && f.form).map((f) => f.set))].sort(natural);
+
 // { cols, rows: [{ label, recording, cells: {form: file} }], totals: {form: bytes}, count }
 // A column is there only if some row has a file for it. `prefix` keeps only the recordings whose name starts with it,
 // for groups that share a folder (Looper's arm and chessboard takes). Throws when nothing is left, so a page cannot
