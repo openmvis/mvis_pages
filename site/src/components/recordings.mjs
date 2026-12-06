@@ -1,0 +1,42 @@
+// The download table of one recording set: one row per recording, one column per form (full, lite, ROS 2, raw).
+// Plain JS so the node tests (scripts/components.test.mjs) can call it; RecordingTable.astro draws it.
+// Rows and columns come from the download list's `form`, `set` and `recording` fields (python/mvis_site/downloads.py).
+
+export const FORMS = ['full', 'lite', 'ros2', 'raw'];
+export const HEAD = { full: 'Full', lite: 'Lite', ros2: 'ROS 2', raw: 'Raw' };
+
+const natural = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+
+// The row labels: the recording names with the part all of them share cut off, cut only at "_" and never to empty
+// (one recording keeps its whole name). "4imus_4cams_01".."15" -> "01".."15".
+export function labels(names) {
+  if (names.length < 2) return names.slice();
+  const parts = names.map((n) => n.split('_'));
+  let k = 0;
+  while (parts.every((p) => p.length > k + 1 && p[k] === parts[0][k])) k++;
+  return parts.map((p) => p.slice(k).join('_'));
+}
+
+// What a click on a cell is counted as: the folder the file sits in, as the folded tables counted it, so the counts
+// go on; ROS 2 links get their own name.
+export const clickName = (repo, f) =>
+  `dl-${repo}-${f.path.slice(0, f.path.lastIndexOf('/'))}${f.form === 'ros2' ? '-ros2' : ''}`;
+
+// { cols, rows: [{ label, recording, cells: {form: file} }], totals: {form: bytes}, count }
+// A column is there only if some row has a file for it. Throws when the set has no recording, so a page cannot
+// show an empty table.
+export function table(files, set) {
+  const byRec = new Map();
+  for (const f of files) {
+    if (f.set !== set || !f.form) continue;
+    if (!byRec.has(f.recording)) byRec.set(f.recording, {});
+    byRec.get(f.recording)[f.form] = f;
+  }
+  if (!byRec.size) throw new Error(`no recordings of ${set} in the download list (run export_downloads.py?)`);
+  const names = [...byRec.keys()].sort(natural);
+  const cols = FORMS.filter((c) => names.some((n) => byRec.get(n)[c]));
+  const lab = labels(names);
+  const rows = names.map((n, i) => ({ label: lab[i], recording: n, cells: byRec.get(n) }));
+  const totals = Object.fromEntries(cols.map((c) => [c, rows.reduce((s, r) => s + (r.cells[c]?.bytes ?? 0), 0)]));
+  return { cols, rows, totals, count: rows.length };
+}

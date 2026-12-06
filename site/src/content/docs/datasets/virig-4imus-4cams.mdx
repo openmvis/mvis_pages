@@ -3,12 +3,13 @@ sidebar:
   order: 3
   label: VI-Rig 4 IMUs + 4 cams
 title: "VI-Rig: 4 IMUs + 4 cameras"
-description: Our VI-Rig with a RealSense T265 fisheye pair (global shutter), an ELP stereo pair (rolling shutter) and four IMUs; 15 AprilGrid recordings on Hugging Face, each as a small lite bag and as the full bag.
+description: Our VI-Rig with a RealSense T265 fisheye pair (global shutter), an ELP stereo pair (rolling shutter) and four IMUs; 15 AprilGrid recordings on Hugging Face, each as a small lite bag, as the full bag and as a ROS 2 file.
 pageType: reference
 wide: true
 ---
 
 import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
 
 Two global-shutter and two rolling-shutter cameras with four IMUs on one frame, recorded in front of an AprilGrid.
@@ -29,11 +30,14 @@ rolling shutter, several cameras and several IMUs.
 No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
 quality 95, every IMU message. [What lite means](#recordings).
 
-<DownloadTable repo="datasets" folder="virig-4imus-4cams" only="recordings" title="Lite recordings" open />
+<RecordingTable repo="datasets" set="virig-4imus-4cams" note={{
+  full: "the whole recording, raw images, ELP frames restamped.",
+  lite: "the 100 s with the most motion, JPEG quality 95, every IMU message.",
+  ros2: "the lite recording as one ROS 2 file (`.mcap`; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap`); the two T265 `imu_info` topics play only with `realsense2_camera` installed.",
+  raw: "as recorded, original ELP stamps.",
+}} />
 
-<DownloadTable repo="datasets" folder="virig-4imus-4cams/full" only="recordings" title="Full recordings (raw images), restamped and _raw" />
-
-Each full recording comes in two versions; see [Recordings](#recordings).
+Each full recording comes in two versions, restamped (Full) and as recorded (Raw); see [Recordings](#recordings).
 
 <DownloadTable repo="datasets" folder="virig-4imus-4cams" only="other" title="Board file and check files" />
 
@@ -64,7 +68,7 @@ hf download calibench-vi/datasets --repo-type dataset \
 ```
 
 For the full recordings use `--include "virig-4imus-4cams/full/4imus_4cams_??.bag"`, and add
-`"virig-4imus-4cams/full/*_raw.bag"` for the raw ones.
+`"virig-4imus-4cams/full/*_raw.bag"` for the raw ones; for the ROS 2 files, `--include "virig-4imus-4cams/*_lite.mcap"`.
 
 ## The rig
 
