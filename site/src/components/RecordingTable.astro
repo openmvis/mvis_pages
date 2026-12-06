@@ -5,21 +5,27 @@
 // columns that are not drawn, so a note can be written once for the set). `code` in a note is shown as code; no
 // other markup. `prefix`: only the recordings whose name starts with it (groups sharing a folder). The table opts out
 // of Starlight's content styles (not-content) so five columns fit 360 px.
+// Results column: each recording's MVIS result, its config and the OpenMVIS version (recording_results.json); the
+// leaderboard sets have no per-recording result, so their rows link the results page and the configs.
 import { files, size, type Repo } from './downloads';
-import { table, HEAD, clickName } from './recordings.mjs';
+import { table, HEAD, clickName, results, versionText } from './recordings.mjs';
+import resultMap from '../data/recording_results.json';
 interface Props { repo: Repo; set: string; prefix?: string; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
 const { repo, set, prefix = '', note } = Astro.props;
 const t = table(files(repo), set, prefix);
 const name = (f: any) => f.path.split('/').pop();
 const hub = `https://huggingface.co/datasets/calibench-vi/${repo}/tree/main/${set}`;
 const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 === 1, x }));
+const res = results(resultMap as any, repo, set, t.rows);
+const batch = (es: any[]) => es.filter((e) => !e.result);
+const own = (es: any[]) => es.filter((e) => e.result);
 ---
 
 <div class="rt not-content">
   <table>
-    <thead><tr><th scope="col">Recording</th>{t.cols.map((c) => <th scope="col">{HEAD[c]}</th>)}</tr></thead>
+    <thead><tr><th scope="col">Recording</th>{t.cols.map((c) => <th scope="col">{HEAD[c]}</th>)}{res && <th scope="col" class="res">Results</th>}</tr></thead>
     <tbody>
-      {t.rows.map((r) => (
+      {t.rows.map((r, i) => (
         <tr>
           <th scope="row">{r.label}</th>
           {t.cols.map((c) => {
@@ -29,9 +35,27 @@ const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 ===
                        data-goatcounter-click={clickName(repo, f)}>{size(f.bytes)}</a></td>
               : <td class="na" aria-label="none">–</td>;
           })}
+          {res && (
+            <td class="res">
+              {batch(res.byRow[i]).length > 0 && (
+                <span class="re">
+                  {res.page && <><a href={res.page}>results page</a> · </>}config{' '}
+                  {batch(res.byRow[i]).map((e: any, k: number) => <>{k > 0 && ' · '}<a href={e.config}>{e.label}</a></>)}
+                  {batch(res.byRow[i])[0].version !== res.version && <span class="rv"> ({versionText(batch(res.byRow[i])[0].version)})</span>}
+                </span>
+              )}
+              {own(res.byRow[i]).map((e: any) => (
+                <span class="re">
+                  {e.label && <>{e.label}: </>}<a href={e.result}>result</a> · <a href={e.config}>config</a>
+                  {e.version !== res.version && <span class="rv"> ({versionText(e.version)})</span>}
+                </span>
+              ))}
+              {res.byRow[i].length === 0 && <span class="na">–</span>}
+            </td>
+          )}
         </tr>
       ))}
-      <tr class="tot"><th scope="row">All {t.count}</th>{t.cols.map((c) => <td>{size(t.totals[c])}</td>)}</tr>
+      <tr class="tot"><th scope="row">All {t.count}</th>{t.cols.map((c) => <td>{size(t.totals[c])}</td>)}{res && <td class="res">{res.page && <a href={res.page}>results page</a>}</td>}</tr>
     </tbody>
   </table>
 </div>
@@ -40,6 +64,14 @@ const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 ===
     <span class="rt-n"><b>{HEAD[c]}:</b>{' '}{parts(note[c]!).map((p) => (p.code ? <code>{p.x}</code> : p.x))}{' '}</span>
   ))}
 </p>
+{res && (
+  <p class="rt-key">
+    <b>Results:</b> each MVIS result folder on the Hub and the config that made it, {res.mixed
+      ? <>made with {versionText(res.version)} where the row names no other version.</>
+      : <>all made with {versionText(res.version)}.</>}
+    {' '}A version without "main" is the one the result's report names; a development build names the release before it.
+  </p>
+)}
 <p class="rt-key">
   No account needed. File list: <a href={`/downloads/${repo}.json`}>JSON</a> · <a href={`/downloads/${repo}.csv`}>CSV</a>.
   <a href={hub}>Browse this folder on the Hub</a>.
@@ -59,5 +91,10 @@ const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 ===
   .rt tbody th { line-height: 2.5rem; background: transparent; }
   .rt td.na { color: var(--sl-color-gray-3); }
   .rt tr.tot th, .rt tr.tot td { font-weight: 600; border-bottom: 0; line-height: 2.5rem; }
+  .rt td.res, .rt th.res { text-align: left; white-space: normal; min-width: 11rem; padding-left: 0.8rem; }
+  .rt td.res { line-height: 1.4; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .rt td.res a { display: inline; min-height: 0; line-height: inherit; }
+  .rt td.res .re { display: block; }
+  .rt td.res .rv { color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
   .rt-key { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); margin-top: 0.5rem; }
 </style>

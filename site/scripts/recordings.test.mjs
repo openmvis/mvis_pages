@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { table, labels, clickName, setsUnder } from '../src/components/recordings.mjs';
+import { table, labels, clickName, setsUnder, results, versionText } from '../src/components/recordings.mjs';
 
 const f = (path, form, set, recording, bytes = 10) => ({ path, form, set, recording, bytes, url: `u/${path}` });
 
@@ -65,4 +65,33 @@ test('a device folder gives one table per recording folder: Insta360 X6 two, the
   assert.deepEqual(setsUnder(files, 'xq20'), ['xq20/data']);
   assert.deepEqual(table(files, 'xq20/data').cols, ['full', 'lite']);
   assert.deepEqual(setsUnder(files, 'no-such-device'), []);
+});
+
+test('the Results column: none without results; the common version once, the others per result', () => {
+  const rows = [{ recording: 'a' }, { recording: 'b' }, { recording: 'c' }];
+  const map = { 'community/x/data': { page: '', rows: {
+    a: [{ label: 'full', result: 'r1', config: 'c1', version: '0.4.0' }, { label: 'lite', result: 'r2', config: 'c2', version: '0.4.4' }],
+    b: [{ label: '', result: 'r3', config: 'c3', version: '0.4.0' }],
+  } } };
+  assert.equal(results(map, 'community', 'y/data', rows), null);
+  assert.equal(results({ 'community/x/data': { page: '', rows: {} } }, 'community', 'x/data', rows), null);
+  const r = results(map, 'community', 'x/data', rows);
+  assert.equal(r.version, '0.4.0');
+  assert.equal(r.mixed, true);
+  assert.deepEqual(r.byRow.map((e) => e.length), [2, 1, 0]);
+  assert.equal(versionText(''), 'version not recorded');
+  assert.equal(versionText('main 02e58594'), 'OpenMVIS main 02e58594');
+});
+
+test('every recording in recording_results.json is a row of a download table', () => {
+  const map = JSON.parse(readFileSync(new URL('../src/data/recording_results.json', import.meta.url), 'utf8'));
+  for (const [key, s] of Object.entries(map)) {
+    const [repo, ...set] = key.split('/');
+    const list = JSON.parse(readFileSync(new URL(`../public/downloads/${repo}.json`, import.meta.url), 'utf8')).files;
+    const names = new Set(list.filter((f) => f.set === set.join('/')).map((f) => f.recording));
+    for (const [rec, entries] of Object.entries(s.rows)) {
+      assert.ok(names.has(rec), `${key}: ${rec} is not in the ${repo} list`);
+      for (const e of entries) assert.ok(e.config.includes('/blob/main/') && (e.result === '' ? s.page : e.result.includes('/tree/main/')), `${key} ${rec}`);
+    }
+  }
 });

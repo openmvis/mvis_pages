@@ -47,3 +47,20 @@ export function table(files, set, prefix = '') {
   const totals = Object.fromEntries(cols.map((c) => [c, rows.reduce((s, r) => s + (r.cells[c]?.bytes ?? 0), 0)]));
   return { cols, rows, totals, count: rows.length };
 }
+
+// The Results column (datasets cleanup stage 3b): per row, the MVIS results of that recording from
+// site/src/data/recording_results.json (python/mvis_site/recording_results.py). Returns null when no row has one, so
+// the table draws no column. `version` is the OpenMVIS version most results in the table name, printed once under
+// the table; a result shows its own version only when it differs. `mixed` tells whether any does.
+export const versionText = (v) => (v ? `OpenMVIS ${v}` : 'version not recorded');
+
+export function results(map, repo, set, rows) {
+  const s = map[`${repo}/${set}`];
+  if (!s) return null;
+  const byRow = rows.map((r) => s.rows[r.recording] ?? []);
+  if (!byRow.some((e) => e.length)) return null;
+  const count = new Map();
+  for (const e of byRow.flat()) count.set(e.version, (count.get(e.version) ?? 0) + 1);
+  const version = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  return { page: s.page, byRow, version, mixed: count.size > 1 };
+}
