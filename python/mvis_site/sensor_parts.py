@@ -170,7 +170,7 @@ def hub_links(html: str) -> str:
     def link(m: re.Match) -> str:
         repo, path = m.group(1), m.group(2)
         name = "Calibench-VI community" if repo == "community" else "Calibench-VI"
-        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a> (access by automatic approval)'
+        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a>'
     return re.sub(r"__HUB:(community|datasets)/(.+?)__", link, html)
 
 
@@ -207,7 +207,7 @@ def _dataset_rows(p: dict, data_url: str) -> str:
         link = f"{data_url}/{p['folder']}"
         if not any("__LINK__" in b for _, b in rows):
             rows += [["Hosted", "__LINK__"]]
-        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a> (access by automatic approval)')
+        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a>')
     if p.get("data_link"):
         rows.append(["Data", "__LINK__"])
     ds = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows)
