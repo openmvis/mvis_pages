@@ -16905,17 +16905,17 @@ Quickstart uses this set.
 
 - Hub folder: calibench-vi/datasets → virig-4imus-3cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 virig_4imus_3cams_april_01_lite.bag (1.2 GB).
-No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
-quality 95, every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
 Recording | Full | Lite | ROS 2 |
 01 | 6.9 GB | 1.2 GB | 1.2 GB |
@@ -16935,7 +16935,7 @@ Full: the whole recording, raw images. Lite: the 100 s with the most motion, JPE
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Board file, configs and check files: 34 files, 63.0 kB
+Configs and check files: 34 files, 63.0 kB
 File | Size |
 README.md | 7.9 kB |
 april.yaml | 254 B |
@@ -16974,29 +16974,21 @@ virig_4imus_3cams_april_10_lite.bag.shrink.json | 956 B |
 
 No account needed. File list: JSON · CSV.
 
-- Take a full recording when you need the original pixels, the whole recording, a tool that reads only raw
-images (Basalt), or the exact numbers of our results tables.
-More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later and a 100 s window. A config to start from, run from an
-OpenMVIS checkout: cam_imu_lite.yaml.
-
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/
 
 mvis datasets list --dataset mvis_4imus_3cams
 
-mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams/april_01 # one lite recording, 1.2 GB
 
-mvis datasets download --dataset mvis_4imus_3cams # all 10 lite recordings, 12.5 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_3cams # all 10 lite recordings, 12.5 GB
 
-mvis datasets download --select mvis_4imus_3cams_full/april_01 # one full recording, 6.9 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_3cams_full/april_01 # one full recording, 6.9 GB
 
-mvis datasets download --dataset mvis_4imus_3cams_full # all 10 full recordings, 75.9 GB (0.4.4 or later)
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-_full keys.
+mvis datasets download --dataset mvis_4imus_3cams_full # all 10 full recordings, 75.9 GB
 
 # with the Hugging Face CLI: the 10 lite recordings, the board file and the lite config
 
@@ -17033,18 +17025,22 @@ Why calibrate the board shape.
 
 - More on the T265: device page.
 
+### Sensor order in the results files
+
+The reference results in calibench-vi/results hold one
+file per tool, batch and run (for example MVIS/2026-11-30a/T6.json) and the configs behind them in configs/T6/
+(camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
+the one the other sensors are referred to.
+
+Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
+Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
+MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+
 ## Recordings
 
-10 recordings. The lite recording is the default download. The full recording is the bag as we recorded it.
-The table under Download also has the ROS 2 form: the lite recording as one .mcap file.
+10 recordings in lite, full and ROS 2 form; Forms says what each holds and where it sits.
 
-| Lite (default) | Full |
-Files | virig_4imus_3cams_april_NN_lite.bag | full/virig_4imus_3cams_april_NN.bag |
-Images | the 100 s with the most motion, every frame (about 3000 per camera), JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every message of the whole recording, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
-
-Sizes are in the tables under Download.
+- Lite images: the 100 s with the most motion, every frame (about 3000 per camera).
 
 - Length: the full recordings are 131 to 161 s each, 24 minutes in total.
 
@@ -17121,8 +17117,6 @@ virig-4imus-3cams/full/.
 cam_imu_lite.yaml (it runs from an OpenMVIS checkout).
 With an 80 s window MVIS can pick a stretch that the lite bag covers only partly with images.
 
-- Use OpenMVIS 0.4.4 or later.
-
 ### Time-offset sweep
 
 The folder also holds tga-sweep/:
@@ -17158,42 +17152,7 @@ No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
 - Beside them: a README with the value at each delay, the MVIS calibration used for the correction, and the
-provenance files. They are in the “Board file, configs and check files” table under Download.
-
-## Results
-
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-results page shows every value and its spread. These results were computed on
-the full recordings, the
-camera + IMU runs with an 80 s window.
-
-Run | Recordings solved |
-Camera only. Kalibr: the 3 cameras together. MVIS and Basalt: the Blackfly alone and the T265 pair, so no baseline to the Blackfly | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt 10 of 10 |
-Camera + IMU, 3 cameras + 4 IMUs | MVIS 10 of 10 · Kalibr 10 of 10 · Basalt not run (one IMU per run) |
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 10 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- Blackfly focal length $f_u$: 448.30 ± 0.61 px
-
-- Lever arm of the GX3-25 from the Xsens: 131.31 ± 0.20 mm
-
-- Time offset of the T265 IMU to the Xsens: 2.83 ± 0.21 ms
-
-- Reprojection error, median: 0.35 px (Blackfly), 0.23 and 0.24 px (T265 pair)
-
-The worked example shows one full run with its config.
-
-### Sensor order in the results files
-
-The reference results in calibench-vi/results hold one
-file per tool, batch and run (for example MVIS/2026-11-30a/T6.json) and the configs behind them in configs/T6/
-(camera + IMU) and configs/T6c/ (camera only). Kalibr and MVIS name the sensors in the same order. The base IMU is
-the one the other sensors are referred to.
-
-Sensor | Blackfly | T265 left | T265 right | Xsens MTi-100 | GX3-25 | GX3-35 | T265 IMU |
-Kalibr | cam0 | cam1 | cam2 | imu0 | imu1 | imu2 | imu3 |
-MVIS | cam0 | cam1 | cam2 | base IMU | aux IMU 1 | aux IMU 2 | aux IMU 3 |
+provenance files. They are in the “Configs and check files” table under Download.
 
 ## Run it yourself
 
@@ -17224,7 +17183,7 @@ printed on several boards set at different angles, so their corners spread in 3D
 
 - Hub folder: calibench-vi/datasets → virig-4imus-3cams-aruco
 
-- Licence and access: see License.
+- Licence: see License.
 
 - Results: none published. This set is not part of the benchmark.
 
@@ -17323,17 +17282,17 @@ rolling shutter, several cameras and several IMUs.
 
 - Hub folder: calibench-vi/datasets → virig-4imus-4cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 4imus_4cams_01_lite.bag (1.3 GB).
-No account, no install. It is recording 01 as a lite recording: the 100 s with the most motion, images as JPEG
-quality 95, every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
 Recording | Full | Lite | ROS 2 | Raw |
 01 | 8.1 GB | 1.3 GB | 1.3 GB | 8.5 GB |
@@ -17360,7 +17319,7 @@ Browse this folder on the Hub.
 
 Each full recording comes in two versions, restamped (Full) and as recorded (Raw); see Recordings.
 
-Board file and check files: 32 files, 54.2 kB
+Configs and check files: 32 files, 54.2 kB
 File | Size |
 4imus_4cams_01.bag.sensor_clock_provenance.yaml | 1.8 kB |
 4imus_4cams_01_lite.bag.shrink.json | 1.1 kB |
@@ -17397,28 +17356,23 @@ april.yaml | 254 B |
 
 No account needed. File list: JSON · CSV.
 
-- Take a full recording when you need the original pixels, the whole recording, a tool that reads only raw
-images (Basalt), or the exact numbers of our results tables.
-More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later and set input.segment_length: 100.
-
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_4cams/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_4cams/
 
 mvis datasets list --dataset mvis_4imus_4cams
 
-mvis datasets download --select mvis_4imus_4cams/bag_01 # one lite recording, 1.3 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select mvis_4imus_4cams/bag_01 # one lite recording, 1.3 GB
 
-mvis datasets download --dataset mvis_4imus_4cams # all 15 lite recordings, 20.4 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_4cams # all 15 lite recordings, 20.4 GB
 
-mvis datasets download --select mvis_4imus_4cams_full/bag_01 # one full recording, 8.1 GB (0.4.4 or later)
+mvis datasets download --select mvis_4imus_4cams_full/bag_01 # one full recording, 8.1 GB
 
-mvis datasets download --dataset mvis_4imus_4cams_full # the 15 restamped full recordings, 112.5 GB (0.4.4 or later)
+mvis datasets download --dataset mvis_4imus_4cams_full # the 15 restamped full recordings, 112.5 GB
 
-OpenMVIS 0.4.3 and earlier fetch the full restamped recordings with the first two download commands and do not know
-the _full key. mvis datasets does not fetch the _raw bags.
+mvis datasets does not fetch the _raw bags.
 
 # with the Hugging Face CLI: the 15 lite recordings and the board file
 
@@ -17455,36 +17409,55 @@ Why calibrate the board shape.
 
 - More on the T265: device page.
 
+### Sensor order in the results files
+
+The reference results in calibench-vi/results hold one
+file per tool, batch and run (for example MVIS/2026-11-30a/T8.json) and the configs behind them in
+configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
+other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
+
+Run (folder) | Cameras | IMUs |
+Camera only, T265 pair (T1) | cam0 T265 left, cam1 T265 right | – |
+Camera only, ELP pair (T2) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr: one ELP camera per run | – |
+Camera + IMU, T265 left + ELP left (T7) | cam0 T265 left, cam1 ELP left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
+Camera + IMU, ELP pair (T8) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr (earlier runs of recordings 1–3): cam0 T265 left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
+
+How we ran Kalibr on the rolling-shutter ELP cameras (stock Kalibr, Docker image kalibr:noetic):
+
+- Camera only: kalibr_calibrate_rs_cameras, one ELP camera at a time, so it gives no ELP stereo baseline.
+These runs predate the ELP restamping.
+
+- Camera + IMU: Kalibr’s camera + IMU solver is global-shutter only, so its runs treat ELP left as a
+global-shutter camera with readout time 0.
+
 ## Recordings
 
-15 recordings. The lite recording is the default download. The full recording is the bag as we recorded it,
-and it comes in two versions (Full and Raw in the table under Download). The table also has the ROS 2
-form: the lite recording as one .mcap file.
+15 recordings in lite, full, raw and ROS 2 form; Forms says what each holds and where it sits.
 
 The ELP stamps in the bags as recorded are the times the computer received each frame, not when the camera took
 it. Both ELP cameras run on one shared frame clock (about 29.6 Hz), and the driver delivers about 25 of those frames
 per second. So each full recording comes in two versions:
 
-- full/4imus_4cams_NN.bag (restamped, for board calibration): each ELP frame is moved onto the camera’s own frame
+-
+full/4imus_4cams_NN.bag (restamped, for board calibration): each ELP frame is moved onto the camera’s own frame
 clock, the same for both ELP cameras. The fit uses the board detections, so the tool removes the frames it
 cannot place: fit outliers, frames with no board detection and frames outside the solved window. About 20 to 22 frames
 per second are left. A 4imus_4cams_NN.bag.sensor_clock_provenance.yaml file in the dataset folder records the fit
 and the frames removed. Our benchmark runs use the restamped bags, and the lite recordings are made from them.
 
-- full/4imus_4cams_NN_raw.bag (as recorded): every frame, with the original ELP stamps. Use it for anything other
+-
+full/4imus_4cams_NN_raw.bag (as recorded): every frame, with the original ELP stamps. Use it for anything other
 than board calibration.
 
-| Lite (default) | Full |
-Files | 4imus_4cams_NN_lite.bag | full/4imus_4cams_NN.bag and full/4imus_4cams_NN_raw.bag |
-Images | the 100 s with the most motion, every frame (3000 per T265 camera, about 2300 to 2430 per ELP camera), JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every IMU and camera-info message of the whole recording, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
+-
+Lite images: the 100 s with the most motion, every frame (3000 per T265 camera, about 2300 to 2430 per ELP
+camera); every IMU and camera-info message of the whole recording.
 
-Sizes are in the tables under Download.
+-
+Length: the full recordings are 131 to 152 s each, 35 minutes in total.
 
-- Length: the full recordings are 131 to 152 s each, 35 minutes in total.
-
-- How we made the lite recordings: with the toolbox, from each restamped full bag:
+-
+How we made the lite recordings: with the toolbox, from each restamped full bag:
 mvis datasets shrink --window auto --segment-length 100 --codec jpeg --jpeg-quality 95. The 100 s are chosen
 from the IMU data the same way MVIS chooses its calibration window. A .shrink.json file beside each lite bag
 records the SHA-256 of the full bag, the window and the frame counts.
@@ -17531,57 +17504,6 @@ virig-4imus-4cams/full/.
 - Use OpenMVIS 0.4.4 or later: the first /t265/imu messages of these recordings carry stale time stamps, and
 earlier versions can pick a window that starts before the first image.
 
-## Results
-
-We ran MVIS and Kalibr on every recording, and Basalt on the camera-only runs (batch 2026-11-30a). The
-results page shows every value and its spread. These results were computed on
-the full recordings, the
-camera + IMU runs with an 80 s window.
-
-Run | Recordings solved |
-Camera only, T265 pair | MVIS 15 of 15 · Kalibr 15 of 15 · Basalt 15 of 15 |
-Camera only, ELP pair with readout time | MVIS 15 of 15 · Kalibr 15 of 15 on ELP left, 13 of 15 on ELP right, one camera at a time · Basalt 15 of 15 as global shutter, no readout time (shown only) |
-Camera + IMU, T265 left + ELP left, T265 IMU + Xsens | MVIS 15 of 15 · Kalibr 14 of 15 · Basalt not run (one IMU per run, no rolling-shutter model) |
-Camera + IMU, ELP pair, T265 IMU + Xsens | MVIS 15 of 15 · Kalibr 3 of 15, from earlier runs · Basalt not run (no rolling-shutter model) |
-
-A few MVIS values. Each is the median over the 15 recordings, ± the standard deviation between recordings. This
-shows how well MVIS repeats, not that it is right.
-
-- T265 stereo baseline (camera only): 63.667 ± 0.036 mm
-
-- ELP stereo baseline (camera + IMU, ELP pair): 59.21 ± 0.08 mm
-
-- ELP readout time (camera + IMU, ELP pair): 16.6 ± 0.1 ms. The readout time is how long the camera takes to
-read the image from the first row to the last. The camera-only runs give 14.6 ± 0.4 ms; the
-results page shows both.
-
-- Reprojection error, median (camera + IMU, ELP pair): 0.16 px (left), 0.18 px (right)
-
-The worked example shows one full run with its config.
-
-How we ran Kalibr on the rolling-shutter ELP cameras (stock Kalibr, Docker image kalibr:noetic):
-
-- Camera only: kalibr_calibrate_rs_cameras, one ELP camera at a time, so it gives no ELP stereo baseline.
-These runs predate the ELP restamping.
-
-- Camera + IMU: Kalibr’s camera + IMU solver is global-shutter only, so its runs treat ELP left as a
-global-shutter camera with readout time 0.
-
-See Methodology for how the tools are compared.
-
-### Sensor order in the results files
-
-The reference results in calibench-vi/results hold one
-file per tool, batch and run (for example MVIS/2026-11-30a/T8.json) and the configs behind them in
-configs/<run>/. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
-other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
-
-Run (folder) | Cameras | IMUs |
-Camera only, T265 pair (T1) | cam0 T265 left, cam1 T265 right | – |
-Camera only, ELP pair (T2) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr: one ELP camera per run | – |
-Camera + IMU, T265 left + ELP left (T7) | cam0 T265 left, cam1 ELP left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
-Camera + IMU, ELP pair (T8) | MVIS: cam0 ELP left, cam1 ELP right. Kalibr (earlier runs of recordings 1–3): cam0 T265 left | imu0 / base: T265 IMU, imu1 / aux: Xsens MTi-100 |
-
 ## Run it yourself
 
 - Start here: the worked example has the camera + IMU config we ran
@@ -17612,17 +17534,17 @@ a test of time offsets across many sensors.
 
 - Hub folder: calibench-vi/datasets → virig-5imus-4cams
 
-- Licence and access: see License.
+- Licence: see License.
 
-- Results: results page ·
-worked example
+- Results: the results page (a separate MVIS-only study, re-run 2026-11-30, on the
+full recordings) and the worked example
 
 ## Download
 
 Start with one file:
 5imus_4cams_01_lite.bag (1.5 GB).
-No account, no install. It is recording 01 as a lite recording: the whole recording, images as JPEG quality 95,
-every IMU message. What lite means.
+It is recording 01 in the lite form (what the forms are; when to take the full
+recording).
 
 Recording | Full | Lite | ROS 2 |
 01 | 5.2 GB | 1.5 GB | 1.5 GB |
@@ -17639,7 +17561,7 @@ Full: the whole recording, raw images. Lite: the whole recording, JPEG quality 9
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Board file and check files: 9 files, 13.5 kB
+Configs and check files: 9 files, 13.5 kB
 File | Size |
 5imus_4cams_01_lite.bag.shrink.json | 908 B |
 5imus_4cams_02_lite.bag.shrink.json | 908 B |
@@ -17653,27 +17575,21 @@ april.yaml | 254 B |
 
 No account needed. File list: JSON · CSV.
 
-- Take a full recording when you need the original pixels, a tool that reads only raw images (Basalt), or the
-exact numbers of our results tables. More.
-
-- To solve a lite recording: use OpenMVIS 0.4.4 or later.
-
 ### With a command
 
-# with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
+# with MVIS 0.4.4 or later (older versions: see /datasets/#with-mvis)
+
+# checks size and SHA-256, saves to $MVIS_DATASETS/vi_sensor_rigs_5imus/
 
 mvis datasets list --dataset vi_sensor_rigs_5imus
 
-mvis datasets download --select vi_sensor_rigs_5imus/bag_01 # one lite recording, 1.5 GB (OpenMVIS 0.4.4 or later)
+mvis datasets download --select vi_sensor_rigs_5imus/bag_01 # one lite recording, 1.5 GB
 
-mvis datasets download --dataset vi_sensor_rigs_5imus # all 7 lite recordings, 7.7 GB (0.4.4 or later)
+mvis datasets download --dataset vi_sensor_rigs_5imus # all 7 lite recordings, 7.7 GB
 
-mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01 # one full recording, 5.2 GB (0.4.4 or later)
+mvis datasets download --select vi_sensor_rigs_5imus_full/bag_01 # one full recording, 5.2 GB
 
-mvis datasets download --dataset vi_sensor_rigs_5imus_full # all 7 full recordings, 27.8 GB (0.4.4 or later)
-
-OpenMVIS 0.4.3 and earlier fetch the full recordings with the first two download commands and do not know the
-_full key.
+mvis datasets download --dataset vi_sensor_rigs_5imus_full # all 7 full recordings, 27.8 GB
 
 # with the Hugging Face CLI: the 7 lite recordings and the board file
 
@@ -17714,16 +17630,7 @@ Why calibrate the board shape.
 
 ## Recordings
 
-7 recordings. The lite recording is the default download. The full recording is the bag as we recorded it.
-The table under Download also has the ROS 2 form: the lite recording as one .mcap file.
-
-| Lite (default) | Full |
-Files | 5imus_4cams_NN_lite.bag | full/5imus_4cams_NN.bag |
-Images | the whole recording (41 to 64 s), every frame, JPEG quality 95 | the whole recording, raw pixels |
-IMU data | every message, unchanged | every message |
-Message type | sensor_msgs/CompressedImage, same topic names and time stamps | sensor_msgs/Image |
-
-Sizes are in the tables under Download.
+7 recordings in lite, full and ROS 2 form; Forms says what each holds and where it sits.
 
 - Length: 41 to 64 s each, about 6 minutes in total. The recordings are short, so the lite bags keep all of it.
 
@@ -17768,40 +17675,7 @@ virig-5imus-4cams/full/.
 
 ### How to solve a lite recording
 
-- Use OpenMVIS 0.4.4 or later. No window setting is needed: the lite bag holds the whole recording.
-
-## Results
-
-This set has a separate study, outside the leaderboard batch: run on 2026-11-02 and re-run with the same configs on
-2026-11-30 on a newer MVIS. The values below are from the 2026-11-02 run. We ran MVIS only; Kalibr and Basalt
-were not run on it, so nothing is compared. These results were computed on the
-full recordings.
-
-Run | Recordings solved |
-Camera only, one T265 pair per run | MVIS 7 of 7 (each pair) |
-Camera + IMU, 4 cameras + 5 IMUs in one run | MVIS 7 of 7 |
-
-- How we ran it: each camera-only run holds one T265 pair, with no time offset, because the two units share
-no clock. The camera + IMU runs hold all four cameras and all five IMUs, with the Xsens as base IMU. Their
-camera intrinsics start from the median of the 7 camera-only runs.
-
-- Results files on the Hub: the folder
-calibench-vi/results → runs/virig-5imus-4cams/2026-11-30/
-holds the run configs, the camera-only calibrations, the camera intrinsics prior and, per recording, the camera +
-IMU result (cam_imu.json, the calibration YAML, a Kalibr-style camchain and the estimated board shape). It has
-numbers only, no images. The 2026-11-02 run, which the values below come from, is in
-2026-11-02/ next to it.
-
-A few MVIS values from the camera + IMU runs. Each is the median over the 7 recordings, ± the standard deviation
-between recordings. This shows how well MVIS repeats, not that it is right.
-
-- Gyro-to-accelerometer delay $t_{ga}$ of the T265 IMUs: −6.59 ± 0.08 ms (unit A), −6.65 ± 0.10 ms (unit B).
-The other three IMUs stay within 0.6 ms of zero. The T265 delay depends on how fast the rig moves, so read it as
-a compromise value; see Why calibrate $t_{ga}$.
-
-- T265 unit A stereo baseline: 63.66 ± 0.12 mm
-
-- Reprojection error, median: 0.21 to 0.23 px over the four cameras
+- No window setting is needed: the lite bag holds the whole recording.
 
 ## Run it yourself
 
@@ -17831,7 +17705,7 @@ Looper Robotics when you use their recordings.
 (hand-held, sweep) · calibench-vi/community → looper-insight9
 (robot arm, chessboard, configs, results)
 
-- Licence and access: see License: hand-held ·
+- Licence: see License: hand-held ·
 robot arm ·
 chessboard.
 
@@ -17920,7 +17794,7 @@ Full: hand-held recording 1, cameras cam0 and cam1 and the IMU, with the offset 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Board file and sweep files: 4 files, 14.7 kB
+Configs and check files: 4 files, 14.7 kB
 File | Size |
 april.yaml | 253 B |
 tga-sweep/README.md | 3.2 kB |
@@ -17934,6 +17808,12 @@ community folder; the
 device page lists them.
 
 ### With a command
+
+# with MVIS: the 10 hand-held recordings; checks size and SHA-256, saves to $MVIS_DATASETS/looperrobotics/
+
+mvis datasets download --select looper_insight9/bag_1 # one hand-held recording, 1.5 GB
+
+mvis datasets download --dataset looper_insight9 # all 10 hand-held recordings, 15.4 GB
 
 # with the Hugging Face CLI: the 10 hand-held recordings and their board file
 
@@ -17969,6 +17849,11 @@ unit.
 not checked for accuracy.
 
 - The arm program rotates mostly about one axis, which leaves lever arms less well determined.
+
+## Cite
+
+Please cite Calibench-VI and acknowledge Looper Robotics. The BibTeX is on the
+overview page.
 
 
 ---
