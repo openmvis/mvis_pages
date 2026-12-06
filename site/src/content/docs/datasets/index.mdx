@@ -138,17 +138,20 @@ mvis datasets download --select mvis_4imus_3cams_full/april_01   # the same reco
 
 ## Names
 
-A set has a different name in each place. This table puts them side by side.
+A set has a different name in each place. This table puts them side by side, for the first recording of each set.
+File names are shown without the ending (`_lite.bag`, `.bag`, `_lite.mcap`).
 
-| Page | Hub folder | Files | MVIS key | One recording |
-|---|---|---|---|---|
-| [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/) | `virig-4imus-3cams` | `virig_4imus_3cams_april_01_lite.bag` | `mvis_4imus_3cams` (`_full`) | `april_01` |
-| [4 IMUs + 3 cameras, ArUco](/datasets/virig-4imus-3cams-aruco/) | `virig-4imus-3cams-aruco` | `virig_4imus_3cams_aurco_01.bag` | `mvis_4imus_3cams_aruco` | `aruco_01` |
-| [4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/) | `virig-4imus-4cams` | `4imus_4cams_01_lite.bag` | `mvis_4imus_4cams` (`_full`) | `bag_01` |
-| [5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/) | `virig-5imus-4cams` | `5imus_4cams_01_lite.bag` | `vi_sensor_rigs_5imus` (`_full`) | `bag_01` |
-| [Looper Insight 9](/datasets/looper-insight9/) | `looper-insight9` | `looper_1.bag` to `looper_10.bag` | `looper_insight9` | `bag_1` |
-| Monado SLAM, MIC | `converted/tum_mic` | `MIC01.bag` | `tum_mic` | `MIC01` |
+| Set and Hub folder | File name | MVIS: one recording |
+|---|---|---|
+| [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/)<br />`virig-4imus-3cams` | `virig_4imus_3cams_april_01` | `mvis_4imus_3cams/april_01` |
+| [ArUco](/datasets/virig-4imus-3cams-aruco/)<br />`virig-4imus-3cams-aruco` | `virig_4imus_3cams_aurco_01` | `mvis_4imus_3cams_aruco/aruco_01` |
+| [4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/)<br />`virig-4imus-4cams` | `4imus_4cams_01` | `mvis_4imus_4cams/bag_01` |
+| [5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/)<br />`virig-5imus-4cams` | `5imus_4cams_01` | `vi_sensor_rigs_5imus/bag_01` |
+| [Looper Insight 9](/datasets/looper-insight9/)<br />`looper-insight9` | `looper_1` | `looper_insight9/bag_1` |
+| Monado MIC<br />`converted/tum_mic` | `MIC01` | `tum_mic/MIC01` |
 
+- **Full recordings in MVIS:** add `_full` to the key of the three sets with a lite form, for example
+  `mvis_4imus_3cams_full/april_01`.
 - **`aurco`:** the ArUco file names spell it so; we kept them as recorded.
 - **No `virig_` prefix:** the 4-camera and 5-IMU file names lack it; we kept them as recorded.
 - **Looper:** the recording numbers have no leading zero.
