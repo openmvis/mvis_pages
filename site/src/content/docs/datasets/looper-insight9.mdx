@@ -20,7 +20,7 @@ Looper Robotics when you use their recordings.
 - **Hub folders:** [`calibench-vi/datasets` → `looper-insight9`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9)
   (hand-held, sweep) · [`calibench-vi/community` → `looper-insight9`](https://huggingface.co/datasets/calibench-vi/community/tree/main/looper-insight9)
   (robot arm, chessboard, configs, results)
-- **Licence and access:** see License: [hand-held](/about/license/#looper-insight9) ·
+- **Licence:** see License: [hand-held](/about/license/#looper-insight9) ·
   [robot arm](/about/license/#community-looper-insight9-arm) ·
   [chessboard](/about/license/#community-looper-insight9-chessboard).
 - **Results:** [device page](/devices/looper-insight9/) · [results page](/benchmark/results/looper-insight9/) ·
@@ -65,7 +65,7 @@ whether a calibration tool recovers it. How they were made and what three tools 
   full: "hand-held recording 1, cameras cam0 and cam1 and the IMU, with the offset injected into the accel only.",
 }} />
 
-<DownloadTable repo="datasets" folder="looper-insight9" only="other" title="Board file and sweep files" />
+<DownloadTable repo="datasets" folder="looper-insight9" only="other" title="Configs and check files" />
 
 The chessboard board file, the per-recording configs and the MVIS results are in the
 [community folder](https://huggingface.co/datasets/calibench-vi/community/tree/main/looper-insight9); the
@@ -74,6 +74,10 @@ The chessboard board file, the per-recording configs and the MVIS results are in
 ### With a command
 
 ```bash
+# with MVIS: the 10 hand-held recordings; checks size and SHA-256, saves to $MVIS_DATASETS/looperrobotics/
+mvis datasets download --select looper_insight9/bag_1   # one hand-held recording, 1.5 GB
+mvis datasets download --dataset looper_insight9        # all 10 hand-held recordings, 15.4 GB
+
 # with the Hugging Face CLI: the 10 hand-held recordings and their board file
 hf download calibench-vi/datasets --repo-type dataset \
   --include "looper-insight9/looper_*.bag" "looper-insight9/april.yaml" \
@@ -102,3 +106,8 @@ For the sweep use `--include "looper-insight9/tga-sweep/*"`.
 - No reference calibration exists for these recordings, so values can be compared between tools and recordings,
   not checked for accuracy.
 - The arm program rotates mostly about one axis, which leaves lever arms less well determined.
+
+## Cite
+
+Please cite Calibench-VI and acknowledge Looper Robotics. The BibTeX is on the
+[overview page](/datasets/#citation).
