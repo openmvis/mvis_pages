@@ -208,7 +208,7 @@ sensors:
         imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI055 or BMI085, by production revision", tag: maker, src: "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"}}
         output: {v: "USB-C, EuRoC mav0", tag: maker, src: "https://www.realsenseai.com/products/depth-camera-d435i/"}
   orbbec-gemini2:
-    try_it: {"folder": "orbbec-gemini2", "config": "config/cam_imu.yaml", "data": "data/orbbec_gemini2_01.bag", "size": "about 5.5 GB", "time": "about 30 minutes on a desktop"}   # replayed in a clean venv (pymvis 0.4.3, extras ros1 + apriltag) from the folder's files before upload, 2026-12-02; the Hub copy has the same sha256
+    try_it: {"folder": "orbbec-gemini2", "config": "config/lite/cam_imu.yaml", "data": "data/orbbec_gemini2_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (5.5 GB, in `data/full/`); the lite solve differs from them by at most 0.02 mm, 0.005 ms and 0.05 mrad.", "size": "about 2.5 GB", "time": "about 30 minutes on a desktop"}   # lite default 2026-12-06; replayed 2026-12-06 from a fresh Hub download with pymvis 0.4.4: matches the published lite solve
     group: cameras
     key: orbbec-gemini2
     title: Orbbec Gemini 2
@@ -236,8 +236,8 @@ sensors:
       - [Recording, "1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples"]
       - [Format, "Recorded as a ROS 1 bag by the maker's viewer, which uses its own image and IMU message layouts; converted to EuRoC mav0 for the solve and to a standard ROS 1 bag for hosting"]
       - [Board, "AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3"]
-      - [Data, "__HUB:community/orbbec-gemini2/data/__. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded for this project"]
-      - [Configs and results, "__HUB:community/orbbec-gemini2/__"]
+      - [Data, "__HUB:community/orbbec-gemini2/data/__. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Lite recording, the default download (2.5 GB: every frame as JPEG 95, every IMU sample); the full bag (5.5 GB) is in data/full/. Recorded for this project"]
+      - [Configs and results, "__HUB:community/orbbec-gemini2/__. The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from"]
       - [Licence, "__LICENCE:community-orbbec-gemini2__"]
     method: "Each infrared camera and the RGB camera first solved without the IMU, then all three cameras with the IMU in one solve. The infrared pair is global shutter; the RGB camera is a rolling-shutter camera with the readout time estimated. Pinhole cameras with radial-tangential distortion, seeded from the camera-only solves and left free; a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated; the board shape estimated. IMU noise is measured on this unit: the noise density of a 14.3 h static recording, times 2.5. Gravity is the local value of Wuxi, 9.794 $\\mathrm{m/s^2}$. Solved 2026-12-03."
     limits:
@@ -772,7 +772,7 @@ sensors:
         imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI088", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
         output: {v: "ROS bag", tag: measured, also: {v: "USB 3.0, UVC", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
   hampo:
-    try_it: {"folder": "hampo", "config": "config/stereo/cam_imu.yaml", "data": "data/hampo_01.bag", "others": "The single-camera solve runs on the same recording with `config/cam0/cam_imu.yaml`.", "size": "about 3.7 GB", "time": "about 35 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
+    try_it: {"folder": "hampo", "config": "config/lite/stereo/cam_imu.yaml", "data": "data/hampo_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.7 GB, in `data/full/`); the lite solve differs from them by at most 0.11 mm, 0.009 ms and 0.03 mrad. The single-camera solve runs on the same recording with `config/lite/cam0/cam_imu.yaml`.", "size": "about 2.2 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-06; replayed 2026-12-06 from a fresh Hub download with pymvis 0.4.4: matches the published lite solve
     group: cameras
     key: hampo
     title: Hampo stereo module
@@ -796,7 +796,7 @@ sensors:
       - [Format, "Unfinalised MP4s, rebuilt, then converted to EuRoC layout"]
       - [Board, "AprilGrid 8×6, tag 50 mm, spacing 0.3"]
       - [Licence, "__LICENCE:community-hampo__"]
-      - [Hosted, "__HUB:community/hampo/__"]
+      - [Hosted, "__HUB:community/hampo/__. Lite recording, the default download (2.2 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recording (3.7 GB) is in data/full/, and this page's results come from it"]
     method: "cam0 at 30 Hz, cam1 at 10 Hz, default IMU noise, $t_{ga}$ estimated, camera intrinsics free. Batch of 2026-11-03."
     limits:
       - No independent reference, so this shows consistency between the two solves, not accuracy.
