@@ -601,6 +601,25 @@
      "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
     }
    ]
+  },
+  {
+   "slug": "xgrids-lixel-l2-pro",
+   "title": "XGRIDS Lixel L2 Pro",
+   "name": "Lixel L2 Pro",
+   "group": "Handheld scanners",
+   "href": "/devices/xgrids-lixel-l2-pro/",
+   "cameras": [
+    {
+     "count": 2,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×2</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -983,8 +1002,8 @@
  ],
  "counts": {
   "cameras": {
-   "total": 53,
-   "not_known": 16,
+   "total": 55,
+   "not_known": 18,
    "by_maker": {
     "OmniVision": 19,
     "SmartSens": 15,
@@ -992,8 +1011,8 @@
    }
   },
   "imus": {
-   "total": 22,
-   "not_known": 6,
+   "total": 23,
+   "not_known": 7,
    "by_maker": {
     "Bosch": 8,
     "TDK InvenSense": 8
@@ -1613,6 +1632,11 @@
     "name": "X6",
     "href": "/devices/insta360-x6/",
     "count": 2
+   },
+   {
+    "name": "Lixel L2 Pro",
+    "href": "/devices/xgrids-lixel-l2-pro/",
+    "count": 2
    }
   ],
   "imus": [
@@ -1644,6 +1668,11 @@
    {
     "name": "X6",
     "href": "/devices/insta360-x6/",
+    "count": 1
+   },
+   {
+    "name": "Lixel L2 Pro",
+    "href": "/devices/xgrids-lixel-l2-pro/",
     "count": 1
    }
   ]
