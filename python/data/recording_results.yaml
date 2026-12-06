@@ -1,0 +1,68 @@
+# What the Results column of the download tables links: for each recording, its MVIS result, the config that made
+# it and the OpenMVIS version (datasets cleanup stage 3b, 2026-12-06). site/scripts/export_recording_results.py reads
+# this and the Hub, and writes site/src/data/recording_results.json, which RecordingTable draws.
+#
+# The community folders need no entry here: every <device>/config/**.yaml that names a recording sits beside its
+# results/ folder, and the version is read from that folder's report.html.
+#
+# match: a regular expression on a calibench-vi/results path; recording: the recording's name in the download list,
+#   with {1}, {2} the groups ({1:int} drops leading zeros, {1:02} pads to two digits); label: shown when a recording
+#   has more than one result; result: the results folder ({stem} = the config's name without cam_imu_ / cam_).
+
+# The leaderboard batch: the numbers are medians on the results page, so a row links the page and its MVIS configs.
+batch:
+  version: "main 02e58594, batch 2026-11-30a"
+  sets:
+    datasets/virig-4imus-3cams:
+      page: /benchmark/results/virig-4imus-3cams/
+      configs:
+        - {match: 'configs/T6c/MVIS/april_(\d+)__(\w+)\.yaml', recording: 'virig_4imus_3cams_april_{1}', label: 'T6c {2}'}
+        - {match: 'configs/T6/MVIS/april_(\d+)\.yaml', recording: 'virig_4imus_3cams_april_{1}', label: 'T6'}
+    datasets/virig-4imus-4cams:
+      page: /benchmark/results/virig-4imus-4cams/
+      configs:
+        - {match: 'configs/T1/MVIS/stereo_bag(\d+)\.yaml', recording: '4imus_4cams_{1:02}', label: 'T1'}
+        - {match: 'configs/T2/MVIS/stereo_rs_bag(\d+)\.yaml', recording: '4imus_4cams_{1:02}', label: 'T2'}
+        - {match: 'configs/T7/MVIS/imu_mixed_bag(\d+)\.yaml', recording: '4imus_4cams_{1:02}', label: 'T7'}
+        - {match: 'configs/T8/MVIS/imu_bag(\d+)\.yaml', recording: '4imus_4cams_{1:02}', label: 'T8'}
+    datasets/looper-insight9:
+      page: /benchmark/results/looper-insight9/
+      configs:
+        - {match: 'configs/T4/MVIS/stereo(\d+)\.yaml', recording: 'looper_{1:int}', label: 'T4'}
+        - {match: 'configs/T11/MVIS/bag(\d+)\.yaml', recording: 'looper_{1:int}', label: 'T11'}
+
+# Studies with one result per recording.
+runs:
+  datasets/virig-5imus-4cams:
+    page: /benchmark/results/virig-5imus-4cams/
+    version: "main 02e58594"          # runs/virig-5imus-4cams/2026-11-30/README.md
+    configs:
+      - {match: 'runs/virig-5imus-4cams/2026-11-30/configs/cam_imu_bag(\d+)\.yaml', recording: '5imus_4cams_{1}',
+         result: 'runs/virig-5imus-4cams/2026-11-30/cam_imu/{stem}'}
+  datasets/converted/tum_mic:
+    page: /benchmark/results/monado-mic/
+    version: "main 32106f93, 0.4.1 development version"   # runs/monado/2026-11-27/README.md
+    configs:
+      - {match: 'runs/monado/2026-11-27/configs/monado_mic/cam_(camcalib)_r(\d+)\.yaml', recording: from_config,
+         result: 'runs/monado/2026-11-27/mvis/monado_mic/{stem}'}
+      - {match: 'runs/monado/2026-11-27/configs/monado_mic/cam_imu_(imucalib)_r(\d+)(_kalibr)?\.yaml', recording: from_config,
+         result: 'runs/monado/2026-11-27/mvis/monado_mic/{stem}'}
+  datasets/converted/monado_moc:
+    page: /benchmark/results/monado-moc/
+    version: "main 32106f93, 0.4.1 development version"
+    configs:
+      - {match: 'runs/monado/2026-11-27/configs/monado_moc/cam_(imu_)?\w+\.yaml', recording: from_config,
+         result: 'runs/monado/2026-11-27/mvis/monado_moc/{stem}'}
+  datasets/converted/monado_mgc:
+    page: /benchmark/results/monado-mgc/
+    version: "main 32106f93, 0.4.1 development version"
+    configs:
+      - {match: 'runs/monado/2026-11-27/configs/monado_mgc/cam_(imu_)?\w+\.yaml', recording: from_config,
+         result: 'runs/monado/2026-11-27/mvis/monado_mgc/{stem}'}
+
+# Versions of community results that have no report.html, from the run notes of the device (private sensors.yaml),
+# only where the note clearly covers that result. Any other result without a report shows "version not recorded".
+community_versions:
+  zed2/results: "main 32fe05d8, 0.4.1"                  # run note: 2026-11-25 solve (the lite result is not covered)
+  insta360-x6/results/both_front_01: "main 32106f93"    # run note: both lenses + IMU, 2026-11-28/29
+  insta360-x6/results/both_back_01: "main 32106f93"

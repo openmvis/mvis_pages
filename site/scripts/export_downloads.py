@@ -3,6 +3,7 @@
   PYTHONNOUSERSITE=1 python3 site/scripts/export_downloads.py [--site <checkout>]
 
 Run it after any change to the files of calibench-vi/datasets or calibench-vi/community.
+Then run export_recording_results.py, which reads these lists for the Results column of the download tables.
 """
 import argparse
 from pathlib import Path
