@@ -9,10 +9,9 @@ pageType: reference
 
 import DownloadTable from '../../../components/DownloadTable.astro';
 import RecordingTable from '../../../components/RecordingTable.astro';
-import DownloadSummary from '../../../components/DownloadSummary.astro';
 
 Every file of the Calibench-VI datasets has a plain link. You need no Hugging Face account and no token. This
-page shows the link form, the file lists for scripts, and every dataset's files.
+page shows the link form, the file lists for scripts, and the files of the sets that have no page of their own.
 
 ## The link
 
@@ -112,22 +111,13 @@ With MVIS installed, `mvis datasets download` does the same and checks every fil
 
 ## Files by dataset
 
-### VI-Rig
-
-Each set's page has its download table, a row per recording and a column per form, and its board, config and
-check files. Sizes per form; a number in brackets is how many recordings have that form.
-
-<DownloadSummary repo="datasets" sets={[
-  { set: "virig-4imus-3cams", title: "4 IMUs + 3 cameras", page: "/datasets/virig-4imus-3cams/" },
-  { set: "virig-4imus-3cams-aruco", title: "4 IMUs + 3 cameras, ArUco", page: "/datasets/virig-4imus-3cams-aruco/" },
-  { set: "virig-4imus-4cams", title: "4 IMUs + 4 cameras", page: "/datasets/virig-4imus-4cams/" },
-  { set: "virig-5imus-4cams", title: "5 IMUs + 4 cameras", page: "/datasets/virig-5imus-4cams/" },
-]} />
-
-### Looper Robotics Insight 9
-
-All 16 recordings in their three groups and the time-offset sweep, a table per group with direct links:
-[Looper Insight 9 dataset page](/datasets/looper-insight9/#download).
+Sets with their own page have their download table there:
+[VI-Rig 4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/#download) ·
+[ArUco](/datasets/virig-4imus-3cams-aruco/#download) ·
+[VI-Rig 4 IMUs + 4 cameras](/datasets/virig-4imus-4cams/#download) ·
+[VI-Rig 5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/#download) ·
+[Looper Insight 9](/datasets/looper-insight9/#download).
+The sets below have no page of their own.
 
 ### GiLabs examples
 
