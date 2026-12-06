@@ -12343,8 +12343,8 @@ Calibrated field of view | cam0 93° × 66° · cam1 93° × 66° · cam2 86° �
 Recording | 1 recording, 102 s, hand-held. Left and right infrared at 1280×800 and RGB at 1920×1080, all at 30 Hz, IMU at 200 Hz; 3,025 frames per infrared camera, 3,038 RGB frames and 20,462 IMU samples |
 Format | Recorded as a ROS 1 bag by the maker's viewer, which uses its own image and IMU message layouts; converted to EuRoC mav0 for the solve and to a standard ROS 1 bag for hosting |
 Board | AprilGrid, 6×6 tags, printed on paper. Tag size 17.3 mm is the nominal size of the print, spacing 0.3 |
-Data | Calibench-VI community, orbbec-gemini2/data/. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Recorded for this project |
-Configs and results | Calibench-VI community, orbbec-gemini2/ |
+Data | Calibench-VI community, orbbec-gemini2/data/. One standard ROS1 bag written from the viewer's recording: both infrared cameras flipped back from the viewer's mirrored output, the RGB camera stored grey, and the IMU. Lite recording, the default download (2.5 GB: every frame as JPEG 95, every IMU sample); the full bag (5.5 GB) is in data/full/. Recorded for this project |
+Configs and results | Calibench-VI community, orbbec-gemini2/. The config in config/lite/ reads the lite recording; the others read the full recording, which this page's results come from |
 Licence | see License |
 
 AprilGrid 6 × 6, 130 × 130 mm. Standard pattern, to scale
@@ -12355,13 +12355,13 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 5.5 GB) from the Gemini 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "orbbec-gemini2/README.md" --include "orbbec-gemini2/config/*" --include "orbbec-gemini2/data/orbbec_gemini2_01.bag" \
+- Download (about 2.5 GB) from the Gemini 2 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "orbbec-gemini2/README.md" --include "orbbec-gemini2/config/*" --include "orbbec-gemini2/data/orbbec_gemini2_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/orbbec-gemini2
 
-- Calibrate:mvis cam-imu -c config/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page.
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (5.5 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.005 ms and 0.05 mrad.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
@@ -14650,7 +14650,7 @@ Recordings | 1 recording. cam0 107.8 s, 3,235 frames. cam1 stops at 57.6 s, 1,72
 Format | Unfinalised MP4s, rebuilt, then converted to EuRoC layout |
 Board | AprilGrid 8×6, tag 50 mm, spacing 0.3 |
 Licence | see License |
-Hosted | Calibench-VI community, hampo/ |
+Hosted | Calibench-VI community, hampo/. Lite recording, the default download (2.2 GB: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recording (3.7 GB) is in data/full/, and this page's results come from it |
 
 AprilGrid 8 × 6, 375 × 505 mm. Standard pattern, to scale
 
@@ -14660,45 +14660,62 @@ The recording on this page is free to download. You can run the same calibration
 
 - Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
 
-- Download (about 3.7 GB) from the Stereo module folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01.bag" \
+- Download (about 2.2 GB) from the Stereo module folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "hampo/README.md" --include "hampo/config/*" --include "hampo/data/hampo_01_lite.bag" \
 --local-dir calibench-community
 cd calibench-community/hampo
 
-- Calibrate:mvis cam-imu -c config/stereo/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. The single-camera solve runs on the same recording with config/cam0/cam_imu.yaml.
+- Calibrate:mvis cam-imu -c config/lite/stereo/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.7 GB, in data/full/); the lite solve differs from them by at most 0.11 mm, 0.009 ms and 0.03 mrad. The single-camera solve runs on the same recording with config/lite/cam0/cam_imu.yaml.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 
 ## Download
 
-Recording | Full | Results |
-hampo_01 | 3.7 GB | cam0: result · config stereo: result · config |
-All 1 | 3.7 GB | |
+Recording | Full | Lite | Results |
+hampo_01 | 3.7 GB | 2.2 GB | cam0: result · config stereo: result · config lite cam0: result · config (OpenMVIS 0.4.4) lite stereo: result · config (OpenMVIS 0.4.4) |
+All 1 | 3.7 GB | 2.2 GB | |
 
-Full: the whole recording as hosted.
-Results: each MVIS result folder on the Hub and the config that made it, all made with OpenMVIS 0.3.0. A version without "main" is the one the result's report names; a development build names the release before it.
+Full: the whole recording as hosted. Lite: the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download.
+Results: each MVIS result folder on the Hub and the config that made it, made with OpenMVIS 0.3.0 where the row names no other version. A version without "main" is the one the result's report names; a development build names the release before it.
 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Configs, results and other files: 19 files, 18.1 MB
+Configs, results and other files: 36 files, 33.1 MB
 File | Size |
-README.md | 2.8 kB |
+README.md | 4.6 kB |
 april.yaml | 75 B |
-config/cam0/cam_imu.yaml | 755 B |
-config/cam0/cam_only.yaml | 695 B |
+config/cam0/cam_imu.yaml | 760 B |
+config/cam0/cam_only.yaml | 700 B |
 config/cam0/camera_input.yaml | 873 B |
 config/cam0/provenance.json | 1.6 kB |
-config/stereo/cam_imu.yaml | 799 B |
+config/lite/cam0/cam_imu.yaml | 770 B |
+config/lite/cam0/camera_input.yaml | 873 B |
+config/lite/cam0/provenance.json | 248 B |
+config/lite/stereo/cam_imu.yaml | 814 B |
+config/lite/stereo/camera_input.yaml | 2.1 kB |
+config/lite/stereo/provenance.json | 252 B |
+config/stereo/cam_imu.yaml | 804 B |
 config/stereo/cam_only.yaml | 1.0 kB |
 config/stereo/camera_input.yaml | 2.1 kB |
 config/stereo/provenance.json | 1.6 kB |
+data/full/hampo_01.provenance.json | 933 B |
 data/hampo_01.provenance.json | 933 B |
+data/hampo_01_lite.bag.shrink.json | 733 B |
+data/hampo_01_lite.provenance.json | 640 B |
 results/cam0/cam_imu.json | 3.3 kB |
 results/cam0/cam_imu_calib.yaml | 3.7 kB |
 results/cam0/camchain-imucam.yaml | 751 B |
 results/cam0/report.html | 7.5 MB |
+results/lite/cam0/cam_imu.json | 3.6 kB |
+results/lite/cam0/cam_imu_calib.yaml | 3.7 kB |
+results/lite/cam0/camchain-imucam.yaml | 763 B |
+results/lite/cam0/report.html | 6.0 MB |
+results/lite/stereo/cam_imu.json | 5.2 kB |
+results/lite/stereo/cam_imu_calib.yaml | 5.2 kB |
+results/lite/stereo/camchain-imucam.yaml | 1.9 kB |
+results/lite/stereo/report.html | 9.0 MB |
 results/stereo/cam_imu.json | 4.9 kB |
 results/stereo/cam_imu_calib.yaml | 5.2 kB |
 results/stereo/camchain-imucam.yaml | 1.9 kB |
