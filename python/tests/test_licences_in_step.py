@@ -63,6 +63,10 @@ def test_pages_point_to_the_list_and_state_no_old_default():
                 "datasets/virig-5imus-4cams.mdx"):
         text = (docs / rel).read_text(encoding="utf-8")
         assert "/about/license/#datasets" in text and "BY-NC 4.0" not in text, rel
+    looper = (docs / "datasets/looper-insight9.mdx").read_text(encoding="utf-8")   # its own three License rows
+    for row in ("looper-insight9", "community-looper-insight9-arm", "community-looper-insight9-chessboard"):
+        assert f"/about/license/#{row})" in looper, row
+    assert "CC BY" not in looper and "automatic approval" not in looper
     assert "about/license/#datasets" in (SITE / "public/llms.txt").read_text(encoding="utf-8")
     assert "BY-NC 4.0" not in (docs / "about/changelog.mdx").read_text(encoding="utf-8")   # no earlier licences (user, 2026-11-26)
 

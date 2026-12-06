@@ -511,13 +511,13 @@ sensors:
   looper-insight9:
     try_it: {"folder": "looper-insight9", "config": "config/chessboard-04/cam_imu.yaml", "data": "data/looper_chessboard_04.bag", "others": "The other chessboard and robot-arm takes each have a config in `config/` named like their recording.", "size": "about 500 MB", "time": "about 9 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
-    title: LooperRobotics Insight 9
+    title: Looper Robotics Insight 9
     description: Two global-shutter mono cameras, one rolling-shutter colour camera and a 400 Hz IMU, calibrated with MVIS on 4 chessboard recordings of our own unit and on 10 hand-held and 2 robot-arm recordings.
     lead: Sensor head from Looper Robotics with two global-shutter mono cameras, one rolling-shutter colour camera and a 400 Hz IMU. Our own unit on a chessboard, and the hand-held and robot-arm recordings, are shown separately.
     example: {url: "/benchmark/examples/looper-insight9/", label: "Looper Insight 9"}
     thanks:
       people:
-        - {name: Qinrui Yan, role: "COO & Co-Founder, DeepMirror; Head of LooperRobotics", url: "https://www.linkedin.com/in/qinrui-yan-3625aa90"}
+        - {name: Qinrui Yan, role: "COO & Co-Founder, DeepMirror; Head of Looper Robotics", url: "https://www.linkedin.com/in/qinrui-yan-3625aa90"}
         - {name: Junjie Tang, role: DeepMirror, url: "https://www.linkedin.com/in/junjie-tang-271b8033a"}
       note: They collected the hand-held and robot-arm recordings and supported sharing this work openly.
     card: {name: "Insight 9", tags: [Global + rolling shutter, 3 cameras, 400 Hz IMU]}
@@ -541,9 +541,10 @@ sensors:
       - [Image sensors, "2 × SmartSens SC132GS (global shutter), 1 × Sony IMX415 (rolling shutter)", Maker]
       - [IMU chip, Bosch BMI088, Maker]
     dataset:
+      - [All recordings, "__PAGE:/datasets/looper-insight9/|Looper Insight 9 dataset page__: all 16 recordings and the time-offset sweep, a table per group with direct links"]
       - [Chessboard, "4 recordings of 36 to 61 s, our own unit: takes 01 to 03 warm (41 to 43 °C), take 04 at 55 °C. This page shows take 04"]
       - [Chessboard data, "__HUB:community/looper-insight9/data/__, takes 01 to 04 (this page shows take 04). Everything except the board is blurred."]
-      - [Hand-held, "10 of about 66 s, 15.0 GB in all"]
+      - [Hand-held, "10 of about 66 s, 15.4 GB in all"]
       - [Hand-held data, "__LINK__"]
       - [Robot arm, "2 of about 58 s, same program in both"]
       - [Robot-arm data, "__HUB:community/looper-insight9/data/__. Normal frames."]
@@ -559,9 +560,9 @@ sensors:
       - The chessboard recordings come from our own unit, not the partner's, and are shown on their own. The values shown come from take 04 alone, so they show no repeatability; all 4 takes are in the hosted data.
     header:
       type: "Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO"
-      maker: {name: LooperRobotics, url: "https://looper-robotics.com/"}
+      maker: {name: Looper Robotics, url: "https://looper-robotics.com/"}
       links: {product: "https://looper-robotics.com/home/product/insight-9/"}
-      image: {kind: photo, file: looper-insight9.jpg, alt: "LooperRobotics Insight 9, front view", credit: "Photo: LooperRobotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
+      image: {kind: photo, file: looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
       foot: "Maker values checked 2026-11-03 for the retail Insight 9 · 4 chessboard recordings of our own unit, 36 to 61 s, blurred except the board · 10 hand-held recordings of about 66 s · 2 robot-arm recordings of about 58 s"
       key_specs:
         cameras: {v: "2 mono 544×640, 1 colour 1920×1080", tag: maker, src: "https://looper-robotics.com/home/product/insight-9/"}

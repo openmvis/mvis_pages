@@ -190,10 +190,15 @@ def licence_links(html: str) -> str:
     return re.sub(r"__LICENCE:([a-z0-9,-]+)__", link, html)
 
 
+def page_links(html: str) -> str:
+    """__PAGE:/datasets/x/|label__ becomes a link to that page of this site."""
+    return re.sub(r"__PAGE:(/[a-z0-9/-]+/)\|(.+?)__", r'<a href="\1">\2</a>', html)
+
+
 def dataset_rows(p: dict, data_url: str) -> str:
-    """Dataset table rows, with __HUB:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row unless it places
-    __LINK__ itself."""
-    return licence_links(hub_links(_dataset_rows(p, data_url)))
+    """Dataset table rows, with __HUB:…__, __PAGE:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row
+    unless it places __LINK__ itself."""
+    return licence_links(page_links(hub_links(_dataset_rows(p, data_url))))
 
 
 def _dataset_rows(p: dict, data_url: str) -> str:

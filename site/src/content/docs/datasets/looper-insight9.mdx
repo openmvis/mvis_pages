@@ -1,0 +1,104 @@
+---
+sidebar:
+  order: 5
+  label: Looper Insight 9
+title: "Looper Insight 9"
+description: Looper Robotics Insight 9 recordings on Hugging Face, two global-shutter mono cameras, one rolling-shutter colour camera and a 400 Hz IMU; 16 recordings in three groups (hand-held, robot arm, chessboard) and a time-offset sweep, with direct links.
+pageType: reference
+wide: true
+---
+
+import DownloadTable from '../../../components/DownloadTable.astro';
+import RecordingTable from '../../../components/RecordingTable.astro';
+import DownloadLink from '../../../components/DownloadLink.astro';
+
+The Insight 9 from Looper Robotics: two 544 × 640 global-shutter mono cameras at 20 Hz, one 1920 × 1088
+rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 16 recordings in three groups: 10 hand-held and 2
+robot-arm recordings that Looper Robotics shared, and 4 chessboard recordings of our own unit. Please acknowledge
+Looper Robotics when you use their recordings.
+
+- **Hub folders:** [`calibench-vi/datasets` → `looper-insight9`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9)
+  (hand-held, sweep) · [`calibench-vi/community` → `looper-insight9`](https://huggingface.co/datasets/calibench-vi/community/tree/main/looper-insight9)
+  (robot arm, chessboard, configs, results)
+- **Licence and access:** see License: [hand-held](/about/license/#looper-insight9) ·
+  [robot arm](/about/license/#community-looper-insight9-arm) ·
+  [chessboard](/about/license/#community-looper-insight9-chessboard).
+- **Results:** [device page](/devices/looper-insight9/) · [results page](/benchmark/results/looper-insight9/) ·
+  [worked example](/benchmark/examples/looper-insight9/)
+
+## Download
+
+**Start with one file:**
+<DownloadLink repo="community" path="looper-insight9/data/looper_chessboard_04.bag" />.
+No account, no install. It is chessboard take 04, the take the device page shows; its config is
+`config/chessboard-04/cam_imu.yaml` in the community folder.
+
+Each group has its own table. The groups are never pooled, so there is no total across them. Every recording comes
+as one full ROS 1 bag; there is no lite or ROS 2 form yet.
+
+**Hand-held, AprilGrid**
+
+<RecordingTable repo="datasets" set="looper-insight9" note={{
+  full: "the whole recording, about 66 s, raw images.",
+}} />
+
+**Robot arm (UR5e), AprilGrid**
+
+<RecordingTable repo="community" set="looper-insight9/data" prefix="looper_robot_arm_" note={{
+  full: "the whole recording, about 58 s, the same arm program in both.",
+}} />
+
+**Chessboard, our own unit**
+
+<RecordingTable repo="community" set="looper-insight9/data" prefix="looper_chessboard_" note={{
+  full: "the whole recording, 36 to 61 s; everything except the board is blurred.",
+}} />
+
+**Time-offset sweep**
+
+Eleven copies of hand-held recording 1 with a known gyro-accel time offset injected, from −50 to +50 ms, to test
+whether a calibration tool recovers it. How they were made and what three tools find: the sweep's
+[README](https://huggingface.co/datasets/calibench-vi/datasets/blob/main/looper-insight9/tga-sweep/README.md) and
+[Why calibrate $t_{ga}$](/why/tga/).
+
+<RecordingTable repo="datasets" set="looper-insight9/tga-sweep" note={{
+  full: "hand-held recording 1, cameras cam0 and cam1 and the IMU, with the offset injected into the accel only.",
+}} />
+
+<DownloadTable repo="datasets" folder="looper-insight9" only="other" title="Board file and sweep files" />
+
+The chessboard board file, the per-recording configs and the MVIS results are in the
+[community folder](https://huggingface.co/datasets/calibench-vi/community/tree/main/looper-insight9); the
+[device page](/devices/looper-insight9/) lists them.
+
+### With a command
+
+```bash
+# with the Hugging Face CLI: the 10 hand-held recordings and their board file
+hf download calibench-vi/datasets --repo-type dataset \
+  --include "looper-insight9/looper_*.bag" "looper-insight9/april.yaml" \
+  --local-dir ./calibench
+
+# the robot-arm and chessboard recordings, their board files and configs
+hf download calibench-vi/community --repo-type dataset \
+  --include "looper-insight9/data/*" "looper-insight9/*.yaml" "looper-insight9/config/*" \
+  --local-dir ./calibench-community
+```
+
+For the sweep use `--include "looper-insight9/tga-sweep/*"`.
+
+## The three groups
+
+| Group | Recordings | Length | Frames | Unit | Board |
+|---|---|---|---|---|---|
+| Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
+| Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
+| Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
+
+## Limits
+
+- The groups are shown apart and never pooled. They were solved in different batches and may not come from the same
+  unit.
+- No reference calibration exists for these recordings, so values can be compared between tools and recordings,
+  not checked for accuracy.
+- The arm program rotates mostly about one axis, which leaves lever arms less well determined.

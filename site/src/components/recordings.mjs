@@ -23,20 +23,23 @@ export const clickName = (repo, f) =>
   `dl-${repo}-${f.path.slice(0, f.path.lastIndexOf('/'))}${f.form === 'ros2' ? '-ros2' : ''}`;
 
 // { cols, rows: [{ label, recording, cells: {form: file} }], totals: {form: bytes}, count }
-// A column is there only if some row has a file for it. Throws when the set has no recording, so a page cannot
+// A column is there only if some row has a file for it. `prefix` keeps only the recordings whose name starts with it,
+// for groups that share a folder (Looper's arm and chessboard takes). Throws when nothing is left, so a page cannot
 // show an empty table.
-export function table(files, set) {
+export function table(files, set, prefix = '') {
   const byRec = new Map();
   for (const f of files) {
-    if (f.set !== set || !f.form) continue;
+    if (f.set !== set || !f.form || !f.recording.startsWith(prefix)) continue;
     if (!byRec.has(f.recording)) byRec.set(f.recording, {});
     byRec.get(f.recording)[f.form] = f;
   }
-  if (!byRec.size) throw new Error(`no recordings of ${set} in the download list (run export_downloads.py?)`);
+  if (!byRec.size) throw new Error(`no recordings ${prefix}* of ${set} in the download list (run export_downloads.py?)`);
   const names = [...byRec.keys()].sort(natural);
   const cols = FORMS.filter((c) => names.some((n) => byRec.get(n)[c]));
   const lab = labels(names);
   const rows = names.map((n, i) => ({ label: lab[i], recording: n, cells: byRec.get(n) }));
+  // a sweep's labels are signed offsets ("-50ms" .. "+50ms"): in order of value, not of text
+  if (rows.every((r) => /^[+-]\d/.test(r.label))) rows.sort((a, b) => parseFloat(a.label) - parseFloat(b.label));
   const totals = Object.fromEntries(cols.map((c) => [c, rows.reduce((s, r) => s + (r.cells[c]?.bytes ?? 0), 0)]));
   return { cols, rows, totals, count: rows.length };
 }
