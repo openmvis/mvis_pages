@@ -7,7 +7,7 @@ on:
     - cron: "17 14 * * 1"
   workflow_dispatch:
   pull_request:
-    paths: ["site/public/downloads/**", "python/mvis_site/downloads.py", "site/scripts/check_downloads.py"]
+    paths: ["site/public/downloads/**", "python/mvis_site/downloads.py", "python/mvis_site/layout.py", "python/data/layout_allow.yaml", "site/scripts/check_downloads.py"]
 
 permissions:
   contents: read
