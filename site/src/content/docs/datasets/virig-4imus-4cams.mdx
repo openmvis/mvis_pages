@@ -95,8 +95,9 @@ Blackfly. Rates are measured from the bags.
 
 ## Recordings
 
-15 recordings, each in two forms. The **lite** recording is the default download. The **full** recording is the
-bag as we recorded it, and it comes in two versions.
+15 recordings. The **lite** recording is the default download. The **full** recording is the bag as we recorded it,
+and it comes in two versions (Full and Raw in the table under [Download](#download)). The table also has the ROS 2
+form: the lite recording as one `.mcap` file.
 
 The ELP stamps in the bags as recorded are the times the computer received each frame, not when the camera took
 it. Both ELP cameras run on one shared frame clock (about 29.6 Hz), and the driver delivers about 25 of those frames
@@ -149,7 +150,7 @@ Sizes are in the tables under [Download](#download).
 - **You need the original pixels,** or the original ELP stamps (the `_raw` bags). The lite images are JPEG.
 - **You work in MATLAB and the lite bag does not open.** We have not confirmed that MATLAB reads these JPEG
   `CompressedImage` messages.
-- **Where the full recordings are:** the folded table under [Download](#download), or the folder
+- **Where the full recordings are:** the Full and Raw columns of the table under [Download](#download), or the folder
   [`virig-4imus-4cams/full/`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-4cams/full).
 
 ### How to solve a lite recording
@@ -195,7 +196,7 @@ See [Methodology](/benchmark/methodology/) for how the tools are compared.
 
 ### Sensor order in the results files
 
-The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) (CC BY 4.0) hold one
+The reference results in [`calibench-vi/results`](https://huggingface.co/datasets/calibench-vi/results) hold one
 file per tool, batch and run (for example `MVIS/2026-11-30a/T8.json`) and the configs behind them in
 `configs/<run>/`. Each run names its own sensors; Kalibr and MVIS use the same order. The base IMU is the one the
 other sensors are referred to. The GX3-25 and GX3-35 are in the bags but in none of these runs.
