@@ -1266,16 +1266,16 @@ sensors:
         imu: {v: "6-axis, about 1 kHz", tag: measured}
         output: {v: "Video file with embedded IMU data; converted to a ROS1 bag", tag: measured}
   xgrids-lixel-l2-pro:
-    try_it: {"folder": "xgrids-lixel-l2-pro", "config": "config/recording-1-lite/cam_imu.yaml", "data": "data/xgrids_l2pro_take1_lite.bag", "site_files": ["config/recording-1-lite/cam_imu.yaml", "config/recording-1-lite/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. The longer recording runs with `config/lite/cam_imu.yaml` (data/xgrids_l2pro_take2_lite.bag, about 4.7 GB, about 25 minutes), and the lossless bags of both recordings with `config/recording-1/cam_imu.yaml` and `config/cam_imu.yaml`; fetch each config and its `camera_input.yaml` from openmvis.com/try/xgrids-lixel-l2-pro/ the same way. The lite bags keep every frame as JPEG 95 and give the same calibration as the lossless ones to within 0.001 px, 0.3 mm and 0.07 ms.", "size": "about 2 GB", "time": "about 12 minutes on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only, user 2026-12-04); pending until replayed from a fresh download with the next pymvis release (board fit, #206/#208); timed on the maintainer's Mac 2026-12-06
+    try_it: {"folder": "xgrids-lixel-l2-pro", "config": "config/recording-1-lite/cam_imu.yaml", "data": "data/xgrids_l2pro_take1_lite.bag", "site_files": ["config/recording-1-lite/cam_imu.yaml", "config/recording-1-lite/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Recording 2 runs with `config/lite/cam_imu.yaml` (data/xgrids_l2pro_take2_lite.bag, about 4.7 GB, about 25 minutes) and recording 3 with `config/recording-3-lite/cam_imu.yaml` (data/xgrids_l2pro_take3_lite.bag, about 7.2 GB, about 50 minutes); the lossless bags run with `config/recording-1/cam_imu.yaml`, `config/cam_imu.yaml` and `config/recording-3/cam_imu.yaml`; fetch each config and its `camera_input.yaml` from openmvis.com/try/xgrids-lixel-l2-pro/ the same way. The lite bags keep every frame as JPEG 95 and give the same calibration as the lossless ones to within 0.001 px, 0.3 mm and 0.07 ms.", "size": "about 2 GB", "time": "about 12 minutes on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only, user 2026-12-04); pending until replayed from a fresh download with the next pymvis release (board fit, #206/#208); timed on the maintainer's Mac 2026-12-06
     group: scanners
     key: xgrids-lixel-l2-pro
     title: XGRIDS Lixel L2 Pro
     description: Handheld LiDAR scanner with two back-to-back 4000×3000 rolling-shutter fisheye cameras and a 200 Hz IMU, calibrated with MVIS as two fisheyes + IMU, with edge views to reach the rim of each lens.
-    lead: Handheld LiDAR scanner from XGRIDS with a spinning LiDAR, two back-to-back fisheye cameras of about 190° each and a 200 Hz IMU. Two hand-held recordings in front of an AprilGrid shown on a TV, solved as both fisheyes + IMU in one solve. MVIS's fisheye edge views detect the board out to about 100° from each lens axis, where the plain detector loses it. Each tab is one recording.
+    lead: Handheld LiDAR scanner from XGRIDS with a spinning LiDAR, two back-to-back fisheye cameras of about 190° each and a 200 Hz IMU. Three hand-held recordings in front of an AprilGrid shown on a TV, solved as both fisheyes + IMU in one solve. MVIS's fisheye edge views detect the board out to about 100° from each lens axis, where the plain detector loses it. Each tab is one recording.
     demo:
       from: xgrids-lixel-l2-pro_small
       note: The 3D scene MVIS recovered from recording 2, 250–265 s, with both fisheyes.
-    run_labels: ["Recording 2 (473 s)", "Recording 1 (198 s)"]
+    run_labels: ["Recording 2 (473 s)", "Recording 1 (198 s)", "Recording 3 (714 s)"]
     card: {name: "Lixel L2 Pro", maker: XGRIDS, tags: [Rolling shutter, 2 cameras, 200 Hz IMU]}
     components:   # the maker does not name the image sensors or the IMU chip
       cameras:
@@ -1290,13 +1290,13 @@ sensors:
       - [Shutter, "Rolling; readout 32.4 ms top to bottom, solved here", Measured]
       - [IMU, "6-axis, 200 Hz", Measured]
       - [LiDAR, "Hesai PandarXT-32 on a motor, not used here", Scanner]
-      - [Distance between the cameras, "104.64 mm; right camera in the left camera frame (0.70, 0.38, -104.64) mm (solved here: 100.21 and 100.41 mm)", Scanner]
+      - [Distance between the cameras, "104.64 mm; right camera in the left camera frame (0.70, 0.38, -104.64) mm (solved here: 100.21, 100.41 and 101.01 mm)", Scanner]
       - [Left camera, "focal length 959.92 / 960.23 px, centre (1991.6, 1507.4) px (solved here: 959.11 / 958.88 px, (1993.5, 1510.5))", Scanner]
       - [Right camera, "focal length 963.32 / 963.36 px, centre (1991.7, 1508.8) px (solved here: 960.42 / 959.98 px, (1994.9, 1509.4))", Scanner]
       - [Cameras and IMU, "Each given relative to the LiDAR motor; chained, the left camera sits at (48.88, -8.25, 3.97) mm and the right at (-55.56, -14.66, 4.98) mm in the IMU frame", Scanner]
     dataset:
-      - [Recordings, "2 recordings, hand-held in front of the board: 198 s (595 frames per camera, 39,800 IMU samples) and 473 s (1,420 frames per camera, 95,000 IMU samples)"]
-      - [Format, "ROS1 bags converted from the scanner's own file. Lite: every frame as JPEG 95 (2.0 and 4.7 GB). Full: every frame as lossless PNG (4.3 and 10.4 GB)"]
+      - [Recordings, "3 recordings, hand-held in front of the board: 198 s (595 frames per camera, 39,800 IMU samples), 473 s (1,420 frames per camera, 95,000 IMU samples) and 714 s (2,140 frames per camera, 142,800 IMU samples)"]
+      - [Format, "ROS1 bags converted from the scanner's own file. Lite: every frame as JPEG 95 (2.0, 4.7 and 7.2 GB). Full: every frame as lossless PNG (4.3, 10.4 and 15.9 GB)"]
       - [Board, "AprilGrid 6×6, tag 65 mm (measured with a tape on the screen), spacing 0.3, family t36h11, shown on a TV"]
       - [Data, "__HUB:community/xgrids-lixel-l2-pro/data/__. Recorded for this project; frames as recorded"]
       - [Configs and results, "__HUB:community/xgrids-lixel-l2-pro/__"]
@@ -1304,25 +1304,27 @@ sensors:
     method: "Both fisheyes with the IMU in one solve. Kannala-Brandt fisheye model (kb4), seeded from per-camera values and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Board corners are detected in the full image and in virtual pinhole views at 65° and 85° from each lens axis (MVIS edge views, preset l2pro), which find the board near the rim where the fisheye squeezes it; where the full image and a view disagree on a tag, the corners that fit the neighbouring tags are kept (board fit). Camera states at 30 Hz. Gravity is the MVIS default, 9.81 $\\mathrm{m/s^2}$. Solved 2026-12-06 from the published lossless bags."
     limits:
       - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - "The distance between the two cameras comes out at 100.2 and 100.4 mm in the two recordings, against 104.64 mm in the calibration stored in the scanner. The tag size, measured at 65.4 ± 0.5 mm, does not explain the gap; we have not found the cause. We do not know how the stored calibration was made."
+      - "The distance between the two cameras comes out between 100.2 and 101.0 mm in the three recordings, against 104.64 mm in the calibration stored in the scanner. The tag size, measured at 65.4 ± 0.5 mm, does not explain the gap; we have not found the cause. We do not know how the stored calibration was made."
       - "The rows under Stored in the scanner's calibration files are our reading of its calibration files (camera.yaml, extrinsic_camera_motor.yaml, extrinsic_imu_motor.yaml, version V3.1.1). The maker has not documented them, and we chain the motor transforms ourselves."
-      - "Each lens sees the board near its rim mostly on the side facing the other lens, so the lens model on the far side and at the bottom is less constrained."
-      - "The cameras run at about 3 Hz, so the two recordings hold 595 and 1,420 frames per camera; many frames show motion blur, which raises the P95 error."
+      - "In recordings 1 and 2 each lens sees the board near its rim mostly on the side facing the other lens, so the lens model on the far side and at the bottom is less constrained there; recording 3 covers both lenses more evenly."
+      - "The cameras run at about 3 Hz, so the three recordings hold 595, 1,420 and 2,140 frames per camera; many frames show motion blur, which raises the P95 error."
       - "The board is shown on a TV. Gravity is the MVIS default, not the local value; a wrong gravity value goes into the accelerometer scale by the same ratio."
       - Not affiliated with or endorsed by XGRIDS.
     discussion:
       - title: The two recordings compared
         text:
-          - "Both recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right."
+          - "All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right."
         table:
           head: ["Camera", "Recording", "Lever arm (mm)", "Focal length (px)", "Centre (px)", "Time offset (ms)", "Corners"]
           rows:
             - ["Left", "2 (473 s)", "(46.60, -9.17, 1.89)", "959.11", "(1993.5, 1510.5)", "-16.29", "50,424"]
             - ["Left", "1 (198 s)", "(47.88, -7.64, 2.86)", "958.86", "(1992.8, 1510.6)", "-16.77", "17,276"]
+            - ["Left", "3 (714 s)", "(48.07, -8.06, 2.53)", "958.04", "(1992.9, 1510.3)", "-16.36", "62,760"]
             - ["Right", "2 (473 s)", "(-53.45, -14.65, 3.48)", "960.42", "(1994.9, 1509.4)", "-16.18", "89,672"]
             - ["Right", "1 (198 s)", "(-52.35, -13.38, 4.55)", "961.79", "(1994.7, 1509.5)", "-16.61", "41,868"]
+            - ["Right", "3 (714 s)", "(-52.76, -13.84, 3.97)", "960.00", "(1994.3, 1509.6)", "-16.27", "90,232"]
         after:
-          - "Focal lengths agree within 1.4 px and image centres within 0.7 px. Lever arms differ by up to 1.5 mm; the longer recording has more than twice the corners. The distance between the cameras is 100.21 mm and 100.41 mm."
+          - "Focal lengths agree within 1.8 px and image centres within 0.7 px. Lever arms differ by up to 1.5 mm. Recording 3 has the most corners and the most even coverage of both lenses, but the scanner never holds still in it, so its error is higher (median 0.51 px against 0.34 and 0.37 px). The distance between the cameras is 100.21, 100.41 and 101.01 mm."
       - title: Compared with the calibration stored in the scanner
         text:
           - "The scanner stores its own calibration: kb4 intrinsics per camera, the right camera relative to the left, and each camera and the IMU relative to the LiDAR motor. Chaining the motor transforms gives each camera in the IMU frame. Lever arms are in the IMU frame."
@@ -1332,15 +1334,17 @@ sensors:
             - ["Left", "Stored in the scanner", "(48.88, -8.25, 3.97)", "959.92", "(1991.6, 1507.4)", "–"]
             - ["Left", "Recording 2", "(46.60, -9.17, 1.89)", "959.11", "(1993.5, 1510.5)", "0.38°"]
             - ["Left", "Recording 1", "(47.88, -7.64, 2.86)", "958.86", "(1992.8, 1510.6)", "0.39°"]
+            - ["Left", "Recording 3", "(48.07, -8.06, 2.53)", "958.04", "(1992.9, 1510.3)", "0.31°"]
             - ["Right", "Stored in the scanner", "(-55.56, -14.66, 4.98)", "963.32", "(1991.7, 1508.8)", "–"]
             - ["Right", "Recording 2", "(-53.45, -14.65, 3.48)", "960.42", "(1994.9, 1509.4)", "0.18°"]
             - ["Right", "Recording 1", "(-52.35, -13.38, 4.55)", "961.79", "(1994.7, 1509.5)", "0.20°"]
+            - ["Right", "Recording 3", "(-52.76, -13.84, 3.97)", "960.00", "(1994.3, 1509.6)", "0.16°"]
         after:
-          - "Rotations agree within 0.4°, and the rotation between the two cameras within 0.2°. Lever arms differ by 1.6 to 3.5 mm, mostly along x and z, and the distance between the cameras is 4.2 to 4.4 mm shorter than the stored value. The focal lengths come out 0.8 to 2.9 px lower and the image centres up to 3 px lower in the image. The stored calibration has no time offset or rolling-shutter readout, so those have nothing to compare with."
+          - "Rotations agree within 0.4°, and the rotation between the two cameras within 0.2°. Lever arms differ by 1.6 to 3.5 mm, mostly along x and z, and the distance between the cameras is 3.6 to 4.4 mm shorter than the stored value. The focal lengths come out 0.8 to 3.3 px lower and the image centres up to 3 px lower in the image. The stored calibration has no time offset or rolling-shutter readout, so those have nothing to compare with."
       - title: Edge views
         text:
           - "A fisheye squeezes the board near the rim of the image, and the plain AprilGrid detector loses it there. MVIS renders virtual pinhole views pointing 65° and 85° from each lens axis and detects the board in those, then maps the corners back; where the full image and a view disagree on a tag, it keeps the corners that fit the neighbouring tags. On these recordings that finds the board out to about 100° from the lens axis. Turn it on with `board.detection.edge_views: {enabled: true, preset: l2pro}`."
-          - "To see what they change, we solved both lite recordings again with edge views off, on the same MVIS version and settings. Lever arms are in the IMU frame; values are from the lite bags, so they differ slightly from the tables above."
+          - "To see what they change, we solved the lite bags of recordings 1 and 2 again with edge views off, on the same MVIS version and settings. Lever arms are in the IMU frame; values are from the lite bags, so they differ slightly from the tables above."
         table:
           head: ["", "Recording 1, off", "Recording 1, on", "Recording 2, off", "Recording 2, on"]
           rows:
@@ -1354,12 +1358,26 @@ sensors:
         after:
           - "With edge views on, the solves use 2.0 times (recording 1) and 1.6 times (recording 2) the corners. In recording 1 the detected corners grow 1.5 to 1.8 times within 60° of the lens axis, 4.2 to 5.1 times between 75° and 90°, and 5 to 14 times between 90° and 105°. The error goes down while far more rim corners go in, so the added corners fit the lens model. Without edge views, recording 2 misses the 2 px RMS limit of its config and the solve is marked failed."
           - "The values move too. The focal lengths of the two recordings agree within 1.4 px with edge views and within 2.5 px without, and with edge views the two lenses get similar distortion (without them they differ sharply in recording 1). The distance between the cameras grows by about 3.1 mm, toward the 104.64 mm stored in the scanner; the rest of that gap is not explained (see Limits)."
+      - title: Recording 3 in two halves
+        text:
+          - "Recording 3 is the longest and covers both lenses most evenly: the left camera detects 18,676 corners between 75° and 105° from its axis and the right camera 20,856, against 8,225 and 10,008 in recording 2. To see how much the result depends on which part of a recording is used, we solved each half of its lite bag on its own, with the same settings. The board is mostly in the right camera in the first half and in the left camera in the second."
+        table:
+          head: ["", "First half (0–357 s)", "Second half (357–714 s)", "Whole recording"]
+          rows:
+            - ["Corners used, left / right", "16,076 / 65,828", "46,840 / 24,876", "63,164 / 89,808"]
+            - ["Reprojection median", "0.45 px", "0.59 px", "0.51 px"]
+            - ["Distance between the cameras", "101.09 mm", "100.63 mm", "100.99 mm"]
+            - ["Focal length, left / right", "958.5 / 959.8 px", "957.6 / 960.6 px", "958.0 / 960.1 px"]
+            - ["Left lever arm (mm)", "(48.12, -8.73, 2.67)", "(47.90, -7.50, 2.41)", "(48.22, -7.99, 2.66)"]
+            - ["Time offset, left / right", "-16.55 / -16.41 ms", "-16.30 / -16.24 ms", "-16.40 / -16.27 ms"]
+        after:
+          - "The halves differ by 0.5 mm in the distance between the cameras, under 1 px in focal length and 0.25 ms in time offset, inside the spread of the three recordings; the whole recording sits between them. The camera that sees less of the board in a half moves the most. Solving the first half with the right camera as the base camera instead of the left gives the same values to within 0.1 px, 0.35 mm and 0.12 ms. Values are from the lite bag."
     header:
       type: "Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU"
       maker: {name: XGRIDS, url: "https://www.xgrids.com/"}
       links: {product: "https://www.xgrids.com/lixell2pro", product_label: "XGRIDS Lixel L2 Pro"}
       image: {kind: photo, file: xgrids-lixel-l2-pro.jpg, alt: "XGRIDS Lixel L2 Pro scanner with a phone mounted on top", credit: "Photo: XGRIDS, Lixel L2 Pro product page", url: "https://www.xgrids.com/lixell2pro"}
-      foot: "Values measured in our own recordings · 2 recordings, both fisheyes + IMU"
+      foot: "Values measured in our own recordings · 3 recordings, both fisheyes + IMU"
       key_specs:
         cameras: {v: "2 × 4000×3000 at about 3 Hz here; 2 × 48 MP", tag: measured}
         shutter: {v: "Rolling, readout 32.4 ms", tag: measured}
