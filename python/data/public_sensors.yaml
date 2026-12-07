@@ -1266,7 +1266,7 @@ sensors:
         imu: {v: "6-axis, about 1 kHz", tag: measured}
         output: {v: "Video file with embedded IMU data; converted to a ROS1 bag", tag: measured}
   xgrids-lixel-l2-pro:
-    try_it: {"folder": "xgrids-lixel-l2-pro", "config": "config/recording-1-lite/cam_imu.yaml", "data": "data/xgrids_l2pro_take1_lite.bag", "site_files": ["config/recording-1-lite/cam_imu.yaml", "config/recording-1-lite/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Recording 2 runs with `config/lite/cam_imu.yaml` (data/xgrids_l2pro_take2_lite.bag, about 4.7 GB, about 25 minutes) and recording 3 with `config/recording-3-lite/cam_imu.yaml` (data/xgrids_l2pro_take3_lite.bag, about 7.2 GB, about 50 minutes); the lossless bags run with `config/recording-1/cam_imu.yaml`, `config/cam_imu.yaml` and `config/recording-3/cam_imu.yaml`; fetch each config and its `camera_input.yaml` from openmvis.com/try/xgrids-lixel-l2-pro/ the same way. The lite bags keep every frame as JPEG 95 and give the same calibration as the lossless ones to within 0.001 px, 0.3 mm and 0.07 ms.", "size": "about 2 GB", "time": "about 12 minutes on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only, user 2026-12-04); pending until replayed from a fresh download with the next pymvis release (board fit, #206/#208); timed on the maintainer's Mac 2026-12-06
+    try_it: {"folder": "xgrids-lixel-l2-pro", "config": "config/recording-1-lite/cam_imu.yaml", "data": "data/xgrids_l2pro_take1_lite.bag", "site_files": ["config/recording-1-lite/cam_imu.yaml", "config/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Recording 2 runs with `config/lite/cam_imu.yaml` (data/xgrids_l2pro_take2_lite.bag, about 4.7 GB, about 25 minutes) and recording 3 with `config/recording-3-lite/cam_imu.yaml` (data/xgrids_l2pro_take3_lite.bag, about 7.2 GB, about 50 minutes); the lossless bags run with `config/recording-1/cam_imu.yaml`, `config/cam_imu.yaml` and `config/recording-3/cam_imu.yaml`; fetch each config from openmvis.com/try/xgrids-lixel-l2-pro/ the same way; all of them share `config/camera_input.yaml`. The lite bags keep every frame as JPEG 95 and give the same calibration as the lossless ones to within 0.001 px, 0.3 mm and 0.07 ms.", "size": "about 2 GB", "time": "about 12 minutes on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only, user 2026-12-04); pending until replayed from a fresh download with the next pymvis release (board fit, #206/#208); timed on the maintainer's Mac 2026-12-06
     group: scanners
     key: xgrids-lixel-l2-pro
     title: XGRIDS Lixel L2 Pro
@@ -1291,8 +1291,8 @@ sensors:
       - [IMU, "6-axis, 200 Hz", Measured]
       - [LiDAR, "Hesai PandarXT-32 on a motor, not used here", Scanner]
       - [Distance between the cameras, "104.64 mm; right camera in the left camera frame (0.70, 0.38, -104.64) mm (solved here: 100.21, 100.41 and 101.01 mm)", Scanner]
-      - [Left camera, "focal length 959.92 / 960.23 px, centre (1991.6, 1507.4) px (solved here: 959.11 / 958.88 px, (1993.5, 1510.5))", Scanner]
-      - [Right camera, "focal length 963.32 / 963.36 px, centre (1991.7, 1508.8) px (solved here: 960.42 / 959.98 px, (1994.9, 1509.4))", Scanner]
+      - [Left camera, "focal length 959.92 / 960.23 px, centre (1991.6, 1507.4) px (recording 2: 959.11 / 958.88 px, (1993.5, 1510.5))", Scanner]
+      - [Right camera, "focal length 963.32 / 963.36 px, centre (1991.7, 1508.8) px (recording 2: 960.42 / 959.98 px, (1994.9, 1509.4))", Scanner]
       - [Cameras and IMU, "Each given relative to the LiDAR motor; chained, the left camera sits at (48.88, -8.25, 3.97) mm and the right at (-55.56, -14.66, 4.98) mm in the IMU frame", Scanner]
     dataset:
       - [Recordings, "3 recordings, hand-held in front of the board: 198 s (595 frames per camera, 39,800 IMU samples), 473 s (1,420 frames per camera, 95,000 IMU samples) and 714 s (2,140 frames per camera, 142,800 IMU samples)"]
@@ -1311,7 +1311,7 @@ sensors:
       - "The board is shown on a TV. Gravity is the MVIS default, not the local value; a wrong gravity value goes into the accelerometer scale by the same ratio."
       - Not affiliated with or endorsed by XGRIDS.
     discussion:
-      - title: The two recordings compared
+      - title: The three recordings compared
         text:
           - "All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right."
         table:
@@ -1371,7 +1371,7 @@ sensors:
             - ["Left lever arm (mm)", "(48.12, -8.73, 2.67)", "(47.90, -7.50, 2.41)", "(48.22, -7.99, 2.66)"]
             - ["Time offset, left / right", "-16.55 / -16.41 ms", "-16.30 / -16.24 ms", "-16.40 / -16.27 ms"]
         after:
-          - "The halves differ by 0.5 mm in the distance between the cameras, under 1 px in focal length and 0.25 ms in time offset, inside the spread of the three recordings; the whole recording sits between them. The camera that sees less of the board in a half moves the most. Solving the first half with the right camera as the base camera instead of the left gives the same values to within 0.1 px, 0.35 mm and 0.12 ms. Values are from the lite bag."
+          - "The halves differ by 0.5 mm in the distance between the cameras, under 1 px in focal length and 0.25 ms in time offset, inside the spread of the three recordings; the whole recording sits between them on almost every value. The camera that sees less of the board in a half moves the most. Solving the first half with the right camera as the base camera instead of the left gives the same values to within 0.1 px, 0.35 mm and 0.12 ms. Values are from the lite bag."
     header:
       type: "Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU"
       maker: {name: XGRIDS, url: "https://www.xgrids.com/"}
