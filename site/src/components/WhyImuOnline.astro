@@ -37,7 +37,7 @@ const pct = (v: number) => `${(v / W) * 100}%`;
 const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'}, ${c.top}: median ${c.med} mm`).join('; ');
 ---
 <figure class="wi-fig wi-online">
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Odometry error per recording, ${cam}. ${aria}.`}>
+  <svg class="wi-plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Odometry error per recording, ${cam}. ${aria}.`}>
     <rect class="wi-band" x={cx(nRaw) - cw / 2 + 4} y={T - 8} width={cw - 8} height={H - T - B + 16} rx="8" />
     {ticks.map((t) => (
       <g>
@@ -83,7 +83,9 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
 
 <style>
   .wi-fig { margin: 1.25rem 0; max-width: 46rem; }
-  .wi-online svg { display: block; width: 100%; height: auto; color: var(--rp-ink); }
+  .wi-plot { display: block; width: 100%; height: auto; color: var(--rp-ink); }
+  .wi-legend svg { flex: none; }
+  .wi-legend span { white-space: nowrap; }
   .wi-band { fill: var(--sl-color-gray-6); }
   .wi-num { font-variant-numeric: tabular-nums; }
   .wi-raw { --wi-c: var(--sl-color-gray-4); }

@@ -53,7 +53,6 @@ const cards = (data as any).devices.map((d: any) => {
           </g>
         ))}
       </svg>
-      {c.failed.length > 0 && <span class="wc-foot">{c.failed.join(', ')} fails with and without the correction and is left out</span>}
     </div>
   ))}
 </div>
@@ -75,6 +74,5 @@ const cards = (data as any).devices.map((d: any) => {
   .wc-raw { --wc-c: var(--sl-color-gray-4); }
   .wc-corr { --wc-c: var(--rp-mvis); }
   .wc-med { stroke: var(--rp-ink); stroke-width: 2.5; stroke-linecap: round; }
-  .wc-foot { font-size: 0.78rem; color: var(--rp-mut); margin-top: auto; padding-top: 0.45rem; border-top: 1px solid var(--rp-line); }
   .wc-cap { font-size: 0.75rem; color: var(--rp-mut); margin: 0 0 1.25rem; max-width: 46rem; }
 </style>
