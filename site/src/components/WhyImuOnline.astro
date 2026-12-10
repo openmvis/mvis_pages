@@ -45,7 +45,7 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
         <text class="rp-tick wi-num" x={L - 6} y={y(t) + 3.5} text-anchor="end">{t}</text>
       </g>
     ))}
-    <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>log(ATE)</text>
+    <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>log(ATE) [mm]</text>
     {cols.map((c, i) => (
       <g class={c.corr ? 'wi-corr' : 'wi-raw'}>
         {placed[i].map((p) => {

@@ -42,7 +42,7 @@ const cards = (data as any).devices.map((d: any) => {
             <text class="rp-tick" x={x(t)} y={H - 18} text-anchor="middle">{t}</text>
           </g>
         ))}
-        <text class="rp-tick" x={(L + W - R) / 2} y={H - 3} text-anchor="middle">log(ATE)</text>
+        <text class="rp-tick" x={(L + W - R) / 2} y={H - 3} text-anchor="middle">log(ATE) [mm]</text>
         {rows.map((row) => (
           <g class={row.cls}>
             <text class="wc-rl" x={L - 6} y={row.y + 3.5} text-anchor="end">{row.label}</text>
