@@ -42,7 +42,7 @@ const cards = (data as any).devices.map((d: any) => {
             <text class="rp-tick" x={x(t)} y={H - 18} text-anchor="middle">{t}</text>
           </g>
         ))}
-        <text class="rp-tick" x={(L + W - R) / 2} y={H - 3} text-anchor="middle">ATE (mm, log scale)</text>
+        <text class="rp-tick" x={(L + W - R) / 2} y={H - 3} text-anchor="middle">log(ATE)</text>
         {rows.map((row) => (
           <g class={row.cls}>
             <text class="wc-rl" x={L - 6} y={row.y + 3.5} text-anchor="end">{row.label}</text>
@@ -56,7 +56,7 @@ const cards = (data as any).devices.map((d: any) => {
     </div>
   ))}
 </div>
-<p class="wc-cap">{cam === 'mono' ? 'Mono' : 'Stereo'} odometry, no online calibration. Position error in mm, log scale; one dot per recording; bars: medians.</p>
+<p class="wc-cap">{cam === 'mono' ? 'Mono' : 'Stereo'} odometry, no online calibration. Position error (ATE) on a log axis, ticks in mm; one dot per recording; bars: medians.</p>
 
 <style>
   .wc { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0.3rem; }

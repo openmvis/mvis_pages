@@ -45,7 +45,7 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
         <text class="rp-tick wi-num" x={L - 6} y={y(t) + 3.5} text-anchor="end">{t}</text>
       </g>
     ))}
-    <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>ATE (mm, log scale)</text>
+    <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>log(ATE)</text>
     {cols.map((c, i) => (
       <g class={c.corr ? 'wi-corr' : 'wi-raw'}>
         {placed[i].map((p) => {
@@ -78,7 +78,7 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
     <span><svg width="22" height="10"><line class="wi-medkey" x1="4" x2="18" y1="5" y2="5" /></svg>median (mm)</span>
     <span><svg width="14" height="10"><path class="wi-tri" d="M2,9 L12,9 L7,1 Z" /></svg>above {hi} mm</span>
   </div>
-  <figcaption>{caption ?? `${cam === 'mono' ? 'Mono' : 'Stereo'} odometry. Position error in mm, log scale; one dot per recording; bars: medians. "Online" means the odometry estimates that calibration while it runs.`}</figcaption>
+  <figcaption>{caption ?? `${cam === 'mono' ? 'Mono' : 'Stereo'} odometry. Position error (ATE) on a log axis, ticks in mm; one dot per recording; bars: medians. "Online" means the odometry estimates that calibration while it runs.`}</figcaption>
 </figure>
 
 <style>
