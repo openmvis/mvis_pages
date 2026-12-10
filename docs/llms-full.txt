@@ -323,7 +323,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-06.
+- Last change: 2026-12-07.
 
 ### Hosted recordings
 
@@ -350,7 +350,7 @@ RealSense D456 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 CyperStereo four-camera module | CC BY 4.0 | CyperStereo | 2026-11-25 |
 RoboBaton Neo | CC BY 4.0 | Shared by the maker | 2026-11-25 |
 SENSING Astra S56 | CC BY 4.0 | Shared by the maker | 2026-11-27 |
-XGRIDS Lixel L2 Pro | CC BY 4.0 | Shared by an owner of the scanner | 2026-12-04 |
+XGRIDS Lixel L2 Pro | CC BY 4.0 | OpenMVIS | 2026-12-04 |
 Orbbec Gemini 2 | CC BY 4.0 | OpenMVIS | 2026-12-02 |
 Dibuli Prism-A4L | CC BY 4.0 | Dibuli, public example data | 2026-11-26 |
 XQ20 | CC BY 4.0 | Feekass | 2026-11-26 |
@@ -12385,7 +12385,7 @@ Results: each MVIS result folder on the Hub and the config that made it, made wi
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Configs, results and other files: 22 files, 26.2 MB
+Configs, results and other files: 21 files, 26.2 MB
 File | Size |
 README.md | 4.5 kB |
 april.yaml | 80 B |
@@ -12398,7 +12398,6 @@ config/lite/camera_input.yaml | 1.3 kB |
 config/lite/provenance.json | 247 B |
 config/provenance.json | 2.3 kB |
 data/full/orbbec_gemini2_01.provenance.json | 1.1 kB |
-data/orbbec_gemini2_01.provenance.json | 1.1 kB |
 data/orbbec_gemini2_01_lite.bag.shrink.json | 904 B |
 data/orbbec_gemini2_01_lite.provenance.json | 658 B |
 results/cam_imu.json | 6.8 kB |
@@ -14690,7 +14689,7 @@ Results: each MVIS result folder on the Hub and the config that made it, made wi
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Configs, results and other files: 36 files, 33.1 MB
+Configs, results and other files: 35 files, 33.1 MB
 File | Size |
 README.md | 4.6 kB |
 april.yaml | 75 B |
@@ -14709,7 +14708,6 @@ config/stereo/cam_only.yaml | 1.0 kB |
 config/stereo/camera_input.yaml | 2.1 kB |
 config/stereo/provenance.json | 1.6 kB |
 data/full/hampo_01.provenance.json | 933 B |
-data/hampo_01.provenance.json | 933 B |
 data/hampo_01_lite.bag.shrink.json | 733 B |
 data/hampo_01_lite.provenance.json | 640 B |
 results/cam0/cam_imu.json | 3.3 kB |
@@ -16986,9 +16984,9 @@ Calibrated field of view | cam0 past the fit × ~210° · cam1 past the fit × ~
 ## Dataset
 
 Recordings | 2 recordings, hand-held in front of the board: 198 s (595 frames per camera, 39,800 IMU samples) and 473 s (1,420 frames per camera, 95,000 IMU samples) |
-Format | ROS1 bags converted from the scanner's own file. Lite: every frame as JPEG 95 (2.0 and 4.7 GB). Full: every frame as lossless PNG (4.3 and 10.4 GB) |
+Format | ROS1 bags converted from the scanner's own file. Lite: every frame as JPEG 95 (1.9 and 4.6 GB). Full: every frame as lossless PNG (4.1 and 10.0 GB) |
 Board | AprilGrid 6×6, tag 65 mm (measured with a tape on the screen), spacing 0.3, family t36h11, shown on a TV |
-Data | Calibench-VI community, xgrids-lixel-l2-pro/data/. Recorded for this project; frames as recorded |
+Data | Calibench-VI community, xgrids-lixel-l2-pro/data/. Recorded for this project; every face blacked out (2026-12-07), everything else as recorded |
 Configs and results | Calibench-VI community, xgrids-lixel-l2-pro/ |
 Licence | see License |
 
