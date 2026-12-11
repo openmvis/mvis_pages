@@ -102,7 +102,8 @@ const head = (c: string) => (c === 'ros2' ? HEAD[c] : `${HEAD[c]} (GB)`);
   .rt thead th, .rt td { text-align: right; }
   .rt th:first-child { text-align: left; }
   .rt tbody th { font-weight: 500; background: transparent; }
-  .rt a { color: var(--sl-color-text-accent); text-decoration: none; }
+  /* --sl-color-accent, not text-accent: in the dark theme text-accent is nearly the body text colour, and these links have no underline */
+  .rt a { color: var(--sl-color-accent); text-decoration: none; }
   .rt a:hover, .rt a:focus-visible { text-decoration: underline; }
   .rt td a { display: inline-block; min-height: 2.4rem; }
   .rt td.na { color: var(--sl-color-gray-3); }
