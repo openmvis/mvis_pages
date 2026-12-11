@@ -108,7 +108,7 @@ The converted recordings we host, with their provenance files. Each opens on a c
 <details>
 <summary>Monado SLAM, MGC (HP Reverb G2)</summary>
 
-<RecordingTable repo="datasets" set="converted/monado_mgc" note={{ full: "the converted recording (ROS 1 bag)." }} />
+<RecordingTable repo="datasets" set="converted/monado_mgc" group="kind" note={{ full: "the converted recording (ROS 1 bag)." }} />
 
 <DownloadTable repo="datasets" folder="converted/monado_mgc" only="other" title="Provenance files" />
 
@@ -117,7 +117,7 @@ The converted recordings we host, with their provenance files. Each opens on a c
 <details>
 <summary>Monado SLAM, MOC (Samsung Odyssey+)</summary>
 
-<RecordingTable repo="datasets" set="converted/monado_moc" note={{ full: "the converted recording (ROS 1 bag)." }} />
+<RecordingTable repo="datasets" set="converted/monado_moc" group="kind" note={{ full: "the converted recording (ROS 1 bag)." }} />
 
 <DownloadTable repo="datasets" folder="converted/monado_moc" only="other" title="Provenance files" />
 
@@ -154,11 +154,15 @@ A recording comes in up to four forms. Each dataset page's download table has on
 |---|---|---|
 | **Lite** (the default) | images as JPEG quality 95, every IMU message; for the two 4-IMU AprilGrid sets only the 100 s with the most motion | the set folder (`datasets`) or `data/` (`community`), name ends in `_lite` |
 | **Full** | the recording as we recorded it, raw images | `full/` inside that folder when a lite form exists; otherwise the set folder or `data/` itself |
-| **ROS 2** | the lite recording as one `.mcap` file | next to the lite recording |
+| **ROS 2** | the lite recording as one `.mcap` file; ROS 2 Humble needs `ros-humble-rosbag2-storage-mcap` | next to the lite recording |
 | **Raw** | the 4 IMUs + 4 cameras recordings with the original ELP time stamps | `full/`, name ends in `_raw` |
 
 - **When to take full:** each dataset page says how close the lite calibration is and when you need the full
   recording, for example for the original pixels.
+- **Results in the tables:** the Result and Config columns link each MVIS result folder on the Hub and the config
+  that made it. The line under a table names the OpenMVIS version; a result made with another version has a mark
+  (¹) that the line explains. A version without "main" is the one the result's report names; a development build
+  names the release before it.
 - **Full only:** Looper Insight 9, the ArUco set and the third-party sets have no lite form, so their recordings
   sit in the set folder. The time-offset sweeps follow the same rule (`tga-sweep/` and `full/tga-sweep/`).
 

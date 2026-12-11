@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { table, labels, clickName, setsUnder, results, versionText } from '../src/components/recordings.mjs';
+import { table, labels, clickName, setsUnder, results, versionText, gb, runs, groups } from '../src/components/recordings.mjs';
 
 const f = (path, form, set, recording, bytes = 10) => ({ path, form, set, recording, bytes, url: `u/${path}` });
 
@@ -11,10 +11,10 @@ test('a column is drawn only if some recording has that form; a missing file is 
     f('v/a_lite.bag', 'lite', 'v', 'a'), f('v/full/a.bag', 'full', 'v', 'a', 50), f('v/full/b.bag', 'full', 'v', 'b', 40),
     f('v/april.yaml', '', '', ''), f('w/full/c.bag', 'full', 'w', 'c'),
   ], 'v');
-  assert.deepEqual(t.cols, ['full', 'lite']);                      // no ROS 2 or raw column, full before lite
+  assert.deepEqual(t.cols, ['lite', 'full']);                      // no ROS 2 or raw column, the default form first
   assert.equal(t.count, 2);
   assert.equal(t.rows[1].cells.lite, undefined);                   // b has no lite file: a dash
-  assert.deepEqual(t.totals, { full: 90, lite: 10 });
+  assert.deepEqual(t.totals, { lite: 10, full: 90 });
 });
 
 test('rows are in natural order and labelled by the part the names do not share', () => {
@@ -53,8 +53,8 @@ test('clicks keep the folded tables\' names; ROS 2 gets its own', () => {
 
 test('the published list draws the three VI-Rig tables with their forms', () => {
   const files = JSON.parse(readFileSync(new URL('../public/downloads/datasets.json', import.meta.url))).files;
-  assert.deepEqual(table(files, 'virig-4imus-4cams').cols, ['full', 'lite', 'ros2', 'raw']);
-  assert.deepEqual(table(files, 'virig-4imus-3cams').cols, ['full', 'lite', 'ros2']);
+  assert.deepEqual(table(files, 'virig-4imus-4cams').cols, ['lite', 'ros2', 'full', 'raw']);
+  assert.deepEqual(table(files, 'virig-4imus-3cams').cols, ['lite', 'ros2', 'full']);
   assert.deepEqual(table(files, 'virig-4imus-3cams-aruco').cols, ['full']);
   assert.equal(table(files, 'virig-4imus-4cams').count, 15);
 });
@@ -63,7 +63,7 @@ test('a device folder gives one table per recording folder: Insta360 X6 two, the
   const files = JSON.parse(readFileSync(new URL('../public/downloads/community.json', import.meta.url))).files;
   assert.deepEqual(setsUnder(files, 'insta360-x6'), ['insta360-x6', 'insta360-x6/both-lenses-1920']);
   assert.deepEqual(setsUnder(files, 'xq20'), ['xq20/data']);
-  assert.deepEqual(table(files, 'xq20/data').cols, ['full', 'lite']);
+  assert.deepEqual(table(files, 'xq20/data').cols, ['lite', 'full']);
   assert.deepEqual(setsUnder(files, 'no-such-device'), []);
 });
 
@@ -77,7 +77,7 @@ test('the Results column: none without results; the common version once, the oth
   assert.equal(results({ 'community/x/data': { page: '', rows: {} } }, 'community', 'x/data', rows), null);
   const r = results(map, 'community', 'x/data', rows);
   assert.equal(r.version, '0.4.0');
-  assert.equal(r.mixed, true);
+  assert.deepEqual(r.marks, { '0.4.4': '¹' });                      // the other version gets the first mark
   assert.deepEqual(r.byRow.map((e) => e.length), [2, 1, 0]);
   assert.equal(versionText(''), 'version not recorded');
   assert.equal(versionText('main 02e58594'), 'OpenMVIS main 02e58594');
@@ -103,4 +103,39 @@ test('every datasets folder a device page shows exists in the download list', ()
     if (dev.startsWith('_')) continue;
     for (const d of folders) assert.ok(list.some((f) => f.path.startsWith(d + '/')), `${dev}: ${d}`);
   }
+});
+
+test('sizes: GB, two decimals under 1, one under 10, whole above; no 1.00', () => {
+  assert.deepEqual([93.9e6, 926.7e6, 997e6, 1.04e9, 5.25e9, 9.96e9, 27.8e9].map(gb),
+    ['0.09', '0.93', '1.0', '1.0', '5.3', '10', '28']);
+});
+
+test('runs: one unnamed run is open / yaml; several keep their names; leaderboard runs share one open', () => {
+  const e = (label, result, version = 'v') => ({ label, result, config: `c-${label}`, version });
+  assert.deepEqual(runs([e('', 'r')], 'P'), { res: [{ href: 'r', text: 'open', version: 'v' }], cfg: [{ href: 'c-', text: 'yaml' }], paired: true });
+  const two = runs([e('', 'r1'), e('device run', 'r2', 'old')], 'P');
+  assert.deepEqual(two.res.map((x) => x.text), ['main', 'device']);
+  assert.deepEqual(two.cfg.map((x) => x.text), ['main', 'device']);
+  assert.deepEqual(runs([e('Kalibr IMU model', 'r')], 'P').res[0].text, 'Kalibr');
+  const lb = runs([e('T1', ''), e('T2', '')], 'P');
+  assert.deepEqual(lb.res, [{ href: 'P', text: 'open', version: 'v' }]);
+  assert.deepEqual(lb.cfg.map((x) => x.text), ['T1', 'T2']);
+  const mixed = runs([e('T6', ''), e('T6c t265', ''), e('device run', 'r', 'old')], 'P');
+  assert.deepEqual(mixed.res.map((x) => [x.href, x.text]), [['P', 'results'], ['r', 'device']]);
+  assert.equal(mixed.cfg.length, 3);
+  assert.equal(mixed.paired, false);
+  assert.deepEqual(runs([], 'P'), { res: [], cfg: [], paired: true });
+});
+
+test('grouping by kind: MGC splits into camera, IMU and magnetometer, labels as id over the rest', () => {
+  const files = JSON.parse(readFileSync(new URL('../public/downloads/datasets.json', import.meta.url))).files;
+  const t = table(files, 'converted/monado_mgc');
+  const g = groups(t.rows, 'kind');
+  assert.deepEqual(g.map((x) => [x.name, x.rows.length]), [['Camera calibration', 12], ['IMU calibration', 12], ['Magnetometer', 4]]);
+  assert.deepEqual([g[0].rows[1].id, g[0].rows[1].sub], ['MGC02', 'camcalib02 · take 1']);
+  assert.equal(g.flatMap((x) => x.rows).length, t.count);           // no row lost
+  assert.equal(t.rows[g[1].rows[0].index].recording, g[1].rows[0].recording);
+  assert.deepEqual(groups(t.rows).map((x) => [x.name, x.rows.length]), [['', 28]]);
+  assert.deepEqual(groups([{ recording: 'zed_only', label: 'zed_only' }], 'kind').map((x) => x.name), ['Other']);
+  assert.throws(() => groups(t.rows, 'size'), /unknown group rule/);
 });

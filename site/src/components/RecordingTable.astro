@@ -1,100 +1,135 @@
 ---
-// One download table for a recording set: a row per recording, a column per form (Full, Lite, ROS 2, Raw), totals.
-// The link text is the size; the file name is in title and aria-label. Logic: recordings.mjs. Data: the download list.
-// `note`: the key line under the table, one sentence per drawn column (this component drops the sentences of the
-// columns that are not drawn, so a note can be written once for the set). `code` in a note is shown as code; no
-// other markup. `prefix`: only the recordings whose name starts with it (groups sharing a folder). The table opts out
-// of Starlight's content styles (not-content) so five columns fit 360 px.
-// Results column: each recording's MVIS result, its config and the OpenMVIS version (recording_results.json); the
-// leaderboard sets have no per-recording result, so their rows link the results page and the configs.
+// One download table for a recording set: a row per recording, a column per form (Lite, ROS 2, Full, Raw), totals.
+// Format of datasets-cleanup stage 3c (2026-12-10): sizes in GB with the unit in the head (recordings.mjs `gb`), the
+// default form first and tagged, the ROS 2 cell says `.mcap`, links without underline. The exact size and the file
+// name are in title and aria-label. Logic: recordings.mjs. Data: the download list.
+// `note`: the key line under the table, one sentence per drawn column (sentences of columns that are not drawn are
+// dropped, so a note can be written once for the set). `code` in a note is shown as code; no other markup.
+// `prefix`: only the recordings whose name starts with it (groups sharing a folder). `group="kind"`: rows under a
+// heading per recording kind (Monado MGC, MOC). The table opts out of Starlight's content styles (not-content).
+// Result and Config columns: each recording's MVIS results and configs (recording_results.json); a version other than
+// the table's gets a footnote mark, listed in the key line. When the table is narrow (phones) Config folds under
+// Result into one column, so the table fits 360 px without scrolling sideways.
 import { files, size, type Repo } from './downloads';
-import { table, HEAD, clickName, results, versionText } from './recordings.mjs';
+import { table, HEAD, gb, clickName, results, runs, groups, versionText } from './recordings.mjs';
 import resultMap from '../data/recording_results.json';
-interface Props { repo: Repo; set: string; prefix?: string; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
-const { repo, set, prefix = '', note } = Astro.props;
+interface Props { repo: Repo; set: string; prefix?: string; group?: 'kind'; note: Partial<Record<'full' | 'lite' | 'ros2' | 'raw', string>> }
+const { repo, set, prefix = '', group, note } = Astro.props;
 const t = table(files(repo), set, prefix);
 const name = (f: any) => f.path.split('/').pop();
 const hub = `https://huggingface.co/datasets/calibench-vi/${repo}/tree/main/${set}`;
 const parts = (text: string) => text.split('`').map((x, i) => ({ code: i % 2 === 1, x }));
 const res = results(resultMap as any, repo, set, t.rows);
-const batch = (es: any[]) => es.filter((e) => !e.result);
-const own = (es: any[]) => es.filter((e) => e.result);
+const run = t.rows.map((_, i) => runs(res ? res.byRow[i] : [], res?.page ?? ''));
+const mark = (v: string) => res?.marks[v] ?? '';
+const gs = groups(t.rows, group);
+const width = 1 + t.cols.length + (res ? 2 : 0);
+const head = (c: string) => (c === 'ros2' ? HEAD[c] : `${HEAD[c]} (GB)`);
 ---
 
 <div class="rt not-content">
   <table>
-    <thead><tr><th scope="col">Recording</th>{t.cols.map((c) => <th scope="col">{HEAD[c]}</th>)}{res && <th scope="col" class="res">Results</th>}</tr></thead>
+    <thead>
+      <tr>
+        <th scope="col">Recording</th>
+        {t.cols.map((c) => (
+          <th scope="col">{head(c)}{c === 'lite' && <span class="tag">default</span>}</th>
+        ))}
+        {res && <><th scope="col" class="r">Result</th><th scope="col" class="r wide">Config</th></>}
+      </tr>
+    </thead>
     <tbody>
-      {t.rows.map((r, i) => (
-        <tr>
-          <th scope="row">{r.label}</th>
-          {t.cols.map((c) => {
-            const f = r.cells[c];
-            return f
-              ? <td><a href={f.url} title={name(f)} aria-label={`${name(f)}, ${size(f.bytes)}`}
-                       data-goatcounter-click={clickName(repo, f)}>{size(f.bytes)}</a></td>
-              : <td class="na" aria-label="none">–</td>;
-          })}
-          {res && (
-            <td class="res">
-              {batch(res.byRow[i]).length > 0 && (
-                <span class="re">
-                  {res.page && <><a href={res.page}>results page</a> · </>}config{' '}
-                  {batch(res.byRow[i]).map((e: any, k: number) => <>{k > 0 && ' · '}<a href={e.config}>{e.label}</a></>)}
-                  {batch(res.byRow[i])[0].version !== res.version && <span class="rv"> ({versionText(batch(res.byRow[i])[0].version)})</span>}
-                </span>
-              )}
-              {own(res.byRow[i]).map((e: any) => (
-                <span class="re">
-                  {e.label && <>{e.label}: </>}<a href={e.result}>result</a> · <a href={e.config}>config</a>
-                  {e.version !== res.version && <span class="rv"> ({versionText(e.version)})</span>}
-                </span>
-              ))}
-              {res.byRow[i].length === 0 && <span class="na">–</span>}
-            </td>
-          )}
-        </tr>
+      {gs.map((g) => (
+        <>
+          {g.name && <tr class="g"><th scope="rowgroup" colspan={width}>{g.name} <span>· {g.rows.length}</span></th></tr>}
+          {g.rows.map((r: any) => (
+            <tr>
+              <th scope="row">{g.name ? <><b>{r.id}</b> <span class="sub">{r.sub}</span></> : r.label}</th>
+              {t.cols.map((c) => {
+                const f = r.cells[c];
+                return f
+                  ? <td><a href={f.url} title={`${name(f)}, ${size(f.bytes)}`} aria-label={`${name(f)}, ${size(f.bytes)}`}
+                           data-goatcounter-click={clickName(repo, f)}>{c === 'ros2' ? '.mcap' : gb(f.bytes)}</a></td>
+                  : <td class="na" aria-label="none">–</td>;
+              })}
+              {res && (() => {
+                const { res: rl, cfg, paired } = run[r.index];
+                return (
+                  <>
+                    <td class="r">
+                      <span class="wide">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version)}</span>)}</span>
+                      <span class="fold">
+                        {paired
+                          ? rl.map((e: any, k: number) => <span class="ln"><a href={e.href}>{e.text}</a>{mark(e.version)} · <a href={cfg[k].href}>yaml</a></span>)
+                          : <><span class="ln">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version)}</span>)}</span>
+                              <span class="ln">{cfg.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a></span>)}</span></>}
+                      </span>
+                    </td>
+                    <td class="r wide">{cfg.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a></span>)}</td>
+                  </>
+                );
+              })()}
+            </tr>
+          ))}
+        </>
       ))}
-      <tr class="tot"><th scope="row">All {t.count}</th>{t.cols.map((c) => <td>{size(t.totals[c])}</td>)}{res && <td class="res">{res.page && <a href={res.page}>results page</a>}</td>}</tr>
+      <tr class="tot">
+        <th scope="row">All {t.count}</th>
+        {t.cols.map((c) => <td>{c === 'ros2' ? '' : gb(t.totals[c])}</td>)}
+        {res && <td class="r" colspan="2">{res.page && <a href={res.page}>results page</a>}</td>}
+      </tr>
     </tbody>
   </table>
 </div>
 <p class="rt-key">
   {t.cols.filter((c) => note[c]).map((c) => (
-    <span class="rt-n"><b>{HEAD[c]}:</b>{' '}{parts(note[c]!).map((p) => (p.code ? <code>{p.x}</code> : p.x))}{' '}</span>
+    <span class="rt-n"><b>{HEAD[c]}</b>{c === 'lite' && ' (default)'}:{' '}{parts(note[c]!).map((p) => (p.code ? <code>{p.x}</code> : p.x))}{' '}</span>
   ))}
+  {res && <span class="rt-n">Results: {versionText(res.version)}.{Object.entries(res.marks).map(([v, m]) => <> {m} {versionText(v)}.</>)}{' '}</span>}
+  <a href="/datasets/#forms">What the forms are</a>.
 </p>
-{res && (
-  <p class="rt-key">
-    <b>Results:</b> each MVIS result folder on the Hub and the config that made it, {res.mixed
-      ? <>made with {versionText(res.version)} where the row names no other version.</>
-      : <>all made with {versionText(res.version)}.</>}
-    {' '}A version without "main" is the one the result's report names; a development build names the release before it.
-  </p>
-)}
 <p class="rt-key">
   No account needed. File list: <a href={`/downloads/${repo}.json`}>JSON</a> · <a href={`/downloads/${repo}.csv`}>CSV</a>.
   <a href={hub}>Browse this folder on the Hub</a>.
 </p>
 
 <style>
-  .rt { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
+  .rt { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; container-type: inline-size; }
   .rt table { width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
-  .rt th, .rt td { padding: 0 0.4rem; white-space: nowrap; border-bottom: 1px solid var(--sl-color-gray-6); }
-  @media (max-width: 380px) { .rt th, .rt td { padding: 0 0.2rem; } .rt thead th { letter-spacing: 0; } }
+  .rt th, .rt td { padding: 0 0.4rem; white-space: nowrap; border-bottom: 1px solid var(--sl-color-gray-6); line-height: 2.4rem; }
   .rt thead th { font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: 0.03em;
     color: var(--sl-color-gray-2); background: var(--sl-color-gray-7, var(--sl-color-gray-6)); line-height: 2.25rem; }
   .rt thead th, .rt td { text-align: right; }
   .rt th:first-child { text-align: left; }
-  .rt tbody th { font-weight: 500; }
-  .rt td a { display: inline-block; min-height: 2.5rem; line-height: 2.5rem; color: var(--sl-color-text-accent); }
-  .rt tbody th { line-height: 2.5rem; background: transparent; }
+  .rt tbody th { font-weight: 500; background: transparent; }
+  .rt a { color: var(--sl-color-text-accent); text-decoration: none; }
+  .rt a:hover, .rt a:focus-visible { text-decoration: underline; }
+  .rt td a { display: inline-block; min-height: 2.4rem; }
   .rt td.na { color: var(--sl-color-gray-3); }
-  .rt tr.tot th, .rt tr.tot td { font-weight: 600; border-bottom: 0; line-height: 2.5rem; }
-  .rt td.res, .rt th.res { text-align: left; white-space: normal; min-width: 11rem; padding-left: 0.8rem; }
-  .rt td.res { line-height: 1.4; padding-top: 0.45rem; padding-bottom: 0.45rem; }
-  .rt td.res a { display: inline; min-height: 0; line-height: inherit; }
-  .rt td.res .re { display: block; }
-  .rt td.res .rv { color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
+  .rt .tag { font-size: 0.625rem; letter-spacing: 0.02em; text-transform: none; background: var(--sl-color-text-accent);
+    color: var(--sl-color-black); border-radius: 0.25rem; padding: 0.05rem 0.3rem; margin-left: 0.25rem; vertical-align: 0.05rem; }
+  .rt .r { text-align: left; padding-left: 0.9rem; }
+  .rt td.r { white-space: normal; line-height: 1.5; padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .rt td.r a { display: inline; min-height: 0; }
+  .rt td.r .run { display: inline-block; white-space: nowrap; margin-right: 0.5rem; }
+  .rt .fold { display: none; }
+  .rt tr.g th { text-align: left; font-size: var(--sl-text-xs); text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--sl-color-gray-2); line-height: 2rem; padding-top: 0.5rem; border-bottom-color: var(--sl-color-gray-5); }
+  .rt tr.g th span { color: var(--sl-color-gray-3); }
+  .rt .sub { color: var(--sl-color-gray-2); font-weight: 400; }
+  .rt tr.tot th, .rt tr.tot td { font-weight: 600; border-bottom: 0; }
+  /* narrow (phones): Config folds under Result, names wrap, the default tag goes under its head */
+  @container (max-width: 34rem) {
+    .rt th, .rt td { padding: 0 0.2rem; }
+    .rt .r { padding-left: 0.5rem; }
+    .rt .wide { display: none; }
+    .rt .fold { display: block; line-height: 1.5; padding: 0.3rem 0; }
+    .rt .fold .ln { display: block; }
+    .rt .fold a { display: inline; min-height: 0; }
+    .rt thead th { line-height: 1.3; padding-top: 0.4rem; padding-bottom: 0.4rem; white-space: normal; }
+    .rt .tag { display: block; width: max-content; margin: 0.2rem 0 0 auto; }
+    .rt tbody th { white-space: normal; line-height: 1.25; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    .rt tbody th .sub { display: block; font-size: var(--sl-text-xs); }
+  }
   .rt-key { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); margin-top: 0.5rem; }
 </style>
