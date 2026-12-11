@@ -8,7 +8,7 @@
 // `prefix`: only the recordings whose name starts with it (groups sharing a folder). `group="kind"`: rows under a
 // heading per recording kind (Monado MGC, MOC). The table opts out of Starlight's content styles (not-content).
 // Result and Config columns: each recording's MVIS results and configs (recording_results.json); a version other than
-// the table's gets a footnote mark, listed in the key line. When the table is narrow (phones) Config folds under
+// the table's gets a footnote number in <sup>, listed in the key line. When the table is narrow (phones) Config folds under
 // Result into one column, so the table fits 360 px without scrolling sideways.
 import { files, size, type Repo } from './downloads';
 import { table, HEAD, gb, clickName, results, runs, groups, versionText } from './recordings.mjs';
@@ -57,11 +57,11 @@ const head = (c: string) => (c === 'ros2' ? HEAD[c] : `${HEAD[c]} (GB)`);
                 return (
                   <>
                     <td class="r">
-                      <span class="wide">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version)}</span>)}</span>
+                      <span class="wide">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version) && <sup>{mark(e.version)}</sup>}</span>)}</span>
                       <span class="fold">
                         {paired
-                          ? rl.map((e: any, k: number) => <span class="ln"><a href={e.href}>{e.text}</a>{mark(e.version)} · <a href={cfg[k].href}>yaml</a></span>)
-                          : <><span class="ln">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version)}</span>)}</span>
+                          ? rl.map((e: any, k: number) => <span class="ln"><a href={e.href}>{e.text}</a>{mark(e.version) && <sup>{mark(e.version)}</sup>} · <a href={cfg[k].href}>yaml</a></span>)
+                          : <><span class="ln">{rl.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a>{mark(e.version) && <sup>{mark(e.version)}</sup>}</span>)}</span>
                               <span class="ln">{cfg.map((e: any) => <span class="run"><a href={e.href}>{e.text}</a></span>)}</span></>}
                       </span>
                     </td>
@@ -85,7 +85,7 @@ const head = (c: string) => (c === 'ros2' ? HEAD[c] : `${HEAD[c]} (GB)`);
   {t.cols.filter((c) => note[c]).map((c) => (
     <span class="rt-n"><b>{HEAD[c]}</b>{c === 'lite' && ' (default)'}:{' '}{parts(note[c]!).map((p) => (p.code ? <code>{p.x}</code> : p.x))}{' '}</span>
   ))}
-  {res && <span class="rt-n">Results: {versionText(res.version)}.{Object.entries(res.marks).map(([v, m]) => <> {m} {versionText(v)}.</>)}{' '}</span>}
+  {res && <span class="rt-n">Results: {versionText(res.version)}.{Object.entries(res.marks).map(([v, m]) => <> <sup>{m}</sup> {versionText(v)}.</>)}{' '}</span>}
   <a href="/datasets/#forms">What the forms are</a>.
 </p>
 <p class="rt-key">

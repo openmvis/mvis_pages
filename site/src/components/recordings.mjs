@@ -61,10 +61,10 @@ export function table(files, set, prefix = '') {
 // The Result and Config columns (datasets cleanup stages 3b, 3c): per row, the MVIS results of that recording from
 // site/src/data/recording_results.json (python/mvis_site/recording_results.py). Returns null when no row has one, so
 // the table draws no columns. `version` is the OpenMVIS version most results in the table name, printed once under
-// the table; a result made with another version gets that version's mark (`marks`).
+// the table; a result made with another version gets that version's mark (`marks`: 1, 2, ..., drawn as <sup>, since
+// the math check bans Unicode superscripts outside KaTeX).
 export const versionText = (v) => (v ? `OpenMVIS ${v}` : 'version not recorded');
 
-const MARKS = ['¹', '²', '³', '⁴', '⁵'];
 export function results(map, repo, set, rows) {
   const s = map[`${repo}/${set}`];
   if (!s) return null;
@@ -74,7 +74,7 @@ export function results(map, repo, set, rows) {
   for (const e of byRow.flat()) count.set(e.version, (count.get(e.version) ?? 0) + 1);
   const version = [...count.entries()].sort((a, b) => b[1] - a[1])[0][0];
   const marks = {};
-  for (const v of count.keys()) if (v !== version) marks[v] = MARKS[Object.keys(marks).length] ?? '*';
+  for (const v of count.keys()) if (v !== version) marks[v] = String(Object.keys(marks).length + 1);
   return { page: s.page, byRow, version, marks };
 }
 

@@ -77,7 +77,7 @@ test('the Results column: none without results; the common version once, the oth
   assert.equal(results({ 'community/x/data': { page: '', rows: {} } }, 'community', 'x/data', rows), null);
   const r = results(map, 'community', 'x/data', rows);
   assert.equal(r.version, '0.4.0');
-  assert.deepEqual(r.marks, { '0.4.4': '¹' });                      // the other version gets the first mark
+  assert.deepEqual(r.marks, { '0.4.4': '1' });                      // the other version gets the first mark
   assert.deepEqual(r.byRow.map((e) => e.length), [2, 1, 0]);
   assert.equal(versionText(''), 'version not recorded');
   assert.equal(versionText('main 02e58594'), 'OpenMVIS main 02e58594');
