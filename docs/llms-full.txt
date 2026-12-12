@@ -136,7 +136,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-23 devices from 17 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+24 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - Dibuli Prism-A4L
@@ -154,6 +154,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - RoboBaton Neo
 - SENSING TECH Astra S56
 - Tujian CyperStereo
+- Geosun GS-200G
 - HP Reverb G2
 - Insta360 ONE RS 1-Inch 360
 - Insta360 X6
@@ -177,6 +178,7 @@ Recordings and units from
 - Feekass
 Also calibrated, from public datasets
 
+- Geosun
 -
 
 -
@@ -351,6 +353,7 @@ CyperStereo four-camera module | CC BY 4.0 | CyperStereo | 2026-11-25 |
 RoboBaton Neo | CC BY 4.0 | Shared by the maker | 2026-11-25 |
 SENSING Astra S56 | CC BY 4.0 | Shared by the maker | 2026-11-27 |
 XGRIDS Lixel L2 Pro | CC BY 4.0 | OpenMVIS | 2026-12-04 |
+Geosun GS-200G | CC BY 4.0 | OpenMVIS | 2026-12-12 |
 Orbbec Gemini 2 | CC BY 4.0 | OpenMVIS | 2026-12-02 |
 Dibuli Prism-A4L | CC BY 4.0 | Dibuli, public example data | 2026-11-26 |
 XQ20 | CC BY 4.0 | Feekass | 2026-11-26 |
@@ -11329,6 +11332,8 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handhel
 
 - XGRIDS Lixel L2 Pro Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 200 Hz IMU
 
+- Geosun GS-200G Handheld SLAM LiDAR scanner: two rolling-shutter fisheyes with a 200 Hz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 200 Hz IMU
+
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
 
@@ -17054,6 +17059,303 @@ Format | ROS1 bags converted from the scanner's own file. Lite: every frame as J
 Board | AprilGrid 6×6, tag 65 mm (measured with a tape on the screen), spacing 0.3, family t36h11, shown on a TV |
 Data | Calibench-VI community, xgrids-lixel-l2-pro/data/. Recorded for this project; every face blacked out (recordings 1 and 2 on 2026-12-07, recording 3 on 2026-12-09), everything else as recorded |
 Configs and results | Calibench-VI community, xgrids-lixel-l2-pro/ |
+Licence | see License |
+
+AprilGrid 6 × 6, 488 × 488 mm. Standard pattern, to scale
+
+
+---
+
+# Geosun GS-200G camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/geosun-gs200g/
+
+## Demo and values
+
+Handheld SLAM LiDAR scanner from Geosun with a Livox-class LiDAR, two fisheye cameras of about 200° each and a 200 Hz IMU. Three hand-held recordings in front of an AprilGrid shown on a TV, solved as both fisheyes + IMU in one solve, with MVIS's fisheye edge views reaching about 105° from each lens axis. The cameras take one picture every 0.8 s and never see the board at the same time, so the IMU carries the solve between frames. Each tab is one recording.
+The 3D scene MVIS recovered from set 3, 30 s from 196 s, played at 2×. Faces are blacked out in the clip; the hosted recordings are as recorded.
+
+Reprojection median 0.55 px
+cam0–cam1 baseline 86.3 mm
+cam0 $t_d$, first row +24.00 ms +2.26 ms at mid-frame
+cam0 lever arm 44.2 mm
+
+Reprojection median 0.64 px
+cam0–cam1 baseline 85.6 mm
+cam0 $t_d$, first row +25.35 ms +3.95 ms at mid-frame
+cam0 lever arm 45.2 mm
+
+Reprojection median 0.68 px
+cam0–cam1 baseline 86.4 mm
+cam0 $t_d$, first row +28.28 ms +6.88 ms at mid-frame
+cam0 lever arm 44.0 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +11.2, +19.9, −37.9 | 44.2 | [−1.460, +0.057, −0.563] | +24.00 | past the fit |
+cam1 | +9.3, −66.4, −37.5 | 76.8 | [−0.016, +1.795, −1.911] | −20.64 | past the fit |
+
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +10.9, +19.7, −39.2 | 45.2 | [−1.461, +0.056, −0.565] | +25.35 | past the fit |
+cam1 | +9.1, −65.9, −39.0 | 77.2 | [−0.015, +1.794, −1.912] | −18.77 | past the fit |
+
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +10.2, +19.2, −38.3 | 44.0 | [−1.459, +0.055, −0.566] | +28.28 | past the fit |
+cam1 | +8.8, −67.2, −38.2 | 77.8 | [−0.013, +1.793, −1.912] | −17.77 | past the fit |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+### The three recordings compared
+
+All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right. Time offsets are for the middle image row.
+Camera | Recording | Lever arm (mm) | Focal length (px) | Centre (px) | Time offset (ms) | Corners |
+Left | Set 3 (756 s) | (11.21, 19.87, -37.86) | 982.95 / 979.65 | (1756.5, 1803.2) | 2.26 | 17,616 |
+Left | Set 2 (750 s) | (10.92, 19.67, -39.19) | 982.51 / 979.28 | (1757.8, 1802.8) | 3.95 | 13,280 |
+Left | Set 1 (611 s) | (10.25, 19.21, -38.27) | 983.93 / 980.24 | (1757.9, 1802.2) | 6.88 | 14,668 |
+Right | Set 3 (756 s) | (9.30, -66.41, -37.48) | 983.04 / 979.51 | (1845.3, 1793.1) | 1.73 | 18,120 |
+Right | Set 2 (750 s) | (9.12, -65.92, -39.05) | 983.22 / 979.58 | (1845.7, 1793.5) | 3.83 | 19,704 |
+Right | Set 1 (611 s) | (8.84, -67.22, -38.21) | 980.60 / 977.34 | (1845.4, 1792.7) | 4.22 | 11,016 |
+
+Lever arms agree within 1.6 mm and rotations within 0.17°; the distance between the cameras is 86.30, 85.61 and 86.44 mm. Focal lengths agree within 3.3 px and image centres within 1.4 px. IMU scale and misalignment repeat to about 0.1–0.2 %. Set 3 has the most corners and the lowest error (median 0.55 px against 0.64 and 0.68 px).
+These values come from MVIS as of 2026-12-12. Its edge-view layout (rings at 55°, 72° and 89°) finds about 3,000 more rim corners per recording than the layout before 2026-12-07; rim corners fit less tightly, so the medians are 0.02–0.06 px higher than with the earlier layout, while the lever arms move by up to 1.6 mm.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: past the fit, corners reach 105° from the axis · cam1: past the fit, corners reach 105° from the axis
+
+Calibrated field of view, horizontal × vertical. cam0: past the fit, corners reach 104° from the axis · cam1: past the fit, corners reach 105° from the axis
+
+Calibrated field of view, horizontal × vertical. cam0: past the fit, corners reach 105° from the axis · cam1: past the fit, corners reach 106° from the axis
+
+cam0 cam1
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ −0.19 ms Gyro–accel time offset $t_{ga}$ +0.03 ms Gyro–accel time offset $t_{ga}$ +0.56 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.19 ± 0.05 ms.
+Gyro scale x−0.15 %
+Gyro scale y−0.08 %
+Gyro scale z−0.36 %
+Accel scale x−0.10 %
+Accel scale y+0.02 %
+Accel scale z+0.23 %
+−8 %0+8 %
+
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.03 ± 0.04 ms.
+Gyro scale x−0.18 %
+Gyro scale y+0.05 %
+Gyro scale z−0.22 %
+Accel scale x−0.07 %
+Accel scale y−0.01 %
+Accel scale z+0.23 %
+−8 %0+8 %
+
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.56 ± 0.05 ms.
+Gyro scale x−0.19 %
+Gyro scale y−0.09 %
+Gyro scale z−0.22 %
+Accel scale x−0.05 %
+Accel scale y+0.00 %
+Accel scale z+0.24 %
+−8 %0+8 %
+
+Timing cam0 $t_d$, first row +24.00 ms cam0 $t_d$, first row +25.35 ms cam0 $t_d$, first row +28.28 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
+cam0 $t_d$+24.00 ms
+cam1 $t_d$−20.64 ms
+IMU $t_{ga}$−0.19 ms
+−30 ms0+30 ms
+
+cam0 $t_d$+25.35 ms
+cam1 $t_d$−18.77 ms
+IMU $t_{ga}$+0.03 ms
+−30 ms0+30 ms
+
+cam0 $t_d$+28.28 ms
+cam1 $t_d$−17.77 ms
+IMU $t_{ga}$+0.56 ms
+−30 ms0+30 ms
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 982.95 |
+fy px | 979.65 |
+cx px | 1756.46 |
+cy px | 1803.17 |
+k1 | 0.04064 |
+k2 | −0.01854 |
+k3 | 0.00084 |
+k4 | −0.00018 |
+Lever x mm | +11.21 |
+Lever y mm | +19.87 |
+Lever z mm | −37.86 |
+log(R) rad | [−1.4602, +0.0566, −0.5635] |
+$t_d$ ms | +24.004 |
+Reprojection px | 1.536 |
+Readout ms | −43.48 |
+cam1 |
+fx px | 983.04 |
+fy px | 979.51 |
+cx px | 1845.30 |
+cy px | 1793.11 |
+k1 | 0.03975 |
+k2 | −0.01844 |
+k3 | 0.00079 |
+k4 | −0.00017 |
+Lever x mm | +9.30 |
+Lever y mm | −66.41 |
+Lever z mm | −37.48 |
+log(R) rad | [−0.0159, +1.7949, −1.9114] |
+$t_d$ ms | −20.642 |
+Reprojection px | 1.845 |
+Readout ms | +44.75 |
+IMU |
+$t_{ga}$ ms | −0.19 ± 0.05 |
+
+Parameter | MVIS |
+cam0 |
+fx px | 982.51 |
+fy px | 979.28 |
+cx px | 1757.78 |
+cy px | 1802.81 |
+k1 | 0.04215 |
+k2 | −0.01996 |
+k3 | 0.00146 |
+k4 | −0.00030 |
+Lever x mm | +10.92 |
+Lever y mm | +19.67 |
+Lever z mm | −39.19 |
+log(R) rad | [−1.4606, +0.0561, −0.5647] |
+$t_d$ ms | +25.349 |
+Reprojection px | 1.941 |
+Readout ms | −42.81 |
+cam1 |
+fx px | 983.22 |
+fy px | 979.58 |
+cx px | 1845.74 |
+cy px | 1793.51 |
+k1 | 0.03726 |
+k2 | −0.01513 |
+k3 | −0.00067 |
+k4 | 0.00004 |
+Lever x mm | +9.12 |
+Lever y mm | −65.92 |
+Lever z mm | −39.05 |
+log(R) rad | [−0.0149, +1.7939, −1.9121] |
+$t_d$ ms | −18.766 |
+Reprojection px | 1.601 |
+Readout ms | +45.19 |
+IMU |
+$t_{ga}$ ms | +0.03 ± 0.04 |
+
+Parameter | MVIS |
+cam0 |
+fx px | 983.93 |
+fy px | 980.24 |
+cx px | 1757.86 |
+cy px | 1802.23 |
+k1 | 0.04042 |
+k2 | −0.01883 |
+k3 | 0.00093 |
+k4 | −0.00019 |
+Lever x mm | +10.25 |
+Lever y mm | +19.21 |
+Lever z mm | −38.27 |
+log(R) rad | [−1.4589, +0.0550, −0.5656] |
+$t_d$ ms | +28.280 |
+Reprojection px | 1.625 |
+Readout ms | −42.79 |
+cam1 |
+fx px | 980.60 |
+fy px | 977.34 |
+cx px | 1845.36 |
+cy px | 1792.73 |
+k1 | 0.03761 |
+k2 | −0.01426 |
+k3 | −0.00124 |
+k4 | 0.00015 |
+Lever x mm | +8.84 |
+Lever y mm | −67.22 |
+Lever z mm | −38.21 |
+log(R) rad | [−0.0129, +1.7927, −1.9117] |
+$t_d$ ms | −17.773 |
+Reprojection px | 1.938 |
+Readout ms | +43.99 |
+IMU |
+$t_{ga}$ ms | +0.56 ± 0.05 |
+
+## Limits
+
+- One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+- One picture every 0.8 s, and the two cameras never see the board in the same frame: each camera is tied to the other only through the IMU, and fast turns (up to 14 rad/s) leave gaps the IMU has to bridge.
+- The time offset falls from one recording to the next (left camera, middle row: 6.9, 4.0 and 2.3 ms). Automatic exposure (8–20 ms) explains only about 1 ms; we have not found the cause. Use the time offset of the recording you calibrate.
+- The maker's own numbers put the cameras 59.8 mm apart; we get 85.6–86.4 mm. Their reference point is not documented, so we do not compare lever arms with them.
+- The board is shown on a TV. Many frames show motion blur, which raises the P95 error.
+- Not affiliated with or endorsed by Geosun.
+
+## Specifications
+
+Published by the maker |
+Maker | Wuhan Geosun Navigation Technology (际上导航), gFireEye series |
+Cameras | 2 cameras, 20 MP each, 200° × 200°, timed capture |
+IMU | In the gSpin 210 POS, 200 Hz (about 197 Hz in these files) |
+LiDAR | 360° × −7…52°, 200,000 points/s, range 40 m at 10 % reflectivity; not used here |
+Size and weight | 16.5 × 12.0 × 32.4 cm, 1.0 kg |
+Measured in these recordings |
+Images in these recordings | 2 × 3600×3600 at 1.25 Hz (one picture every 0.8 s), stored by the scanner as colour JPEG, here grey; the right camera fires about 65 ms before the left |
+Lenses | 2 fisheye lenses; the board is seen out to about 105° from each lens axis |
+Shutter | Rolling; readout 43–45 ms, solved here; the two cameras read out in opposite row order |
+Exposure | Automatic, 8–20 ms per frame (from each image's EXIF) |
+Calibrated field of view | cam0 past the fit · cam1 past the fit |
+
+## How it was run
+
+- Both fisheyes with the IMU in one solve. Kannala-Brandt fisheye model (kb4), seeded from a camera-only solve of each camera and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. IMU noise measured on the still start of the recordings (gyro 0.001, accel 0.006 in MVIS units); gravity for Wuhan, 9.7936 $\mathrm{m/s^2}$; a robust (Huber, 20 px) reprojection cost. Board corners are found in the full image and in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz. Solved 2026-12-12 on the MVIS main branch from the hosted bags.
+
+## Dataset
+
+Recordings | 3 recordings, hand-held in front of the board: 611 s (764 frames per camera, 120,405 IMU samples), 750 s (937 frames per camera, 148,183 IMU samples) and 756 s (946 / 947 frames, 149,510 IMU samples) |
+Format | ROS1 bags converted from the scanner's own files, every frame, grey JPEG 95 (2.1, 2.7 and 2.8 GB) |
+Board | AprilGrid 6×6, tag 65 mm, spacing 0.3, family t36h11, shown on a TV |
+Data | Calibench-VI community, geosun-gs200g/data/. Recorded for this project; frames as recorded |
+Configs | Served from this site (see Calibrate it yourself) |
 Licence | see License |
 
 AprilGrid 6 × 6, 488 × 488 mm. Standard pattern, to scale
@@ -23453,18 +23755,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-23 devices calibrated
-55 + 23 cameras + IMUs on them
+24 devices calibrated
+57 + 24 cameras + IMUs on them
 5 chip makers named
-25 / 78 parts not known
+28 / 81 parts not known
 
-Image sensors 37 of 55 cameras named, on the devices below
+Image sensors 37 of 57 cameras named, on the devices below
 
-OmniVision 19 SmartSens 15 Sony 3 not known 18
+OmniVision 19 SmartSens 15 Sony 3 not known 20
 
-IMU chips 16 of 23 IMUs named, on the devices below
+IMU chips 16 of 24 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 8 not known 7
+Bosch 8 TDK InvenSense 8 not known 8
 
 ### OmniVision
 
@@ -23532,13 +23834,13 @@ IMU chips · 8 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 18 cameras on 9 devices
-Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2
+Image sensors · 20 cameras on 10 devices
+Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
 
 ### Not known
 
-IMU chips · 7 IMUs on 7 devices
-Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro
+IMU chips · 8 IMUs on 8 devices
+Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro GS-200G
 Tracking modules
 Device | Image sensor | IMU chip |
 Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
@@ -23623,6 +23925,9 @@ Insta360 X6 2 cameras · 1 IMU | Camera not known ×2
 Handheld scanners
 Device | Image sensor | IMU chip |
 XGRIDS Lixel L2 Pro 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+Geosun GS-200G 2 cameras · 1 IMU | Camera not known ×2
 | IMU not known
 |
 
