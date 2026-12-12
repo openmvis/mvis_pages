@@ -1,0 +1,40 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const cards = [
+  {
+    href: '/guides/calibration-motion/',
+    title: '2. Record the dataset',
+    body: 'Interactive 60 s motion guide designed to excite every spatial, temporal, and IMU intrinsic direction.',
+  },
+  {
+    href: '/guides/rolling-shutter/',
+    title: '5. Rolling-shutter calibration',
+    body: 'How to configure and verify per-camera line readout $t_{r,i}$ alongside global-shutter sensors.',
+  },
+  {
+    href: '/guides/multi-sensor-rigs/',
+    title: '6. Multi-IMU calibration',
+    body: 'Lever arms, inter-IMU clock offsets $t_{d,j}$, $t_{ga}$, and gyro-only mode for auxiliary IMUs.',
+  },
+  {
+    href: '/guides/roundtrip/',
+    title: '8. Round-trip validation',
+    body: 'Pre-correct a dataset with your calibration and re-solve to verify self-consistency without ground truth.',
+  },
+];
+---
+<div class="cn-grid not-content">
+  {cards.map((c) => (
+    <a class="example-card" href={c.href}>
+      <h3 class="example-card__title">{c.title}</h3>
+      <p class="cn-body" set:html={renderPlain(c.body)} />
+    </a>
+  ))}
+</div>
+
+<style>
+  .cn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-block: 1.15rem 1.35rem; }
+  @media (max-width: 36rem) { .cn-grid { grid-template-columns: 1fr; } }
+  .cn-body { margin: 0; font-size: 0.85rem; line-height: 1.45; color: var(--sl-color-gray-2); }
+</style>

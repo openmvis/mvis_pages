@@ -1,379 +1,215 @@
 ---
 title: Camera–IMU calibration
-description: Solve the cameras and IMUs of a rig in one graph, with IMU intrinsics and t_ga on, using the VI-Rig 4 IMUs + 4 cameras recording.
+description: Tutorial on camera–IMU calibration principles, covering spatiotemporal sensor models, ACI3 pre-integration, multi-sensor factor graphs, observability, initialization, and validation.
 pageType: guide
 ---
 
-Step 4 of the walkthrough. Here you solve the cameras and IMUs in one graph.
+import CamImuWorkflow from '../../../components/CamImuWorkflow.astro';
+import CamImuFramesTime from '../../../components/CamImuFramesTime.astro';
+import CamImuParadigms from '../../../components/CamImuParadigms.astro';
+import CamImuDegeneracy from '../../../components/CamImuDegeneracy.astro';
+import CamImuNext from '../../../components/CamImuNext.astro';
 
-- **You need:** the recording from [step 2](/guides/calibration-motion/) and the camera YAML from
-  [step 3](/guides/camera-calibration/).
-- **You get:** `cam_imu.json`, the calibration YAML `cam_imu_calib.yaml` and an HTML report.
-- **Check:** read the report's summary and the $t_{ga}$ of each IMU (section 5), then run the
-  [round trip](/guides/roundtrip/) of step 8.
+Visual–inertial estimation fuses complementary sensors: cameras provide drift-free geometric bearings to landmarks at tens of hertz, while inertial measurement units (IMUs) track rapid 3D angular velocity and specific force at hundreds of hertz. Before a filter or smoother can fuse them, it must know how the sensors sit in space, how their clocks align, and how to map raw electrical readings to physical units.
 
-The running example is recording 01 of our VI-Rig with 4 IMUs and 4 cameras
-([dataset page](/datasets/virig-4imus-4cams/)):
+This tutorial introduces the core principles of joint camera–IMU calibration from first principles, following the mathematical formulation of OpenMVIS ([Yang, Geneva, and Huang, IJRR 2024](https://doi.org/10.1177/02783649241245726)). Symbols follow [Notation & glossary](/concepts/notation/).
 
-- **Cameras:** a T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter).
-- **IMUs:** Xsens MTi-100, MicroStrain GX3-25 and GX3-35, and the T265 IMU.
+## 1. Why calibrate — and the 4-stage workflow
 
-The solve estimates, all at once:
+Mounting cameras and IMUs on a rigid body leaves three groups of unknowns that corrupt visual–inertial odometry (VIO) if left at nominal CAD or datasheet values:
 
-- **Extrinsics:** where each camera and IMU sits relative to the base IMU (lever arm and rotation).
-- **Time offset $t_d$:** the clock delay of each camera and each aux IMU to the base IMU.
-- **IMU intrinsics:** scale and misalignment of each gyroscope (`Dw`) and accelerometer (`Da`).
-- **$t_{ga}$:** the delay between an IMU's own gyroscope and accelerometer samples.
-- **Camera intrinsics:** refined from the step 3 result, not held fixed.
-- **Biases** of every gyroscope and accelerometer.
+- **Spatial extrinsics (${}^{I}_{C_i}\mathbf{T}$, ${}^{I}_{I_{s_j}}\mathbf{T}$):** A camera or auxiliary IMU displaced from the base IMU by a lever arm ${}^{I}\mathbf{p}$ experiences extra centripetal and tangential accelerations during rotation, while even a sub-degree rotational misalignment projects gravity into horizontal acceleration error.
+- **Temporal offsets ($t_{d,i}$, $t_{r,i}$, $t_{ga}$):** Separate hardware clocks, USB/MIPI transport delays, rolling-shutter row readout $t_{r,i}$, and internal gyro–accel resampling delay $t_{ga}$ mean measurements bearing the same numerical timestamp describe different instants of motion ([Why calibrate $t_{ga}$](/why/tga/)).
+- **Sensor intrinsics ($\mathbf{f}_i$, $\mathbf{d}_i$, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, biases):** Consumer and industrial MEMS IMUs exhibit 0.2 % to 2 % scale and axis-non-orthogonality errors that compound rapidly during dead-reckoning and cannot be reliably recovered online under planar or weakly excited operational motion ([Why calibrate the IMU](/why/imu/)).
 
-## 1. Point at the camera prior
+<span id="1-point-at-the-camera-prior"></span>
 
-Step 3 ([Camera-only calibration](/guides/camera-calibration/)) writes a camera
-YAML. Name it in the cam-IMU config:
+Across calibration frameworks, solving these parameters follows a universal four-stage workflow:
 
-```yaml title="virig_4imus_4cams_cam_imu.yaml"
-camera_input:
-  path: camera_prior.yaml
-```
+<CamImuWorkflow />
 
-- **What it gives:** the starting intrinsics of each camera (the prior).
-- **One file, in `cam_topics` order:** join the T265 and ELP results of step 3.
-  MVIS sorts the cameras by `id` and matches them to `cam_topics` by order. So
-  here the T265 fisheyes are `id` 0 and 1, the ELP left and right 2 and 3.
-- **Our example's prior:** [camera_prior.yaml](/media/guides/virig-4imus-4cams/camera_prior.yaml).
-  It joins earlier camera-only results and uses `equidistant` for the T265,
-  which gives the same result as `kb4` on this lens
-  ([step 3](/guides/camera-calibration/#3-choose-a-fisheye-model-for-the-t265)).
-  So the report lists the T265 cameras as `equidistant`.
-- **What happens next:** the cam-IMU solve refines the intrinsics (`estimate.camera.intrinsics: true`). It solves the extrinsics and time offsets itself; the prior's extrinsics are not used.
+## 2. Sensor and spatiotemporal models
 
-## 2. Write the config
+To place asynchronous cameras and IMUs into a single estimation problem, we choose one **base IMU** $\{I\}$ as both the body-frame origin and the reference clock $t_I$, while placing a known stationary calibration board $\{B\}$ in a gravity-aligned global frame $\{G\}$.
 
-This is the config of the [VI-Rig 4 IMUs + 4 cameras example](/benchmark/examples/virig-4imus-4cams/),
-recording 01, with two changes: `gravity: 9.8013` in place of the example's `gravity: 9.81` and its `site:` block,
-and every corner enters the solve in place of `two_anti`. The highlighted lines matter for this step.
+<CamImuFramesTime />
 
-```yaml title="virig_4imus_4cams_cam_imu.yaml" {1,3-4,10-16,24,26,36-43,45,47,49-50,52-55}
-gravity: 9.8013   # m/s², Newark, Delaware
-input:
-  format: ros1
-  path: 4imus_4cams_01.bag
-  cam_topics:
-  - /t265/fisheye1/image_raw
-  - /t265/fisheye2/image_raw
-  - /elp/split_sync_image_node/left/image_raw
-  - /elp/split_sync_image_node/right/image_raw
-  imu_topics:
-  - /imu/data
-  - /gx3_25/data
-  - /gx3_35/imu/data
-  - /t265/imu
-  window_mode: motion
-  segment_length: 80.0
-board:
-  board_type: apriltag
-  rows: 6
-  cols: 6
-  tag_size: 0.088
-  tag_spacing: 0.3
-  tag_family: t36h11
-  heights_file: board_shape_4imus_4cams.yaml
-camera_input:
-  path: camera_prior.yaml
-  cameras:
-  - {}
-  - factor_hz: 4.0
-  - estimate_readout: true
-    factor_hz: 4.0
-  - estimate_readout: true
-    factor_hz: 4.0
-solve:
-  max_iterations: 40
-  estimate_t_ga: true
-  sigma_t_ga: 0.01
-  vision_pose: imu
-  sigma_g: 0.00065
-  sigma_a: 0.0026
-  sigma_bg: 0.001
-  sigma_ba: 0.002
-estimate:
-  board_points: true
-  camera:
-    intrinsics: true
-    tr: false
-    td: true
-    extrinsics: true
-  imu:
-    intrinsics: dw_da
-    model: calyx
-    extrinsics: true
-    td: true
-output:
-  path: cam_imu.json
-```
+### 2.1 IMU measurement and inverse correction model
 
-What the highlighted lines do:
+<span id="3-turn-on-imu-intrinsics"></span>
+<span id="t_ga-gyroaccel-offset-on-by-default"></span>
 
-- **`gravity`: the local gravity, in $\mathrm{m/s^2}$.** MVIS holds the gravity magnitude fixed in the solve, so the
-  accelerometer scale `Da` takes up any error in it. Set the value where you recorded: the
-  [Local gravity](/reference/local-gravity/) page has a calculator and a table of cities from Singapore to London.
-  The report then says the value was set in the config; from MVIS 0.4.1 it also names the place in the comment.
+An ideal accelerometer at $\{I\}$ measures **specific force**—linear acceleration minus gravity ${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top$:
 
-  Or give the place with `site:`, for example
-  `site: {latitude_deg: 39.68, altitude_m: 40, name: "Newark, Delaware"}`. MVIS computes the WGS84 normal gravity
-  from `latitude_deg` (negative south of the equator) and `altitude_m`, and the report names the site. You can give
-  both keys if they agree within 0.01 $\mathrm{m/s^2}$.
+$$
+{}^{I}\mathbf{a}(t) = {}^{I}_{G}\mathbf{R}(t)\Big({}^{G}\ddot{\mathbf{p}}_I(t) - {}^{G}\mathbf{g}\Big)
+$$
 
-  With neither, MVIS uses 9.81 $\mathrm{m/s^2}$ and warns in the run log; near the equator `Da` then reads up to 0.3 % high.
-  At Newark the difference is only −0.09 %.
-- **`input`:** a ROS1 bag. The first `imu_topics` entry (`/imu/data`, the Xsens) is the **base IMU**. Every other sensor is solved relative to it.
-- **`window_mode: motion`:** MVIS uses the `segment_length` seconds (here 80 s) with the most IMU motion.
-- **`board.heights_file` + `estimate.board_points: true`:** solve the board shape too, starting from a measured shape. [`board_shape_4imus_4cams.yaml`](https://github.com/openmvis/openmvis/blob/main/examples/regression/mvis_elp/board_shape_4imus_4cams.yaml) ships with MVIS in `examples/regression/mvis_elp/`. Our board is not flat; a flat solve shifts the gyro scale and the lever arm ([why](/why/board-shape/)).
-- **`solve.corner_subsample`:** not set, so every corner of every tag enters the solve (the cam-IMU default, `all`). `two_anti` (two opposite corners per tag) is faster, but the board shape then gets only 72 of the 144 corners.
-- **`solve.estimate_t_ga: true`, `sigma_t_ga: 0.01`:** solve $t_{ga}$ for each IMU. Keep this on ([why](#t_ga-gyroaccel-offset-on-by-default)).
-- **`solve.vision_pose: imu`:** moves the pose to each corner's capture time with the raw base-IMU samples. It is the default.
-- **`sigma_g`, `sigma_a`, `sigma_bg`, `sigma_ba`:** gyro and accel noise, and their bias random walk.
-- **`estimate.camera`:** intrinsics free, $t_d$ and extrinsics solved.
-- **`estimate.imu`:** IMU intrinsics `dw_da` with the `calyx` model (see section 3), plus extrinsics and $t_d$ of the aux IMUs.
+Because $g = \lVert{}^{G}\mathbf{g}\rVert$ sets the reference magnitude at rest, any error in the configured gravity value is absorbed directly into the accelerometer scale (set it accurately for your recording site via [Local gravity](/reference/local-gravity/)).
 
-The other lines belong to later steps:
+Real MEMS gyroscopes and accelerometers measure along non-orthogonal internal triads $\{w\}$ and $\{a\}$ with per-axis scale errors, slowly drifting biases $(\mathbf{b}_g, \mathbf{b}_a)$, linear-acceleration leakage into the gyroscope ($\mathbf{T}_g$, g-sensitivity), and an internal time offset $t_{ga}$ between the accelerometer and gyroscope channels. Rather than parameterizing forward distortion matrices and inverting them at every step, calibration applies the exact **inverse correction model** directly inside the solver:
 
-- **`camera_input.cameras`:** one entry per camera, in `cam_topics` order. The three cameras after the first enter the graph at 4 frames per second (`factor_hz`), which keeps the solve small. The first camera keeps the cam-IMU default of 10 Hz.
-- **ELP readout lines** (`estimate_readout`, `tr`): `estimate.camera.tr: false` is the rig-wide default and holds the readout fixed. The per-camera `estimate_readout: true` on the two ELP entries overrides it, so the run solves the ELP readout and keeps the T265 (global shutter) at zero. Details in step 5, [Rolling-shutter calibration](/guides/rolling-shutter/).
-- **The three aux IMUs:** step 6, [Multi-IMU spatial-temporal calibration](/guides/multi-sensor-rigs/).
+$$
+{}^{I}\mathbf{a}(t) = {}^{I}_{a}\mathbf{R}\,\mathbf{D}_a\Big(\mathbf{a}_m(t + t_{ga}) - \mathbf{b}_a(t)\Big)
+$$
 
-For your own rig, change the topics, the board and the prior path. Keep the
-rest as a starting point.
+$$
+{}^{I}\boldsymbol{\omega}(t) = {}^{I}_{w}\mathbf{R}\,\mathbf{D}_w\Big(\boldsymbol{\omega}_m(t) - \mathbf{b}_g(t) - \mathbf{T}_g\,{}^{I}\mathbf{a}(t)\Big)
+$$
 
-## 3. Turn on IMU intrinsics
+- **Scale, misalignment, and triad gauge ($\mathbf{D}_w$, $\mathbf{D}_a$, ${}^{I}_{w}\mathbf{R}$, ${}^{I}_{a}\mathbf{R}$):** Because $\{w\}$, $\{a\}$, and $\{I\}$ together carry $3 + 3 + 3$ rotational degrees of freedom while inertial data only sees the *relative* rotation between the two triads, one convention must fix $\{I\}$:
+  - **`kalibr` and `rpng`** use triangular 6-parameter $\mathbf{D}_w$ and $\mathbf{D}_a$ matrices plus one 3-DoF inter-triad rotation ($6 + 6 + 9 + 3 = 24$ intrinsic scalars).
+  - **`calyx` (MVIS default)** sets $\{I\} = \{a\}$ with upper-triangular $\mathbf{D}_a$ (6) and folds the inter-triad rotation into a full $3\times 3$ matrix $\mathbf{D}_w$ (9), eliminating rotational nonlinearity during optimization and recovering ${}^{I}_{w}\mathbf{R}\,\mathbf{U}_w$ afterward via QR decomposition ($9 + 6 + 9 = 24$ scalars; full comparison in [IMU model](/concepts/imu-model/)).
+- **Internal gyro–accel offset ($t_{ga}$):** Many drivers stamp accelerometer and gyroscope channels together even when one channel is sampled slower and interpolated in firmware. Without $t_{ga}$, that internal phase lag leaks into the camera–IMU clock offset $t_{d,i}$ ([Why calibrate $t_{ga}$](/why/tga/)).
 
-`estimate.imu.intrinsics` sets how much of each IMU model we solve:
+### 2.2 Camera projection with clock offset and rolling shutter
 
-| Value | What is solved |
-|---|---|
-| `pinned` | nothing: `Dw` and `Da` stay at their start values |
-| `dw_da` | scale and misalignment of gyro (`Dw`) and accel (`Da`). Our setting, and the default |
-| `dw_da_r` | as `dw_da`, plus the gyro–accel rotation. Same as `dw_da` for `calyx`, which keeps that rotation inside `Dw` |
-| `full` | as `dw_da_r`, plus `Tg` (how linear acceleration leaks into the gyro) |
+A camera frame stamped at $t_C$ on its own clock does not expose all pixels simultaneously on the base-IMU clock. If camera $i$ has clock offset $t_{d,i}$ and whole-frame rolling-shutter readout duration $t_{r,i}$ ($t_{r,i} = 0$ for a global-shutter sensor), a board corner $m$ detected on image row $v_m$ of an $H$-row image was captured at base-IMU time:
 
-- **A bool also works:** `true` means `full`, `false` means `pinned`.
-- **`estimate.imu.model`** picks the model family: `calyx` (default), `kalibr` or `rpng`.
-- **Priors:** freed terms get a weak prior. `solve.sigma_dw_da` defaults to 0.1, `solve.sigma_tg` to 0.05.
+$$
+t_m = t_C + t_{d,i} + \eta(v_m)\,t_{r,i}
+$$
 
-```yaml title="virig_4imus_4cams_cam_imu.yaml"
-estimate:
-  imu:
-    intrinsics: dw_da   # pinned | dw_da | dw_da_r | full
-    model: calyx        # calyx | kalibr | rpng
-```
+where the row factor $\eta(v_m)$ measures the fraction of $t_{r,i}$ elapsed between the frame timestamp reference (top, middle, or bottom row) and row $v_m$ ([Camera model](/concepts/camera-model/#rolling-shutter)).
 
-What the terms mean: [IMU model](/concepts/imu-model/). Why it pays off:
-[Why calibrate the IMU](/why/imu/).
+Transforming landmark ${}^{B}\mathbf{p}_m$ (with optional out-of-plane board warp height $h_m$ along $\mathbf{e}_z$; see [Why calibrate the board shape](/why/board-shape/)) from the board frame $\{B\}$ into camera $\{C_i\}$ at instant $t_m$ yields the 2D reprojection residual against detected pixel $\mathbf{z}_{i,m}$:
 
-## 4. Run
+$$
+{}^{C_i}\mathbf{p}_m = \Big({}^{G}_{I}\mathbf{T}(t_m)\,{}^{I}_{C_i}\mathbf{T}\Big)^{-1}\,{}^{G}_{B}\mathbf{T}\,\Big({}^{B}\mathbf{p}_m + h_m\,\mathbf{e}_z\Big),
+\qquad
+\mathbf{r}_{\text{cam}}^{i,f,m} = \Pi\!\left({}^{C_i}\mathbf{p}_m;\ \mathbf{f}_i,\ \mathbf{d}_i\right) - \mathbf{z}_{i,m}
+$$
 
-```bash title="shell"
-mvis cam-imu -c virig_4imus_4cams_cam_imu.yaml
-```
+Notice how spatial and temporal parameters couple inside one equation: extrinsics ${}^{I}_{C_i}\mathbf{T}$ transform the ray geometrically, whereas timing parameters $(t_{d,i}, t_{r,i})$ shift *which* instant $t_m$ of the trajectory ${}^{G}_{I}\mathbf{T}(t)$ is queried ([Why calibrate rolling shutter](/why/rolling-shutter/)).
 
-- **Other bag:** `--bag <file>` replaces the config's source with that ROS1 bag.
-- **Time:** 31 min in our run (MVIS 0.4.1, 2026-11-25), on 16 CPU cores with
-  one thread for the linear-algebra libraries, with other jobs on the machine.
-  About 12 min of that is AprilTag detection on the four cameras; the solve
-  stages take about 19 min, of which the 6 iterations take about 16 min
-  (`solve_s` in the report's Appendix, Timing).
-- **Output:** in the folder of `output.path`:
-  - `cam_imu.json`: a summary of the solve.
-  - `cam_imu_calib.yaml`: the full calibration, the file to deploy.
-  - `cam_imu_camchain-imucam.yaml`: the same rig in Kalibr's camchain format.
-  - `cam_imu_board_shape.yaml`: the solved board shape (when `estimate.board_points` is on).
-  - `cam_imu_report.html`: the report.
-  - `cam_imu_views.json`: the data of the report's 3D views.
+## 3. Joint estimation principles
 
-## 5. Read the result
+Because every reprojection residual depends on the trajectory pose ${}^{G}_{I}\mathbf{T}(t_m)$ and every inertial residual constrains how that trajectory evolves between frames, spatial, temporal, and intrinsic parameters cannot be decoupled without losing accuracy. Modern calibrators solve all active variables $\mathbf{x}$ together in one maximum-a-posteriori nonlinear least-squares problem:
 
-Recording 01 gives the values below. The full table and a 3D view of the rig
-are on the [example page](/benchmark/examples/virig-4imus-4cams/#solved-rig).
+$$
+\min_{\mathbf{x}}\;
+\sum_{i,f}\rho\!\left(\big\lVert\mathbf{r}_{\text{cam}}^{i,f}\big\rVert^2_{\sigma_{px}}\right)
++ \sum_{k}\big\lVert\mathbf{r}_{\text{imu}}^{k}\big\rVert^2_{\mathbf{P}_k}
++ \sum_{j,k}\big\lVert\mathbf{r}_{\text{aux}}^{j,k}\big\rVert^2_{\mathbf{P}_{j,k}}
++ \sum_{p}\big\lVert\mathbf{r}_{\text{prior}}^{p}\big\rVert^2_{\boldsymbol{\Sigma}_p}
+$$
 
-**The report.** Every run writes `cam_imu_report.html` next to `cam_imu.json`.
-It has these sections:
+where $\rho(\cdot)$ is a robust Huber loss on pixel residuals, $\mathbf{P}_k$ and $\mathbf{P}_{j,k}$ are propagated inertial covariances, and $\boldsymbol{\Sigma}_p$ encodes gauge and regularization priors ([Camera–IMU calibration math](/concepts/camera-imu-math/)).
 
-- **Summary:** status, the gravity used and where it came from (the config value, or the site and its city), reprojection median and P95, $\chi^2/\text{dof}$ of the camera and
-  IMU terms with a grade each, and the base IMU's $t_{ga}$. $\chi^2/\text{dof}$ near 1 means
-  the residuals match the noise you set; well below 1 (0.13 here) means the
-  noise settings are conservative.
-- **3D Geometry:** the solved rig path around the board as a player, and the
-  rig to scale.
-- **Cameras:** per camera, intrinsics, distortion, lever arm and rotation
-  (log(R), rad) with their $\sigma$, $t_d$, readout time, and the corner accounting
-  (corners used, past the lens fold, dropped as outliers).
-- **Board Shape:** the solved corner heights as a table and a map, with the
-  median $\sigma$ of a height. Shown because `estimate.board_points` is on.
-- **Reprojection Analysis:** error by frame, by tag and over the board, per
-  camera.
-- **Motion & Excitation:** the angular velocity of the solved path, which shows
-  how well the motion constrains the lever arms and $t_d$.
-- **Base IMU, Aux IMUs, IMU Residuals:** biases and their drift, `Dw`, `Da`,
-  `Tg` and $t_{ga}$ of each IMU; each aux IMU's pose and $t_d$ relative to the
-  base IMU. The block is titled "IMU intrinsics (full)" whatever level you
-  solve; with `dw_da`, as here, `Tg` stays at zero. With the `calyx` model the
-  report also splits `Dw` as R · U: a misalignment rotation R (as log(R)) times
-  U, the per-axis scale and cross-coupling. IMU Residuals gives the residuals per
-  state block (rotation, position, velocity, bias steps).
-- **Appendix** (folded): Timing, the files the run wrote, and the config it read.
+### 3.1 Continuous B-splines vs. discrete states with ACI3 pre-integration
 
-This is the report of the recording 01 run, unchanged except that local folder
-names are cut down to file names:
+<span id="6-leave-state_hz-alone"></span>
 
-<iframe class="mvis-report" src="/media/guides/virig-4imus-4cams/cam_imu_report.html" title="MVIS cam-IMU report, VI-Rig 4 IMUs + 4 cams, recording 01" loading="lazy" style="width:100%;height:80vh;border:1px solid var(--sl-color-gray-5);border-radius:0.4rem"></iframe>
+The central algorithmic choice in camera–IMU calibration is how to represent the continuous motion of a sensor rig observed by asynchronous 10–60 Hz cameras and 200–1000 Hz IMUs:
 
-[Open the report full screen](/media/guides/virig-4imus-4cams/cam_imu_report.html) (HTML, 13.4 MB).
+<CamImuParadigms />
 
-**Fit and geometry:**
+In the discrete pre-integration formulation (**ACI3**, analytic combined IMU integration with intrinsics), corrected base-IMU readings between two discrete states $t_k$ and $t_{k+1}$ (spaced at 30 Hz by default) are integrated once in closed form into relative rotation, velocity, and position increments $(\Delta\bar{\mathbf{R}}_k,\ \Delta\bar{\mathbf{v}}_k,\ \Delta\bar{\mathbf{p}}_k)$. Stacking biases, the 24 IMU intrinsics $\mathbf{x}_{in}$, and $t_{ga}$ into $\boldsymbol{\beta}$, small solver updates $\delta\boldsymbol{\beta}$ correct the pre-integrated measurements to first order:
 
-| Value | Recording 01 |
-|---|---|
-| Reprojection median, all cameras | 0.24 px (rms 0.51, p95 0.68) |
-| cam0–cam1 baseline (T265 pair) | 63.7 mm |
-| cam0 $t_d$ | −5.39 ms |
-| cam0 lever arm | 131.0 mm |
-| Board shape | 9.2 mm peak to peak, 2.2 mm RMS (144 of 144 corners seen) |
+$$
+\Delta\mathbf{R}_k(\boldsymbol{\beta}) \approx \Delta\bar{\mathbf{R}}_k\,\mathrm{Exp}\!\big(\mathbf{J}_R\,\delta\boldsymbol{\beta}\big),
+\qquad
+\Delta\mathbf{v}_k(\boldsymbol{\beta}) \approx \Delta\bar{\mathbf{v}}_k + \mathbf{J}_v\,\delta\boldsymbol{\beta},
+\qquad
+\Delta\mathbf{p}_k(\boldsymbol{\beta}) \approx \Delta\bar{\mathbf{p}}_k + \mathbf{J}_p\,\delta\boldsymbol{\beta}
+$$
 
-- **cam0:** T265 left. cam1 is T265 right, cam2 and cam3 are ELP left and right.
-- **144 of 144 corners:** every corner enters the solve, so every height is
-  solved. With `two_anti`, the other 72 would stay at the measured shape from
-  `heights_file`.
-- **Reprojection** shows how well the model fits the corners. It does not show
-  how accurate the model is.
+- **Why first-order intrinsic Jacobians matter:** Without $\mathbf{J}_R, \mathbf{J}_v, \mathbf{J}_p$ with respect to $\mathbf{x}_{in}$ and $t_{ga}$, changing any entry of $\mathbf{D}_w$ or $\mathbf{D}_a$ during Levenberg–Marquardt optimization would require re-integrating every raw IMU message in the recording. Analytic Jacobians keep the graph sparse and fast, triggering re-integration only when $t_{ga}$ moves past a 3 ms threshold ([Base IMU factor](/concepts/camera-imu-math/base-imu/)).
+- **Eliminating pose interpolation error at corner times:** Because a rolling-shutter corner capture time $t_m$ rarely lands on a 30 Hz state $t_k$, MVIS propagates the nearest anchor state ${}^{G}_{I_k}\mathbf{T}$ across the short signed offset $\Delta_m = t_m - t_k$ using the corrected raw base-IMU samples rather than linear pose interpolation—preventing high-rate angular acceleration from biasing $t_{d,i}$, $t_{r,i}$, or $\mathbf{D}_w$ ([Camera–IMU calibration math](/concepts/camera-imu-math/#where-was-the-imu-at-that-time)).
 
-**Base IMU (Xsens) intrinsics**, the diagonal of the full `Dw` and `Da` matrices
-(the report's "IMU intrinsics (full)"; `Dw_diag` and `Da_diag` in `cam_imu.json`):
+### 3.2 Scaling to multi-camera and multi-IMU rigs
 
-| | x | y | z |
-|---|---|---|---|
-| `Dw` (gyro) | 0.99849 | 0.99786 | 1.00076 |
-| `Da` (accel) | 0.99917 | 0.99609 | 1.00053 |
+A multi-sensor rig with $N$ cameras and $M$ IMUs does not require $M$ independent 6-DoF trajectories:
 
-**$t_{ga}$ per IMU:**
+- **Multi-camera fusion:** Every global-shutter and rolling-shutter camera attaches reprojection factors to the same base-IMU trajectory and stationary board $\{B\}$. Jointly refining camera intrinsics $(\mathbf{f}_i, \mathbf{d}_i)$ inside the camera–IMU graph lets inertial scale and cross-camera overlap tighten lens and baseline estimates together ([Why calibrate cameras together](/why/multi-camera/)).
+- **Auxiliary IMUs via rigid-body pose mapping:** Each auxiliary IMU $j$ introduces its own extrinsics ${}^{I}_{I_s}\mathbf{T}$, clock offset $t_{d,j}$, 24 intrinsics, $t_{ga}$, and knot velocities/biases, while deriving its 6-DoF pose directly from the base IMU state and corrected angular rate ${}^{I_s}\boldsymbol{\omega}_k$ across the residual clock shift $\delta t_d$:
 
-| IMU | $t_{ga}$ ms |
-|---|---|
-| Xsens (base) | −0.82 ± 0.02 |
-| GX3-25 | +0.10 ± 0.02 |
-| GX3-35 | +0.01 ± 0.02 |
-| T265 IMU | −6.74 ± 0.02 |
+  $$
+  {}^{G}_{I_s}\mathbf{R}_k = {}^{G}_{I_k}\mathbf{R}\,\mathrm{Exp}\!\Big({}^{I}_{I_s}\mathbf{R}\,{}^{I_s}\boldsymbol{\omega}_k\,\delta t_d\Big)\,{}^{I}_{I_s}\mathbf{R},
+  \qquad
+  {}^{G}\mathbf{p}_{I_s,k} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\delta t_d + {}^{G}_{I_k}\mathbf{R}\,\mathrm{Exp}\!\Big({}^{I}_{I_s}\mathbf{R}\,{}^{I_s}\boldsymbol{\omega}_k\,\delta t_d\Big)\,{}^{I}\mathbf{p}_{I_s}
+  $$
 
-- **Rotations** are in `cam_imu.json` as log(R) rotation vectors in rad.
-- **The T265 IMU** has by far the largest $t_{ga}$. The other three stay under 1 ms.
+  When an auxiliary IMU has an unreliable or driver-interpolated accelerometer, dropping the velocity and accelerometer rows yields a **gyro-only factor** that still calibrates ${}^{I}_{I_s}\mathbf{R}$, $t_{d,j}$, $\mathbf{D}_w$, and $\mathbf{b}_g$ cleanly ([Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/), [Why calibrate IMUs together](/why/multi-imu/)).
 
-**Over 15 recordings** ([results page](/benchmark/results/virig-4imus-4cams/),
-the "ELP RS stereo + two IMUs (IMUs only)" rows). These runs use a different
-setup: the ELP pair only, the T265 IMU as base IMU, the Xsens as aux IMU, and
-the Kalibr IMU model. So they are not the same quantities as the tables above;
-the Xsens $t_{ga}$, for example, is −0.47 ms there against −0.82 ms here. sd is
-the standard deviation over the 15 recordings.
+## 4. Observability analysis and motion excitation
 
-| IMU | `Da` diagonal x / y / z, median | $t_{ga}$ ms, median |
+Formulating the full factor graph does not guarantee that a recording determines every parameter. A parameter is **observable** only if perturbing it changes the predicted pixel or inertial measurements—equivalently, if the Jacobian of the stacked residuals has no nullspace along that parameter's direction.
+
+### 4.1 The 4 unobservable global directions vs. gravity and scale
+
+Because cameras measure relative bearings to $\{B\}$ and IMUs measure body-frame angular velocity and specific force, shifting the entire world (board plus trajectory) in 3D space or rotating it around the vertical gravity vector changes no sensor reading:
+
+- **Never observable (4 global gauge DoFs):** Global 3D position (3 DoFs) and global rotation about ${}^{G}\mathbf{g}$ (1 DoF). A solver pins these four directions with a gauge prior on the initial pose.
+- **Observable global quantities:** **Tilt relative to gravity** (2 DoFs) is observable because the accelerometer senses the direction of ${}^{G}\mathbf{g}$ in $\{I\}$; **metric scale** is observable from both the known physical spacing of the calibration board and accelerometer measurements in $\mathrm{m/s^2}$ ([Observability](/concepts/observability/)).
+
+### 4.2 Why specific parameters require specific motions
+
+Inspecting the kinematics and measurement derivatives from Sections 2 and 3 reveals exactly which physical excitation unlocks each calibration block:
+
+1. **Rotational excitation unlocks extrinsics and $\mathbf{D}_w$:** Differentiating ${}^{G}\mathbf{p}_{C_i} = {}^{G}\mathbf{p}_I + {}^{G}_{I}\mathbf{R}\,{}^{I}\mathbf{p}_{C_i}$ twice shows that a lever arm enters translational dynamics exclusively through angular velocity and angular acceleration:
+
+   $$
+   {}^{G}\ddot{\mathbf{p}}_{C_i} - {}^{G}\ddot{\mathbf{p}}_I = {}^{G}_{I}\mathbf{R}\Big(\big({}^{I}\dot{\boldsymbol{\omega}}\big)^\wedge + \big(({}^{I}\boldsymbol{\omega})^\wedge\big)^2\Big)\,{}^{I}\mathbf{p}_{C_i}
+   $$
+
+   At the same time, ${}^{I}\boldsymbol{\omega}(t) = {}^{I}_{C_i}\mathbf{R}\,{}^{C_i}\boldsymbol{\omega}(t)$ requires rotation around at least two non-parallel axes to fix ${}^{I}_{C_i}\mathbf{R}$, and column $n$ of $\mathbf{D}_w$ receives signal only when axis $n$ rotates.
+
+2. **Gravity re-orientation separates $\mathbf{D}_a$ from $\mathbf{b}_a$:** Hand-held linear acceleration is typically smaller than $1\,g \approx 9.8\,\mathrm{m/s^2}$. Tilting the rig so every accelerometer axis points up and down through ${}^{G}\mathbf{g}$ provides large, varied specific-force vectors that decouple $\mathbf{D}_a$ from $\mathbf{b}_a$. By contrast, g-sensitivity $\mathbf{T}_g$ requires strong linear acceleration *simultaneous* with 3-axis rotation, so it is weakly excited by hand and usually kept pinned unless tested on a dynamic fixture.
+
+3. **Time-varying velocities and jerk unlock $t_{d,i}$, $t_{r,i}$, and $t_{ga}$:** Differentiating the reprojection pose and accelerometer resampling with respect to time offsets gives:
+
+   $$
+   \frac{\partial\,{}^{G}_{I}\mathbf{T}(t_m)}{\partial t_{d,i}} \;\propto\; \begin{bmatrix} {}^{I}\boldsymbol{\omega}(t_m) \\ {}^{G}\mathbf{v}_I(t_m) \end{bmatrix},
+   \qquad
+   \frac{\partial\,\mathbf{r}_{\text{cam}}}{\partial t_{r,i}} = \eta(v_m)\,\frac{\partial\,\mathbf{r}_{\text{cam}}}{\partial t_{d,i}},
+   \qquad
+   \frac{\partial\,\mathbf{a}_m(t + t_{ga})}{\partial t_{ga}} = \dot{\mathbf{a}}_m(t)
+   $$
+
+   Brisk speed reversals decouple $t_{d,i}$ from ${}^{I}_{C_i}\mathbf{T}$ and expose $t_{ga}$ through $\dot{\mathbf{a}}_m$, while sweeping board corners across all image rows separates $t_{r,i}$ from $t_{d,i}$.
+
+When a recording violates these conditions, the solver still converges with small pixel residuals, but unexcited directions remain stuck near their priors with wide posterior uncertainty ([Degeneracy](/concepts/degeneracy/)):
+
+<CamImuDegeneracy />
+
+### 4.3 Practical recording trade-off: camera coverage vs. IMU excitation
+
+Observability creates a practical tension during data collection:
+
+- **Cameras prefer slow, edge-filling framing:** Accurate focal length $\mathbf{f}_i$ and radial or fisheye distortion $\mathbf{d}_i$ require sharp corner detections distributed right up to the image borders and corners at varied viewing angles ([Why image-edge coverage matters](/why/image-edge/), [Why `kb4` for fisheye](/why/kb4/)).
+- **IMUs and timing demand brisk 6-axis motion:** Rapid rotations and reversals excite lever arms, $\mathbf{D}_w$, $t_{d,i}$, $t_{r,i}$, and $t_{ga}$, but induce motion blur and partial board visibility if exposure time is long.
+
+Separating **Stage 1 (slow camera-only recording)** from **Stage 2 (short-exposure 6-axis camera–IMU recording)** resolves both requirements cleanly: Stage 1 locks the outer distortion field from crisp full-frame views, and Stage 2 refines the full spatiotemporal and inertial state with short 1–3 ms exposures.
+
+## 5. Initialization, convergence, and verification
+
+<span id="5-read-the-result"></span>
+<span id="batch-many-recordings-from-one-config"></span>
+
+### 5.1 Staged initialization for a non-convex problem
+
+Even when every parameter is observable, the joint cost in Section 3 is strongly **non-convex**. Time offsets shift oscillatory angular-rate signals—creating periodic local minima if $t_{d,i}$ starts tens of milliseconds off—while an uninitialized gravity direction leaks $\frac{1}{2}\,g\,\Delta t^2$ into double-integrated position residuals.
+
+Reliable solvers therefore reach the full nonlinear graph through closed-form stages ([Calibration graph](/concepts/calibration-graph/#stages-of-a-cameraimu-run)):
+
+1. **Visual PnP track:** Using the Stage 1 camera prior $(\mathbf{f}_i, \mathbf{d}_i)$, estimate board-to-camera poses for frames with sufficient corner spread.
+2. **Angular-rate correlation:** Cross-correlate visual angular velocity (or auxiliary-IMU gyro streams) against the base gyroscope to recover coarse clock offset $t_d$, closed-form extrinsic rotation (via Kabsch SVD alignment), and initial gyroscope bias $\mathbf{b}_g$.
+3. **Linear gravity and velocity alignment:** Holding $\mathbf{D}_w = \mathbf{D}_a = \mathbf{I}$, $\mathbf{T}_g = \mathbf{0}$, and $\mathbf{b}_a = \mathbf{0}$, solve a linear least-squares system for gravity direction in $\{I\}$, state velocities, and a coarse lever arm (falling back to zero lever arm if linear uncertainty is wide).
+4. **Damped joint optimization with weak priors:** Run Levenberg–Marquardt over all variables simultaneously, placing weak zero-mean priors on freed IMU intrinsics ($\sigma = 0.1$ on $\mathbf{D}_w, \mathbf{D}_a$) and $t_{ga}$ ($\sigma = 10$ ms) so any weakly excited direction stays bounded rather than diverging.
+
+### 5.2 Verifying a calibration without ground truth
+
+A low reprojection median (for example, $0.2\text{–}0.3$ px) confirms that the model **fits the detected corners**, not that the physical parameters are accurate: trajectory states or extrinsics can easily absorb a biased time offset or unexcited scale factor on a single take. Without external CAD or motion-capture truth, validate a calibration across three independent axes:
+
+| Check | What it tests | Warning sign of a flawed solve |
 |---|---|---|
-| T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.697 (sd 0.135) |
-| Xsens | 0.99997 / 0.99932 / 1.00093 | −0.466 (sd 0.237) |
+| **Posterior marginal $1\sigma$** | Fisher information along each parameter direction on this recording | Posterior $1\sigma$ stays near the weak prior (e.g. $\approx 0.1$ on $\mathbf{D}_w,\ \mathbf{D}_a$), indicating degenerate motion |
+| **Multi-take repeatability** | Empirical parameter spread across 5–15 independent recordings of the same rig | Parameter jumps across takes by far more than its single-run $1\sigma$, revealing unmodeled effects or weak excitation |
+| **Closed-loop & VIO validation** | Physical self-consistency on pre-corrected streams and downstream odometry | [Round-trip re-calibration](/guides/roundtrip/) leaves residual $t_d$, $t_{ga}$, or scale error away from zero/identity, or downstream VIO ATE degrades ([Digital-twin check](/guides/simulation/), [Evaluation & metrics](/reference/evaluation/)) |
 
-- **T265:** the `Da` diagonal sits 1.7 to 2.0 % above 1 on every axis.
-- **Xsens:** stays within 0.1 % of 1.
-- **Why this table:** one run says little; the spread over many recordings
-  shows how repeatable a value is.
+## Next steps
 
-## 6. Leave `state_hz` alone
+<CamImuNext />
 
-`solve.state_hz` sets how many pose, velocity and bias states per second the
-solve keeps. It **defaults to 30 Hz**; our config does not set it. In our tests
-on several rigs:
-
-- **Fast motion:** at low rates the states undersample the motion. The
-  reprojection error, lever arm and $t_d$ drift, and settle around 30 Hz.
-- **Slow, smooth motion:** the rate does not matter.
-- **Not affected either way:** stereo baseline, IMU intrinsics and biases.
-
-So:
-
-- **Leave it at 30** unless your motion is slow and you want the speed.
-- **Check it first** if $t_d$ or the lever arm look wrong on a fast-moving rig.
-
-## Batch: many recordings from one config
-
-To calibrate many recordings at once, list them under `input.bags` instead of a
-single `path`:
-
-```yaml title="virig_4imus_4cams_cam_imu.yaml"
-input:
-  format: ros1
-  bags:
-    - 4imus_4cams_01.bag
-    - 4imus_4cams_02.bag
-    - 4imus_4cams_03.bag
-```
-
-- **Output:** each bag gets its own `bag<NN>/` folder in the folder of `output.path` (`results/sweep` when it has none). `<NN>` is the bag's trailing number (`4imus_4cams_01.bag` gives `bag01`).
-- **Formats:** ROS1 bags, ROS2 bags and EuRoC `mav0` folders all work. Each inherits the config's format (`input.format`: `ros1`, `ros2` or `euroc`).
-- **Use:** a repeatability sweep over many recordings.
-
-The spread of extrinsics and intrinsics across recordings tells you far more
-about accuracy than any single run's residual.
-
-## $t_{ga}$: gyro–accel offset (on by default)
-
-$t_{ga}$ is each IMU's *internal* delay between its gyroscope and its
-accelerometer. MVIS solves it by default, and our config sets it:
-
-```yaml title="virig_4imus_4cams_cam_imu.yaml"
-solve:
-  estimate_t_ga: true
-```
-
-A driver that resamples the accelerometer to the gyro rate adds a timing
-offset. Without $t_{ga}$, that offset leaks into $t_d$.
-
-The T265 is the clearest case:
-
-- **IMU:** Bosch BMI055, 62.5 Hz accel interpolated to 200 Hz.
-- **Measured:** $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.697 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
-- **Not a pure shift:** the delay changes with the motion, so one $t_{ga}$ is a compromise.
-
-Details in [IMU model](/concepts/imu-model/). Why it matters, with real numbers:
-[Why calibrate $t_{ga}$](/why/tga/).
-
-## Awkward IMUs
-
-For an accelerometer you cannot trust, there are two options: $t_{ga}$ (above),
-or calibrate the IMU from its gyro alone.
-
-**Gyro-only:** calibrate an aux IMU from its gyro alone.
-
-- **Solved:** extrinsic rotation, $t_d$, `Dw`, gyro bias.
-- **Pinned:** lever arm, `Da`, `Tg`.
-
-```yaml title="virig_4imus_4cams_cam_imu.yaml"
-input:
-  imus:
-    - {}                     # base IMU: needs the accel
-    - {gyro_only: true}      # aux IMU
-```
-
-- **Order:** entries match `imu_topics` by order.
-- **Not on the base IMU:** the base needs its accelerometer for gravity and metric scale.
-- **Gyro-only or $t_{ga}$:** both target the same failure. When to prefer which:
-  [IMU model](/concepts/imu-model/#gyro-only-auxiliaries).
-
-## Next
-
-- **Step 5:** [Rolling-shutter calibration](/guides/rolling-shutter/) explains the ELP readout lines.
-- **Step 6:** [Multi-IMU spatial-temporal calibration](/guides/multi-sensor-rigs/) explains the three aux IMUs.
-- **Step 7:** [Digital-twin check](/guides/simulation/) tests the solver on a copy of the rig with known truth.
-- **Step 8:** [Round-trip validation](/guides/roundtrip/) checks the result. Do not stop at the residual:
-
-  ```bash title="shell"
-  mvis roundtrip -c virig_4imus_4cams_cam_imu.yaml
-  ```
-
-- **Why it matters:** [Why calibrate the IMU](/why/imu/) and [Why calibrate $t_{ga}$](/why/tga/).
+For synthetic ground-truth testing and full YAML options, see [7. Digital-twin check](/guides/simulation/) and the [Configuration & CLI reference](/reference/configuration/).

@@ -17,11 +17,8 @@ const PAGE = '](/reference/local-gravity/)';
 const walk = (dir) => readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 
-test('guide 4: the full config starts with the Newark gravity line, and the bullet links the Local gravity page', () => {
+test('guide 4 links the Local gravity page when explaining gravity and accelerometer scale', () => {
   const guide = read(join(DOCS, 'guides/camera-imu-calibration.mdx'));
-  const full = guide.match(/```yaml title="virig_4imus_4cams_cam_imu\.yaml" \{[^}]*\}\n([^\n]*)\n/);
-  assert.ok(full, 'the highlighted full config fence is missing');
-  assert.equal(full[1], NEWARK);
   assert.ok(guide.includes(`[Local gravity${PAGE}`));
 });
 

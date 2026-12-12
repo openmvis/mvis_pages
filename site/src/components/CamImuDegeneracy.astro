@@ -1,0 +1,97 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const cases = [
+  {
+    name: 'Pure translation',
+    cond: '${}^{I}\\boldsymbol{\\omega}(t) = \\mathbf{0}$',
+    lost: 'All 3 lever-arm axes ${}^{I}\\mathbf{p}_{C_i}$, gyro intrinsics $\\mathbf{D}_w$, weak ${}^{I}_{C_i}\\mathbf{R}$ and timing.',
+    why: 'Centripetal and tangential acceleration terms vanish, turning the lever arm into a constant offset absorbed by the board pose.',
+    icon: 'trans',
+  },
+  {
+    name: 'Single-axis rotation',
+    cond: '${}^{I}\\boldsymbol{\\omega}(t) \\parallel \\mathbf{k}$',
+    lost: 'Lever-arm component along $\\mathbf{k}$, extrinsic rotation about $\\mathbf{k}$, and the two unexcited columns of $\\mathbf{D}_w$.',
+    why: '$\\mathbf{k}^\\wedge \\mathbf{p} = \\mathbf{0}$ for any displacement parallel to $\\mathbf{k}$, leaving that direction in the Jacobian nullspace.',
+    icon: 'axis',
+  },
+  {
+    name: 'Planar / cart motion',
+    cond: '${}^{I}\\boldsymbol{\\omega}(t) \\parallel {}^{G}\\mathbf{g}$, motion $\\perp {}^{G}\\mathbf{g}$',
+    lost: 'All single-axis losses above, plus accelerometer scale $\\mathbf{D}_a$ trades off against bias $\\mathbf{b}_a$.',
+    why: 'Gravity keeps a constant projection on $\\{I\\}$, so vertical scale error and vertical bias yield identical specific-force readings.',
+    icon: 'planar',
+  },
+  {
+    name: 'Constant-velocity sweep',
+    cond: '${}^{I}\\dot{\\boldsymbol{\\omega}} = \\mathbf{0},\\ {}^{G}\\dot{\\mathbf{v}}_I = \\mathbf{0}$',
+    lost: 'Camera clock offset $t_{d,i}$ and internal gyro–accel offset $t_{ga}$.',
+    why: 'Steady motion turns $\\delta t_{d,i}$ into a fixed rigid offset absorbed by ${}^{I}_{C_i}\\mathbf{T}$, while $\\dot{\\mathbf{a}}_m = \\mathbf{0}$ zeroes the $t_{ga}$ gradient.',
+    icon: 'const',
+  },
+];
+---
+<div class="cd not-content" role="list">
+  {cases.map((c) => (
+    <div class="cd-card" role="listitem">
+      <div class="cd-head">
+        <svg viewBox="0 0 68 32" aria-hidden="true">
+          {c.icon === 'trans' && (
+            <>
+              <rect x="8" y="9" width="14" height="14" rx="2" class="cd-ghost" />
+              <line x1="25" y1="16" x2="43" y2="16" class="cd-stroke" />
+              <polygon points="41,12 48,16 41,20" class="cd-fill" />
+              <rect x="50" y="9" width="14" height="14" rx="2" class="cd-box" />
+            </>
+          )}
+          {c.icon === 'axis' && (
+            <>
+              <line x1="34" y1="3" x2="34" y2="29" class="cd-ghost" />
+              <path d="M18,17 A16,6 0 1,1 50,15" class="cd-stroke" />
+              <polygon points="48,11 54,15 47,18" class="cd-fill" />
+            </>
+          )}
+          {c.icon === 'planar' && (
+            <>
+              <polygon points="6,26 20,10 62,10 48,26" class="cd-plane" />
+              <path d="M18,21 Q34,13 48,20" class="cd-stroke" />
+              <line x1="34" y1="4" x2="34" y2="18" class="cd-ghost" />
+            </>
+          )}
+          {c.icon === 'const' && (
+            <>
+              <line x1="8" y1="27" x2="60" y2="27" class="cd-ghost" />
+              <line x1="8" y1="6" x2="8" y2="27" class="cd-ghost" />
+              <line x1="10" y1="15" x2="58" y2="15" class="cd-stroke" />
+            </>
+          )}
+        </svg>
+        <div class="cd-titles">
+          <span class="cd-name">{c.name}</span>
+          <span class="cd-cond" set:html={renderPlain(c.cond)} />
+        </div>
+      </div>
+      <p class="cd-line"><strong>Unobservable:</strong> <span set:html={renderPlain(c.lost)} /></p>
+      <p class="cd-why"><strong>Mechanism:</strong> <span set:html={renderPlain(c.why)} /></p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .cd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.15rem 0 1.5rem; }
+  @media (max-width: 36rem) { .cd { grid-template-columns: 1fr; } }
+  .cd-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.85rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; background: var(--sl-color-bg); }
+  .cd-head { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.1rem; }
+  .cd-head svg { width: 4.1rem; height: auto; flex: none; }
+  .cd-titles { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+  .cd-name { font-size: 0.94rem; font-weight: 700; color: var(--rp-ink); line-height: 1.25; }
+  .cd-cond { font-size: 0.82rem; color: var(--rp-mut); }
+  .cd-line, .cd-why { margin: 0; font-size: 0.83rem; line-height: 1.42; color: var(--sl-color-gray-2); }
+  .cd-line strong, .cd-why strong { color: var(--rp-ink); }
+  .cd-ghost { fill: none; stroke: var(--rp-line); stroke-width: 1.3; stroke-dasharray: 2.5 2; }
+  .cd-stroke { fill: none; stroke: var(--rp-kalibr); stroke-width: 2; stroke-linecap: round; }
+  .cd-fill { fill: var(--rp-kalibr); }
+  .cd-box { fill: color-mix(in srgb, var(--rp-kalibr) 14%, var(--sl-color-bg)); stroke: var(--rp-kalibr); stroke-width: 1.5; }
+  .cd-plane { fill: var(--sl-color-gray-6); stroke: var(--rp-line); stroke-width: 1.2; }
+</style>

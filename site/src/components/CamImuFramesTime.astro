@@ -1,0 +1,94 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const spatialNote = 'Every sensor is referenced to the base-IMU frame $\\{I\\}$ through rigid extrinsics ${}^{I}_{C_i}\\mathbf{T}$ and ${}^{I}_{I_{s_j}}\\mathbf{T}$, while observing a stationary calibration board $\\{B\\}$ in the gravity-aligned global frame $\\{G\\}$.';
+const timeNote = 'Every timestamp maps onto the base-IMU clock $t_I$: camera delay $t_{d,i}$ shifts the frame stamp $t_C$, readout $t_{r,i}$ spreads row exposure across height $H$, and $t_{ga}$ aligns internal accelerometer and gyroscope channels.';
+---
+<div class="cft not-content">
+  <figure class="cft-panel">
+    <div class="cft-head">Spatial coordinate frames</div>
+    <svg viewBox="0 0 300 184" aria-hidden="true">
+      <text x="16" y="24" class="cft-mut">Global frame {'{G}'}</text>
+      <line x1="28" y1="34" x2="28" y2="74" class="cft-g" />
+      <polygon points="24,72 32,72 28,80" class="cft-g-fill" />
+      <text x="38" y="58" class="cft-g-txt">gravity g</text>
+      <rect x="20" y="96" width="66" height="54" rx="5" class="cft-box" />
+      <line x1="36" y1="96" x2="36" y2="150" class="cft-grid" />
+      <line x1="53" y1="96" x2="53" y2="150" class="cft-grid" />
+      <line x1="70" y1="96" x2="70" y2="150" class="cft-grid" />
+      <line x1="20" y1="114" x2="86" y2="114" class="cft-grid" />
+      <line x1="20" y1="132" x2="86" y2="132" class="cft-grid" />
+      <text x="53" y="166" text-anchor="middle" class="cft-lab">Board {'{B}'}</text>
+      <rect x="142" y="24" width="142" height="128" rx="10" class="cft-rig" />
+      <text x="213" y="40" text-anchor="middle" class="cft-mut">Rigid sensor rig</text>
+      <rect x="156" y="48" width="114" height="34" rx="6" class="cft-node-lead" />
+      <text x="213" y="62" text-anchor="middle" class="cft-lab-b">Base IMU {'{I}'}</text>
+      <text x="213" y="75" text-anchor="middle" class="cft-mut">triads {'{w}, {a}'}</text>
+      <rect x="152" y="108" width="56" height="28" rx="6" class="cft-node" />
+      <text x="180" y="126" text-anchor="middle" class="cft-lab">Cam {'{C_i}'}</text>
+      <rect x="218" y="108" width="56" height="28" rx="6" class="cft-node" />
+      <text x="246" y="126" text-anchor="middle" class="cft-lab">Aux {'{I_s}'}</text>
+      <line x1="194" y1="82" x2="180" y2="108" class="cft-link" />
+      <line x1="232" y1="82" x2="246" y2="108" class="cft-link" />
+      <line x1="86" y1="122" x2="152" y2="122" class="cft-ray" />
+    </svg>
+    <figcaption set:html={renderPlain(spatialNote)} />
+  </figure>
+  <figure class="cft-panel">
+    <div class="cft-head">Clocks &amp; rolling-shutter readout</div>
+    <svg viewBox="0 0 300 184" aria-hidden="true">
+      <text x="16" y="20" class="cft-lab-b">Base IMU clock</text>
+      <line x1="16" y1="32" x2="284" y2="32" class="cft-axis" />
+      <g class="cft-tick">
+        <line x1="32" y1="27" x2="32" y2="37" /><line x1="56" y1="27" x2="56" y2="37" />
+        <line x1="80" y1="27" x2="80" y2="37" /><line x1="104" y1="27" x2="104" y2="37" />
+        <line x1="128" y1="27" x2="128" y2="37" /><line x1="152" y1="27" x2="152" y2="37" />
+        <line x1="176" y1="27" x2="176" y2="37" /><line x1="200" y1="27" x2="200" y2="37" />
+        <line x1="224" y1="27" x2="224" y2="37" /><line x1="248" y1="27" x2="248" y2="37" />
+      </g>
+      <line x1="176" y1="45" x2="194" y2="45" class="cft-kal" />
+      <text x="200" y="48" class="cft-mut">gyro-accel shift</text>
+      <text x="16" y="78" class="cft-lab-b">Camera clock</text>
+      <line x1="16" y1="92" x2="284" y2="92" class="cft-axis" />
+      <circle cx="100" cy="92" r="4" class="cft-dot" />
+      <text x="100" y="107" text-anchor="middle" class="cft-mut">frame stamp</text>
+      <path d="M100,87 C116,69 140,69 156,87" class="cft-link" />
+      <text x="128" y="68" text-anchor="middle" class="cft-g-txt">+ clock offset</text>
+      <polygon points="156,124 202,124 236,162 190,162" class="cft-rs" />
+      <text x="16" y="131" class="cft-mut">Row 0</text>
+      <text x="16" y="161" class="cft-mut">Row H</text>
+      <line x1="54" y1="143" x2="218" y2="143" class="cft-ray" />
+      <circle cx="210" cy="143" r="4" class="cft-g-fill" />
+      <line x1="210" y1="143" x2="210" y2="32" class="cft-ray" />
+      <text x="218" y="118" class="cft-g-txt">row v capture</text>
+    </svg>
+    <figcaption set:html={renderPlain(timeNote)} />
+  </figure>
+</div>
+
+<style>
+  .cft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.15rem 0 1.5rem; }
+  @media (max-width: 42rem) { .cft { grid-template-columns: 1fr; } }
+  .cft-panel { margin: 0; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; background: var(--sl-color-bg); display: flex; flex-direction: column; gap: 0.5rem; }
+  .cft-head { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--rp-mut); }
+  .cft-panel svg { width: 100%; height: auto; display: block; font-family: inherit; }
+  .cft-panel figcaption { font-size: 0.82rem; line-height: 1.45; color: var(--sl-color-gray-2); margin-top: auto; }
+  .cft-mut { font-size: 10px; fill: var(--rp-mut); }
+  .cft-lab { font-size: 10.5px; fill: var(--rp-ink); font-weight: 600; }
+  .cft-lab-b { font-size: 11px; fill: var(--rp-ink); font-weight: 700; }
+  .cft-g { stroke: var(--rp-mvis); stroke-width: 1.8; }
+  .cft-g-fill { fill: var(--rp-mvis); }
+  .cft-g-txt { font-size: 10px; fill: var(--sl-color-accent); font-weight: 600; }
+  .cft-box { fill: var(--sl-color-gray-6); stroke: var(--rp-ink); stroke-width: 1.4; }
+  .cft-grid { stroke: var(--rp-line); stroke-width: 1; }
+  .cft-rig { fill: color-mix(in srgb, var(--sl-color-gray-6) 65%, transparent); stroke: var(--rp-line); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .cft-node-lead { fill: color-mix(in srgb, var(--rp-mvis) 12%, var(--sl-color-bg)); stroke: var(--rp-mvis); stroke-width: 1.6; }
+  .cft-node { fill: var(--sl-color-bg); stroke: var(--rp-ink); stroke-width: 1.3; }
+  .cft-link { fill: none; stroke: var(--rp-mvis); stroke-width: 1.5; }
+  .cft-ray { fill: none; stroke: var(--rp-mut); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .cft-axis { stroke: var(--rp-ink); stroke-width: 1.3; }
+  .cft-tick { stroke: var(--rp-mut); stroke-width: 1.1; }
+  .cft-kal { stroke: var(--rp-kalibr); stroke-width: 2.2; stroke-linecap: round; }
+  .cft-dot { fill: var(--rp-ink); }
+  .cft-rs { fill: color-mix(in srgb, var(--rp-mvis) 14%, transparent); stroke: var(--rp-mvis); stroke-width: 1.3; }
+</style>

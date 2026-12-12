@@ -1,0 +1,81 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const splineRows = [
+  ['Trajectory', 'Dense 6-DoF B-spline control knots ($\\sim 100$ Hz) interpolated and differentiated analytically.'],
+  ['IMU coupling', 'One unary residual at every raw IMU sample (200–1000 Hz) matching spline derivatives to $(\\boldsymbol{\\omega}_m,\\ \\mathbf{a}_m)$.'],
+  ['Trade-off', 'Evaluates any timestamp directly, but fast motion requires high knot density and thousands of raw IMU factors.'],
+];
+
+const aciRows = [
+  ['Trajectory', 'Sparse discrete base-IMU states ($\\sim 30$ Hz) storing pose ${}^{G}_{I_k}\\mathbf{T}$, velocity ${}^{G}\\mathbf{v}_{I_k}$, and biases.'],
+  ['IMU coupling', 'Hundreds of raw samples compressed into one closed-form ACI3 factor per interval, plus short raw-IMU propagation to corner time $t_m$.'],
+  ['Trade-off', 'First-order analytic Jacobians update biases, 24 IMU intrinsics $\\mathbf{x}_{in}$, and $t_{ga}$ without re-integrating every iteration.'],
+];
+---
+<div class="cp not-content">
+  <div class="cp-card cp-spline">
+    <span class="cp-kicker">Continuous-time paradigm</span>
+    <span class="cp-title">Pose B-splines (Kalibr lineage)</span>
+    <svg viewBox="0 0 280 86" aria-hidden="true">
+      <path d="M18,52 C65,16 115,72 170,32 C205,12 238,54 264,34" class="cp-curve-k" />
+      <g class="cp-knot-k">
+        <circle cx="18" cy="52" r="3.5" /><circle cx="52" cy="34" r="3.5" /><circle cx="88" cy="43" r="3.5" />
+        <circle cx="124" cy="49" r="3.5" /><circle cx="160" cy="36" r="3.5" /><circle cx="196" cy="24" r="3.5" />
+        <circle cx="230" cy="39" r="3.5" /><circle cx="264" cy="34" r="3.5" />
+      </g>
+      <g class="cp-drop">
+        <line x1="35" y1="42" x2="35" y2="70" /><line x1="70" y1="38" x2="70" y2="70" />
+        <line x1="106" y1="47" x2="106" y2="70" /><line x1="142" y1="44" x2="142" y2="70" />
+        <line x1="178" y1="29" x2="178" y2="70" /><line x1="213" y1="30" x2="213" y2="70" />
+        <line x1="247" y1="38" x2="247" y2="70" />
+      </g>
+      <text x="140" y="82" text-anchor="middle" class="cp-svg-note">~100 Hz knots · factor per raw IMU sample</text>
+    </svg>
+    <dl class="cp-dl">
+      {splineRows.map(([k, v]) => (<><dt>{k}</dt><dd set:html={renderPlain(v)} /></>))}
+    </dl>
+  </div>
+  <div class="cp-card cp-aci">
+    <span class="cp-kicker">Discrete pre-integration paradigm</span>
+    <span class="cp-title">Discrete states + ACI3 (MVIS)</span>
+    <svg viewBox="0 0 280 86" aria-hidden="true">
+      <line x1="34" y1="38" x2="140" y2="38" class="cp-edge-m" />
+      <line x1="140" y1="38" x2="246" y2="38" class="cp-edge-m" />
+      <rect x="78" y="30" width="16" height="16" rx="3" class="cp-fac-m" />
+      <rect x="184" y="30" width="16" height="16" rx="3" class="cp-fac-m" />
+      <circle cx="34" cy="38" r="9" class="cp-state-m" />
+      <circle cx="140" cy="38" r="9" class="cp-state-m" />
+      <circle cx="246" cy="38" r="9" class="cp-state-m" />
+      <path d="M140,47 C152,64 166,64 176,54" class="cp-prop-m" />
+      <circle cx="178" cy="52" r="3.5" class="cp-fac-m" />
+      <text x="140" y="82" text-anchor="middle" class="cp-svg-note">~30 Hz states · ACI3 factor + corner IMU step</text>
+    </svg>
+    <dl class="cp-dl">
+      {aciRows.map(([k, v]) => (<><dt>{k}</dt><dd set:html={renderPlain(v)} /></>))}
+    </dl>
+  </div>
+</div>
+
+<style>
+  .cp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.15rem 0 1.5rem; }
+  @media (max-width: 42rem) { .cp { grid-template-columns: 1fr; } }
+  .cp-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.95rem 1rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; background: var(--sl-color-bg); }
+  .cp-aci { border-color: color-mix(in srgb, var(--rp-mvis) 45%, transparent); background: color-mix(in srgb, var(--rp-mvis) 6%, var(--sl-color-bg)); }
+  .cp-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--rp-mut); }
+  .cp-spline .cp-kicker { color: var(--rp-kalibr); }
+  .cp-aci .cp-kicker { color: var(--sl-color-accent); }
+  .cp-title { font-size: 1rem; font-weight: 700; color: var(--rp-ink); line-height: 1.25; }
+  .cp-card svg { width: 100%; height: auto; display: block; margin: 0.25rem 0; font-family: inherit; }
+  .cp-curve-k { fill: none; stroke: var(--rp-kalibr); stroke-width: 2.2; }
+  .cp-knot-k { fill: var(--sl-color-bg); stroke: var(--rp-kalibr); stroke-width: 1.8; }
+  .cp-drop { stroke: var(--rp-line); stroke-width: 1.1; stroke-dasharray: 2 2; }
+  .cp-edge-m { stroke: var(--rp-mvis); stroke-width: 1.8; }
+  .cp-fac-m { fill: var(--rp-mvis); }
+  .cp-state-m { fill: var(--sl-color-bg); stroke: var(--rp-mvis); stroke-width: 2; }
+  .cp-prop-m { fill: none; stroke: var(--rp-mvis); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .cp-svg-note { font-size: 9.8px; fill: var(--rp-mut); }
+  .cp-dl { display: grid; grid-template-columns: 5.4rem 1fr; gap: 0.35rem 0.55rem; margin: 0.2rem 0 0; font-size: 0.83rem; line-height: 1.42; }
+  .cp-dl dt { font-weight: 700; color: var(--rp-ink); margin: 0; }
+  .cp-dl dd { margin: 0; color: var(--sl-color-gray-2); }
+</style>
