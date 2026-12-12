@@ -2,6 +2,7 @@
 // /why/imu/ "The answer first": four cards, each one claim with its headline number, from src/data/why/imu.json
 // (export_why_imu.py). The first card is the page's main result and wears the MVIS tint; numbers stay in text tokens.
 import data from '../data/why/imu.json';
+import { renderTex } from '../scripts/math.js';
 
 const d: any = data;
 const M = d.mono, S = d.stereo;
@@ -9,14 +10,14 @@ const pct = (a: number, b: number) => `−${Math.round((1 - b / a) * 100)} %`;
 const mm = (v: number) => v.toFixed(1);
 const closest = M.online_raw.reduce((a: any, b: any) => (b.baseline < a.baseline ? b : a));
 const tdGap = Math.max(...d.online_values.map((v: any) => Math.abs(v.ov_td_ms - v.mvis_td_ms)));
-const cards = [
+const cards: { lead?: boolean; kicker: string; big?: string; bigHtml?: string; line: string }[] = [
   { lead: true, kicker: 'Mono odometry', big: pct(M.main.ate.baseline, M.main.ate.treatment),
     line: `median error ${mm(M.main.ate.baseline)} → ${mm(M.main.ate.treatment)} mm with the MVIS correction` },
   { kicker: 'Stereo odometry', big: pct(S.main.ate.baseline, S.main.ate.treatment),
     line: `median error ${mm(S.main.ate.baseline)} → ${mm(S.main.ate.treatment)} mm with the MVIS correction` },
   { kicker: 'Even with online calibration', big: `${mm(closest.baseline)} mm`,
     line: `the original data with the most accurate online calibration setting, against ${mm(M.main.ate.treatment)} mm with MVIS` },
-  { kicker: 'Online estimate agrees', big: `≤ ${tdGap.toFixed(2)} ms`,
+  { kicker: 'Online estimate agrees', bigHtml: `${renderTex('\\le')} ${tdGap.toFixed(2)} ms`,
     line: 'between the camera time offset calibrated online from zero and the MVIS one' },
 ];
 ---
@@ -24,7 +25,7 @@ const cards = [
   {cards.map((c) => (
     <div class={c.lead ? 'wa-card wa-lead' : 'wa-card'} role="listitem">
       <span class="wa-kicker">{c.kicker}</span>
-      <span class="wa-big">{c.big}</span>
+      {c.bigHtml ? <span class="wa-big" set:html={c.bigHtml} /> : <span class="wa-big">{c.big}</span>}
       <span class="wa-line">{c.line}</span>
     </div>
   ))}

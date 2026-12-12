@@ -29,6 +29,7 @@ export const onc = (fam, key) => fam.online_corrected.find((o) => o.key === key)
 export const lowest = (fam) => fam.online_raw.reduce((a, b) => (b.baseline < a.baseline ? b : a));
 export const reached = ov.map((d) => d.ov_reached);
 export const da = (id) => (mv[id].da_pct.reduce((a, b) => a + b, 0) / 3).toFixed(0);
+export const Setting = ({ o }) => <>{o.label.split('td').map((part, k) => (k ? <><M tex="t_d" />{part}</> : part))}</>;
 export const wmr = Math.round(([...mv.reverb_g2.da_pct, ...mv.odyssey_plus.da_pct].reduce((a, b) => a + b, 0) / 6));
 
 This page shows what an IMU calibration gains visual-inertial odometry downstream.
@@ -45,14 +46,13 @@ then write a corrected recording with [`mvis apply-calib`](/guides/roundtrip/#ex
 
 ## The setup
 
-We ran visual-inertial odometry twice on each recording, once on the original data and once on the
-same data corrected by MVIS. Nothing else changes between the two runs, so any difference comes from the IMU and timing correction. We ran mono and
-stereo, and used
-[OpenVINS](https://docs.openvins.com/); any visual-inertial odometry would serve.
+Each recording runs through visual-inertial odometry ([OpenVINS](https://docs.openvins.com/), in mono and stereo)
+twice: once on the original data and once after MVIS correction. Nothing else changes between the two runs, so any
+difference comes from the IMU and timing correction.
 
 <WhyImuSetup />
 
-Each run is scored by its position error (ATE) against the ground truth, in mm. Lower is better.
+Accuracy is measured by position error (ATE, in mm) against ground truth. Lower is better.
 
 ## 1. The IMU gives the odometry its metric scale
 
@@ -62,59 +62,77 @@ Each run is scored by its position error (ATE) against the ground truth, in mm. 
 
 <WhyImuErrors />
 
-- **Why the odometry cannot fix it on its own:** the accelerometer always measures gravity. A 1 % scale error
-  offsets that reading by about 0.1 m/s², and the offset changes every time the device turns, because gravity
-  falls on a different axis. The odometry models the bias as drifting slowly, so it cannot follow these jumps;
-  the residual error ends up in the trajectory.
+- **Why the odometry cannot fix a scale error:** the accelerometer always senses gravity. A 1 % scale error shifts
+  that reading by about 0.1 $\mathrm{m/s^2}$, and the shift changes every time the headset turns and gravity moves to
+  another axis. Because the odometry models bias as drifting slowly, it cannot track these jumps, and the residual
+  error enters the trajectory.
 <WhyImuTake>An IMU error grows between camera frames, and the odometry's bias estimate cannot absorb a scale error.</WhyImuTake>
 
 ## 2. Correcting the IMU makes mono odometry dependable
 
-These headsets have such errors: their accelerometers read about {da('valve_index')} % low (Valve Index) and
-{wmr} % low (Reverb G2, Odyssey+), the same on every recording. Removing them changes mono odometry a lot:
+These headsets carry repeatable scale errors: their accelerometers read about {da('valve_index')} % low on Valve Index
+and {wmr} % low on Reverb G2 and Odyssey+ across every recording. Correcting the IMU and timing transforms mono
+odometry:
 
 <WhyImuCards cam="mono" />
 
-- **More accurate:** the median mono error drops from {mm(mono.main.ate.baseline)} to {mm(mono.main.ate.treatment)} mm, and
-  {mono.main.ate.wins} of {mono.main.ate.n} recordings improve.
-- **More consistent:** the worst run drops from {mm(Math.max(...kept.map((r) => r.raw)))} to
-  {mm(Math.max(...kept.map((r) => r.corrected)))} mm.{bothOff.length > 0 ? ` One recording, ${bothOff.join(', ')}, fails either way.` : ''}
-- **Stereo gains less:** {mm(stereo.main.ate.baseline)} → {mm(stereo.main.ate.treatment)} mm. Two cameras give their own
-  scale and hide part of the IMU error, so mono, which leans on the IMU most, gains most.
+- **Mono:** median error drops from {mm(mono.main.ate.baseline)} to {mm(mono.main.ate.treatment)} mm
+  ({mono.main.ate.wins} of {mono.main.ate.n} recordings improve), and the worst run drops from
+  {mm(Math.max(...kept.map((r) => r.raw)))} to {mm(Math.max(...kept.map((r) => r.corrected)))} mm.
+- **Stereo:** median error drops from {mm(stereo.main.ate.baseline)} to {mm(stereo.main.ate.treatment)} mm
+  ({stereo.main.ate.wins === stereo.main.ate.n ? `all ${stereo.main.ate.n}` : `${stereo.main.ate.wins} of ${stereo.main.ate.n}`} improve)
+  — a smaller gain because the stereo baseline already provides metric scale and masks part of the IMU error.
 
 <WhyImuTake>Corrected, mono error falls from {mm(mono.main.ate.baseline)} to {mm(mono.main.ate.treatment)} mm, and the spread across recordings shrinks.</WhyImuTake>
 
 ## 3. Online calibration does not catch up
 
-Visual-inertial odometry can calibrate the camera time offset $t_d$ and the IMU intrinsics online, while it runs. Can that
-replace the offline correction? We turned it on for the original data and compared with the MVIS-corrected data, where nothing
-runs online.
+Visual-inertial odometry can calibrate the camera time offset $t_d$ and the IMU intrinsics online, while it runs. Can
+that replace the offline correction? We turned it on for the original data and compared with the MVIS-corrected data,
+where nothing runs online.
 
 <WhyImuOnline cam="mono" />
 
-- **It helps, but stays behind:** the most accurate setting, {lowest(mono).label}, reaches {mm(lowest(mono).baseline)} mm against
-  {mm(lowest(mono).treatment)} mm for the MVIS-corrected data, which is more accurate on {lowest(mono).wins} of {lowest(mono).n}.
-- **Even with the best setting per recording:** give each recording whichever online setting was most accurate there, and the MVIS-corrected
-  data still wins on {mono.beats_every_online.k} of {mono.beats_every_online.n} (stereo: {stereo.beats_every_online.k} of
-  {stereo.beats_every_online.n}).
-- **Why:** online, the odometry gets only {Math.round(Math.min(...reached) * 100)}–{Math.round(Math.max(...reached) * 100)} % of the way to the
-  MVIS accelerometer scale, and it has no gyro–accel offset $t_{ga}$ at all ([Why calibrate t_ga](/why/tga/)).
-- **On top of the correction it adds nothing:** online makes the MVIS-corrected data more accurate on only
-  {onc(mono, 'imu_td').wins} of {onc(mono, 'imu_td').n} (mono) and {onc(stereo, 'imu_td').wins} of {onc(stereo, 'imu_td').n}
-  (stereo).
+- **Result:** even the most accurate online setting (<Setting o={lowest(mono)} />) stops at
+  {mm(lowest(mono).baseline)} mm against {mm(lowest(mono).treatment)} mm with MVIS, trailing on {lowest(mono).wins}
+  of {lowest(mono).n} recordings.
+- **Why:**
+  - **Weak observability:** without enough motion excitation across axes, IMU intrinsics and $t_d$ settle in a local
+    solution, recovering only {Math.round(Math.min(...reached) * 100)}–{Math.round(Math.max(...reached) * 100)} % of
+    the MVIS accelerometer scale here.
+  - **Unmodelled $t_{ga}$:** the odometry does not estimate the gyro–accel time offset $t_{ga}$ at all
+    ([Why calibrate $t_{ga}$](/why/tga/)).
+- **On corrected data:** running online calibration on top improves only {onc(mono, 'imu_td').wins} of
+  {onc(mono, 'imu_td').n} mono runs (stereo: {onc(stereo, 'imu_td').wins} of {onc(stereo, 'imu_td').n}), bringing no
+  further gain.
 
 <WhyImuTake>Calibrate offline, correct the recording, and leave the odometry's online calibration off.</WhyImuTake>
 
-## 4. The online values agree with MVIS
+## 4. Online camera time offset agrees with MVIS
 
-Calibrated online from zero, without MVIS's help, the camera time offset lands close to the MVIS value:
+Estimated online from zero, without any prior from MVIS, the camera–IMU time offset $t_d$ converges close to the MVIS
+value on the original data and collapses near zero once corrected:
 
 <table>
-  <thead><tr><th>Headset</th><th>MVIS <M tex="t_d" /> (ms)</th><th>Online <M tex="t_d" /> (ms)</th></tr></thead>
-  <tbody>{ov.map((d) => <tr><td>{d.label}</td><td>{ms(d.mvis_td_ms)}</td><td>{ms(d.ov_td_ms)}</td></tr>)}</tbody>
+  <thead>
+    <tr>
+      <th>Headset</th>
+      <th>MVIS <M tex="t_d" /> (ms)</th>
+      <th>Online <M tex="t_d" />, original (ms)</th>
+      <th>Online <M tex="t_d" />, MVIS-corrected (ms)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {ov.map((d) => (
+      <tr>
+        <td>{d.label}</td>
+        <td>{ms(d.mvis_td_ms)}</td>
+        <td>{ms(d.ov_td_ms)}</td>
+        <td>{ms(d.ov_td_corrected_ms)}</td>
+      </tr>
+    ))}
+  </tbody>
 </table>
-
-On the MVIS-corrected data, the online $t_d$ stays near zero, as it should once the offset is removed.
 
 ## Data
 
@@ -126,6 +144,6 @@ On the MVIS-corrected data, the online $t_d$ stays near zero, as it should once 
 ## Related
 
 - [Camera–IMU calibration](/guides/camera-imu-calibration/)
-- [Why calibrate t_ga](/why/tga/)
+- [Why calibrate $t_{ga}$](/why/tga/)
 - [Monado example](/benchmark/examples/monado/)
 - [Round-trip validation](/guides/roundtrip/)

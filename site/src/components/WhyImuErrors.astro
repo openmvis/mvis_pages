@@ -1,6 +1,6 @@
 ---
 // /why/imu/ section 1: how each IMU error grows between camera frames, as four cards, each with a small curve of its
-// growth shape (t, t², t³ against time; a step per turn for gyro scale). Shapes only, no data.
+// growth shape (t, t², t³ against time; a step per turn for scale). Shapes only, no data.
 import { renderTex } from '../scripts/math.js';
 
 const W = 64, H = 34;
@@ -12,7 +12,8 @@ const steps = 'M4,30 H18 V22 H34 V14 H50 V6 H60';
 const cards = [
   { name: 'Accel bias', what: 'position drifts', grow: '\\tfrac12\\, b_a t^2', d: curve(2) },
   { name: 'Gyro bias', what: 'tilt grows; part of gravity is taken for motion', grow: '\\tfrac16\\, g\\, b_g t^3', d: curve(3) },
-  { name: 'Gyro scale', what: 'orientation error proportional to the rotation angle', grow: '\\varepsilon_g\\, \\theta', d: steps },
+  { name: 'Accel & gyro scale', what: 'errors proportional to acceleration and rotation',
+    grow: '\\tfrac12\\,\\varepsilon_a a\\, t^2,\\ \\varepsilon_g\\, \\theta', d: steps },
   { name: 'Camera time offset', what: 'images and IMU samples are misaligned in time', grow: '\\omega\\, t_d,\\ v\\, t_d', d: curve(1) },
 ];
 ---
