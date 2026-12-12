@@ -1,0 +1,47 @@
+---
+// /why/imu/ section 1: how each IMU error grows between camera frames, as four cards, each with a small curve of its
+// growth shape against Δt (Δt², Δt³, a step per turn for scale, flat for the time offset). Shapes only, no data.
+// Symbols follow the Notation page and the Base IMU factor (ACI²); sizes are norms, so no frame or sign is implied.
+import { renderTex } from '../scripts/math.js';
+
+const W = 64, H = 34;
+const curve = (p: number) => Array.from({ length: 21 }, (_, i) => {
+  const t = i / 20;
+  return `${i ? 'L' : 'M'}${(4 + t * (W - 8)).toFixed(1)},${(H - 4 - Math.pow(t, p) * (H - 8)).toFixed(1)}`;
+}).join(' ');
+const steps = 'M4,30 H18 V22 H34 V14 H50 V6 H60';
+const flat = 'M4,18 H60';
+// grow: one formula per line.
+const cards = [
+  { name: 'Accel bias', what: 'position drifts', grow: ['\\tfrac12\\,\\lVert\\delta\\mathbf{b}_a\\rVert\\,\\Delta t^2'], d: curve(2) },
+  { name: 'Gyro bias', what: 'tilt grows; part of gravity is taken for motion',
+    grow: ['\\tfrac16\\,g\\,\\lVert\\delta\\mathbf{b}_g\\rVert\\,\\Delta t^3'], d: curve(3) },
+  { name: 'Accel & gyro scale', what: 'errors proportional to acceleration and rotation',
+    grow: ['\\tfrac12\\,\\lVert\\delta\\mathbf{D}_a\\,{}^{I}\\mathbf{a}\\rVert\\,\\Delta t^2', '\\lVert\\delta\\mathbf{D}_w\\,\\boldsymbol{\\theta}\\rVert'], d: steps },
+  { name: 'Camera time offset', what: 'images and IMU samples are misaligned in time',
+    grow: ['\\lVert{}^{G}\\mathbf{v}_I\\rVert\\,\\delta t_d', '\\lVert{}^{I}\\boldsymbol{\\omega}\\rVert\\,\\delta t_d'], d: flat },
+];
+---
+<div class="we not-content" role="list">
+  {cards.map((c) => (
+    <div class="we-card" role="listitem">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><line x1="4" x2={W - 4} y1={H - 4} y2={H - 4} class="we-axis" /><path d={c.d} class="we-curve" /></svg>
+      <span class="we-name">{c.name}</span>
+      <span class="we-grow">{c.grow.map((g) => <span set:html={renderTex(g)} />)}</span>
+      <span class="we-what">{c.what}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .we { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0 1.25rem; max-width: 46rem; }
+  @media (max-width: 38rem) { .we { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 22rem) { .we { grid-template-columns: 1fr; } }
+  .we-card { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
+  .we-card svg { width: 4rem; height: auto; margin-bottom: 0.3rem; }
+  .we-axis { stroke: var(--rp-line); stroke-width: 1; }
+  .we-curve { fill: none; stroke: var(--rp-mvis); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-name { font-weight: 700; font-size: 0.9rem; color: var(--rp-ink); }
+  .we-grow { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.95rem; color: var(--rp-ink); }
+  .we-what { font-size: 0.8rem; line-height: 1.35; color: var(--rp-mut); }
+</style>
