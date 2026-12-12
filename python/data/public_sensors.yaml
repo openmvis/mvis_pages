@@ -1220,7 +1220,7 @@ sensors:
       - [Recordings, "2 recordings with both lenses, 190 s and 165 s, hand-held in front of the board: one with the board facing the front lens, one facing the back lens"]
       - [Format, "ROS1 bag; grey images at 15 Hz, JPEG quality 95"]
       - [Board, "AprilGrid 6×6, tag 43.47 mm, spacing 0.3, family t36h11, shown on a monitor"]
-      - [Data, "__HUB:community/insta360-x6/__. Everything except the board is blurred; a detected tag is never blurred."]
+      - [Data, "__HUB:community/insta360-x6/__. The frames are as recorded, not blurred."]
       - [Licence, "__LICENCE:insta360-x6__"]
     method: "Both lenses with the IMU in one solve. Kannala-Brandt fisheye model (kb4), started from an earlier solve of the same unit and left free; rolling-shutter readout, camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. Local gravity for Seattle. IMU noise measured on a still recording of this unit. The lens that faces the board is the base camera of each solve. Solved 2026-11-29 from the published bags."
     source: "https://www.insta360.com/specs/x6"
