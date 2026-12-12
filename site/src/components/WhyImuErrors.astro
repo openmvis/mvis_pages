@@ -29,7 +29,9 @@ const cards = [
 </div>
 
 <style>
-  .we { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 1rem 0 1.25rem; max-width: 46rem; }
+  .we { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 1rem 0 1.25rem; max-width: 46rem; }
+  @media (max-width: 38rem) { .we { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 22rem) { .we { grid-template-columns: 1fr; } }
   .we-card { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
   .we-card svg { width: 4rem; height: auto; margin-bottom: 0.3rem; }
   .we-axis { stroke: var(--rp-line); stroke-width: 1; }

@@ -32,7 +32,8 @@ const cards: { lead?: boolean; kicker: string; big?: string; bigHtml?: string; l
 </div>
 
 <style>
-  .wa { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0.75rem; margin: 1.25rem 0 1.5rem; }
+  .wa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1.25rem 0 1.5rem; max-width: 46rem; }
+  @media (max-width: 30rem) { .wa { grid-template-columns: 1fr; } }
   .wa-card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.95rem 1.05rem 1rem; border: 1px solid var(--rp-line);
     border-radius: 0.75rem; background: var(--sl-color-bg); }
   .wa-lead { border-color: color-mix(in srgb, var(--rp-mvis) 45%, transparent);
