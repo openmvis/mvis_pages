@@ -31,7 +31,7 @@ def test_groups_follow_the_chosen_order(pub):
         ("Head-worn cameras", ["gi-ego1", "gi-ego1gs", "xq20"]),
         ("VR headsets", ["valve-index", "hp-reverb-g2", "samsung-odyssey-plus"]),
         ("360° cameras", ["insta360-one-rs-1inch-360", "insta360-x6"]),
-        ("Handheld scanners", ["xgrids-lixel-l2-pro"]),
+        ("Handheld scanners", ["xgrids-lixel-l2-pro", "geosun-gs200g"]),
     ]
 
 
@@ -116,7 +116,7 @@ def test_every_sensor_page_links_to_its_hosted_data(pub):
             continue
         if slug not in ("dibuli-prism-a4l", "hampo", "xq20", "realsense-d455", "realsense-d456", "alg-avs111c", "alg-avs115d", "zed2",
                         "robobaton-neo", "cyperstereo", "realsense-d435i", "astra-s56", "orbbec-gemini2", "insta360-x6",
-                        "xgrids-lixel-l2-pro"):
+                        "xgrids-lixel-l2-pro", "geosun-gs200g"):
             assert "calibench-vi/datasets/tree/main/" in html, slug
 
 

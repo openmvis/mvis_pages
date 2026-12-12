@@ -1385,3 +1385,74 @@ sensors:
         baseline: {auto: baseline}
         imu: {v: "6-axis, 200 Hz", tag: measured}
         output: {v: "The scanner's own file; converted to ROS1 bags", tag: measured}
+  geosun-gs200g:
+    try_it: {"folder": "geosun-gs200g", "config": "config/set3/cam_imu.yaml", "data": "data/geosun_gs200g_set3.bag", "site_files": ["config/set3/cam_imu.yaml", "config/set3/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Set 2 runs with `config/set2/cam_imu.yaml` (data/geosun_gs200g_set2.bag, about 2.7 GB) and set 1 with `config/set1/cam_imu.yaml` (data/geosun_gs200g_set1.bag, about 2.1 GB); each reads the `camera_input.yaml` in its own folder; fetch both files from openmvis.com/try/geosun-gs200g/ the same way.", "size": "about 2.8 GB", "time": "about an hour on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only); pending until replayed from a fresh download with the next pymvis release (needs MVIS main of 2026-12-12: #215 edge-view defaults, #216 no knot_hz)
+    group: scanners
+    key: geosun-gs200g
+    title: Geosun GS-200G
+    description: Handheld LiDAR scanner with two 3600×3600 rolling-shutter fisheye cameras that take a picture every 0.8 s and a 200 Hz IMU, calibrated with MVIS as two fisheyes + IMU on three recordings.
+    lead: Handheld SLAM LiDAR scanner from Geosun with a Livox-class LiDAR, two fisheye cameras of about 200° each and a 200 Hz IMU. Three hand-held recordings in front of an AprilGrid shown on a TV, solved as both fisheyes + IMU in one solve, with MVIS's fisheye edge views reaching about 105° from each lens axis. The cameras take one picture every 0.8 s and never see the board at the same time, so the IMU carries the solve between frames. Each tab is one recording.
+    demo:
+      from: geosun-gs200g_small
+      note: The 3D scene MVIS recovered from set 3, 30 s from 196 s, played at 2×. Faces are blacked out in the clip; the hosted recordings are as recorded.
+    run_labels: ["Set 3 (756 s)", "Set 2 (750 s)", "Set 1 (611 s)"]
+    card: {name: "GS-200G", maker: Geosun, tags: [Rolling shutter, 2 cameras, 200 Hz IMU]}
+    components:   # the maker does not name the image sensors; the IMU is inside its gSpin 210 POS
+      cameras:
+        - {count: 2}
+      imus:
+        - {}
+    hardware:
+      - [Maker, "Wuhan Geosun Navigation Technology (际上导航), gFireEye series", Maker]
+      - [Cameras, "2 cameras, 20 MP each, 200° × 200°, timed capture", Maker]
+      - [Images in these recordings, "2 × 3600×3600 at 1.25 Hz (one picture every 0.8 s), stored by the scanner as colour JPEG, here grey; the right camera fires about 65 ms before the left", Measured]
+      - [Lenses, "2 fisheye lenses; the board is seen out to about 105° from each lens axis", Measured]
+      - [Shutter, "Rolling; readout 43–45 ms, solved here; the two cameras read out in opposite row order", Measured]
+      - [Exposure, "Automatic, 8–20 ms per frame (from each image's EXIF)", Measured]
+      - [IMU, "In the gSpin 210 POS, 200 Hz (about 197 Hz in these files)", Maker]
+      - [LiDAR, "360° × −7…52°, 200,000 points/s, range 40 m at 10 % reflectivity; not used here", Maker]
+      - [Size and weight, "16.5 × 12.0 × 32.4 cm, 1.0 kg", Maker]
+    dataset:
+      - [Recordings, "3 recordings, hand-held in front of the board: 611 s (764 frames per camera, 120,405 IMU samples), 750 s (937 frames per camera, 148,183 IMU samples) and 756 s (946 / 947 frames, 149,510 IMU samples)"]
+      - [Format, "ROS1 bags converted from the scanner's own files, every frame, grey JPEG 95 (2.1, 2.7 and 2.8 GB)"]
+      - [Board, "AprilGrid 6×6, tag 65 mm, spacing 0.3, family t36h11, shown on a TV"]
+      - [Data, "__HUB:community/geosun-gs200g/data/__. Recorded for this project; frames as recorded"]
+      - [Configs, "Served from this site (see Calibrate it yourself)"]
+      - [Licence, "__LICENCE:community-geosun-gs200g__"]
+    method: "Both fisheyes with the IMU in one solve. Kannala-Brandt fisheye model (kb4), seeded from a camera-only solve of each camera and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. IMU noise measured on the still start of the recordings (gyro 0.001, accel 0.006 in MVIS units); gravity for Wuhan, 9.7936 $\\mathrm{m/s^2}$; a robust (Huber, 20 px) reprojection cost. Board corners are found in the full image and in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz. Solved 2026-12-12 on the MVIS main branch from the hosted bags."
+    limits:
+      - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+      - "One picture every 0.8 s, and the two cameras never see the board in the same frame: each camera is tied to the other only through the IMU, and fast turns (up to 14 rad/s) leave gaps the IMU has to bridge."
+      - "The time offset falls from one recording to the next (left camera, middle row: 6.9, 4.0 and 2.3 ms). Automatic exposure (8–20 ms) explains only about 1 ms; we have not found the cause. Use the time offset of the recording you calibrate."
+      - "The maker's own numbers put the cameras 59.8 mm apart; we get 85.6–86.4 mm. Their reference point is not documented, so we do not compare lever arms with them."
+      - "The board is shown on a TV. Many frames show motion blur, which raises the P95 error."
+      - Not affiliated with or endorsed by Geosun.
+    discussion:
+      - title: The three recordings compared
+        text:
+          - "All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left camera and cam1 the right. Time offsets are for the middle image row."
+        table:
+          head: ["Camera", "Recording", "Lever arm (mm)", "Focal length (px)", "Centre (px)", "Time offset (ms)", "Corners"]
+          rows:
+            - ["Left", "Set 3 (756 s)", "(11.21, 19.87, -37.86)", "982.95 / 979.65", "(1756.5, 1803.2)", "2.26", "17,616"]
+            - ["Left", "Set 2 (750 s)", "(10.92, 19.67, -39.19)", "982.51 / 979.28", "(1757.8, 1802.8)", "3.95", "13,280"]
+            - ["Left", "Set 1 (611 s)", "(10.25, 19.21, -38.27)", "983.93 / 980.24", "(1757.9, 1802.2)", "6.88", "14,668"]
+            - ["Right", "Set 3 (756 s)", "(9.30, -66.41, -37.48)", "983.04 / 979.51", "(1845.3, 1793.1)", "1.73", "18,120"]
+            - ["Right", "Set 2 (750 s)", "(9.12, -65.92, -39.05)", "983.22 / 979.58", "(1845.7, 1793.5)", "3.83", "19,704"]
+            - ["Right", "Set 1 (611 s)", "(8.84, -67.22, -38.21)", "980.60 / 977.34", "(1845.4, 1792.7)", "4.22", "11,016"]
+        after:
+          - "Lever arms agree within 1.6 mm and rotations within 0.17°; the distance between the cameras is 86.30, 85.61 and 86.44 mm. Focal lengths agree within 3.3 px and image centres within 1.4 px. IMU scale and misalignment repeat to about 0.1–0.2 %. Set 3 has the most corners and the lowest error (median 0.55 px against 0.64 and 0.68 px)."
+          - "These values come from MVIS as of 2026-12-12. Its edge-view layout (rings at 55°, 72° and 89°) finds about 3,000 more rim corners per recording than the layout before 2026-12-07; rim corners fit less tightly, so the medians are 0.02–0.06 px higher than with the earlier layout, while the lever arms move by up to 1.6 mm."
+    header:
+      type: "Handheld SLAM LiDAR scanner: two rolling-shutter fisheyes with a 200 Hz IMU"
+      maker: {name: Geosun, url: "https://www.geosunlidar.com/"}
+      links: {product: "https://www.geosunlidar.com/sale-53571959-geosun-gs-200g-lightweight-livox-mid-360-handheld-slam-system-for-indoor-outdoor-mapping.html", product_label: "Geosun GS-200G"}
+      image: {kind: photo, file: geosun-gs200g.jpg, alt: "Geosun GS-200G handheld scanner on its stand", credit: "Photo: Geosun, GS-200G product page", url: "https://www.geosunlidar.com/sale-53571959-geosun-gs-200g-lightweight-livox-mid-360-handheld-slam-system-for-indoor-outdoor-mapping.html"}
+      foot: "Values measured in our own recordings · 3 recordings, both fisheyes + IMU"
+      key_specs:
+        cameras: {v: "2 × 3600×3600 at 1.25 Hz here; 2 × 20 MP", tag: measured}
+        shutter: {v: "Rolling, readout 43–45 ms", tag: measured}
+        fov: {auto: fov}
+        baseline: {auto: baseline}
+        imu: {v: "gSpin 210 POS, 200 Hz", tag: supplier}
+        output: {v: "The scanner's own files; converted to ROS1 bags", tag: measured}

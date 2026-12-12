@@ -1,0 +1,47 @@
+mode: cam-imu
+input:
+  format: ros1
+  path: data/geosun_gs200g_set3.bag
+  cam_topics:
+  - /cam0/image_raw
+  - /cam1/image_raw
+  imu_topics:
+  - /imu0
+  window_mode: manual
+  t0: 0.0
+  window: 0.0
+board:
+  board_type: apriltag
+  rows: 6
+  cols: 6
+  tag_size: 0.065
+  tag_spacing: 0.3
+  tag_family: t36h11
+  detection:
+    edge_views:
+      enabled: true
+    workers: auto
+camera_input:
+  path: config/set3/camera_input.yaml
+  free_intrinsics: true
+  estimate_readout: true
+  rolling_mode: 0
+solve:
+  state_hz: 30.0
+  max_iterations: 40
+  rms_gate_px: 2.0
+  imu_intrinsics: dw_da
+  estimate_t_ga: true
+  max_interp_dt: 0.9
+  init_kwargs:
+    keyframe_hz: 1.0
+    max_offset: 0.2
+  huber_px: 20.0
+  sigma_g: 0.001
+  sigma_a: 0.006
+output:
+  path: replay/set3/cam_imu.json
+site:
+  latitude_deg: 30.59
+  altitude_m: 25
+  name: Wuhan, China
