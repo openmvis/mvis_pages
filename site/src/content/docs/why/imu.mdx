@@ -58,10 +58,43 @@ Accuracy is measured by position error (ATE, in mm) against ground truth. Lower 
 
 - **Metres come from the IMU:** a single camera sees motion only up to scale. The odometry takes metres from the
   accelerometer, and orientation between frames from the gyro.
-- **Errors grow between camera frames:** the odometry integrates the IMU, and each camera frame corrects it.
+- **Errors grow between camera frames:** between two frames at $t_k$ and $t_{k+1}$, $\Delta t$ apart, the odometry
+  corrects each IMU reading and integrates it, and the next camera frame corrects the result.
+
+$$
+{}^{I}\mathbf{a} = \mathbf{D}_a\big(\mathbf{a}_m - \mathbf{b}_a\big),
+\qquad
+{}^{I}\boldsymbol{\omega} = \mathbf{D}_w\big(\boldsymbol{\omega}_m - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}\big)
+$$
+
+$$
+{}^{G}\mathbf{p}_{I_{k+1}} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta t + \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2
++ {}^{G}_{I_k}\mathbf{R}\,\Delta\mathbf{p}_k
+$$
+
+$\Delta\mathbf{p}_k$ is ${}^{I}\mathbf{a}$, rotated with the integrated ${}^{I}\boldsymbol{\omega}$ and integrated twice over
+$\Delta t$ ([Base IMU factor](/concepts/camera-imu-math/base-imu/); symbols as in [Notation](/concepts/notation/)). An
+error in one of these terms grows with $\Delta t$ in its own way:
 
 <WhyImuErrors />
 
+- **Accel bias, $\Delta t^2$:** a bias error $\delta\mathbf{b}_a$ is a constant error in ${}^{I}\mathbf{a}$, and
+  $\Delta\mathbf{p}_k$ integrates it twice: the velocity error grows as $\lVert\delta\mathbf{b}_a\rVert\,\Delta t$ and the
+  position error as $\tfrac12\,\lVert\delta\mathbf{b}_a\rVert\,\Delta t^2$.
+- **Gyro bias, $\Delta t^3$:** one integration more. A bias error $\delta\mathbf{b}_g$ integrates into an orientation
+  error $\delta\boldsymbol{\theta} = \delta\mathbf{b}_g\,\Delta t$. With ${}^{G}_{I_k}\mathbf{R}$ tilted by
+  $\delta\boldsymbol{\theta}$, the gravity inside ${}^{I}\mathbf{a}$ no longer cancels ${}^{G}\mathbf{g}$: an acceleration
+  error of about $g\,\lVert\delta\boldsymbol{\theta}\rVert$, which itself grows with $\Delta t$. Integrated twice, it
+  gives $\tfrac16\,g\,\lVert\delta\mathbf{b}_g\rVert\,\Delta t^3$.
+- **Scale, with the signal:** a scale error $\delta\mathbf{D}_a$ multiplies the whole specific force, gravity included, so
+  it acts like an accel bias of size $\lVert\delta\mathbf{D}_a\,{}^{I}\mathbf{a}\rVert$ and grows with $\Delta t^2$. A
+  scale error $\delta\mathbf{D}_w$ multiplies the rotation: after a turn $\boldsymbol{\theta}$ the orientation is off by
+  $\delta\mathbf{D}_w\,\boldsymbol{\theta}$, set by how far the headset turned rather than by time, and that tilt then
+  leaks gravity like a gyro bias.
+- **Camera time offset, no growth:** an error $\delta t_d$ in $t_I = t_C + t_d$ pairs each image with the IMU state
+  $\delta t_d$ away. The pose is off by ${}^{G}\mathbf{v}_I\,\delta t_d$ in position and
+  ${}^{I}\boldsymbol{\omega}\,\delta t_d$ in orientation: constant between frames, but proportional to speed, so it is
+  largest in fast turns.
 - **Why the odometry cannot fix a scale error:** the accelerometer always senses gravity. A 1 % scale error shifts
   that reading by about 0.1 $\mathrm{m/s^2}$, and the shift changes every time the headset turns and gravity moves to
   another axis. Because the odometry models bias as drifting slowly, it cannot track these jumps, and the residual
@@ -87,9 +120,9 @@ odometry:
 
 ## 3. Online calibration does not catch up
 
-Visual-inertial odometry can calibrate the camera time offset $t_d$ and the IMU intrinsics online, while it runs. Can
-that replace the offline correction? We turned it on for the original data and compared with the MVIS-corrected data,
-where nothing runs online.
+Visual-inertial odometry can calibrate the camera time offset $t_d$ and the IMU intrinsics $\mathbf{D}_w$, $\mathbf{D}_a$
+online, while it runs. Can that replace the offline correction? We turned it on for the original data and compared
+with the MVIS-corrected data, where nothing runs online.
 
 <WhyImuOnline cam="mono" />
 
