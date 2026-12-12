@@ -29,6 +29,8 @@ jobs:
       # exist and the build dies with ENOENT; point it at the build output.
       - run: mkdir -p .astro && ln -s ../../docs/_astro .astro/_astro
       - run: npm run build
+      # No page may have non-LaTeX math or unrendered TeX (mvis_site.math_lint; stdlib only).
+      - run: python3 scripts/math_check.py
 
   python:
     name: python (pytest)

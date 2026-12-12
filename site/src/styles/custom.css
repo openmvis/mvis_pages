@@ -25,6 +25,35 @@
   :root[data-has-toc] { --sl-content-width: 48rem; }
 }
 
+/* Leaderboard (the one page without a TOC): Starlight centres a TOC-less column in all the space right of the sidebar,
+ * so its title sat 180 px right of every other page's at 1920 px. Start it where a TOC page's column starts
+ * (TwoColumnContent: sidebar + max(pad, main pane - pad - column), as a margin on the container) and let the table
+ * use the TOC's space, up to 80rem (site-format plan, user 2026-11-28). */
+@media (min-width: 72rem) {
+  :root:not([data-has-toc]):has(.lb-grid) main .sl-container {
+    --lb-toc-cw: 48rem;   /* a TOC page's column at 72-100rem (rule above), 60rem from 100rem */
+    --lb-left: max(0px, calc((100% - var(--lb-toc-cw) - var(--sl-sidebar-width)) / 2 - var(--sl-content-pad-x)));
+    margin-inline: var(--lb-left) auto;
+    max-width: min(80rem, calc(100% - var(--lb-left)));
+  }
+}
+@media (min-width: 100.0625rem) {
+  :root:not([data-has-toc]):has(.lb-grid) main .sl-container { --lb-toc-cw: 60rem; }
+}
+
+/* Homepage: one width from the hero to the footer (site-format plan, user 2026-11-28: 1440 px).
+ * HomeHero, HomeSections and the footer all place their content with --home-side, so their edges agree at
+ * every window width; phones get the gutter alone. Plain :root (only homepage parts read them), so a browser
+ * without :has still gets the margins. */
+:root {
+  --home-max: 1440px;
+  --home-gutter: clamp(16px, 3.5vw, 48px);
+  --home-side: max(var(--home-gutter), calc((100vw - var(--home-max)) / 2));
+}
+/* full-bleed box (like the hero), content inset by --home-side */
+:root:has(.mh) .mvis-footer { width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: var(--home-side); box-sizing: border-box; }
+:root:has(.mh) .mvis-footer-row { max-width: none; }
+
 /* Light theme: Starlight's greys, our accent */
 :root[data-theme='light'] {
   --sl-color-accent-low: #e3ecf8;

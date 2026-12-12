@@ -30,11 +30,11 @@ then a camera–IMU solve.
 | Camera–camera time offset | per camera | For cameras that are not hardware-synced |
 | Rolling-shutter readout | per rolling-shutter camera | The time the camera takes to read its rows, top to bottom ([why](/why/rolling-shutter/)) |
 | Board poses and board shape | per frame / per corner | The shape is one height per corner, off by default ([why](/why/board-shape/)) |
-| Camera–IMU extrinsics `T_CtoI` and time offset `td` | per camera | |
+| Camera–IMU extrinsics `T_CtoI` and time offset $t_d$ | per camera | |
 | IMU–IMU extrinsics and time offset | per auxiliary IMU | Each extra IMU relative to the base IMU, the first IMU in the config |
 | IMU intrinsics `Dw`, `Da`, optional `Tg` | per IMU | Gyro and accel scale and misalignment, in one of three conventions ([IMU model](/concepts/imu-model/)) |
 | IMU biases | per IMU | |
-| Gyro–accel time offset `t_ga` | per IMU (not gyro-only IMUs) | The delay between the gyro and accel channels of one IMU, on by default ([why](/why/tga/)) |
+| Gyro–accel time offset $t_{ga}$ | per IMU (not gyro-only IMUs) | The delay between the gyro and accel channels of one IMU, on by default ([why](/why/tga/)) |
 
 Several of these have no counterpart in Kalibr or Basalt. The
 [comparison](/getting-started/comparison/) lists them.

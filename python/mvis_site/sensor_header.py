@@ -91,7 +91,7 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     n = sum(len(g["rows"]) for g in spec_groups(p))
     links = h.get("links", {})
     label = links.get("product_label", f"{m['name']} product page" if m else "Product page")
-    try_btn = f'<a class="sd-btn primary" href="#{TRY_PART[1]}" data-goatcounter-click="try-button-{e(slug)}">{TRY_PART[0]}</a>' if p.get("try_it") else ""
+    try_btn = f'<a class="sd-btn primary" href="#{TRY_PART[1]}" data-goatcounter-click="try-button-{e(slug)}">{TRY_PART[0]}</a>' if live_try(p) else ""
     product = "sd-btn" if try_btn else '"sd-btn primary"'
     btn = try_btn + (f'<a class={product} href="{e(links["product"])}">{e(label)}</a>' if links.get("product") else "") + f'<a class=sd-btn href="#specifications">All specs ({n})</a>'
     more = ", ".join(f'<a href="{e(x["url"])}">{e(x["label"])}</a>' for x in links.get("more", []))
@@ -174,7 +174,7 @@ PCHIPS = ('<div class=pchips><span><i style="background:#9333ea"></i>Board corne
           '<span><i style="background:#16a34a"></i>Start</span><span><i style="background:#f59e0b"></i>Current position</span></div>')
 
 # Hardware tag -> group title, in the order the groups appear. The maker's name is in the header, so no Maker group.
-SPEC_GROUPS = {"Maker": "Published by the maker", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
+SPEC_GROUPS = {"Maker": "Published by the maker", "File": "Stored in the video file by the camera", "Scanner": "Stored in the scanner's calibration files", "Supplier": "From the supplier's sheet", "Listing": "From the seller's listing",
                "Dataset": "From the dataset", "Catalog": "From our catalog", "Measured": "Measured in these recordings",
                "Unknown": "Not published"}
 NOT_GIVEN = ("Not published", "Not given", "Not recorded", "Not stated", "Not confirmed")
@@ -248,40 +248,88 @@ def ticks(text: str) -> str:
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(text))
 
 
+def live_try(p: dict) -> dict | None:
+    """The page's try_it, unless its replay is still pending (replay: pending): no box goes live before the hosted
+    configs reproduce the published values from a fresh download."""
+    t = p.get("try_it")
+    return t if t and t.get("replay") != "pending" else None
+
+
+def try_commands(t: dict) -> dict[str, str]:
+    """The shell text of the "Calibrate it yourself" box (install, download, run), one source for the page and the replay
+    check (mira scripts/mvis/web_pages/device_try_it). try_it: folder, config (required); data: the one recording in the
+    folder the config reads (download only that, plus README.md and config/, instead of every take; not results/, which the
+    public-page lint reads as an internal path); fetch: a recording kept
+    in another Hub dataset ({repo, label, files: [...]} or {repo, label, include: "..."}), downloaded into the folder;
+    extras: pip extras (default apriltag,ros1); prep: a command to run before the solve (its tools/ folder comes too);
+    site_files: config files served from this site under /try/<folder>/ instead of the Hub (a folder whose Hub copy holds
+    only recordings): the Hub download is then the data file alone, and curl fetches these into the folder."""
+    folder, f, site = t["folder"], t.get("fetch"), t.get("site_files")
+    picks = ([f"{folder}/{t['data']}"] if site else [f"{folder}/*"] if not t.get("data")
+             else [f"{folder}/{x}" for x in ("README.md", "config/*", t["data"]) + (("tools/*",) if t.get("prep") else ())])
+    get = ("hf download calibench-vi/community --repo-type dataset \\\n  " + " ".join(f'--include "{x}"' for x in picks)
+           + f" \\\n  --local-dir calibench-community\ncd calibench-community/{folder}")
+    for x in site or ():
+        get += f"\ncurl -fsSL --create-dirs -o {x} https://openmvis.com/try/{folder}/{x}"
+    if f:
+        what = " ".join(f["files"]) if "files" in f else f'--include "{f["include"]}"'
+        get += f"\nhf download {f['repo']} {what} \\\n  --repo-type dataset --local-dir ."
+    return {"install": f'pip install "pymvis[{t.get("extras", "apriltag,ros1")}]" huggingface_hub', "download": get,
+            "run": (f'{t["prep"]}\n' if t.get("prep") else "") + f'mvis cam-imu -c {t["config"]}'}
+
+
 def try_box(p: dict) -> str:
     """The "Calibrate it yourself" section at the end of the page, for a page whose hosted configs were replayed (p["try_it"]).
+    try_it: the fields of try_commands, plus size and time (required); others: a line on the other takes; own: how to
+    run it on your own unit.
     GoatCounter counts clicks on its Hugging Face link as try-hub-<folder>."""
-    t = p.get("try_it")
+    t = live_try(p)
     if not t:
         return ""
-    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(t["folder"])}'
+    name, folder, f = e(p["card"].get("name", p["title"])), t["folder"], t.get("fetch")
+    hub = f'https://huggingface.co/datasets/calibench-vi/community/tree/main/{e(folder)}'
     pre = lambda s: f"<pre><code>{e(s)}</code></pre>"
+    c = try_commands(t)
+    also = (f' The recording itself comes from the <a href="https://huggingface.co/datasets/{e(f["repo"])}">{e(f["label"])}</a> '
+            "on Hugging Face.") if f else ""
     steps = [
-        "<b>Install</b> MVIS and the Hugging Face tool:" + pre('pip install "pymvis[apriltag,ros1]" huggingface_hub'),
-        f'<b>Get access.</b> Open the <a href="{hub}" data-goatcounter-click="try-hub-{e(t['folder'])}">{e(p["card"].get("name", p["title"]))} folder on Hugging Face</a>, sign in and accept '
-        "the terms (name, affiliation, intended use). Then sign in from the terminal with <code>hf auth login</code>.",
-        f'<b>Download</b> ({e(t["size"])}):' + pre(f'hf download calibench-vi/community --repo-type dataset \\\n  --include "{t["folder"]}/*" '
-                                                    f'--local-dir calibench-community\ncd calibench-community/{t["folder"]}'),
-        "<b>Calibrate:</b>" + pre(f'mvis cam-imu -c {t["config"]}') + "Your result and HTML report land in <code>replay/</code>. "
-        "Compare them with the published values that came with the download.",
+        "<b>Install</b> MVIS and the Hugging Face tool:" + pre(c["install"]),
+        f'<b>Download</b> ({e(t["size"])}) from the <a href="{hub}" data-goatcounter-click="try-hub-{e(folder)}">{name} folder on Hugging Face</a>. '
+        f"You need no account.{also}" + pre(c["download"]),
+        "<b>Calibrate:</b>" + pre(c["run"]) + "Your result and HTML report land in <code>replay/</code>. "
+        "Compare them with the values on this page." + (f" {ticks(t['others'])}" if t.get("others") else ""),
     ]
-    more = (f'<p><b>Have your own {e(p["card"].get("name", p["title"]))}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>'
-            '<p><b>Have another camera or IMU module?</b> Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and '
+    own = f'<p><b>Have your own {name}?</b> {ticks(t["own"])} See <a href="/guides/calibration-motion/">Calibration motion</a> for how to move.</p>' if t.get("own") else ""
+    more = (own + '<p><b>Have another camera or IMU module?</b> Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and '
             'publish it in the Device wiki. See <a href="/contribute/submit-dataset/">Submit a dataset</a>.</p>')
     return (f'<section class=try><p>The recording on this page is free to download. '
             f'You can run the same calibration on your own computer in {e(t["time"])}. No ROS needed.</p>'
             '<ol>' + "".join(f"<li>{x}</li>" for x in steps) + '</ol>'
-            f'<details class=fold id=try-more><summary>Your own device, or another module</summary><div>{more}</div></details></section>')
+            f'<details class=fold id=try-more><summary>{"Your own device, or another module" if own else "Another camera or IMU module"}</summary><div>{more}</div></details></section>')
 
 
 TILE_TERMS = ("<p class=sd-note>Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. "
-              "td is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.</p>")
+              "$t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.</p>")
 
 # Results first, then the caveats and reference, then the data and how to rerun it (order since 2026-11-26).
 HEADER_PARTS = [("Demo and values", "glance"), ("Calibration process", "process"), ("Solved rig", "rig"), ("Detailed results", "detail"),
                 ("Limits", "limits"), ("Specifications", "specifications"), ("How it was run", "run"), ("Dataset", "dataset")]
 TRY_PART = ("Calibrate it yourself", "calibrate-it-yourself")   # last, only on pages with try_it; the key is also its anchor
 
+
+
+def discussion_html(p: dict) -> str:
+    """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs (`x` as code) and an optional table each.
+    Shown under the solved rig, the same on every tab."""
+    out = ""
+    for d in p.get("discussion", []):
+        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{ticks(x)}</p>" for x in d.get("text", []))
+        if d.get("table"):
+            t = d["table"]
+            out += ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
+                    + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
+        out += "".join(f"<p>{ticks(x)}</p>" for x in d.get("after", []))
+    return out
 
 
 def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
@@ -292,7 +340,7 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
     p["_fov_spec"] = fov_spec(vs[0])
     parts["header"] = header_html(slug, p, h, vs[0])
     parts["specifications"] = specs_html(p, vs[0])
-    if p.get("try_it"):
+    if live_try(p):
         parts[TRY_PART[1]] = try_box(p)
     band = re.search(r'<div class=band>.*</div>$', parts["glance"], re.S).group(0)
     tabs = re.search(r'<div class=vtabs.*?</div>', parts["lead"], re.S)
@@ -304,9 +352,10 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
         parts["process"] += PCHIPS
     parts["rig"] = (f'<p>The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.</p>{MAP_STAGE}{map_panel()}'
                     '<h3 class=rig-h>To scale, from above and the front</h3>' + each({"variants": vs}, lambda x, i: rig_drawing(x) + rig_table(x))
-                    + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>')
-    tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset t_ga {num(x["run"].get("t_ga_ms"), 2, True)} ms')
-    td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
+                    + '<p class=rig-note>Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.</p>'
+                    + discussion_html(p))
+    tga_key = per_tab(vs, lambda x: f'Gyro–accel time offset $t_{{ga}}$ {num(x["run"].get("t_ga_ms"), 2, True)} ms')
+    td_key = per_tab(vs, lambda x: f'{td_label(x["run"]["cams"][0]["td_ms"], x["readout_ms"][0], x["run"]["cams"][0]["name"])[0]} {num(x["run"]["cams"][0]["td_ms"], 2, True)} ms')
     parts["detail"] = (fold("lens", "Lens", "Calibrated field of view", parts["lens"]) + fold("imu", "IMU", tga_key, parts["imu"])
                        + fold("timing", "Timing", td_key, parts["timing"])
                        + (fold("board-shape", "Board shape", per_tab(vs, lambda x: f'peak to peak {x["board_shape"]["p2p_mm"]:.1f} mm' if x.get("board_shape") else ""), parts["board_shape"])

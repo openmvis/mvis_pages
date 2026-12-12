@@ -8,12 +8,14 @@ pageType: reference
 wide: true
 ---
 
+import RecordingTable from '../../../components/RecordingTable.astro';
+
 The same rig as [4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/), recorded in front of printed ArUco tags
 instead of one AprilGrid. ArUco tags are square marker codes, like AprilTags, from another family. The tags are
 printed on several boards set at different angles, so their corners spread in 3D rather than lying on one plane.
 
 - **Hub folder:** [`calibench-vi/datasets` → `virig-4imus-3cams-aruco`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-3cams-aruco)
-- **Licence and access:** see [License](/about/license/#datasets).
+- **Licence:** see [License](/about/license/#datasets).
 - **Results:** none published. This set is not part of the benchmark.
 
 ## What it is for
@@ -22,7 +24,7 @@ printed on several boards set at different angles, so their corners spread in 3D
   estimates those positions together with the sensor parameters, as a visual-inertial system does in the field.
   No board layout is used.
 - **In MVIS:** the MVIS dataset catalog lists this set for camera + IMU calibration in feature mode only.
-  `mvis cam-imu` 0.1.0 has no feature mode. One-off study scripts in `examples/experiments/` of the
+  `mvis cam-imu` has no feature mode yet (OpenMVIS 0.4.4). One-off study scripts in `examples/experiments/` of the
   [repository](https://github.com/openmvis/openmvis) used it (`run_board_vs_feature.py`,
   `run_feature_ablation_aruco.py`); they are kept to reproduce those studies and are not supported.
 
@@ -46,9 +48,10 @@ measured from the bags):
 
 ## Download
 
-Accept the terms on the [Hub page](https://huggingface.co/datasets/calibench-vi/datasets) and set
-`HF_TOKEN` to a read token from your Hugging Face settings (or run `hf auth login` once,
-after `pip install huggingface_hub`). Then either:
+This set has full recordings only (5.4 to 7.3 GB each). There is no lite copy.
+
+The files are on the [Hub page](https://huggingface.co/datasets/calibench-vi/datasets). You need no
+account. Either:
 
 ```bash
 # with MVIS: checks size and SHA-256, saves to $MVIS_DATASETS/mvis_4imus_3cams/data_arucotags/
@@ -62,6 +65,10 @@ mvis datasets download --dataset mvis_4imus_3cams_aruco           # all 17, 117 
 hf download calibench-vi/datasets --repo-type dataset \
   --include "virig-4imus-3cams-aruco/*" --local-dir ./calibench
 ```
+
+Or fetch single files with a plain link (browser, `curl`, MATLAB `websave`):
+
+<RecordingTable repo="datasets" set="virig-4imus-3cams-aruco" note={{ full: "the whole recording, raw images. There is no lite copy." }} />
 
 ## Cite
 

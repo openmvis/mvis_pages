@@ -1,6 +1,6 @@
 {
- "batch": "2026-11-24a",
- "results_commit": "41ec486781d3dc79577a53bd78b1a884375d238b",
+ "batch": "2026-11-30a",
+ "results_commit": "925e68d978141f2c9c94d06d45eebdb893181234",
  "honest": [
   "<b>Repeatability, not accuracy.</b> These datasets have no ground truth, so no tool is the reference. A cell shows whose estimates scatter least over the recordings every compared tool ran, not who is right.",
   "<b>Who ran it:</b> we ran every tool ourselves, including Kalibr and Basalt, with its documented defaults unless a family's notes say otherwise.",
@@ -553,8 +553,14 @@
   {
    "label": "VI-Rig 5 IMUs + 4 cams",
    "link": "/benchmark/results/virig-5imus-4cams/",
-   "batch": "2026-11-02",
-   "note": "Separate study (batch 2026-11-02), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
+   "batch": "2026-11-30",
+   "note": "Separate study (batch 2026-11-30), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
+  },
+  {
+   "label": "Insta360 X6",
+   "link": "/benchmark/results/insta360-x6/",
+   "batch": "2026-11-28",
+   "note": "Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
   },
   {
    "label": "Monado MIC",

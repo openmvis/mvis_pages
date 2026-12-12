@@ -46,8 +46,7 @@ You do not need us to compare your tool against the leaderboard.
 
 1. **Get the data.** Download the recordings from
    [`calibench-vi/datasets`](https://huggingface.co/datasets/calibench-vi/datasets)
-   (see [Datasets](/datasets/)). The `calibench-vi/datasets` repository is gated: accept the terms on
-   the Hugging Face page first.
+   (see [Datasets](/datasets/)). You need no Hugging Face account.
 2. **Use the same recordings.** Take the recording list of a family from
    `families.json` in `calibench-vi/results`.
 3. **Run your tool** on those recordings.
@@ -67,7 +66,7 @@ Include:
   for calibration.
 - **Outputs:** your calibration outputs, not scores: intrinsics, distortion,
   extrinsics and time offsets per run. Add each parameter's standard deviation
-  (σ) if your tool reports it.
+  ($\sigma$) if your tool reports it.
 - **Statistic:** for any metric you report yourself, its exact definition, for
   example "median reprojection error over all corners of all frames".
 - **Runtime and hardware:** wall-clock time per dataset, CPU, RAM, GPU if used,

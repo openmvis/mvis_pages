@@ -27,10 +27,11 @@ def test_t265_is_first_and_labels_keep_full_names(pub):
 
 def test_groups_follow_the_chosen_order(pub):
     assert [(g["title"], g["slugs"]) for g in sensor_groups(pub)] == [
-        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "robobaton-neo", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
+        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "orbbec-gemini2", "robobaton-neo", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
         ("Head-worn cameras", ["gi-ego1", "gi-ego1gs", "xq20"]),
         ("VR headsets", ["valve-index", "hp-reverb-g2", "samsung-odyssey-plus"]),
-        ("360° cameras", ["insta360-one-rs-1inch-360"]),
+        ("360° cameras", ["insta360-one-rs-1inch-360", "insta360-x6"]),
+        ("Handheld scanners", ["xgrids-lixel-l2-pro"]),
     ]
 
 
@@ -64,9 +65,13 @@ def test_unknown_shutter_is_left_out_of_the_tags(pub):
 
 # Live without a demo or hosted data, at the user's request (alg-avs111c 2026-11-06; cyperstereo 2026-11-11, which has a demo since): no permission to host the bag.
 # insta360-one-rs-1inch-360 (2026-11-12): third-party recordings under CC BY-NC-SA, linked at their source and not re-hosted; no demo clip yet.
+# orbbec-gemini2 (2026-12-02): an owner's recording, hosted in community as a standard ROS1 bag (CC BY 4.0, per the user), with a demo clip.
 NO_DEMO_NOT_HOSTED = ("insta360-one-rs-1inch-360",)   # alg-avs111c hosted since 2026-11-14; cyperstereo has a demo
 # zed2 (2026-11-17): no demo clip; the WHUVID authors' bag hosted unchanged in community (CC BY 4.0, per their paper).
-NO_DEMO = NO_DEMO_NOT_HOSTED + ("zed2",)   # astra-s56 has a demo since 2026-11-27
+# insta360-x6 (2026-11-29): our own recordings, hosted in calibench-vi/datasets (not community); no demo clip.
+DATASETS_REPO_ONLY = ()   # the X6 moved to the community repo and got demo clips on 2026-11-29
+# xgrids-lixel-l2-pro (2026-12-04): the owner's recordings, hosted in community (CC BY 4.0); demo clip not made yet.
+NO_DEMO = NO_DEMO_NOT_HOSTED + ("zed2",) + DATASETS_REPO_ONLY   # astra-s56 has a demo since 2026-11-27, xgrids-lixel-l2-pro since 2026-12-06
 # realsense-d435i (2026-11-24): three-camera recordings to be hosted after the frame review; not hosted yet.
 NOT_HOSTED = NO_DEMO_NOT_HOSTED   # robobaton-neo hosted since 2026-11-20, realsense-d435i since 2026-11-24
 # cyperstereo: results-only 2026-11-15; the maker's bag hosted unchanged since 2026-11-15 (CC BY-NC 4.0, 2026-11-17; CC BY 4.0 since 2026-11-25).
@@ -102,12 +107,16 @@ def test_every_sensor_page_links_to_its_hosted_data(pub):
         if slug in NOT_HOSTED:
             assert "Not hosted" in html and "__" not in html, slug
             continue
+        if slug in DATASETS_REPO_ONLY:
+            assert f"calibench-vi/datasets/tree/main/{slug}/" in html and "__" not in html, slug
+            continue
         assert f"calibench-vi/community/tree/main/{slug}/" in html and "__" not in html, slug
         if slug in RESULTS_ONLY:
             assert "not hosted" in html.lower() and "calibench-vi/datasets" not in html, slug
             continue
         if slug not in ("dibuli-prism-a4l", "hampo", "xq20", "realsense-d455", "realsense-d456", "alg-avs111c", "alg-avs115d", "zed2",
-                        "robobaton-neo", "cyperstereo", "realsense-d435i", "astra-s56"):
+                        "robobaton-neo", "cyperstereo", "realsense-d435i", "astra-s56", "orbbec-gemini2", "insta360-x6",
+                        "xgrids-lixel-l2-pro"):
             assert "calibench-vi/datasets/tree/main/" in html, slug
 
 
@@ -142,6 +151,8 @@ def test_looper_data_rows_keep_the_three_groups_and_link_one_licence_row(pub):
     assert rows["Hand-held data"] == "__LINK__" and p["folder"] == "looper-insight9/"
     html = dataset_rows(p, "https://x")
     assert "<td>Hosted</td>" not in html and html.count('href="/about/license/#') == 3
+    # the dataset page has every recording; the device page links it (plan download-table, 2026-12-05)
+    assert '<td>All recordings</td><td><a href="/datasets/looper-insight9/">Looper Insight 9 dataset page</a>: all 16' in html
 
 
 def test_device_pages_link_the_licence_and_never_state_it(pub):

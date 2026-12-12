@@ -181,8 +181,8 @@ def test_header_parts_rewrites_the_page_for_a_datasheet(variant):
     assert p["_runs"] == 2 and p["_fov_spec"]["item"] == "Calibrated field of view"
     assert {"header", "specifications", "rig", "detail"} <= set(out)
     assert out["glance"].startswith("<div class=vtabs") and "<p class=sd-note>One recording.</p>" in out["glance"]
-    assert H.TILE_TERMS + "<p class=sd-note>One recording.</p>" in out["glance"] and "td is the camera–IMU time offset" in H.TILE_TERMS
-    assert "Gyro–accel time offset t_ga" in out["detail"] and "(camera–IMU position offsets)" in out["rig"]
+    assert H.TILE_TERMS + "<p class=sd-note>One recording.</p>" in out["glance"] and "$t_d$ is the camera–IMU time offset" in H.TILE_TERMS
+    assert "Gyro–accel time offset $t_{ga}$" in out["detail"] and "(camera–IMU position offsets)" in out["rig"]
     assert "▶︎ Play" in out["process"] and "Explore in 3D" in out["process"]
     assert out["detail"].count("<details class=fold") == 4 and lead == out["lead"]
     one = H.header_parts("rig", F.pub_entry("photo"), vs[:1], parts_for("rig", F.pub_entry("photo"), {"board": {"rows": 2, "cols": 2, "tag_mm": 30, "spacing": 0.3}},
@@ -213,26 +213,82 @@ def test_try_box_only_for_pages_with_replayed_configs():
     assert html.startswith("<section class=try>") and 'data-goatcounter-click="try-hub-robobaton-neo"' in html
     assert "community/tree/main/robobaton-neo" in html and '--include &quot;robobaton-neo/*&quot;' in html
     assert "mvis cam-imu -c config/cam_imu.yaml" in html and "huggingface_hub" in html
+    assert "You need no account." in html and "hf auth login" not in html and "accept" not in html   # the Hub repos are open
     assert "<code>input.path</code>" in html and "&lt;your&gt;" in html   # ticks become code, the rest stays escaped
     assert H.try_box({"title": "x"}) == ""
 
 
-def test_neo_try_box_passes_the_public_lint():
-    """The box is page text, so the export's lint checks it (2026-11-26: "results/" read as an internal path)."""
+def test_try_box_downloads_one_take_and_a_recording_kept_elsewhere():
+    """data: only that take plus README.md and config/; fetch: a second download into the folder; no own-device note without own."""
+    p = {"title": "T265", "card": {"name": "T265"}, "try_it": {"folder": "intel-t265", "size": "about 1 GB", "time": "a few minutes",
+         "config": "config/cam_imu.yaml", "data": "data/a.bag", "extras": "apriltag,ros2", "others": "Take 2 runs with `config/take-2/cam_imu.yaml`.",
+         "fetch": {"repo": "calibench-vi/datasets", "label": "Calibench-VI datasets", "files": ["virig/a.bag"]}}}
+    html = H.try_box(p)
+    assert '--include &quot;intel-t265/config/*&quot;' in html and '--include &quot;intel-t265/data/a.bag&quot;' in html
+    assert '&quot;intel-t265/*&quot;' not in html and "pymvis[apriltag,ros2]" in html
+    assert "hf download calibench-vi/datasets virig/a.bag" in html and "--local-dir ." in html
+    assert 'href="https://huggingface.co/datasets/calibench-vi/datasets"' in html and "<code>config/take-2/cam_imu.yaml</code>" in html
+    assert "Have your own" not in html and "<summary>Another camera or IMU module</summary>" in html
+    q = dict(p, try_it=dict(p["try_it"], fetch={"repo": "Hilti/x", "label": "Hilti", "include": "camera_calibration/*"}))
+    assert "hf download Hilti/x --include &quot;camera_calibration/*&quot;" in H.try_box(q)
+    z = H.try_box(dict(p, try_it=dict(p["try_it"], prep="python tools/dedup_imu.py data/a.bag data/b.bag")))
+    assert '--include &quot;intel-t265/tools/*&quot;' in z and "python tools/dedup_imu.py data/a.bag data/b.bag\nmvis cam-imu" in z
+    assert "tools/*" not in html
+
+
+def test_site_files_download_only_the_recording_and_curl_the_configs():
+    """site_files (a Hub folder of recordings only): the Hub download is the data file alone; the configs come from /try/."""
+    c = H.try_commands({"folder": "x", "config": "config/a.yaml", "data": "data/a.bag", "site_files": ["config/a.yaml", "config/b.yaml"]})
+    assert '--include "x/data/a.bag"' in c["download"] and "README.md" not in c["download"] and "config/*" not in c["download"]
+    assert c["download"].endswith("cd calibench-community/x\ncurl -fsSL --create-dirs -o config/a.yaml https://openmvis.com/try/x/config/a.yaml\n"
+                                  "curl -fsSL --create-dirs -o config/b.yaml https://openmvis.com/try/x/config/b.yaml")
+
+
+def test_every_site_file_is_served():
+    import yaml
+    from mvis_site import DATA, SITE
+    sensors = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]
+    want = [(s, x) for s, p in sensors.items() for x in (p.get("try_it") or {}).get("site_files", ())]
+    assert want and [w for w in want if not (SITE / "public" / "try" / w[0] / w[1]).is_file()] == []
+
+
+def test_a_pending_replay_shows_no_box_button_or_section():
+    from mvis_site import site_files as S
+    p = {"title": "X", "description": "x", "card": {"name": "X"}, "header": {"type": "x"},
+         "try_it": {"folder": "x", "size": "TBD", "time": "TBD", "config": "c.yaml", "replay": "pending"}}
+    assert H.try_box(p) == "" and H.live_try(p) is None and "calibrate-it-yourself" not in S.mdx("x", p)
+
+
+def test_every_try_box_passes_the_public_lint():
+    """The box is page text, so the export's lint checks it (2026-11-26 and 11-30: "results/" read as an internal path)."""
     import yaml
     from mvis_site import DATA
     from mvis_site.lint import public_problems, strip_urls
-    p = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]["robobaton-neo"]
-    html = H.try_box(p)
-    assert html and public_problems(strip_urls(html)) == []
+    sensors = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]
+    boxes = {s: H.try_box(p) for s, p in sensors.items() if H.live_try(p)}
+    assert "robobaton-neo" in boxes and len(boxes) > 1
+    assert {s: public_problems(strip_urls(h)) for s, h in boxes.items() if public_problems(strip_urls(h))} == {}
 
 
 def test_try_it_puts_the_box_last():
-    """A page with try_it ends with "Calibrate it yourself", after Dataset; pages without try_it keep the fixed sections only."""
+    """A page with try_it ends with "Calibrate it yourself" and the folder's download tables, after Dataset; pages without try_it keep the fixed sections only."""
     from mvis_site import site_files as S
     p = {"title": "Neo", "description": "x", "header": {"type": "x"}, "try_it": {"folder": "neo"}}
     m = S.mdx("neo", p)
-    assert m.rstrip().endswith('## Calibrate it yourself\n\n<SensorPage sensor="neo" part="calibrate-it-yourself" />')
+    assert m.rstrip().endswith('## Calibrate it yourself\n\n<SensorPage sensor="neo" part="calibrate-it-yourself" />\n\n'
+                               '## Download\n\n<DeviceDownloads folder="neo" />')
+    assert "import DeviceDownloads from '../../../components/DeviceDownloads.astro';" in m
     assert m.index("## Limits") < m.index("## Dataset") < m.index("## Calibrate it yourself")
-    assert "Calibrate it yourself" not in S.mdx("neo", {k: v for k, v in p.items() if k != "try_it"})
+    bare = S.mdx("neo", {k: v for k, v in p.items() if k != "try_it"})
+    assert "Calibrate it yourself" not in bare and "DeviceDownloads" not in bare
 
+
+
+def test_discussion_blocks_are_escaped_and_optional():
+    from mvis_site.sensor_header import discussion_html
+    assert discussion_html({}) == ""
+    h = discussion_html({"discussion": [{"title": "A <b>", "text": ["one & two"], "table": {"head": ["x"], "rows": [["<1>"]]}, "after": ["end"]}]})
+    assert "A &lt;b&gt;" in h and "one &amp; two" in h and "<td>&lt;1&gt;</td>" in h and h.endswith("<p>end</p>")
+    assert h.index("one") < h.index("<table") < h.index("end")
+    c = discussion_html({"discussion": [{"title": "T", "text": ["Turn on `a: {b: <c>}`."], "after": ["`d`"]}]})
+    assert "<p>Turn on <code>a: {b: &lt;c&gt;}</code>.</p>" in c and c.endswith("<p><code>d</code></p>")

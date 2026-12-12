@@ -228,20 +228,20 @@ def imu_bars(r) -> str:
     return "<div class=bars>" + "".join(rows) + '<div class=bar><span></span><em><s>−8 %</s><s>0</s><s>+8 %</s></em><b></b></div></div>'
 
 
-def timing_svg(r) -> str:
-    vals = [(c["name"] + " td", c["td_ms"]) for c in r["cams"]] + [("t_ga", r["t_ga_ms"])]
+def timing_bars(r) -> str:
+    """The time offsets as rows like the IMU scale bars: name | bar from zero, to scale | value. The name and the
+    value have their own columns, so a long camera name never runs into a number (the SVG did, on phones)."""
+    def name(words: str, sym: str) -> str:   # the symbol stays on the line of the name's last word on a phone
+        *head, last = e(words).split(" ")
+        return " ".join(head + [f'<span class=nw>{last} {sym}</span>'])
+    vals = [(name(c["name"], "$t_d$"), c["td_ms"]) for c in r["cams"]] + [(name("IMU", "$t_{ga}$"), r["t_ga_ms"])]
     lim = max(10, math.ceil(max(abs(v) for _, v in vals) / 10) * 10)
-    W, L, row = 560, 70, 34
-    H = row * len(vals) + 34
-    x = lambda v: L + (v + lim) / (2 * lim) * (W - L - 60)
-    p = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Time offsets in milliseconds, to scale">']
-    for v in (-lim, -lim / 2, 0, lim / 2, lim):
-        p.append(f'<line class="g{" z" if v == 0 else ""}" x1={x(v):.1f} x2={x(v):.1f} y1=4 y2={H-24} /><text x={x(v):.1f} y={H-8} text-anchor=middle>{v:+.0f} ms</text>')
-    for i, (n, v) in enumerate(vals):
-        cy = 18 + i * row
-        p.append(f'<text x=0 y={cy+4}>{n}</text><line class=stem x1={x(0):.1f} x2={x(v):.1f} y1={cy} y2={cy} /><circle class=dot cx={x(v):.1f} cy={cy} r=5 /><text x={x(v)+(9 if v>=0 else -9):.1f} y={cy+4} text-anchor={"start" if v>=0 else "end"}>{num(v,2,True)}</text>')
-    p.append("</svg>")
-    return "".join(p)
+    rows = []
+    for name, v in vals:
+        w = min(abs(v) / lim * 50, 50)
+        rows.append(f'<div class=bar><span>{name}</span><i><u style="left:{50 if v >= 0 else 50 - w:.2f}%;width:{w:.2f}%"></u></i><b>{num(v, 2, True)} ms</b></div>')
+    return ('<div class="bars tbars" role=img aria-label="Time offsets in milliseconds, to scale">' + "".join(rows)
+            + f'<div class=bar><span></span><em><s>−{lim} ms</s><s>0</s><s>+{lim} ms</s></em><b></b></div></div>')
 
 
 MAP_STAGE = """<div class=map><div class=stage><canvas id=rig tabindex=0 aria-label="3D map of the cameras and IMU"></canvas><div class=tools><button data-view=iso type=button>3D</button><button data-view=front type=button>Front</button><button data-view=top type=button>Top</button><button data-view=side type=button>Side</button><button data-z=1 type=button aria-label="Zoom in">+</button><button data-z=-1 type=button aria-label="Zoom out">−</button></div></div>"""
@@ -259,9 +259,9 @@ def series_table(s) -> str:
         rows.append(f'<tr class=grp><th colspan=2>{e(c0["name"])}</th></tr>')
         for k, ax in enumerate("xyz"):
             rows.append(f'<tr><td>Lever {ax} mm</td><td>{_ms([r["cams"][i]["p_CinI_mm"][k] for r in runs])}</td></tr>')
-        rows.append(f'<tr><td>td ms</td><td>{_ms([r["cams"][i]["td_ms"] for r in runs],3)}</td></tr>')
+        rows.append(f'<tr><td>$t_d$ ms</td><td>{_ms([r["cams"][i]["td_ms"] for r in runs],3)}</td></tr>')
     rows.append("<tr class=grp><th colspan=2>IMU</th></tr>")
-    rows.append(f'<tr><td>t_ga ms</td><td>{_ms([r["t_ga_ms"] for r in runs])}</td></tr>')
+    rows.append(f'<tr><td>$t_{{ga}}$ ms</td><td>{_ms([r["t_ga_ms"] for r in runs])}</td></tr>')
     return f'<h3>Across {e(s["label"])}: median ± sd</h3><div class=scroll><table class=num><tbody>{"".join(rows)}</tbody></table></div>'
 
 
@@ -275,12 +275,12 @@ def reproj(r) -> tuple[str, float]:
     return ("median", med) if med is not None else ("RMS", r["reproj_rms_px"])
 
 
-def td_label(td_ms: float, readout_ms: float = 0.0) -> tuple[str, str]:
+def td_label(td_ms: float, readout_ms: float = 0.0, name: str = "cam0") -> tuple[str, str]:
     """(label, note) for cam0's td: a rolling-shutter camera's td is the time of its first image row, so its
     mid-frame value (td + readout / 2, the one a global-shutter calibration reports) goes beside it."""
     if abs(readout_ms) <= 0.01:
-        return "cam0 td", ""
-    return "cam0 td, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
+        return f"{name} $t_d$", ""
+    return f"{name} $t_d$, first row", f"{num(td_ms + readout_ms / 2, 2, True)} ms at mid-frame"
 
 
 def tiles(r, readout_ms: float = 0.0) -> str:
@@ -289,14 +289,14 @@ def tiles(r, readout_ms: float = 0.0) -> str:
     c0 = r["cams"][0]
     base = baseline_mm(r["cams"])
     b = f'<b>{num(base,1)}<small> mm</small></b>' if base is not None else "<b>–</b>"
-    label, note = td_label(c0["td_ms"], readout_ms)
+    label, note = td_label(c0["td_ms"], readout_ms, c0["name"])
     note = f'<small class=tile-note>{note}</small>' if note else ""
     # one camera: no baseline to show; a rolling-shutter camera shows its readout time there instead
     # (a global-shutter solve leaves a readout of ~1e-13 ms, not an exact 0: same 0.01 ms floor as the detail table)
-    second = (f'<div><span>cam0–cam1 baseline</span>{b}</div>' if len(r["cams"]) > 1 else
+    second = (f'<div><span>{e(c0["name"])}–{e(r["cams"][1]["name"])} baseline</span>{b}</div>' if len(r["cams"]) > 1 else
               f'<div><span>Readout time</span><b>{num(readout_ms,1)}<small> ms</small></b></div>' if abs(readout_ms) > 0.01 else "")
     return (f'<div class=tiles><div><span>{rep[0]}</span><b>{num(rep[1],2)}<small> px</small></b></div>{second}'
-            f'<div><span>{label}</span><b>{num(c0["td_ms"],2,True)}<small> ms</small></b>{note}</div><div><span>cam0 lever arm</span><b>{num(float(np.linalg.norm(c0["p_CinI_mm"])),1)}<small> mm</small></b></div></div>')
+            f'<div><span>{label}</span><b>{num(c0["td_ms"],2,True)}<small> ms</small></b>{note}</div><div><span>{e(c0["name"])} lever arm</span><b>{num(float(np.linalg.norm(c0["p_CinI_mm"])),1)}<small> mm</small></b></div></div>')
 
 
 def each(d, fn) -> str:

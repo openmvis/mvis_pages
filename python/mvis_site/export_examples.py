@@ -287,7 +287,7 @@ def _intr(c: dict) -> str:
 def result_table(v: dict) -> str:
     r = v["run"]
     rs = any(abs(x) > 0.01 for x in v["readout_ms"])
-    head = "<th>Sensor</th><th>fx, fy, cx, cy px</th><th>Lever mm</th><th>log(R) rad</th><th>td ms</th>" + ("<th>Readout ms</th>" if rs else "") + "<th>t_ga ms</th><th>Reprojection px</th>"
+    head = "<th>Sensor</th><th>fx, fy, cx, cy px</th><th>Lever mm</th><th>log(R) rad</th><th>$t_d$ ms</th>" + ("<th>Readout ms</th>" if rs else "") + "<th>$t_{ga}$ ms</th><th>Reprojection px</th>"
     rows = []
     for i, c in enumerate(r["cams"]):
         ro = f'<td>{num(v["readout_ms"][i], 2) if abs(v["readout_ms"][i]) > 0.01 else "global"}</td>' if rs else ""
@@ -300,8 +300,8 @@ def result_table(v: dict) -> str:
                     f'<td>{num(m.get("t_ga_ms"), 2, True)} ± {num(m.get("t_ga_sigma_ms"), 2)}</td><td></td></tr>')
     kind, val = reproj(r)
     return (f'<div class=scroll><table class=num><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-            f'<p class=note>Lever arms and rotations are each sensor in the base IMU frame; rotation is log(R) in rad. td is the time offset to the base IMU, '
-            f't_imu = t_sensor + td. Reprojection is the median per camera (all cameras: {kind} {num(val, 3)} px): how well the model fits the corners, not how accurate it is.</p>')
+            f'<p class=note>Lever arms and rotations are each sensor in the base IMU frame; rotation is log(R) in rad. $t_d$ is the time offset to the base IMU, '
+            f'$t_I = t_\\text{{sensor}} + t_d$. Reprojection is the median per camera (all cameras: {kind} {num(val, 3)} px): how well the model fits the corners, not how accurate it is.</p>')
 
 
 def result_part(v: dict | None) -> str:
@@ -319,12 +319,12 @@ def check_table(ref: dict, v: dict) -> str:
         dth = 1000 * rot_angle_between(c["rotvec"], f["rotvec"])
         td = f.get("td_ms")
         rows += [f'<tr class=grp><th colspan=4>{e(f["name"])}</th></tr>',
-                 f'<tr><td>Lever mm</td><td>{vec(c["p_CinI_mm"], 2)}</td><td>{vec(f["p_mm"], 2)}</td><td>Δp {num(dp, 2)} mm</td></tr>',
-                 f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td><td>{vec(f["rotvec"], 4)}</td><td>Δθ {num(dth, 2)} mrad</td></tr>',
-                 f'<tr><td>fx px</td><td>{num(c["intr"][0], 2)}</td><td>' + (f'{num(f["fx"], 2)}</td><td>Δfx {num(c["intr"][0] - f["fx"], 2, True)} px</td></tr>' if f.get("fx") is not None else f'{e(ref.get("fx_text", "not given"))}</td><td></td></tr>'),
-                 f'<tr><td>td ms</td><td>{num(c["td_ms"], 3, True)}</td><td>' + (f'{num(td, 3, True)}</td><td>Δtd {num(c["td_ms"] - td, 3, True)} ms</td></tr>' if td is not None else f'{e(ref.get("td_text", "not given"))}</td><td></td></tr>')]
+                 f'<tr><td>Lever mm</td><td>{vec(c["p_CinI_mm"], 2)}</td><td>{vec(f["p_mm"], 2)}</td><td>$\\Delta \\mathbf{{p}}$ {num(dp, 2)} mm</td></tr>',
+                 f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td><td>{vec(f["rotvec"], 4)}</td><td>$\\Delta\\theta$ {num(dth, 2)} mrad</td></tr>',
+                 f'<tr><td>$f_u$ px</td><td>{num(c["intr"][0], 2)}</td><td>' + (f'{num(f["fx"], 2)}</td><td>$\\Delta f_u$ {num(c["intr"][0] - f["fx"], 2, True)} px</td></tr>' if f.get("fx") is not None else f'{e(ref.get("fx_text", "not given"))}</td><td></td></tr>'),
+                 f'<tr><td>$t_d$ ms</td><td>{num(c["td_ms"], 3, True)}</td><td>' + (f'{num(td, 3, True)}</td><td>$\\Delta t_d$ {num(c["td_ms"] - td, 3, True)} ms</td></tr>' if td is not None else f'{e(ref.get("td_text", "not given"))}</td><td></td></tr>')]
     return (f'<div class=scroll><table class=num><thead><tr><th>Value</th><th>MVIS</th><th>{e(ref["label"])}</th><th>Difference</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-            "<p class=note>Δp is the distance between the two lever arms. Δθ = ‖log(R<sub>a</sub><sup>T</sup> R<sub>b</sub>)‖, the angle between the two rotations. "
+            "<p class=note>$\\Delta \\mathbf{p}$ is the distance between the two lever arms. $\\Delta\\theta = \\lVert \\log(\\mathbf{R}_a^\\top \\mathbf{R}_b) \\rVert$, the angle between the two rotations. "
             "A reference, not ground truth: it was solved by another tool on the same kind of data.</p>"
             + "".join(f"<p class=note>{e(n)}</p>" for n in ref.get("notes", [])))
 
@@ -370,7 +370,7 @@ def card(slug: str, p: dict, v: dict | None) -> dict:
     if v:
         r = v["run"]
         stats = [[f'{len(r["cams"])} cam · {1 + len(r.get("imus", []))} IMU', "sensors"], [f"{num(window_s(v), 1)} s", "window"],
-                 [f"{num(reproj(r)[1], 2)} px", f"reproj {reproj(r)[0]}"], [f'{num(r["cams"][0]["td_ms"], 2, True)} ms', "cam0 td"]]
+                 [f"{num(reproj(r)[1], 2)} px", f"reproj {reproj(r)[0]}"], [f'{num(r["cams"][0]["td_ms"], 2, True)} ms', "cam0 $t_d$"]]
     return {"title": p["title"], "href": f"{BASE}{slug}/", "image": f"/media/examples/{slug}/{img['file']}", "alt": img["alt"], "credit": img["credit"],
             "maker": p["maker"], "rig": c["rig"], "format": c["format"], "shows": c["shows"], "tags": c["tags"],
             "ours": bool(p.get("ours")), "clip": f"{CLIPS}/hero_{p['clip']}_960.mp4", "poster": f"{CLIPS}/hero_{p['clip']}_960.jpg", "stats": stats}

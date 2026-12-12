@@ -28,7 +28,7 @@ its uncertainty.
 
 - **About 60 s long.** 50 s also works.
 - **Fill the frame.** Cover the image out to its corners. The lens distortion is only pinned down where the
-  board was seen.
+  board was seen. On a wide lens this matters most; see [Wide lenses](#image-edge).
 - **Vary distance and angle.** Move in and out, and turn the rig about every axis.
 - **No motion blur.** Use enough light for a short exposure (about 2 ms).
 - **Rest at both ends.** Hold still for about 3 s at the start and at the end.
@@ -68,7 +68,7 @@ The VI-Rig 4 IMUs + 4 cameras set has 15 takes, `4imus_4cams_01.bag` to `4imus_4
 [dataset page](/datasets/virig-4imus-4cams/#the-rig) lists every sensor with its topic, rate and shutter.
 
 - **Download:** [`calibench-vi/datasets` → `virig-4imus-4cams`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-4imus-4cams)
-  on the Hub. Access is gated.
+  on the Hub. You need no account.
 - **Which file:** use `4imus_4cams_NN.bag`. In it, the ELP image stamps sit on the camera's own clock. The
   `4imus_4cams_NN_raw.bag` next to it is the recording as captured, with the ELP driver's stamps. Moving
   the stamps drops the ELP frames that cannot be matched to the camera clock, so the ELP rate in
@@ -111,12 +111,31 @@ Each of these leaves some parameters loose: the solve cannot pin them down.
   accelerometer scales, or the whole camera–IMU rotation, cannot be found.
 - **The board always in the centre:** the image edges are never seen, so the distortion stays loose.
 
+## <span id="image-edge" class="cm-anchor"></span>Wide lenses: take the board to the image edge
+
+On a fisheye lens, a recording with the board only near the image centre gives a wrong calibration that looks
+fine.
+
+- **What goes wrong:** the lens position along its own axis and the focal length trade against each other. On
+  a dual-fisheye 360° camera, recordings with 95 % of the corners within 52° of the lens axis put each lens 2 to
+  3 mm too far in, with the focal length 0.6 to 0.8 % too long.
+- **You get no warning:** the solve converges, the recordings repeat, and the reprojection error is smaller
+  than in the correct solves.
+- **What to do:** in the same recording, take the board from the image centre out to the image edge, on all
+  sides. Turn the camera until the board is cut off by the edge of the image, then come back.
+- **How to check:** look at the coverage picture after the solve. Corners should reach the edge of the lens's
+  image circle. Then compare two recordings with different coverage, not two repeats of the same motion.
+- **Two lenses back to back:** record each lens with the board in front of it. A lens that sees the board only
+  at its edge is not well calibrated by that recording.
+
+The measurements are on [Why take the board to the image edge](/why/image-edge/).
+
 ## How we judged it
 
 The twin is a simulated Looper Insight 9 in front of the board, with realistic corner and IMU noise, motion
 blur and dropped detections.
 
-We solved each motion on 3 noise draws and once without noise. Each solve estimated `t_ga` (the time offset
+We solved each motion on 3 noise draws and once without noise. Each solve estimated $t_{ga}$ (the time offset
 between the gyroscope and the accelerometer) and left the camera intrinsics (focal length, image centre and
 lens distortion) free.
 
@@ -126,7 +145,7 @@ A motion is **good** if, on all 22 parameters:
 - every error stays within its uncertainty;
 - every uncertainty is at most 3 × that of a well-excited 80 s reference motion.
 
-The 22 parameters are the camera–IMU rotation and lever arm, `td` (the camera–IMU time offset), `t_ga`, the
+The 22 parameters are the camera–IMU rotation and lever arm, $t_d$ (the camera–IMU time offset), $t_{ga}$, the
 gyroscope and accelerometer scales, and the camera intrinsics.
 
 To run the same kind of check on your own calibration, see [step 7: digital-twin check](/guides/simulation/).

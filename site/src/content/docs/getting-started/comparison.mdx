@@ -26,7 +26,7 @@ validated, and MVIS does not aim to replace it where it works well.
 | **Gyro-only mode per auxiliary IMU** | Yes | No | No |
 | IMU intrinsics (scale, misalignment) | Yes, 3 conventions (`kalibr`, `rpng`, `calyx`) | Yes | Yes, scale + misalignment |
 | G-sensitivity `Tg` | Yes | Yes | No |
-| **[Gyro–accel offset `t_ga`](/why/tga/)** | Yes, on by default | No | No |
+| **[Gyro–accel offset $t_{ga}$](/why/tga/)** | Yes, on by default | No | No |
 | **[Board shape (one height per corner)](/why/board-shape/)** | Yes, `estimate.board_points` | No, flat board | No, flat board |
 | [KB4-type polynomial past 90°](/why/kb4/) | Yes, `kb4`, what `fisheye` means | No, pinhole-equi needs rays in front of the camera | Yes, KB4 |
 | Rolling-shutter readout | Yes, in camera and camera–IMU solves | camera-only, separate tool | No |
@@ -53,15 +53,15 @@ validated, and MVIS does not aim to replace it where it works well.
   when its accelerometer is unreliable.
   Kalibr also solves several IMUs in one run. Basalt takes one IMU per run, so
   a four-IMU rig is calibrated IMU by IMU and composed.
-- **It fits the gyro–accel offset.** `t_ga` is the time offset between the
+- **It fits the gyro–accel offset.** $t_{ga}$ is the time offset between the
   gyroscope and accelerometer channels of one IMU. It is on by default in
   camera–IMU runs. Kalibr and Basalt give an IMU one clock.
   - **On two real IMUs** (the Looper Insight 9 and the T265) MVIS measures a
-    `t_ga` of about −5 to −6 ms.
-  - **There, Kalibr's and Basalt's camera time offset `td`** differs from MVIS
+    $t_{ga}$ of about −5 to −6 ms.
+  - **There, Kalibr's and Basalt's camera time offset $t_d$** differs from MVIS
     by about 1.6–3.2 ms. A sweep in which we delay only the accel predicts most of
-    that gap from `t_ga` alone.
-  - **Not yet tested:** which `td` is closer to the truth. [Details](/why/tga/).
+    that gap from $t_{ga}$ alone.
+  - **Not yet tested:** which $t_d$ is closer to the truth. [Details](/why/tga/).
 - **It can solve the board shape.** With `estimate.board_points: true` MVIS
   solves one height per corner. Kalibr and Basalt take the board as flat. On
   our VI-Rig mount a flat solve shifts the focal length, gyro scale and lever.

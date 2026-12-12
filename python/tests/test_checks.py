@@ -25,7 +25,7 @@ def _sidebar(**kw):
 
 def test_sidebar_has_benchmark_then_sensor_wiki():
     assert C.SECTIONS.index("Device wiki") == C.SECTIONS.index("Benchmark") + 1
-    assert C.BENCHMARK == ["Leaderboard", "Methodology", "Datasets eval", "Examples"]
+    assert C.BENCHMARK == ["Leaderboard", "Methodology", "Results by dataset", "Examples"]
     assert C.sidebar_problems(_sidebar(), NAV) == []
 
 
@@ -33,23 +33,23 @@ RNAV = [{"label": "VI-Rig 4 IMUs + 3 cams", "link": "/benchmark/results/virig-4i
 
 
 def test_datasets_eval_holds_one_page_per_results_nav_entry():
-    paths = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "TUM-VI"]}
+    paths = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "TUM-VI"]}
     assert C.sidebar_problems(_sidebar(paths=paths), NAV, RNAV) == []
-    swapped = {"Benchmark › Datasets eval": ["TUM-VI", "VI-Rig 4 IMUs + 3 cams"]}
+    swapped = {"Benchmark › Results by dataset": ["TUM-VI", "VI-Rig 4 IMUs + 3 cams"]}
     assert C.sidebar_problems(_sidebar(paths=swapped), NAV, RNAV) == [
-        "Benchmark › Datasets eval holds ['TUM-VI', 'VI-Rig 4 IMUs + 3 cams'], want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
+        "Benchmark › Results by dataset holds ['TUM-VI', 'VI-Rig 4 IMUs + 3 cams'], want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
     assert C.sidebar_problems(_sidebar(), NAV, RNAV) == [
-        "Benchmark › Datasets eval holds None, want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
+        "Benchmark › Results by dataset holds None, want ['VI-Rig 4 IMUs + 3 cams', 'TUM-VI']"]
 
 
 def test_grouped_results_nav_entries_sit_in_one_subgroup_at_their_first_place():
     rnav = [*RNAV[:1], {"label": "Monado MIC", "link": "/benchmark/results/monado-mic/", "group": "Monado", "nav_label": "MIC"},
             {"label": "Monado MGC", "link": "/benchmark/results/monado-mgc/", "group": "Monado", "nav_label": "MGC"}, RNAV[1]]
-    want = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "Monado", "TUM-VI"],
-            "Benchmark › Datasets eval › Monado": ["MIC", "MGC"]}
+    want = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "Monado", "TUM-VI"],
+            "Benchmark › Results by dataset › Monado": ["MIC", "MGC"]}
     assert C.results_nav_paths(rnav) == want
     assert C.sidebar_problems(_sidebar(paths=want), NAV, rnav) == []
-    flat = {"Benchmark › Datasets eval": ["VI-Rig 4 IMUs + 3 cams", "Monado MIC", "Monado MGC", "TUM-VI"]}
+    flat = {"Benchmark › Results by dataset": ["VI-Rig 4 IMUs + 3 cams", "Monado MIC", "Monado MGC", "TUM-VI"]}
     assert len(C.sidebar_problems(_sidebar(paths=flat), NAV, rnav)) == 2
 
 
@@ -71,7 +71,7 @@ def test_sidebar_problems_name_what_is_wrong():
 
 def test_a_sensor_under_benchmark_fails():
     s = _sidebar(children={"Benchmark": [*C.BENCHMARK, "Sensors"], "Device wiki": [*C.DEVICE_TOP, "Tracking", "Head-worn"]})
-    assert C.sidebar_problems(s, NAV) == ["Benchmark holds ['Leaderboard', 'Methodology', 'Datasets eval', 'Examples', 'Sensors']"]
+    assert C.sidebar_problems(s, NAV) == ["Benchmark holds ['Leaderboard', 'Methodology', 'Results by dataset', 'Examples', 'Sensors']"]
 
 
 def test_a_sensor_missing_or_twice_in_the_groups_fails():
@@ -183,8 +183,28 @@ def test_evaluate_phone_and_laptop():
     r = C.evaluate("phone", _m(scrollW=420, taps=[{"t": "x", "h": 30}], cta=None))
     assert r["overflow"] is False and r["first"] is False and r["taps"] is False and r["taps_small"] == [{"t": "x", "h": 30}]
     assert C.evaluate("tablet", _m(video={"bottom": 400, "w": 100, "h": 1})) == {"overflow": True, "first": True, "video": False}
+    # a link inside the credit sentence needs 24 px, any other tap target 40 px
+    assert C.evaluate("phone", _m(taps=[{"t": "CC BY 4.0", "h": 24, "inline": True}]))["taps"] is True
+    assert C.evaluate("phone", _m(taps=[{"t": "CC BY 4.0", "h": 16.5, "inline": True}]))["taps"] is False
+    assert C.evaluate("phone", _m(taps=[{"t": "Examples", "h": 24}]))["taps"] is False
     assert C.evaluate("laptop", _m()) == {"overflow": True, "fold": True, "video": True}
     assert C.evaluate("desktop", _m(bar=None, video=None))["fold"] is False
+
+
+def test_edge_problems_name_the_blocks_off_the_shared_width():
+    """Live page on 2026-11-28 at 1920 px: hero and chips at 80-1840, bands at 280-1640, footer 272-1648."""
+    same = {"hero text": [240, 816], "chips": [240, 1680], "first band": [240.4, 1680], "devices": [240, 1680], "footer": [240, 1680.6]}
+    assert C.edge_problems(same) == []
+    before = {"hero text": [80, 656], "chips": [80, 1840], "first band": [280, 1640], "devices": [280, 1640], "footer": [272, 1648]}
+    assert C.edge_problems(before) == ["left edges differ: hero text 80, chips 80, first band 280, devices 280, footer 272",
+                                       "right edges differ: chips 1840, first band 1640, devices 1640, footer 1648"]
+    assert C.edge_problems({"chips": [0, 1]}) == ["no hero text, first band, devices, footer on the page"]
+    r = C.evaluate("desktop", _m(edges=before))
+    assert r["edges"] is False and len(r["edges_off"]) == 2
+    assert C.device_failure("d", r).startswith("d: edges")
+    # 2560 px window, 1440 px content: a 609 px loop is 24 % of the window and 42 % of the content
+    wide = {k: [560, 2000] for k in ("hero text", "chips", "first band", "devices", "footer")}
+    assert C.evaluate("desktop", _m(vw=2560, edges=wide, video={"bottom": 400, "w": 609, "h": 1}))["video"] is True
 
 
 def test_device_matrix_covers_each_class():
@@ -308,7 +328,7 @@ def test_device_wiki_moved_from_sensors_in_one_hop():
     from mvis_site import REPO
     moved = json.loads((REPO / "site/src/data/moved.json").read_text(encoding="utf-8"))
     nav = json.loads((REPO / "site/src/data/sensor-nav.json").read_text(encoding="utf-8"))
-    new_since_move = {"cyperstereo", "insta360-one-rs-1inch-360", "realsense-d455", "realsense-d456", "alg-avs115d", "realsense-d435i", "zed2", "robobaton-neo", "astra-s56"}   # first published under /devices/, so never had a /sensors/ address
+    new_since_move = {"cyperstereo", "insta360-one-rs-1inch-360", "realsense-d455", "realsense-d456", "alg-avs115d", "realsense-d435i", "zed2", "robobaton-neo", "astra-s56", "insta360-x6", "orbbec-gemini2", "xgrids-lixel-l2-pro"}   # first published under /devices/, so never had a /sensors/ address
     slugs = [n["link"].removeprefix("/devices/").strip("/") for n in nav]
     slugs = [s for s in slugs if s not in new_since_move]
     assert all(n["link"].startswith("/devices/") for n in nav)

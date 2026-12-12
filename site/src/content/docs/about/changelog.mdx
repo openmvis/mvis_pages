@@ -14,6 +14,31 @@ in the datasets. Notable changes come newest first.
 - **Site changes:** see the
   [site repository](https://github.com/openmvis/mvis_pages).
 
+## Datasets: lite recordings are the default download (2026-12-03)
+
+- **Lite recordings:** the three AprilGrid VI-Rig sets now offer each recording as a lite bag of 0.9 to 1.5 GB:
+  images as JPEG quality 95 and every IMU message. The two 4-IMU sets keep the 100 s with the most motion; the
+  5-IMU set keeps the whole recording. The dataset pages, the download page and the file lists lead with them.
+- **Full recordings moved:** the recordings as we recorded them are now in a `full/` folder inside each dataset
+  folder, for example `virig-4imus-3cams/full/`. The original time-offset sweep is in
+  `virig-4imus-3cams/full/tga-sweep/`. Same files, same SHA-256.
+- **If you have an old link:** put `full/` after the dataset folder. The copies at the old paths will be removed
+  about 2026-12-10. A link fixed to a commit (`url_fixed` in the file lists) keeps working as it is.
+- **Toolbox:** from OpenMVIS 0.4.4, `mvis datasets download` fetches the lite recordings; the full ones are the
+  keys ending in `_full`.
+- **Results:** unchanged. Every published table was computed on the full recordings.
+- **File lists:** `/downloads/datasets.json` and `.csv` have a new field `kind` (`lite`, `full` or empty).
+- **How close lite is:** see each dataset page, starting with
+  [VI-Rig 4 IMUs + 3 cameras](/datasets/virig-4imus-3cams/#how-close-the-lite-calibration-is).
+
+## Datasets: downloads need no account (2026-12-01)
+
+- **Open access:** `calibench-vi/datasets` and `calibench-vi/community` on
+  Hugging Face no longer ask for a login or a form. Every file has a plain
+  download link. This replaces "Access stays gated" in the 2026-11-25 entry
+  below.
+- **Licences:** unchanged; see [License](/about/license/#datasets).
+
 ## Datasets: one licence list, all hosted recordings CC BY 4.0 (2026-11-26)
 
 - **One list:** [License](/about/license/#datasets) now lists the licence of
@@ -44,7 +69,7 @@ Released on 2026-11-24 ([PyPI](https://pypi.org/project/pymvis/0.4.0/),
 [Zenodo](https://doi.org/10.5281/zenodo.24522452)). A config that ran on 0.3.0
 runs unchanged: without `gravity:` or `site:` the solve keeps 9.81.
 
-- **Local gravity:** `gravity:` (m/s²) or `site: {latitude_deg, altitude_m}`
+- **Local gravity:** `gravity:` ($\mathrm{m/s^2}$) or `site: {latitude_deg, altitude_m}`
   sets the gravity of a camera–IMU solve. The accelerometer scale absorbs a
   wrong value, so a fixed 9.81 read it 0.23 % high in Shenzhen and up to 0.30 %
   at the equator. The value used, and its site, are in the results, the
@@ -99,9 +124,9 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 - **Camera-only** (`mvis cam`): one or more cameras; intrinsics, distortion,
   extrinsics, camera–camera time offset and rolling-shutter readout (the time
   the sensor takes to read the image row by row).
-- **Camera–IMU** (`mvis cam-imu`): camera–IMU extrinsics, time offset `td`,
+- **Camera–IMU** (`mvis cam-imu`): camera–IMU extrinsics, time offset $t_d$,
   readout, camera intrinsics, IMU intrinsics, biases, the gyro–accel offset
-  `t_ga` (for the base IMU and every auxiliary IMU that is not `gyro_only`),
+  $t_{ga}$ (for the base IMU and every auxiliary IMU that is not `gyro_only`),
   and the extrinsics and time offsets of further IMUs.
 - **Camera models:** eight, usable in both modes and mixed within one rig:
   `radtan`, `equidistant`, `kb4`, `fov`, `double_sphere`, `eucm`, `ucm` and
@@ -130,7 +155,7 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 ### Tools
 
 - **`mvis apply-calib`:** writes a corrected copy of a ROS1 bag: IMU intrinsics
-  and bias removed, streams re-stamped by `td`, accelerometer shifted by `t_ga`,
+  and bias removed, streams re-stamped by $t_d$, accelerometer shifted by $t_{ga}$,
   images optionally undistorted.
 - **`mvis roundtrip`:** calibrates, applies the result, calibrates again, and
   gives a PASS/FAIL report. ROS1 bags only.
@@ -159,7 +184,7 @@ describes the toolbox as it ships. Released on 2026-11-15, on
 ### Why calibrate (2026-11-10 and 2026-11-12)
 
 A section on what each calibrated quantity changes: [IMU](/why/imu/),
-[t_ga](/why/tga/), [board shape](/why/board-shape/),
+[$t_{ga}$](/why/tga/), [board shape](/why/board-shape/),
 [fisheye model (kb4)](/why/kb4/), [rolling shutter](/why/rolling-shutter/),
 [multi-camera](/why/multi-camera/) and [multi-IMU](/why/multi-imu/).
 

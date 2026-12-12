@@ -41,7 +41,7 @@ KIMU = "MVIS (K-IMU)"
 TOOLS = ("MVIS", "Kalibr", "Basalt")
 
 CLASSES = (("intr", "Focal length + principal point"), ("dist", "Distortion"), ("length", "Baseline and lever"),
-           ("time", "Time"), ("scale", "IMU scale"), ("cross", "IMU cross-axis"))
+           ("time", "Time"), ("scale", "IMU scale"), ("cross", "IMU cross-axis"), ("fit", "Fit (reprojection median)"))
 STATE_WORD = {"fixed": "input", "shown": "different model, not compared",
               "shown_no_value": "different model, no value", "other_model": "different model, not compared"}
 # The Space's missing_reason words, as a lane says them.
@@ -56,8 +56,11 @@ def base(key: str) -> str:
 
 
 def param_class(key: str) -> str | None:
-    """The chart class of a parameter key; None for rows that are not charted (fit, Kalibr model terms)."""
+    """The chart class of a parameter key; None for rows that are not charted (Kalibr model terms). The reprojection
+    median and p95 are charted per camera (user, 2026-11-30): the fit of each tool's own model, not accuracy."""
     b = base(key)
+    if b in ("reproj_median", "reproj_p95"):
+        return "fit"
     if b in ("fx", "fy", "cx", "cy"):
         return "intr"
     if b == "dist":
@@ -85,7 +88,7 @@ def decimals(decs: dict, key: str, values=()) -> int:
     """The Space's precision per row (app.DECIMALS, and _row_dec's 3 decimals for large distortion coefficients)."""
     if base(key) == "dist" and any(abs(v) >= 10 for v in values):
         return 3
-    return decs.get(base(key), 4)
+    return decs.get("reproj_median" if base(key) == "reproj_p95" else base(key), 4)
 
 
 def sig(x: float, n: int = 6) -> float:
@@ -217,6 +220,25 @@ def fit_rows(rows: list[dict], cols: list[tuple[str, str]], decs: dict) -> list[
     return out
 
 
+# Row labels come from the batch stats (openmvis-internal regression_report), which the HF Space shows without a math
+# renderer, so they stay Unicode there (latex-math rule 6). The site page shows `tex`; aria-label and title keep `label`.
+_TEX = ((re.compile(r"‖p‖"), r"$\lVert\mathbf{p}\rVert$"), (re.compile(r"(?<![\w/.\-<$])t_ga(?![\w/.>])"), r"$t_{ga}$"),
+        (re.compile(r"(?<![\w/.\-<$])td(?![\w/.>])"), r"$t_d$"))  # as math_lint's symbol rule: not --no-td, estimate.td, <td>
+
+
+def tex_text(s: str) -> str:
+    """Space text with its symbols in LaTeX (leaves $…$ already there alone)."""
+    for pat, rep in _TEX:
+        s = pat.sub(lambda m, rep=rep: rep, s)
+    return s
+
+
+def tex_label(label: str) -> dict:
+    """{"tex": the label in LaTeX} when it holds a symbol, else {} (merged into a row)."""
+    t = tex_text(label)
+    return {"tex": t} if t != label else {}
+
+
 def diffs(rows: list[dict], pairs: list, decs: dict, sid: dict) -> list[dict]:
     """Per tool pair, every compared row in record order: Δ = a − b (the Space's app.delta) and Δ in units of the
     larger sd. A pair with nothing compared is left out."""
@@ -231,7 +253,7 @@ def diffs(rows: list[dict], pairs: list, decs: dict, sid: dict) -> list[dict]:
             spread = max(a["sd"] or 0.0, b["sd"] or 0.0)
             dec = decimals(decs, r["key"], [x["med"] for x in (a, b)])
             items.append({"sensor": short(r["sensor"]), "sensor_id": sid[r["sensor"]], "key": r["key"], "label": r["label"],
-                          "unit": r["unit"], "text": fmt(d["value"], dec, sign=True), "spread": fmt(spread, dec),
+                          **tex_label(r["label"]), "unit": r["unit"], "text": fmt(d["value"], dec, sign=True), "spread": fmt(spread, dec),
                           "z": None if spread == 0 else round(d["value"] / spread, 3),
                           "marked": bool(d["marked"]), "unequal_n": bool(d["unequal_n"])})
         if items:
@@ -257,7 +279,7 @@ def sensors(rows: list[dict], cols: list[tuple[str, str]], stats_rows: dict, dec
         if not any(x["state"] in ON_AXIS for x in lanes):
             continue
         s = out.setdefault(sid[r["sensor"]], {"id": sid[r["sensor"]], "label": short(r["sensor"]), "params": []})
-        s["params"].append({"key": r["key"], "label": r["label"], "unit": r["unit"], "cls": cls,
+        s["params"].append({"key": r["key"], "label": r["label"], **tex_label(r["label"]), "unit": r["unit"], "cls": cls,
                             "axis": axis(lanes, centre, ((ref or {}).get(r["sensor"]) or {}).get(r["key"])), "lanes": lanes})
     return list(out.values())
 
@@ -295,13 +317,15 @@ def family(T: str, meta: dict, shutter: str, sp: dict, pairs: list, decs: dict, 
         raise ValueError(f"{T}: sensors without an id in public_results.yaml: {unmapped}")
     stats_rows = {(r["sensor"], r["key"]): r for r in stats_fam["rows"]}
     ds = diffs(rows, pairs, decs, sid)
+    charted = sensors(rows, cols, stats_rows, decs, sid, centre, poor, ref)
+    fit_charted = any(p["cls"] == "fit" for s in charted for p in s["params"])   # charted: no folded fit table as well
     out = {"id": T, "title": meta.get("title") or T, "mode": "cam+imu" if camimu else "cam", "shutter": shutter,
             "n": of, "columns": [{"col": c, "tool": TOOL_OF[c], "label": l} for c, l in cols],
-            "solved": done, "read_first": _no_notes_ref(sp["read_first"]),
+            "solved": done, "read_first": tex_text(_no_notes_ref(sp["read_first"])),
             "poor": [{"tool": t, "n": v["n"], "text": v["text"]} for t, v in (poor or {}).items()],
-            "notes": sp["notes"], "records": hub, "fit": fit_rows(rows, cols, decs),
+            "notes": sp["notes"], "records": hub, "fit": [] if fit_charted else fit_rows(rows, cols, decs),
             "diffs": ds, "tally": {d["pair"]: [d["marked"], d["compared"]] for d in ds},
-            "sensors": sensors(rows, cols, stats_rows, decs, sid, centre, poor, ref), "model_terms": tg_tiles(rows, cols, sid),
+            "sensors": charted, "model_terms": tg_tiles(rows, cols, sid),
             "has_tga": any(base(r["key"]) == "t_ga_ms" for r in rows)}
     if camimu and shown:  # which IMU model the one MVIS lane is: Kalibr's, or MVIS's default where no such run exists
         out["imu_model"] = "kalibr" if shown == "mvis" else "default"

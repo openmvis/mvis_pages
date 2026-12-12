@@ -4,6 +4,7 @@
 // markdown typography rules (h2 underline, table header fill).
 import VisitorMap from './VisitorMap.astro';
 import HomeDevices from './HomeDevices.astro';
+import M from './M.astro';
 ---
 
 <div class="not-content mhs">
@@ -45,8 +46,8 @@ import HomeDevices from './HomeDevices.astro';
       </li>
       <li>
         <h3>Gyro-to-accel time offset</h3>
-        <p><code>t_ga</code> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.</p>
-        <p class="mhs-gap-links"><a href="/why/tga/">Why calibrate t_ga</a></p>
+        <p><M tex="t_{ga}" /> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.</p>
+        <p class="mhs-gap-links"><a href="/why/tga/">Why calibrate <M tex="t_{ga}" /></a></p>
       </li>
       <li>
         <h3>Digital-twin simulation</h3>
@@ -62,6 +63,21 @@ import HomeDevices from './HomeDevices.astro';
   </section>
 
   <section class="mhs-band">
+    <h2>New: a 360° camera with back-to-back fisheye lenses</h2>
+    <div class="mhs-x6">
+      <div>
+        <p class="mhs-lede">A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.</p>
+        <p class="mhs-lede">The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.</p>
+        <p class="mhs-lede"><a href="/devices/insta360-x6/">Device page</a> · <a href="/why/image-edge/">Why the image edge matters</a></p>
+      </div>
+      <figure>
+        <video src="/media/sensors/insta360-x6/demo0.mp4" poster="/media/sensors/insta360-x6/demo0.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption>The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Everything except the board is blurred.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="mhs-band">
     <h2>What the graph estimates</h2>
     <div class="mhs-state">
       <table>
@@ -69,16 +85,16 @@ import HomeDevices from './HomeDevices.astro';
           <tr><th scope="col">Quantity</th><th scope="col">Symbol</th><th scope="col">Per</th><th scope="col">Unit</th><th scope="col">Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td class="q">Intrinsics + distortion</td><td class="sym">f, c, k</td><td class="per">camera</td><td class="unit">px</td><td>Eight models, mixable within one rig</td></tr>
-          <tr><td class="q">Camera–IMU extrinsics</td><td class="sym">T_CtoI</td><td class="per">camera</td><td class="unit">m · log(R) rad</td><td>Every camera to the base IMU, the reference IMU of the rig</td></tr>
-          <tr><td class="q">Camera time offset</td><td class="sym">t_d</td><td class="per">camera</td><td class="unit">ms</td><td>About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU</td></tr>
-          <tr><td class="q">Rolling-shutter readout</td><td class="sym">t_r</td><td class="per">camera</td><td class="unit">ms</td><td>Each corner projected at its own row time</td></tr>
-          <tr><td class="q">IMU–IMU extrinsics</td><td class="sym">T_IstoI</td><td class="per">aux IMU</td><td class="unit">m · log(R) rad</td><td>Plus a per-IMU time offset</td></tr>
-          <tr><td class="q">IMU intrinsics</td><td class="sym">D_w, D_a</td><td class="per">IMU</td><td class="unit">—</td><td><code>kalibr</code>, <code>rpng</code> or <code>calyx</code> convention</td></tr>
-          <tr><td class="q">Gyro–accel offset</td><td class="sym">t_ga</td><td class="per">IMU</td><td class="unit">ms</td><td>About −6.7 ms on the T265 IMU over 15 recordings; <a href="/why/tga/">why calibrate t_ga</a></td></tr>
-          <tr><td class="q">Biases</td><td class="sym">b_g, b_a</td><td class="per">IMU</td><td class="unit">rad/s · m/s²</td><td>Along the whole trajectory</td></tr>
-          <tr><td class="q">Board pose + trajectory</td><td class="sym">T_BinW, T_ItoW(t)</td><td class="per">recording</td><td class="unit">m · log(R) rad</td><td>Chessboard, AprilGrid or ArUco targets</td></tr>
-          <tr><td class="q">Board shape</td><td class="sym">z_k</td><td class="per">corner</td><td class="unit">mm</td><td>Optional, off by default; on for our VI-Rig runs; <a href="/why/board-shape/">why calibrate the board shape</a></td></tr>
+          <tr><td class="q">Intrinsics + distortion</td><td class="sym"><M tex={"f,\\ c,\\ k"} /></td><td class="per">camera</td><td class="unit">px</td><td>Eight models, mixable within one rig</td></tr>
+          <tr><td class="q">Camera–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{C}\\mathbf{T}"} /></td><td class="per">camera</td><td class="unit">m · log(R) rad</td><td>Every camera to the base IMU, the reference IMU of the rig</td></tr>
+          <tr><td class="q">Camera time offset</td><td class="sym"><M tex={"t_d"} /></td><td class="per">camera</td><td class="unit">ms</td><td>About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU</td></tr>
+          <tr><td class="q">Rolling-shutter readout</td><td class="sym"><M tex={"t_r"} /></td><td class="per">camera</td><td class="unit">ms</td><td>Each corner projected at its own row time</td></tr>
+          <tr><td class="q">IMU–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{I_s}\\mathbf{T}"} /></td><td class="per">aux IMU</td><td class="unit">m · log(R) rad</td><td>Plus a per-IMU time offset</td></tr>
+          <tr><td class="q">IMU intrinsics</td><td class="sym"><M tex={"\\mathbf{D}_w,\\ \\mathbf{D}_a"} /></td><td class="per">IMU</td><td class="unit">—</td><td><code>kalibr</code>, <code>rpng</code> or <code>calyx</code> convention</td></tr>
+          <tr><td class="q">Gyro–accel offset</td><td class="sym"><M tex={"t_{ga}"} /></td><td class="per">IMU</td><td class="unit">ms</td><td>About −6.7 ms on the T265 IMU over 15 recordings; <a href="/why/tga/">why calibrate <M tex="t_{ga}" /></a></td></tr>
+          <tr><td class="q">Biases</td><td class="sym"><M tex={"\\mathbf{b}_g,\\ \\mathbf{b}_a"} /></td><td class="per">IMU</td><td class="unit">rad/s · <M tex={"\\mathrm{m/s^2}"} /></td><td>Along the whole trajectory</td></tr>
+          <tr><td class="q">Board pose + trajectory</td><td class="sym"><M tex={"{}^{G}_{B}\\mathbf{T},\\ {}^{G}_{I}\\mathbf{T}(t)"} /></td><td class="per">recording</td><td class="unit">m · log(R) rad</td><td>Chessboard, AprilGrid or ArUco targets</td></tr>
+          <tr><td class="q">Board shape</td><td class="sym"><M tex="h_m" /></td><td class="per">corner</td><td class="unit">mm</td><td>Optional, off by default; on for our VI-Rig runs; <a href="/why/board-shape/">why calibrate the board shape</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -105,9 +121,9 @@ import HomeDevices from './HomeDevices.astro';
           <div class="mhs-fig"><b>0.2<small>px</small></b><p>largest median focal-length (fx, fy) difference from Kalibr; principal point within 0.35 px. Camera-only stereo, 8 raw recordings, view angles cut to 85° or less for every tool</p></div>
           <div class="mhs-fig"><b>&lt;0.1<small>mm</small></b><p>median stereo-baseline difference, inside the 0.1 mm run-to-run spread; same 8 recordings</p></div>
           <div class="mhs-fig"><b>1.8<small>mm</small></b><p>largest median lever-arm difference (camera position in the IMU frame), 4 raw and 4 512×512 recordings. Kalibr was given MVIS's intrinsics and baseline here</p></div>
-          <div class="mhs-fig"><b>0.9<small>ms</small></b><p>median camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits <code>t_ga</code> (−1.5 to −1.6 ms here), which Kalibr does not have</p></div>
+          <div class="mhs-fig"><b>0.9<small>ms</small></b><p>median camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits <M tex="t_{ga}" /> (−1.5 to −1.6 ms here), which Kalibr does not have</p></div>
         </div>
-        <p class="mhs-cap">Benchmark batch 2026-11-10a. See the <a href="/benchmark/results/">Leaderboard</a> and each <a href="/devices/">device's calibration</a>.</p>
+        <p class="mhs-cap">Benchmark batch 2026-11-30a. See the <a href="/benchmark/results/">Leaderboard</a> and each <a href="/devices/">device's calibration</a>.</p>
       </div>
     </div>
   </section>
@@ -176,7 +192,7 @@ import HomeDevices from './HomeDevices.astro';
 &#125;</pre>
       </figure>
     </div>
-    <p class="mhs-cap">The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as <code>OpenMVIS leaderboard, batch 2026-11-10a</code>. Dataset entries: <a href="/about/contributors/#citing-the-datasets-calibench-vi">Contributors &amp; citation</a>.</p>
+    <p class="mhs-cap">The DOI is the Zenodo concept DOI and resolves to the latest release. Cite leaderboard results as <code>OpenMVIS leaderboard, batch 2026-11-30a</code>. Dataset entries: <a href="/about/contributors/#citing-the-datasets-calibench-vi">Contributors &amp; citation</a>.</p>
   </section>
 
   <section class="mhs-band">
@@ -202,15 +218,20 @@ import HomeDevices from './HomeDevices.astro';
 </div>
 
 <style is:global>
-  /* Homepage body: wider than the 72rem `wide` pages, close to the full-bleed hero above it. */
-  :root:has(.mhs) { --sl-content-width: 88rem; }
   .mhs {
       --mhs-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     color: var(--sl-color-gray-2);
-    padding-inline: clamp(0px, 3.5vw - 24px, 24px);   /* with Starlight's 24px, lines up with the hero's gutter */
+    /* full-bleed like the hero, content inset by the shared --home-side (custom.css), so the edges match */
+    width: 100vw; margin-inline: calc(50% - 50vw); padding-inline: var(--home-side); box-sizing: border-box;
   }
   .mhs code { font-family: var(--mhs-mono); font-size: 0.88em; }
   .mhs-band { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--sl-color-hairline); }
+  .mhs-x6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .mhs-x6 figure { margin: 16px 0 0; }
+  .mhs-x6 video { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .mhs-x6 figcaption { font-size: 13px; color: var(--sl-color-gray-3); margin-top: 8px; }
+  .mhs-x6 a { color: var(--sl-color-accent); text-underline-offset: 3px; }
+  @media (max-width: 800px) { .mhs-x6 { grid-template-columns: minmax(0, 1fr); } }
   .mhs-band:first-child { border-top: 0; padding-top: clamp(20px, 2.5vw, 32px); }
   .mhs h2 { margin: 0; color: var(--sl-color-white); text-wrap: balance; font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; }
   .mhs-prose { max-width: 38rem; }
@@ -268,17 +289,18 @@ import HomeDevices from './HomeDevices.astro';
   .mhs-join { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .mhs-join a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--sl-color-hairline-shade, var(--sl-color-gray-5)); border-radius: 8px; color: var(--sl-color-white); text-decoration: none; font-weight: 600; font-size: 14px; }
   .mhs-join a:hover { border-color: var(--sl-color-accent); color: var(--sl-color-accent); }
-  .mhs-visitors { margin: 0; justify-self: center; width: min(100%, 320px); }
+  .mhs-visitors { margin: 0; justify-self: end; width: min(100%, 320px); }   /* the widget is a fixed-size image: right edge, like the figures above */
   .mhs .mhs-visitors .visitor-map { margin: 0; max-width: none; border-radius: 10px; overflow: hidden; border: 1px solid var(--sl-color-hairline); }
   .mhs-visitors figcaption { font-size: 13px; line-height: 1.4; color: var(--sl-color-gray-3); margin-top: 8px; text-align: center; }
 
-  .mhs, .mhs-split > *, .mhs-cites > * { min-width: 0; max-width: 100%; }
+  .mhs-split > *, .mhs-cites > * { min-width: 0; max-width: 100%; }
   .mhs h2 { border-bottom: 0; padding-bottom: 0; }
   @media (max-width: 1100px) {
     .mhs-gaps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .mhs-split, .mhs-cites { grid-template-columns: minmax(0, 1fr); }
+    .mhs-visitors { justify-self: start; }   /* one column: on the text edge */
   }
   @media (max-width: 640px) {
     .mhs-band { padding-block: 24px; }

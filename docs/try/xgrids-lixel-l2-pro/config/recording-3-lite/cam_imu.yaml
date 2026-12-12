@@ -1,0 +1,42 @@
+mode: cam-imu
+input:
+  format: ros1
+  path: data/xgrids_l2pro_take3_lite.bag
+  cam_topics:
+  - /cam0/image_raw
+  - /cam1/image_raw
+  imu_topics:
+  - /imu0
+  window_mode: manual
+  t0: 0.0
+  window: 0.0
+board:
+  board_type: apriltag
+  rows: 6
+  cols: 6
+  tag_size: 0.065
+  tag_spacing: 0.3
+  tag_family: t36h11
+  detection:
+    edge_views:
+      enabled: true
+      preset: l2pro
+    workers: auto
+camera_input:
+  path: config/camera_input.yaml
+  free_intrinsics: true
+  estimate_readout: true
+  rolling_mode: 0
+solve:
+  state_hz: 30.0
+  max_iterations: 40
+  rms_gate_px: 2.0
+  imu_intrinsics: dw_da
+  estimate_t_ga: true
+  max_interp_dt: 0.75
+  knot_hz: 10
+  init_kwargs:
+    keyframe_hz: 2.0
+    max_offset: 0.2
+output:
+  path: replay/recording-3-lite/cam_imu.json

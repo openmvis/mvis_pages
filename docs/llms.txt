@@ -52,6 +52,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [VI-Rig 4 IMUs + 3 cams](https://openmvis.com/benchmark/results/virig-4imus-3cams/): MVIS, Kalibr and Basalt over every recording of VI-Rig 4 IMUs + 3 cams: what each tool solved, and each parameter's spread per sensor. Repeatability, not accuracy.
 - [VI-Rig 4 IMUs + 4 cams](https://openmvis.com/benchmark/results/virig-4imus-4cams/): MVIS, Kalibr and Basalt over every recording of VI-Rig 4 IMUs + 4 cams: what each tool solved, and each parameter's spread per sensor. Repeatability, not accuracy.
 - [VI-Rig 5 IMUs + 4 cams](https://openmvis.com/benchmark/results/virig-5imus-4cams/): MVIS over every recording of VI-Rig 5 IMUs + 4 cams: what it solved, and each parameter's spread per sensor. Repeatability, not accuracy.
+- [Insta360 X6](https://openmvis.com/benchmark/results/insta360-x6/): MVIS over every recording of Insta360 X6: what it solved, and each parameter's spread per sensor. Repeatability, not accuracy.
 - [TUM-VI](https://openmvis.com/benchmark/results/tum-vi/): MVIS, Kalibr and Basalt over every recording of TUM-VI: what each tool solved, and each parameter's spread per sensor. Repeatability, not accuracy.
 - [Looper Insight 9](https://openmvis.com/benchmark/results/looper-insight9/): MVIS, Kalibr and Basalt over every recording of Looper Insight 9: what each tool solved, and each parameter's spread per sensor. Repeatability, not accuracy.
 - [Monado MIC](https://openmvis.com/benchmark/results/monado-mic/): MVIS, Kalibr and Basalt over every recording of Monado MIC: what each tool solved, and each parameter's spread per sensor. Repeatability, not accuracy.
@@ -77,10 +78,11 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [RealSense D455](https://openmvis.com/devices/realsense-d455/): Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU
 - [RealSense D456](https://openmvis.com/devices/realsense-d456/): Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU
 - [RealSense D435i](https://openmvis.com/devices/realsense-d435i/): Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU
+- [Orbbec Gemini 2](https://openmvis.com/devices/orbbec-gemini2/): Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU
 - [RoboBaton Neo](https://openmvis.com/devices/robobaton-neo/): VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU
 - [SENSING TECH Astra S56](https://openmvis.com/devices/astra-s56/): Stereo camera: wide-angle global-shutter cameras with a 400 Hz IMU
 - [Stereolabs ZED 2](https://openmvis.com/devices/zed2/): Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU
-- [LooperRobotics Insight 9](https://openmvis.com/devices/looper-insight9/): Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO
+- [Looper Robotics Insight 9](https://openmvis.com/devices/looper-insight9/): Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO
 - [Dibuli Prism-A4L](https://openmvis.com/devices/dibuli-prism-a4l/): Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU
 - [ALG Tech AVS111C-Y stereo](https://openmvis.com/devices/alg-avs111c/): GMSL2 stereo camera module with a 6-axis IMU
 - [ALG Tech AVS115D-Y stereo](https://openmvis.com/devices/alg-avs115d/): GMSL2 rolling-shutter stereo camera module with a 6-axis IMU
@@ -93,14 +95,17 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [HP Reverb G2](https://openmvis.com/devices/hp-reverb-g2/): VR headset with four tracking cameras and a 1 kHz IMU
 - [Samsung Odyssey+](https://openmvis.com/devices/samsung-odyssey-plus/): VR headset with two tracking cameras and a 1 kHz IMU
 - [Insta360 ONE RS 1-Inch 360](https://openmvis.com/devices/insta360-one-rs-1inch-360/): 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU
+- [Insta360 X6](https://openmvis.com/devices/insta360-x6/): 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU
+- [XGRIDS Lixel L2 Pro](https://openmvis.com/devices/xgrids-lixel-l2-pro/): Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU
 
 ## Datasets
 
 - [Datasets overview](https://openmvis.com/datasets/): the Calibench-VI calibration datasets on Hugging Face
-- [VI-Rig: 4 IMUs + 3 cameras](https://openmvis.com/datasets/virig-4imus-3cams/): Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face.
+- [VI-Rig: 4 IMUs + 3 cameras](https://openmvis.com/datasets/virig-4imus-3cams/): Our VI-Rig with a FLIR Blackfly, a RealSense T265 fisheye pair and four IMUs; 10 AprilGrid recordings on Hugging Face, each as a small lite bag, as the full bag and as a ROS 2 file.
 - [VI-Rig: 4 IMUs + 3 cameras, ArUco tags](https://openmvis.com/datasets/virig-4imus-3cams-aruco/): The 3-camera, 4-IMU VI-Rig recorded in front of ArUco tags instead of an AprilGrid; 17 recordings on Hugging Face.
-- [VI-Rig: 4 IMUs + 4 cameras](https://openmvis.com/datasets/virig-4imus-4cams/): Our VI-Rig with a RealSense T265 fisheye pair (global shutter), an ELP stereo pair (rolling shutter) and four IMUs; 15 AprilGrid recordings on Hugging Face.
-- [VI-Rig: 5 IMUs + 4 cameras](https://openmvis.com/datasets/virig-5imus-4cams/): Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face.
+- [VI-Rig: 4 IMUs + 4 cameras](https://openmvis.com/datasets/virig-4imus-4cams/): Our VI-Rig with a RealSense T265 fisheye pair (global shutter), an ELP stereo pair (rolling shutter) and four IMUs; 15 AprilGrid recordings on Hugging Face, each as a small lite bag, as the full bag and as a ROS 2 file.
+- [VI-Rig: 5 IMUs + 4 cameras](https://openmvis.com/datasets/virig-5imus-4cams/): Our VI-Rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs; 7 AprilGrid recordings and MVIS results on Hugging Face, each recording as a small lite bag, as the full bag and as a ROS 2 file.
+- [Looper Insight 9](https://openmvis.com/datasets/looper-insight9/): Looper Robotics Insight 9 recordings on Hugging Face, two global-shutter mono cameras, one rolling-shutter colour camera and a 400 Hz IMU; 16 recordings in three groups (hand-held, robot arm, chessboard) and a time-offset sweep, with direct links.
 
 ## Concepts
 
@@ -147,8 +152,8 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [Does it work on macOS?](https://openmvis.com/about/faq/#does-it-work-on-macos)
 - [Which camera model should I use?](https://openmvis.com/about/faq/#which-camera-model-should-i-use)
 - [Which IMU convention should I use?](https://openmvis.com/about/faq/#which-imu-convention-should-i-use)
-- [Which sign does td have?](https://openmvis.com/about/faq/#which-sign-does-td-have)
-- [What is t_ga, and why is it on by default?](https://openmvis.com/about/faq/#what-is-t_ga-and-why-is-it-on-by-default)
+- [Which sign does $t_d$td have?](https://openmvis.com/about/faq/#which-sign-does-td-have)
+- [What is $t_{ga}$t_ga, and why is it on by default?](https://openmvis.com/about/faq/#what-is-t_ga-and-why-is-it-on-by-default)
 - [Should I estimate the board shape?](https://openmvis.com/about/faq/#should-i-estimate-the-board-shape)
 - [Few or no detections](https://openmvis.com/about/faq/#few-or-no-detections)
 - [Every translation is off by the same factor](https://openmvis.com/about/faq/#every-translation-is-off-by-the-same-factor)
@@ -159,7 +164,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [Results did not change after I changed detection settings](https://openmvis.com/about/faq/#results-did-not-change-after-i-changed-detection-settings)
 - [Reprojection error is low but the extrinsics look off](https://openmvis.com/about/faq/#reprojection-error-is-low-but-the-extrinsics-look-off)
 - [The round trip fails](https://openmvis.com/about/faq/#the-round-trip-fails)
-- [td or the lever arm look wrong on a fast-moving rig](https://openmvis.com/about/faq/#td-or-the-lever-arm-look-wrong-on-a-fast-moving-rig)
+- [$t_d$td or the lever arm look wrong on a fast-moving rig](https://openmvis.com/about/faq/#td-or-the-lever-arm-look-wrong-on-a-fast-moving-rig)
 - [One IMU’s accelerometer is unreliable](https://openmvis.com/about/faq/#one-imus-accelerometer-is-unreliable)
 - [IMU intrinsics come back at their starting values](https://openmvis.com/about/faq/#imu-intrinsics-come-back-at-their-starting-values)
 - [Results differ from Kalibr’s](https://openmvis.com/about/faq/#results-differ-from-kalibrs)

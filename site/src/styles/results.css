@@ -39,7 +39,7 @@ a.rc:hover, a.rc:focus-visible { outline: 2px solid var(--sl-color-accent); outl
 .lb-legend .rc { min-width: 1.2rem; min-height: 1.2rem; }
 .lb-sep { font-style: italic; }
 
-.lb-grid { --lb-cols: minmax(11rem, 1.5fr) 7.5rem repeat(8, minmax(2.2rem, 1fr)) repeat(3, 5.4rem); }
+.lb-grid { --lb-cols: minmax(11rem, 3fr) 7.5rem repeat(8, minmax(2.2rem, 1fr)) repeat(3, 5.4rem); }
 .lb-row { display: grid; grid-template-columns: var(--lb-cols); align-items: center; column-gap: 0.25rem;
   padding: 0.35rem 0.3rem; border-bottom: 1px solid var(--ev-line); }
 .lb-cells, .lb-diffs { display: contents; }

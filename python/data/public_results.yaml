@@ -37,7 +37,7 @@ datasets:
     title: "VI-Rig: 4 IMUs + 3 cameras"
     ours: true
     licence: CC BY 4.0
-    intro: "Our rig: a FLIR Blackfly and a RealSense T265 fisheye pair, all global shutter, with four IMUs from 100 to 500 Hz."
+    intro: "Our rig: a FLIR Blackfly and a RealSense T265 fisheye pair, all global shutter, with four IMUs from 100 to 500 Hz. The values below were computed on the full recordings, the camera + IMU runs with an 80 s window; the lite recordings are a smaller download and were not used here."
     chips: ["3 global-shutter cameras", "4 IMUs, 100–500 Hz"]
     image: {src: /media/hero/vi_rig.jpg, alt: "The VI-Rig: a Blackfly camera, a RealSense T265 and four IMUs on one plate", credit: "Photo: OpenMVIS"}
     links:
@@ -70,7 +70,7 @@ datasets:
     title: "VI-Rig: 4 IMUs + 4 cameras"
     ours: true
     licence: CC BY 4.0
-    intro: "Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter)."
+    intro: "Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter). The values below were computed on the full recordings, the camera + IMU runs with an 80 s window; the lite recordings are a smaller download and were not used here."
     chips: ["2 global-shutter + 2 rolling-shutter cameras"]
     image: {src: /media/hero/hero_virig4_960.jpg, alt: "MVIS solving a VI-Rig 4-camera recording: board, camera path and one T265 fisheye frame", credit: "MVIS solve view, from the homepage"}
     links:
@@ -106,11 +106,11 @@ datasets:
     title: "VI-Rig: 5 IMUs + 4 cameras"
     ours: true
     study: true
-    batch: "2026-11-02"
+    batch: "2026-11-30"
     not_run: "not run on this set"
-    study_note: "Separate study (batch 2026-11-02), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
-    licence: CC BY 4.0 (gated)
-    intro: "Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it."
+    study_note: "Separate study (batch 2026-11-30), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
+    licence: CC BY 4.0
+    intro: "Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it. The values below were computed on the full recordings."
     chips: ["4 global-shutter fisheye cameras", "5 IMUs, 100–500 Hz", "7 recordings", "MVIS only"]
     links:
       dataset: /datasets/virig-5imus-4cams/
@@ -122,8 +122,8 @@ datasets:
     like_for_like: "One MVIS configuration for all 7 recordings (the fast settings of the 4-IMU rows); there is no other tool to match."
     reading:
       - "<b>Two T265 units, one board.</b> Each pair is hardware-synced inside its unit, but the two units are not synced to each other, so each camera-only solve holds one pair (time offset off). The camera + IMU solves hold all four cameras and five IMUs, and their intrinsics start from the 7-recording median of the camera-only solves."
-      - "<b>T265 IMU timing.</b> The T265 IMUs' gyro–accel delay t_ga is about −6.6 ms, far from the other IMUs. MVIS estimates it per IMU; it is not a pure time shift (it depends on the motion's frequency), so read it as a compromise value."
-      - "<b>The results files</b> (calibration numbers and run configs, no images) are on Hugging Face in calibench-vi/results, under runs/virig-5imus-4cams/2026-11-02/."
+      - "<b>T265 IMU timing.</b> The T265 IMUs' gyro–accel delay $t_{ga}$ is about −6.6 ms, far from the other IMUs. MVIS estimates it per IMU; it is not a pure time shift (it depends on the motion's frequency), so read it as a compromise value."
+      - "<b>The results files</b> (calibration numbers and run configs, no images) are on Hugging Face in calibench-vi/results, under runs/virig-5imus-4cams/2026-11-30/."
     components:   # what this evaluation calibrated, by chip; same fields as public_sensors.yaml, plus device: the device it sits on
       cameras:
         - {maker: OmniVision, part: OV9282, count: 4, device: "RealSense T265 A and B", src: maker, via: "Intel T265 datasheet 572522-004", url: "https://dev.realsenseai.com/download/42170/"}
@@ -146,6 +146,41 @@ datasets:
       "aux IMU – t265 A IMU": imu_t265a
       "aux IMU – t265 B IMU": imu_t265b
 
+  - slug: insta360-x6
+    id: x6
+    stats_key: x6              # the dataset key inside the study's stats file (--study)
+    label: Insta360 X6
+    title: "Insta360 X6: one fisheye lens + IMU"
+    ours: true
+    study: true
+    batch: "2026-11-28"
+    not_run: "not run on this set"
+    study_note: "Separate study (batch 2026-11-28), MVIS only: Kalibr and Basalt were not run on this set, so it has no row here."
+    licence: CC BY 4.0
+    intro: "Our own Insta360 X6, a consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU. Twelve hand-held recordings at 3840×3840 in front of an AprilGrid on a monitor, with the board taken from the image centre out to the image edge: six with the board at the front lens, six at the back lens. Each recording is solved as one lens + IMU. A one-off MVIS study, not part of the leaderboard batch or the regression suite."
+    chips: ["2 rolling-shutter fisheye lenses, solved one at a time", "1 IMU, about 1 kHz", "12 recordings", "MVIS only"]
+    links:
+      sensor: /devices/insta360-x6/
+    no_repeatability: "This study has no repeatability cells: a cell compares how much each tool's estimates scatter, and only MVIS was run here. The spread of each MVIS value is in Parameters by sensor."
+    read_first: "MVIS only: Kalibr and Basalt were not run on this set, so nothing is compared. The spread shows how much MVIS repeats over 6 recordings per lens, not that it is right."
+    like_for_like: "One MVIS configuration for all 12 recordings; there is no other tool to match."
+    reading:
+      - "<b>One lens per recording.</b> Each recording holds only the lens that faces the board, so this page gives no lens-to-lens transform. The two lens positions are both in the frame of the one built-in IMU; the distance between them from the medians is about 30.5 mm."
+      - "<b>The board reaches the image edge.</b> In every recording the board goes from the lens axis out to about 95° from it. Recordings with the board only near the axis put the lens 2 to 3 mm too far in along its axis; see Why calibrate, Image edge."
+      - "<b>Rolling shutter.</b> The readout time is estimated in each solve and repeats to about 0.1 ms."
+      - "<b>Recorded for size.</b> These solves read grey bags at 15 Hz, JPEG quality 95, blurred outside the board. The 12 recordings are not on the Hub yet; two later recordings with both lenses are, see the device page."
+    components:   # what this evaluation calibrated, by chip; no maker = not known
+      cameras:
+        - {count: 2, device: Insta360 X6}
+      imus:
+        - {device: Insta360 X6}
+    families:
+      - {id: X6f, shutter: rolling}
+      - {id: X6b, shutter: rolling}
+    sensors:
+      "cam0 – front fisheye": x6_front
+      "cam1 – back fisheye": x6_back
+      "base IMU – built-in IMU": imu_x6
   - slug: tum-vi
     id: tum_vi
     label: TUM-VI
@@ -180,10 +215,10 @@ datasets:
     licence: CC BY 4.0
     intro: "Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics."
     chips: ["2 global-shutter + 1 rolling-shutter camera", "MEMS IMU, 400 Hz", "AprilGrid 6×6, 55 mm"]
-    image: {src: /media/sensors/looper-insight9/looper-insight9.jpg, alt: "LooperRobotics Insight 9, front view", credit: "Photo: LooperRobotics, Insight 9 product page"}
+    image: {src: /media/sensors/looper-insight9/looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page"}
     links:
       example: /benchmark/examples/looper-insight9/
-      dataset: /datasets/#partner-recordings-on-the-hub
+      dataset: /datasets/looper-insight9/
       sensor: /devices/looper-insight9/
     components:   # what this evaluation calibrated, by chip; same fields as public_sensors.yaml, plus device: the device it sits on
       cameras:
@@ -224,16 +259,16 @@ datasets:
     no_repeatability: "This study has no repeatability cells: they are computed for the leaderboard batch only. Each tool's spread over the 8 recordings of a family is in Parameters by sensor."
     read_first:   # by family: camera only (camcalib recordings), camera + IMU (imucalib recordings)
       MIC-cam: "Each tool calibrates both cameras and their baseline from the images alone, on the 8 camcalib recordings."
-      MIC: "MVIS starts from its camera-only result of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from its own camera calibration on the same camera + IMU recording; its td, lever and IMU intrinsics are solved given them."
+      MIC: "MVIS starts from its camera-only result of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from its own camera calibration on the same camera + IMU recording; its $t_d$, lever and IMU intrinsics are solved given them."
     like_for_like:
       MIC-cam: "Every tool ran on the same 8 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt kb4, the same polynomial."
       MIC: "Every tool ran on the same 8 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt kb4, the same polynomial."
     gravity:      # family -> text: which tool ran at which gravity (from the provenance of the study's stats file)
-      MIC: "MVIS solves at the local gravity of Córdoba, 9.7931 m/s² (0.17 % below 9.81). Kalibr uses its fixed 9.80655 m/s². Basalt estimates gravity in these runs."
+      MIC: "MVIS solves at the local gravity of Córdoba, 9.7931 $\\mathrm{m/s^2}$ (0.17 % below 9.81). Kalibr uses its fixed 9.80655 $\\mathrm{m/s^2}$. Basalt estimates gravity in these runs."
     reading:
       - "<b>Runs.</b> We ran MVIS 0.4.1 (development version of 2026-11-26) on all 16 recordings, and Kalibr and Basalt on the 8 camera-only recordings, on 2026-11-27. The camera + IMU solves of Kalibr and Basalt are from October 2026. That Kalibr run uses its scale-misalignment IMU model, with a change that starts its spline from both cameras."
-      - "<b>Accelerometer scale.</b> On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) equals the dataset's raw file with the correction of the authors' calibration file applied twice. At rest it reads 9.22 to 9.24 m/s², against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 m/s², so its scale takes only part. We did not re-run a tool on the raw file to confirm this."
-      - "<b>Chart centre.</b> Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and t_ga, are centred on the MVIS median."
+      - "<b>Accelerometer scale.</b> On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) equals the dataset's raw file with the correction of the authors' calibration file applied twice. At rest it reads 9.22 to 9.24 $\\mathrm{m/s^2}$, against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 $\\mathrm{m/s^2}$, so its scale takes only part. We did not re-run a tool on the raw file to confirm this."
+      - "<b>Chart centre.</b> Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and $t_{ga}$, are centred on the MVIS median."
     axis_centre: MVIS          # each chart is centred on the MVIS median, so another tool's poor solves do not move it
     reference:    # chart centre per parameter: the Monado authors' Basalt calibration of this headset (public, CC BY 4.0)
       source: "Monado SLAM Datasets, MI_valve_index/extras: calibration.raw.json (camera-IMU geometry and time offset), calibration.json (kb4 intrinsics)"
@@ -261,7 +296,7 @@ datasets:
     title: "Monado MGC (HP Reverb G2)"
     ours: false
     licence: CC BY 4.0
-    mvis: "development version of 2026-11-24"      # the MVIS version behind the batch families T5 and T12
+    mvis: "development version of 2026-11-30"      # the MVIS version behind the batch families T5 and T12
     batch_note: "T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27"      # header, after the batch
     intro: "The MGC calibration recordings of the Monado SLAM Datasets, made with an HP Reverb G2 headset: its 4 tracking cameras, recorded as three pairs (cam0 + cam1, cam0 + cam2, cam1 + cam3), and its IMU."
     chips: ["4 headset cameras, in 3 pairs", "headset IMU", "4 + 4 recordings per pair", "AprilGrid 6×6, 30 mm"]
@@ -288,9 +323,9 @@ datasets:
       mvis: "0.4.1, development version of 2026-11-26"
       read_first:
         MGC02-cam: "Kalibr and Basalt calibrate both cameras and their baseline from the images alone, on the 4 camcalib02 recordings. MVIS calibrates each camera alone. In these per-camera solves MVIS keeps every detected corner under a robust loss and has no outlier-removal pass, which its pair 01 solve has. On MGC09, cam2, 21 of 5996 corners are off by more than 3 px, up to 29 px, so the rms error is 1.04 px while the median is 0.11 px. They are single corners spread over the recording, not one bad frame, and why they are misplaced is not established."
-        MGC02: "MVIS starts from its per-camera results of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from an MVIS export; its td, lever and IMU intrinsics are solved given them."
+        MGC02: "MVIS starts from its per-camera results of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from an MVIS export; its $t_d$, lever and IMU intrinsics are solved given them."
         MGC13-cam: "Kalibr and Basalt calibrate both cameras and their baseline from the images alone, on the 4 camcalib13 recordings. MVIS calibrates each camera alone. In these per-camera solves MVIS keeps every detected corner under a robust loss and has no outlier-removal pass, which its pair 01 solve has. On MGC03, 30 of 4956 corners of cam1 and 29 of 5216 of cam3 are off by more than 3 px, up to 29 px, so the rms errors are 1.28 and 1.26 px while the medians are 0.10 and 0.11 px. They are single corners spread over the recording, not one bad frame, and why they are misplaced is not established."
-        MGC13: "MVIS starts from its per-camera results of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from an MVIS export; its td, lever and IMU intrinsics are solved given them."
+        MGC13: "MVIS starts from its per-camera results of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from an MVIS export; its $t_d$, lever and IMU intrinsics are solved given them."
       like_for_like:
         MGC02-cam: "Every tool ran on the same 4 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt kb4, the same polynomial."
         MGC02: "Every tool ran on the same 4 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt kb4, the same polynomial."
@@ -305,8 +340,8 @@ datasets:
       MGC02-cam: "solves each camera of this pair alone here, so it has no baseline. Kalibr and Basalt solve the pair together."
       MGC13-cam: "solves each camera of this pair alone here, so it has no baseline. Kalibr and Basalt solve the pair together."
     gravity:
-      MGC02: "MVIS solves at the local gravity of Córdoba, 9.7931 m/s² (0.17 % below 9.81). Kalibr uses its fixed 9.80655 m/s². Basalt is held at 9.81 m/s²."
-      MGC13: "MVIS solves at the local gravity of Córdoba, 9.7931 m/s² (0.17 % below 9.81). Kalibr uses its fixed 9.80655 m/s². Basalt is held at 9.81 m/s²."
+      MGC02: "MVIS solves at the local gravity of Córdoba, 9.7931 $\\mathrm{m/s^2}$ (0.17 % below 9.81). Kalibr uses its fixed 9.80655 $\\mathrm{m/s^2}$. Basalt is held at 9.81 $\\mathrm{m/s^2}$."
+      MGC13: "MVIS solves at the local gravity of Córdoba, 9.7931 $\\mathrm{m/s^2}$ (0.17 % below 9.81). Kalibr uses its fixed 9.80655 $\\mathrm{m/s^2}$. Basalt is held at 9.81 $\\mathrm{m/s^2}$."
     poor:         # every Kalibr camera + IMU solve of pairs 02 and 13: shown faded, not tuned, not hidden
       MGC02:
         Kalibr:
@@ -348,15 +383,15 @@ datasets:
     no_repeatability: "This study has no repeatability cells: they are computed for the leaderboard batch only, and 4 recordings are too few for the test. Each tool's spread is in Parameters by sensor."
     read_first:   # by family: camera only (camcalib recordings), camera + IMU (imucalib recordings)
       MOC-cam: "Each tool calibrates both cameras and their baseline from the images alone, on the 4 camcalib recordings."
-      MOC: "MVIS starts from its camera-only result of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from its own camera calibration on the same camera + IMU recording; its td, lever and IMU intrinsics are solved given them."
+      MOC: "MVIS starts from its camera-only result of the same round and refines the intrinsics. Kalibr's intrinsics and baselines are inputs from its own camera calibration on the same camera + IMU recording; its $t_d$, lever and IMU intrinsics are solved given them."
     like_for_like:
       MOC-cam: "Every tool ran on the same 4 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt kb4, the same polynomial."
       MOC: "Every tool ran on the same 4 recordings, each with its own camera model: MVIS equidistant, Kalibr pinhole-equi and Basalt pinhole-radtan8 (the dataset authors' model, so its intrinsics are shown, not compared)."
     gravity:
-      MOC: "MVIS solves at the local gravity of Córdoba, 9.7931 m/s² (0.17 % below 9.81). Kalibr uses its fixed 9.80655 m/s². Basalt estimates gravity in these runs."
+      MOC: "MVIS solves at the local gravity of Córdoba, 9.7931 $\\mathrm{m/s^2}$ (0.17 % below 9.81). Kalibr uses its fixed 9.80655 $\\mathrm{m/s^2}$. Basalt estimates gravity in these runs."
     reading:
       - "<b>Runs.</b> We ran MVIS 0.4.1 (development version of 2026-11-26) on all 8 recordings, and Kalibr and Basalt on the 4 camera-only recordings, on 2026-11-27. The camera + IMU solves of Kalibr and Basalt are from October 2026. That Kalibr run uses its scale-misalignment IMU model, with a change that starts its spline from both cameras."
-      - "<b>Chart centre.</b> Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.kb4.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and t_ga, are centred on the MVIS median."
+      - "<b>Chart centre.</b> Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.kb4.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and $t_{ga}$, are centred on the MVIS median."
     axis_centre: MVIS
     reference:    # chart centre per parameter: the Monado authors' Basalt calibration of this headset (public, CC BY 4.0)
       source: "Monado SLAM Datasets, MO_odyssey_plus/extras: calibration.raw.json (camera-IMU geometry and time offset), calibration.kb4.json (kb4 intrinsics)"
@@ -401,7 +436,7 @@ datasets:
       - "<b>One Basalt solve is left out.</b> On davis_indoor_forward with these weights, Basalt gives a 120 mm lever and an accel scale (accelerometer scale factor) of 0.84. So its Davis column has 3 of 4 bags. At Basalt's default noise that bag is plausible, but snapdragon_indoor_45 then fails with a broken spline."
       - "<b>Basalt's Davis distance stands out.</b> Its camera-to-IMU distance is 33.6 mm. Kalibr gives 23.2 mm and MVIS 22.8 mm on the same 3 bags. We haven't established why. At default noise Basalt's lever z is 14–25 mm."
       - "<b>Each device's 4 bags form one family</b>, because the camera and IMU are on the same device. That assumes the camera–IMU geometry stayed the same across recordings, which we can't confirm."
-      - "<b>Gravity.</b> MVIS solves at Dübendorf's 9.8070 m/s², the value the example config sets (since 2026-11-26). Kalibr and Basalt keep their own default; against 9.81 the change moves MVIS's accel scale by under 0.03 %."
+      - "<b>Gravity.</b> MVIS solves at Dübendorf's 9.8070 $\\mathrm{m/s^2}$, the value the example config sets (since 2026-11-26). Kalibr and Basalt keep their own default; against 9.81 the change moves MVIS's accel scale by under 0.03 %."
       - "<b>Snapdragon's time offset really does differ between bags</b>, with an sd (standard deviation) near 4.7 ms in every tool. So a small difference between tools on that row says little about each bag."
     twin:   # digital-twin check of the calibration motion (2026-11-26)
       title: "Does the motion calibrate the IMU? A digital-twin check"

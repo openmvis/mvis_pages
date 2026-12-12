@@ -80,7 +80,7 @@ def fam(**kw):
 @pytest.mark.parametrize("key, cls", [("fx", "intr"), ("cy", "intr"), ("dist[2]", "dist"), ("baseline_mm", "length"),
                                       ("lever_mm", "length"), ("td_ms", "time"), ("tr_ms", "time"), ("t_ga_ms", "time"),
                                       ("Dw[1,1]", "scale"), ("Da[2,2]", "scale"), ("Dw[2,0]", "cross"), ("Tg[0,0]", None),
-                                      ("reproj_median", None)])
+                                      ("reproj_median", "fit")])
 def test_param_class(key, cls):
     assert R.param_class(key) == cls
 
@@ -155,9 +155,9 @@ def test_a_camimu_family_page():
     assert f["solved"][2] == {"n": 0, "of": 4, "reason": "not run on this family", "tool": "Basalt"}
     assert f["read_first"] == "Read this." and f["notes"] == [["Note", "A note."]] and f["has_tga"]
     assert f["records"]["Kalibr"].endswith(f"/blob/{SHA}/Kalibr/b1/T1.json")
-    assert f["fit"] == [{"sensor": "A", "by_col": {"mvis": "0.250", "kalibr": "0.300"}}]
+    assert f["fit"] == []                     # the reprojection median is charted per camera, so no folded fit table
     cam, imu = f["sensors"]
-    assert [p["key"] for p in cam["params"]] == ["fx", "td_ms", "t_ga_ms"] and [p["key"] for p in imu["params"]] == ["Dw[0,0]", "Dw[1,0]"]
+    assert [p["key"] for p in cam["params"]] == ["fx", "td_ms", "t_ga_ms", "reproj_median"] and [p["key"] for p in imu["params"]] == ["Dw[0,0]", "Dw[1,0]"]
     fx = cam["params"][0]
     assert [(x["col"], x.get("min"), x.get("max")) for x in fx["lanes"]] == [("mvis", 449.1, 451.2), ("kalibr", 447.0, 452.0)]
     assert fx["axis"]["c"] == 449.5
@@ -334,10 +334,10 @@ def test_a_twin_block_gets_its_own_section_after_the_notes():
 def test_the_public_text_holds_every_dataset_in_page_order_ours_first():
     pub = _pub()
     ds = pub["datasets"]
-    assert [d["slug"] for d in ds] == ["virig-4imus-3cams", "virig-4imus-4cams", "virig-5imus-4cams", "tum-vi", "looper-insight9",
+    assert [d["slug"] for d in ds] == ["virig-4imus-3cams", "virig-4imus-4cams", "virig-5imus-4cams", "insta360-x6", "tum-vi", "looper-insight9",
                                        "monado-mic", "monado-mgc", "monado-moc", "uzh-fpv"]
-    assert [d["ours"] for d in ds[:3]] == [True, True, True] and not any(d["ours"] for d in ds[3:])
-    assert [d["slug"] for d in ds if d.get("study")] == ["virig-5imus-4cams", "monado-mic", "monado-moc", "uzh-fpv"]
+    assert [d["ours"] for d in ds[:4]] == [True, True, True, True] and not any(d["ours"] for d in ds[4:])
+    assert [d["slug"] for d in ds if d.get("study")] == ["virig-5imus-4cams", "insta360-x6", "monado-mic", "monado-moc", "uzh-fpv"]
     assert all(d["study_note"] for d in ds if d.get("study"))
     assert R.problems({"public_results.yaml": (DATA / "public_results.yaml").read_text(encoding="utf-8")}, SHA) == []
     for d in ds:
@@ -382,7 +382,7 @@ def test_our_own_results_paths_and_the_commit_pass_the_lint():
 def test_committed_outputs_pass_the_lint():
     files = {p.name: p.read_text(encoding="utf-8") for p in [*(SITE / "eval").glob("*.json"), SITE / "results-nav.json",
                                                              *(REPO / R.MDX_DIR).glob("*.mdx")]}
-    assert len(files) == 20 and R.problems(files, json.loads((SITE / "eval/index.json").read_text())["results_commit"]) == []
+    assert len(files) == 22 and R.problems(files, json.loads((SITE / "eval/index.json").read_text())["results_commit"]) == []
 
 
 def test_write_writes_all_or_nothing_and_drops_stale_pages(tmp_path):
@@ -612,7 +612,7 @@ def test_every_committed_page_has_one_mvis_lane():
         assert "K-IMU" not in p.read_text(), p.name
         for f in page["families"]:
             assert [c["label"] for c in f["columns"] if c["tool"] == "MVIS"] == ["MVIS"], (p.name, f["id"])
-            assert f.get("imu_model") == (None if f["mode"] == "cam" else "default" if f["id"] == "V5" else "kalibr"), (p.name, f["id"])
+            assert f.get("imu_model") == (None if f["mode"] == "cam" else "default" if f["id"] in ("V5", "X6f", "X6b") else "kalibr"), (p.name, f["id"])
 
 
 PUB = {"datasets": [{"slug": "a-rig"}, {"slug": "s-rig", "study": True}, {"slug": "t-rig", "study": True},
@@ -741,7 +741,8 @@ def test_extra_families_need_their_stats_their_mvis_versions_and_a_leaderboard_p
 
 def test_mvis_solved_each_camera_alone_no_baseline_lane_and_one_line_why():
     x1 = _mixed()["families"][1]
-    (fx,), (base,) = (s["params"] for s in x1["sensors"])
+    (fx, fit), (base,) = (s["params"] for s in x1["sensors"])
+    assert fit["key"] == "reproj_median" and fit["cls"] == "fit"
     assert [x["tool"] for x in fx["lanes"]] == ["MVIS", "Kalibr", "Basalt"]
     assert [(x["tool"], x["state"]) for x in base["lanes"]] == [("Kalibr", "ok"), ("Basalt", "ok")]   # no empty MVIS lane
     assert base["axis"] == R.axis(base["lanes"]) and base["lanes"][0]["min"] == 42.4
@@ -878,3 +879,14 @@ def test_the_mdx_header_names_the_script_that_wrote_the_page():
     assert "Generated by site/scripts/export_results.py from" in R.mdx(_page())
     assert "Generated by site/scripts/export_study.py from" in R.mdx(_page(), "export_study.py")
     assert "Edit those, not this file. */}\n" in R.mdx(_page())
+
+
+def test_space_labels_get_a_latex_form_and_keep_the_plain_one():
+    """The Space and the stats keep Unicode (no renderer there); the site shows `tex`, attributes keep `label`."""
+    assert R.tex_label("distance to base IMU ‖p‖") == {"tex": r"distance to base IMU $\lVert\mathbf{p}\rVert$"}
+    assert R.tex_label("time offset td to base IMU") == {"tex": "time offset $t_d$ to base IMU"}
+    assert R.tex_label("t_ga gyro−accel") == {"tex": "$t_{ga}$ gyro−accel"}
+    assert R.tex_label("focal fx") == {} and R.tex_label("estimate_t_ga") == {}
+    s = "its td and lever are solved given them; $t_d$ stays"
+    assert R.tex_text(s) == "its $t_d$ and lever are solved given them; $t_d$ stays" == R.tex_text(R.tex_text(s))
+    assert R.tex_text("use --no-td, estimate.td, <td>x</td>, estimate_t_ga or td/2") == "use --no-td, estimate.td, <td>x</td>, estimate_t_ga or td/2"

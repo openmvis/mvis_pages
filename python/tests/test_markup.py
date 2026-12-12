@@ -74,9 +74,16 @@ def test_imu_bars_clamp_at_8_percent():
     assert html.count("class=bar>") == 4 and "width:50.00%" in html and "left:43.75%" in html
 
 
-def test_timing_svg_scales_to_the_largest_offset():
-    html = m.timing_svg({"cams": [{"name": "cam0", "td_ms": 12.0}], "t_ga_ms": -3.0})
-    assert "+20 ms" in html and "−3.00" in html and 'text-anchor=end' in html
+def test_timing_bars_scale_to_the_largest_offset():
+    html = m.timing_bars({"cams": [{"name": "cam0", "td_ms": 12.0}], "t_ga_ms": -3.0})
+    assert "+20 ms" in html and "−3.00 ms" in html and "left:42.50%;width:7.50%" in html and "left:50.00%;width:30.00%" in html
+
+
+def test_timing_bars_keep_names_and_values_in_their_own_cells():
+    """A long camera name (Insta360 X6) sits in the name cell, its value in the value cell; names are KaTeX."""
+    html = m.timing_bars({"cams": [{"name": "cam0 front lens", "td_ms": -8.34}], "t_ga_ms": 2.93})
+    assert "<span>cam0 front <span class=nw>lens $t_d$</span></span>" in html and "<b>−8.34 ms</b>" in html
+    assert "<span><span class=nw>IMU $t_{ga}$</span></span>" in html and "<svg" not in html and "+0 ms" not in html
 
 
 def test_series_tables_keep_each_label_and_never_pool():

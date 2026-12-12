@@ -1,0 +1,38 @@
+---
+// The files of one folder of a Hub dataset repository, each with a plain download link (no account needed).
+// Data: site/public/downloads/<repo>.json, written by site/scripts/export_downloads.py (python/mvis_site/downloads.py).
+// Folded, because a folder can hold a hundred files; `open` shows it unfolded.
+// `only="other"`: every file under `folder` that is not a recording (not a .bag, not a ROS 2 .mcap): board file,
+// configs, check files. The recordings of a set are in RecordingTable.
+import { files as listed, size, type Repo } from './downloads';
+interface Props { repo: Repo; folder: string; open?: boolean; only?: 'other'; title?: string }
+const { repo, folder, open = false, only, title } = Astro.props;
+if (only && !title) throw new Error(`DownloadTable ${folder}: \`only\` needs a \`title\``);
+const rest = (f: any) => f.path.slice(folder.length + 1);
+const keep = (f: any) => only !== 'other' || !/\.(bag|mcap)$/.test(f.path);
+const files = listed(repo).filter((f: any) => f.path.startsWith(folder + '/') && keep(f));
+if (!files.length) throw new Error(`no ${only ?? 'files'} under ${folder}/ in the ${repo} download list`);
+const total = files.reduce((s: number, f: any) => s + f.bytes, 0);
+---
+
+<details class="dl" open={open}>
+  <summary>{title ? `${title}: ${files.length} files, ${size(total)}` : `${files.length} files, ${size(total)}: direct links`}</summary>
+  <table>
+    <thead><tr><th>File</th><th>Size</th></tr></thead>
+    <tbody>
+      {files.map((f: any) => (
+        <tr><td><a href={f.url} data-goatcounter-click={`dl-${repo}-${folder}`}>{rest(f)}</a></td><td>{size(f.bytes)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    No account needed. File list: <a href={`/downloads/${repo}.json`}>JSON</a> · <a href={`/downloads/${repo}.csv`}>CSV</a>.
+  </p>
+</details>
+
+<style>
+  .dl summary { cursor: pointer; font-weight: 600; }
+  .dl table { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .dl td:first-child { overflow-wrap: anywhere; }
+  .dl td:last-child, .dl th:last-child { text-align: right; white-space: nowrap; }
+</style>

@@ -7,7 +7,7 @@ import re
 from . import SITE
 from .geometry import baseline_mm
 from .markup import (MAP_STAGE, PARAMS, board_shape_svg, board_svg, e, each, fov_text, imu_bars, lens_svg, num, proc_html, series_tables,
-                     tiles, timing_svg, vec)
+                     tiles, timing_bars, vec)
 from .sensor_rig import drawn_fov
 
 PARTS = [("Demo and values", "glance"), ("Calibration process", "process"), ("Sensor calibration map", "map"), ("Hardware", "hardware"),
@@ -36,13 +36,13 @@ def public_results(v, cells=_no_cells, ref_label: str | None = None) -> str:
         for k, ax in enumerate("xyz"):
             rows.append(f'<tr><td>Lever {ax} mm</td><td>{num(c["p_CinI_mm"][k], 2, True)}</td>{cells("lever", i, c, k)}</tr>')
         rows.append(f'<tr><td>log(R) rad</td><td>{vec(c["rotvec"], 4)}</td>{cells("rot", i, c, 0)}</tr>')
-        rows.append(f'<tr><td>td ms</td><td>{num(c["td_ms"], 3, True)}</td>{cells("td", i, c, 0)}</tr>')
+        rows.append(f'<tr><td>$t_d$ ms</td><td>{num(c["td_ms"], 3, True)}</td>{cells("td", i, c, 0)}</tr>')
         rows.append(f'<tr><td>Reprojection px</td><td>{num(c["reproj"], 3)}</td>{cells("reproj", i, c, 0)}</tr>')
         if abs(v["readout_ms"][i]) > 0.01:
             rows.append(f'<tr><td>Readout ms</td><td>{num(v["readout_ms"][i], 2, True)}</td>{cells("readout", i, c, 0)}</tr>')
     rows.append(f"<tr class=grp>{span}IMU</th></tr>")
     r = v["run"]
-    rows.append(f'<tr><td>t_ga ms</td><td>{num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)}</td>{cells("tga", None, None, 0)}</tr>')
+    rows.append(f'<tr><td>$t_{{ga}}$ ms</td><td>{num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)}</td>{cells("tga", None, None, 0)}</tr>')
     head = "" if ref_label is None else f"<th>{e(ref_label)}</th><th>MVIS − {e(ref_label)}</th>"
     return f'<div class=scroll><table class=num><thead><tr><th>Parameter</th><th>MVIS</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
@@ -102,20 +102,20 @@ def imu_pinned(r) -> bool:
 def imu_section(vs) -> str:
     def one(v, i):
         r = v["run"]
-        tga = f'<code>t_ga</code>, the time offset between the gyroscope and accelerometer channels: {num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)} ms.'
+        tga = f'$t_{{ga}}$, the time offset between the gyroscope and accelerometer channels: {num(r.get("t_ga_ms"), 2, True)} ± {num(r.get("t_ga_sigma_ms"), 2)} ms.'
         if imu_pinned(r):
             return f'<p>This solve pinned the IMU intrinsics at identity, so it estimated no scales. {tga}</p>'
         return f'<p>Each bar shows a scale as its deviation from 1. IMU model: {e(r["imu_model"])}. {tga}</p>{imu_bars(r)}'
     return each({"variants": vs}, one)
 
 
-RS_TD_NOTE = (" For a rolling-shutter camera td is the time of the first image row; the middle row is td + readout / 2, "
+RS_TD_NOTE = (" For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, "
               "which is what a global-shutter calibration reports.")
 
 
 def timing_section(vs) -> str:
     rs = any(abs(x) > 0.01 for v in vs for x in v.get("readout_ms", []))
-    return f'<p>The time offsets, to scale. td is the camera–IMU time offset, with t_imu = t_cam + td.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: f'<div class=chart>{timing_svg(v["run"])}</div>')
+    return f'<p>The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.{RS_TD_NOTE if rs else ""}</p>' + each({"variants": vs}, lambda v, i: timing_bars(v["run"]))
 
 
 BOARD_SHAPE_LEAD = ("The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the "
@@ -170,7 +170,7 @@ def hub_links(html: str) -> str:
     def link(m: re.Match) -> str:
         repo, path = m.group(1), m.group(2)
         name = "Calibench-VI community" if repo == "community" else "Calibench-VI"
-        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a> (access by automatic approval)'
+        return f'<a href="https://huggingface.co/datasets/calibench-vi/{repo}/tree/main/{e(path)}">{name}, {e(path)}</a>'
     return re.sub(r"__HUB:(community|datasets)/(.+?)__", link, html)
 
 
@@ -190,10 +190,15 @@ def licence_links(html: str) -> str:
     return re.sub(r"__LICENCE:([a-z0-9,-]+)__", link, html)
 
 
+def page_links(html: str) -> str:
+    """__PAGE:/datasets/x/|label__ becomes a link to that page of this site."""
+    return re.sub(r"__PAGE:(/[a-z0-9/-]+/)\|(.+?)__", r'<a href="\1">\2</a>', html)
+
+
 def dataset_rows(p: dict, data_url: str) -> str:
-    """Dataset table rows, with __HUB:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row unless it places
-    __LINK__ itself."""
-    return licence_links(hub_links(_dataset_rows(p, data_url)))
+    """Dataset table rows, with __HUB:…__, __PAGE:…__ and __LICENCE:…__ markers expanded. A folder page gets a Hosted row
+    unless it places __LINK__ itself."""
+    return licence_links(page_links(hub_links(_dataset_rows(p, data_url))))
 
 
 def _dataset_rows(p: dict, data_url: str) -> str:
@@ -202,7 +207,7 @@ def _dataset_rows(p: dict, data_url: str) -> str:
         link = f"{data_url}/{p['folder']}"
         if not any("__LINK__" in b for _, b in rows):
             rows += [["Hosted", "__LINK__"]]
-        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a> (access by automatic approval)')
+        return "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows).replace("__LINK__", f'<a href="{e(link)}">Calibench-VI, {e(p["folder"])}</a>')
     if p.get("data_link"):
         rows.append(["Data", "__LINK__"])
     ds = "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in rows)

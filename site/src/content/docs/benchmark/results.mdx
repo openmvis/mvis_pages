@@ -35,7 +35,7 @@ import lb from '../../../data/eval/index.json';
     <li><b>2026-11-08:</b> MVIS and Kalibr on T6 and T11, and Basalt on T11, were re-run with IMU noise measured at rest (white-noise density × 2.5, the same values for every tool; bias walks at the defaults).</li>
     <li><b>2026-11-08:</b> MVIS on T2 and T12 was re-run with the current MVIS code.</li>
     <li><b>2026-11-07:</b> Kalibr camera + IMU on T6 and T11 was re-run from its own camera calibration.</li>
-    <li><b>2026-11-07:</b> on T3, every tool ran on the same view-filtered bags (≤ 85°).</li>
+    <li><b>2026-11-07:</b> on T3, every tool ran on the same view-filtered bags ($\le 85^\circ$).</li>
     <li><b>2026-11-04:</b> Kalibr on T1 bag 09 was re-run.</li>
     <li><b>2026-11-02:</b> Kalibr on T7 was re-run.</li>
     <li><b>2026-10-22 or earlier:</b> all other Kalibr and Basalt runs.</li>
@@ -55,7 +55,7 @@ The ◆ columns count, per tool pair, the parameter rows where the tools' median
 
 - **Disagreement:** two tools disagree where their medians differ by more than either tool's scatter.
 - **◆** marks disagreement, not an error in either tool.
-- **‡** on a time offset: MVIS splits the gyro (td) and accel (td + t_ga) timelines, so Basalt − Kalibr is the like-for-like check there. Here td is the camera–IMU time offset, and t_ga is the time offset between the gyroscope and accelerometer channels.
+- **‡** on a time offset: MVIS splits the gyro ($t_d$) and accel ($t_d + t_{ga}$) timelines, so Basalt − Kalibr is the like-for-like check there. Here $t_d$ is the camera–IMU time offset, and $t_{ga}$ is the time offset between the gyroscope and accelerometer channels.
 
 </details>
 

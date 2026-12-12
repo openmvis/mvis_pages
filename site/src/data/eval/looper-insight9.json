@@ -13,17 +13,17 @@
  ],
  "image": {
   "src": "/media/sensors/looper-insight9/looper-insight9.jpg",
-  "alt": "LooperRobotics Insight 9, front view",
-  "credit": "Photo: LooperRobotics, Insight 9 product page"
+  "alt": "Looper Robotics Insight 9, front view",
+  "credit": "Photo: Looper Robotics, Insight 9 product page"
  },
  "links": {
   "example": "/benchmark/examples/looper-insight9/",
-  "dataset": "/datasets/#partner-recordings-on-the-hub",
+  "dataset": "/datasets/looper-insight9/",
   "sensor": "/devices/looper-insight9/"
  },
  "study": false,
- "batch": "2026-11-24a",
- "results_commit": "41ec486781d3dc79577a53bd78b1a884375d238b",
+ "batch": "2026-11-30a",
+ "results_commit": "925e68d978141f2c9c94d06d45eebdb893181234",
  "link": "/benchmark/results/looper-insight9/",
  "has_repeatability": true,
  "legacy": [
@@ -88,9 +88,9 @@
    "poor": [],
    "notes": [],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T4.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T4.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T4.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T4.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T4.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T4.json"
    },
    "fit": [],
    "diffs": [
@@ -1624,7 +1624,7 @@
      "tool": "Basalt"
     }
    ],
-   "read_first": "Kalibr's intrinsics and baselines are inputs from its own camera-only calibration; its td and lever are solved given them.",
+   "read_first": "Kalibr's intrinsics and baselines are inputs from its own camera-only calibration; its $t_d$ and lever are solved given them.",
    "poor": [],
    "notes": [
     [
@@ -1641,32 +1641,11 @@
     ]
    ],
    "records": {
-    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/MVIS/2026-11-24a/T11.json",
-    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Kalibr/2026-11-24a/T11.json",
-    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/41ec486781d3dc79577a53bd78b1a884375d238b/Basalt/2026-11-24a/T11.json"
+    "MVIS": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/MVIS/2026-11-30a/T11.json",
+    "Kalibr": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Kalibr/2026-11-30a/T11.json",
+    "Basalt": "https://huggingface.co/datasets/calibench-vi/results/blob/925e68d978141f2c9c94d06d45eebdb893181234/Basalt/2026-11-30a/T11.json"
    },
-   "fit": [
-    {
-     "sensor": "Looper GS cam0",
-     "by_col": {
-      "mvis": "0.153",
-      "kalibr": "0.195"
-     }
-    },
-    {
-     "sensor": "Looper GS cam1",
-     "by_col": {
-      "mvis": "0.161",
-      "kalibr": "0.209"
-     }
-    },
-    {
-     "sensor": "Looper RS cam2",
-     "by_col": {
-      "mvis": "0.431"
-     }
-    }
-   ],
+   "fit": [],
    "diffs": [
     {
      "pair": "mk",
@@ -1681,6 +1660,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+1.603",
        "spread": "0.131",
@@ -1693,6 +1673,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.56",
        "spread": "0.51",
@@ -1705,6 +1686,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+1.622",
        "spread": "0.135",
@@ -1717,6 +1699,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+0.64",
        "spread": "0.38",
@@ -1847,6 +1830,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.852",
        "spread": "0.156",
@@ -1859,6 +1843,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+0.49",
        "spread": "0.56",
@@ -1871,6 +1856,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "+0.836",
        "spread": "0.156",
@@ -1883,6 +1869,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.12",
        "spread": "0.34",
@@ -2109,6 +2096,7 @@
        "sensor_id": "cam0",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.751",
        "spread": "0.156",
@@ -2121,6 +2109,7 @@
        "sensor_id": "cam0",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "+1.05",
        "spread": "0.56",
@@ -2241,6 +2230,7 @@
        "sensor_id": "cam1",
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "text": "−0.786",
        "spread": "0.156",
@@ -2253,6 +2243,7 @@
        "sensor_id": "cam1",
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "text": "−0.76",
        "spread": "0.38",
@@ -2785,6 +2776,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -2833,6 +2825,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -2875,6 +2868,49 @@
          "text": "45.05",
          "min": 43.6865,
          "max": 45.3707
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.174444,
+        "h": 0.0378054
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.1535,
+         "sd": 0.0060037,
+         "n": 10,
+         "text": "0.153",
+         "min": 0.142,
+         "max": 0.162
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.195387,
+         "sd": 0.00798008,
+         "n": 10,
+         "text": "0.195",
+         "min": 0.18288,
+         "max": 0.208812
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -3328,6 +3364,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -3376,6 +3413,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -3418,6 +3456,49 @@
          "text": "63.21",
          "min": 62.7148,
          "max": 63.8471
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.184837,
+        "h": 0.0403849
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.161,
+         "sd": 0.00571936,
+         "n": 10,
+         "text": "0.161",
+         "min": 0.15,
+         "max": 0.167
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "ok",
+         "med": 0.208675,
+         "sd": 0.00871852,
+         "n": 10,
+         "text": "0.209",
+         "min": 0.194109,
+         "max": 0.221551
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not reported"
         }
        ]
       }
@@ -3810,6 +3891,7 @@
       {
        "key": "td_ms",
        "label": "time offset td to base IMU",
+       "tex": "time offset $t_d$ to base IMU",
        "unit": "ms",
        "cls": "time",
        "axis": {
@@ -3848,6 +3930,7 @@
       {
        "key": "lever_mm",
        "label": "distance to base IMU ‖p‖",
+       "tex": "distance to base IMU $\\lVert\\mathbf{p}\\rVert$",
        "unit": "mm",
        "cls": "length",
        "axis": {
@@ -3866,6 +3949,44 @@
          "text": "23.24",
          "min": 22.3154,
          "max": 23.5394
+        },
+        {
+         "col": "kalibr",
+         "tool": "Kalibr",
+         "label": "Kalibr",
+         "state": "missing",
+         "note": "not run"
+        },
+        {
+         "col": "basalt",
+         "tool": "Basalt",
+         "label": "Basalt",
+         "state": "missing",
+         "note": "not run"
+        }
+       ]
+      },
+      {
+       "key": "reproj_median",
+       "label": "reproj median",
+       "unit": "px",
+       "cls": "fit",
+       "axis": {
+        "c": 0.4315,
+        "h": 0.03135
+       },
+       "lanes": [
+        {
+         "col": "mvis",
+         "tool": "MVIS",
+         "label": "MVIS",
+         "state": "ok",
+         "med": 0.4315,
+         "sd": 0.0165731,
+         "n": 10,
+         "text": "0.431",
+         "min": 0.41,
+         "max": 0.46
         },
         {
          "col": "kalibr",
@@ -4324,6 +4445,7 @@
       {
        "key": "t_ga_ms",
        "label": "t_ga gyro−accel",
+       "tex": "$t_{ga}$ gyro−accel",
        "unit": "ms",
        "cls": "time",
        "axis": {

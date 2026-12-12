@@ -63,6 +63,10 @@ def test_pages_point_to_the_list_and_state_no_old_default():
                 "datasets/virig-5imus-4cams.mdx"):
         text = (docs / rel).read_text(encoding="utf-8")
         assert "/about/license/#datasets" in text and "BY-NC 4.0" not in text, rel
+    looper = (docs / "datasets/looper-insight9.mdx").read_text(encoding="utf-8")   # its own three License rows
+    for row in ("looper-insight9", "community-looper-insight9-arm", "community-looper-insight9-chessboard"):
+        assert f"/about/license/#{row})" in looper, row
+    assert "CC BY" not in looper and "automatic approval" not in looper
     assert "about/license/#datasets" in (SITE / "public/llms.txt").read_text(encoding="utf-8")
     assert "BY-NC 4.0" not in (docs / "about/changelog.mdx").read_text(encoding="utf-8")   # no earlier licences (user, 2026-11-26)
 
@@ -82,7 +86,7 @@ def test_hub_community_card_source_agrees():
 def test_datasets_sidebar_links_the_licence_list_and_every_dataset_page():
     """Datasets › Licences goes to the list (user, 2026-11-26). The group is listed by hand, so a new dataset page must be added."""
     config = (SITE / "astro.config.mjs").read_text(encoding="utf-8")
-    assert "{ label: 'Licences', link: '/about/license/#datasets' }" in config
+    assert "{ label: 'License', link: '/about/license/#datasets' }" in config
     for f in (SITE / "src/content/docs/datasets").glob("*.mdx"):
         url = "/datasets/" if f.stem == "index" else f"/datasets/{f.stem}/"
         assert f"link: '{url}'" in config, f.name

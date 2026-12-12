@@ -3,6 +3,7 @@
 // Each row is a gauge in units of the larger sd: shaded band = ±1 sd, dot = the median difference Δ, filled and ◆
 // when outside the band (the Space's app.delta). Every pair starts folded; its summary carries the ◆ tally. Inline SVG at build time; "only ◆ rows" is a CSS checkbox.
 interface Props { page: any; i: number }
+import { renderMath } from '../../scripts/math.js';
 const { page, i } = Astro.props;
 const f = page.families[i];
 const W = 220, H = 16, M = W / 2, LIM = 5, S = (M - 6) / LIM;
@@ -17,7 +18,7 @@ const x = (z: number) => M + Math.max(-LIM, Math.min(LIM, z)) * S;
       <ul class="ev-drows">
         {d.rows.map((r: any) => (
           <li class={r.marked ? 'ev-mk' : ''}>
-            <span class="ev-dp"><small>{r.sensor} ·</small> {r.label}</span>
+            <span class="ev-dp"><small>{r.sensor} ·</small> {r.tex ? <Fragment set:html={renderMath(r.tex)} /> : r.label}</span>
             <svg class="ev-gauge" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img"
               aria-label={`${r.label}: Δ ${r.text} ${r.unit}, larger sd ${r.spread}${r.marked ? ', outside the spread' : ''}`}>
               <rect class="ev-band" x={x(-1)} y="2" width={x(1) - x(-1)} height={H - 4} />

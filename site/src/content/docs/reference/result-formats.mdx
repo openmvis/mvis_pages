@@ -39,7 +39,7 @@ The config's `output_file` gets a copy of the result, in YAML or JSON (`output_f
 | Field | Meaning |
 |---|---|
 | `cameras[]` | Per camera: `id`, `model` (`pinhole_<distortion model>`), `intrinsics` (`fx`, `fy`, `cx`, `cy`), `distortion` (`model`, `coeffs`), `image_size`, `rolling_shutter_readout` (s) |
-| `cameras[].rolling_shutter_readout_sigma` | Formal 1σ of the readout (s), when it was estimated |
+| `cameras[].rolling_shutter_readout_sigma` | Formal $1\sigma$ of the readout (s), when it was estimated |
 | `cameras[].valid_domain` | `kb4` only: the largest angle the fit can project, up to the model's first fold |
 | `extrinsics` | `reference_camera` and `transforms[]`: `from`, `to`, `T_to_from` (4×4), `so3` (log(R), rad), `translation` (m) |
 | `time_offsets` | `reference_camera` and `offsets[]`: `camera`, `dt` (s) |
@@ -75,14 +75,14 @@ With `output.path: results/run/cam_imu.json`:
 | `imu_model` | `kalibr`, `rpng` or `calyx` |
 | `Dw_diag`, `Da_diag` | Diagonals of the base IMU's gyroscope and accelerometer matrices |
 | `Dw_scale`, `Dw_shear`, `gyro_misalign_rotvec` | `calyx` only: `Dw` split into a rotation (log(R), rad) and an upper-triangular part with the scales on its diagonal |
-| `t_ga_ms`, `t_ga_sigma_ms` | Base IMU gyro-to-accelerometer time offset and its 1σ (ms) |
-| `gravity_mps2`, `gravity_source` | The gravity the solve used (m/s²) and where it came from: `default` (9.81, neither `gravity:` nor `site:` in the config), `config` (`gravity:`) or `site` (WGS84 normal gravity at `site:`) |
-| `gravity_site` | With `site:` in the config: `name`, `latitude_deg`, `longitude_deg`, `altitude_m` and `g_site`, the normal gravity there (m/s²). The report names it |
-| `init_gates` | Checks on the initial guess, not on the solve: `g_norm_ls` (the gravity norm the unconstrained initial fit found, m/s²), `g_norm_ok`, `scale` (the board-to-motion scale of that fit), `scale_ok` (within 3 % of 1). A failed gate is a warning; `ok` does not use them |
+| `t_ga_ms`, `t_ga_sigma_ms` | Base IMU gyro-to-accelerometer time offset and its $1\sigma$ (ms) |
+| `gravity_mps2`, `gravity_source` | The gravity the solve used ($\mathrm{m/s^2}$) and where it came from: `default` (9.81, neither `gravity:` nor `site:` in the config), `config` (`gravity:`) or `site` (WGS84 normal gravity at `site:`) |
+| `gravity_site` | With `site:` in the config: `name`, `latitude_deg`, `longitude_deg`, `altitude_m` and `g_site`, the normal gravity there ($\mathrm{m/s^2}$). The report names it |
+| `init_gates` | Checks on the initial guess, not on the solve: `g_norm_ls` (the gravity norm the unconstrained initial fit found, $\mathrm{m/s^2}$), `g_norm_ok`, `scale` (the board-to-motion scale of that fit), `scale_ok` (within 3 % of 1). A failed gate is a warning; `ok` does not use them |
 | `imus[]` | Per auxiliary IMU: `td_ms`, `t_ga_ms`, `chi2_dof`, `p_IsinI_mm` (position in the base IMU frame), `rotvec`, `Dw_diag`, `Da_diag` |
 | `board` | Board pose against gravity: `T_BinW`, `g_inB`, `normal_tilt_deg`, `g_inplane_deg`; `shape` with `estimate.board_points: true` |
 
-`td` convention: an image stamped `t` matches the IMU at `t + td`.
+$t_d$ convention: an image stamped $t$ matches the IMU at $t + t_d$.
 
 ### Fields of the camera–IMU `_calib.yaml`
 
@@ -90,11 +90,11 @@ With `output.path: results/run/cam_imu.json`:
 |---|---|
 | `cameras[]` | As in the camera-only file, plus `td` (s), `T_cam_imu` (4×4, IMU to camera), `reproj_rms_px`, `p_CtoC0_m`, `rostopic` |
 | `imus[]` | First the base IMU (`role: base`), then each auxiliary IMU (`role: aux`) |
-| `imus[].b_g`, `imus[].b_a` | Gyroscope (rad/s) and accelerometer (m/s²) bias |
+| `imus[].b_g`, `imus[].b_a` | Gyroscope (rad/s) and accelerometer ($\mathrm{m/s^2}$) bias |
 | `imus[].Dw`, `imus[].Da` | 3×3 gyroscope and accelerometer matrices, in the convention of `model` |
 | `imus[].imu_intr_xi` | Every IMU intrinsic in one vector, including `Tg` and the internal rotation; the form `apply-calib` reads |
 | `imus[].R_wtoI`, `imus[].U_w` | Base IMU, `calyx`: rotation and upper-triangular factor of `Dw` |
-| `imus[].t_ga`, `imus[].t_ga_sigma` | Gyro-to-accelerometer time offset and its 1σ (s), when estimated |
+| `imus[].t_ga`, `imus[].t_ga_sigma` | Gyro-to-accelerometer time offset and its $1\sigma$ (s), when estimated |
 | `imus[].td`, `imus[].p_IsinI_m` | Auxiliary IMU: time offset (s) and position in the base IMU frame (m) |
 | `imus[].gyro_only` | Present and `true` when an auxiliary IMU was calibrated from its gyroscope alone; its lever, `Da` and accelerometer bias were held fixed |
 | `imus[].topic` | Source topic; `apply-calib` uses it to map topics to sensors |
@@ -155,13 +155,13 @@ The camera-only report has:
 
 The camera–IMU report adds:
 
-- **Summary:** status, reprojection RMS, χ²/dof, with grade badges
-- **3D views:** the sensor rig (each camera at its `T_CtoI`, each auxiliary IMU, levers in mm)
+- **Summary:** status, reprojection RMS, $\chi^2/\text{dof}$, with grade badges
+- **3D views:** the sensor rig (each camera at its ${}^{I}_{C}\mathbf{T}$, each auxiliary IMU, levers in mm)
   and the recovered trajectory with the board
-- **Cameras, base IMU, auxiliary IMUs:** every estimate, with its 1σ where the solve gives one
+- **Cameras, base IMU, auxiliary IMUs:** every estimate, with its $1\sigma$ where the solve gives one
 - **Against reference:** lever, rotation and baseline differences, when the config has a `reference:` block
 
-The reprojection and χ²/dof badges use the same thresholds as `mvis verdict`. See [Evaluation & metrics](/reference/evaluation/).
+The reprojection and $\chi^2/\text{dof}$ badges use the same thresholds as `mvis verdict`. See [Evaluation & metrics](/reference/evaluation/).
 
 To rebuild a camera-only report from a finished run folder without solving again:
 
@@ -177,7 +177,7 @@ Next to it, `<bag>.recalib.yaml` records:
 
 - the source bag and the calibration file, with its SHA-256
 - the base IMU topic and the timeline (`base_imu_clock`, or the original stamps with `--no-td`)
-- the `td` convention: `t_on_base = t_sensor + td`
+- the $t_d$ convention: `t_on_base = t_sensor + td`
 - which corrections ran: `remove_bias`, `undistort`, `imu_intrinsics`, `td`, `t_ga`
 - which topics were corrected and which were copied unchanged
 
@@ -193,5 +193,5 @@ Notes on the exported camchain-imucam:
   Exact for points in front of the camera; MVIS warns when the fit used corners past 90°.
 - **Readout:** written as Kalibr's `line_delay`, the readout divided by the image rows.
 - **`rostopic`:** written as `/camN/image_raw`; set your own topics before you use the file with Kalibr.
-- **Skipped export:** when a camera cannot be expressed in Kalibr's form (for example `ucm` with α outside [0, 1)),
+- **Skipped export:** when a camera cannot be expressed in Kalibr's form (for example `ucm` with $\alpha$ outside $[0, 1)$),
   the camchain is not written and MVIS logs a warning. The MVIS files still hold the full result.

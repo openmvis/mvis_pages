@@ -1,9 +1,8 @@
 ---
 // /why/imu/ section 1: how each IMU error grows between camera frames, as four cards, each with a small curve of its
 // growth shape (t, t², t³ against time; a step per turn for gyro scale). Shapes only, no data.
-import katex from 'katex';
+import { renderTex } from '../scripts/math.js';
 
-const tex = (t: string) => katex.renderToString(t, { throwOnError: false });
 const W = 64, H = 34;
 const curve = (p: number) => Array.from({ length: 21 }, (_, i) => {
   const t = i / 20;
@@ -22,7 +21,7 @@ const cards = [
     <div class="we-card" role="listitem">
       <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true"><line x1="4" x2={W - 4} y1={H - 4} y2={H - 4} class="we-axis" /><path d={c.d} class="we-curve" /></svg>
       <span class="we-name">{c.name}</span>
-      <span class="we-grow" set:html={tex(c.grow)} />
+      <span class="we-grow" set:html={renderTex(c.grow)} />
       <span class="we-what">{c.what}</span>
     </div>
   ))}

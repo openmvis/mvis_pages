@@ -88,7 +88,7 @@ estimate:
 | `camera.distortion` | `true` | Not read: the solver always estimates distortion | Follows `camera.intrinsics` |
 | `camera.tr` | `false` | Not read: set `shutter_type: rolling` on the camera | Solve the readout of rolling-shutter cameras |
 | `camera.td` | camera-only `false`, camera–IMU `true` | Camera–camera time offsets (unsynchronised cameras) | Camera to base-IMU time offset |
-| `camera.extrinsics` | `true` | Not read: always estimated | Solve `T_CtoI` |
+| `camera.extrinsics` | `true` | Not read: always estimated | Solve ${}^{I}_{C}\mathbf{T}$ |
 | `imu.intrinsics` | `dw_da` | — | `pinned`, `dw_da` (scale and misalignment), `dw_da_r` (plus the gyro-to-accelerometer rotation), `full` (plus `Tg`); `true` = `full`, `false` = `pinned` |
 | `imu.model` | `calyx` | — | `kalibr`, `rpng` or `calyx`: a convention, see [IMU model](/concepts/imu-model/) |
 | `imu.extrinsics` | `true` | — | Solve each auxiliary IMU's pose in the base IMU frame |
@@ -194,6 +194,10 @@ The sectioned shape also accepts `solve.corner_subsample`; the top-level key win
 
 The three cameras of the [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/) set.
 
+The file named below is the full recording: download it with
+`mvis datasets download --select mvis_4imus_3cams_full/april_01`. For the lite recording use the file
+`virig_4imus_3cams_april_01_lite.bag`; camera-only calibration was not compared on the lite recordings.
+
 ```yaml title="virig_3cams_cam.yaml"
 mode: cam
 input:
@@ -253,7 +257,7 @@ Camera–IMU calibration is two steps:
 | `imu_topics` | `["/imu0"]` | IMU topics. The first is the **base IMU**; the rest are auxiliary IMUs |
 | `imus` | empty | Per-IMU options, in `imu_topics` order. `{gyro_only: true}` calibrates an auxiliary IMU from its gyroscope alone; not allowed on the base IMU |
 | `window_mode` | `motion` | `motion` picks the `segment_length` seconds with the most IMU motion; `manual` uses `t0` and `window` |
-| `segment_length` | `80.0` | Window length in `motion` mode (s). A shorter recording falls back to `manual` |
+| `segment_length` | `80.0` | Window length in `motion` mode (s). A shorter recording falls back to `manual`. Set it to the length the images cover: `100.0` for the lite VI-Rig recordings of the two 4-IMU sets |
 | `t0` | `3.0` | Window start in `manual` mode (s from the start) |
 | `window` | `0.0` | Window length in `manual` mode (s); `0` = to the end |
 | `min_obs` | `4` | Fewest board corners for a frame to be kept |
@@ -281,8 +285,8 @@ of an earlier run.
 
 Three terms first:
 
-- **`td`:** the camera–IMU time offset.
-- **`t_ga`:** the time offset between the gyroscope and accelerometer of one IMU ([why](/why/tga/)).
+- **$t_d$:** the camera–IMU time offset.
+- **$t_{ga}$:** the time offset between the gyroscope and accelerometer of one IMU ([why](/why/tga/)).
 - **State:** the IMU pose, velocity and biases at one instant; states are placed at `state_hz`.
 
 | Key | Default | Meaning |
@@ -296,11 +300,11 @@ Three terms first:
 | `vision_pose` | `imu` | How a frame's pose is found between two states: `imu` propagates the IMU samples to the capture time; `interp` interpolates between the two states |
 | `imu_intrinsics` | `dw_da` | Older form of `estimate.imu.intrinsics` |
 | `imu_intrinsics_model` | `calyx` | Older form of `estimate.imu.model` |
-| `estimate_t_ga` | `true` | Solve `t_ga` for the base IMU and every auxiliary IMU that is not `gyro_only` |
-| `sigma_t_ga` | `0.010` | Prior on `t_ga` (s) |
+| `estimate_t_ga` | `true` | Solve $t_{ga}$ for the base IMU and every auxiliary IMU that is not `gyro_only` |
+| `sigma_t_ga` | `0.010` | Prior on $t_{ga}$ (s) |
 | `estimate_readout` | `false` | Solve the rolling-shutter readout for every camera |
 | `board_height_sigma` | `0.003` | Prior on each board-corner height (m), with `estimate.board_points: true` |
-| `sigma_td_prior` | `0.0` | Prior that holds each camera's `td` near its start (s); `0` = off |
+| `sigma_td_prior` | `0.0` | Prior that holds each camera's $t_d$ near its start (s); `0` = off |
 | `pnp_method` | `iterative` | First-guess pose solver: `iterative` or `ippe` (planar) |
 | `rms_gate_px` | `0.0` | Mark the result `ok: false` when the final reprojection RMS is above this; `0` = off |
 | `init_kwargs` | `{}` | Options for the camera–IMU first guess, for example `keyframe_hz` (default `2.0`) and `scale_rel_tol` (default `0.10`) |
@@ -309,10 +313,10 @@ IMU noise, as continuous-time densities:
 
 | Key | Default | Meaning |
 |---|---|---|
-| `sigma_g` | `0.01` | Gyroscope noise (rad/s/√Hz) |
-| `sigma_bg` | `0.001` | Gyroscope bias random walk (rad/s²/√Hz) |
-| `sigma_a` | `0.02` | Accelerometer noise (m/s²/√Hz) |
-| `sigma_ba` | `0.002` | Accelerometer bias random walk (m/s³/√Hz) |
+| `sigma_g` | `0.01` | Gyroscope noise ($\mathrm{rad/s/\sqrt{Hz}}$) |
+| `sigma_bg` | `0.001` | Gyroscope bias random walk ($\mathrm{rad/s^2/\sqrt{Hz}}$) |
+| `sigma_a` | `0.02` | Accelerometer noise ($\mathrm{m/s^2/\sqrt{Hz}}$) |
+| `sigma_ba` | `0.002` | Accelerometer bias random walk ($\mathrm{m/s^3/\sqrt{Hz}}$) |
 
 Set them from your IMU's measured noise densities (for example an Allan-variance fit),
 inflated two to three times. The values in a Kalibr `imu.yaml` are not drop-in values for these keys.
@@ -327,9 +331,9 @@ Multi-IMU and expert keys:
 | `imu_upsample_method` | `cubic` | `linear` or `cubic` |
 | `sigma_dw_da`, `sigma_tg`, `sigma_imu_R` | `0.1`, `0.05`, `0.1` | Weak priors on the free IMU intrinsics |
 | `sigma_v0`, `sigma_bg0`, `sigma_ba0` | `0.5`, `0.01`, `0.1` | Priors on the first state's velocity and biases |
-| `bound_intrinsics` | `false` | Keep free camera intrinsics in their valid range (for example `double_sphere` ξ in [−1, 1]) |
+| `bound_intrinsics` | `false` | Keep free camera intrinsics in their valid range (for example `double_sphere` $\xi \in [-1, 1]$) |
 | `vision_imu_linearized` | `true` | With `vision_pose: imu`, the reprojection factor integrates the IMU once and corrects linearly, like the IMU factor; it integrates again only when `t_ga` or `td` moves far. `false` integrates at every evaluation |
-| `tga_relin_threshold_s` | `0.003` | Integrate an IMU's factors again when its `t_ga` has moved more than this (s) from where they were integrated; `0` = never |
+| `tga_relin_threshold_s` | `0.003` | Integrate an IMU's factors again when its $t_{ga}$ has moved more than this (s) from where they were integrated; `0` = never |
 | `max_interp_dt` | `0.3` | Frames between states further apart than this (s) are dropped |
 | `lm_lambda_lower`, `lm_lambda_upper` | `0`, `100` | LM damping bounds |
 
@@ -345,11 +349,11 @@ gravity: 9.8013   # m/s², Newark, Delaware
 
 | Key | Default | Meaning |
 |---|---|---|
-| `gravity` | none | Gravity in m/s², local or measured. Also accepted as `solve.gravity`. Must be between 9.70 and 9.90 |
+| `gravity` | none | Gravity in $\mathrm{m/s^2}$, local or measured. Also accepted as `solve.gravity`. Must be between 9.70 and 9.90 |
 | `site` | none | `{latitude_deg, longitude_deg, altitude_m, name}`: where the data was recorded. MVIS computes WGS84 normal gravity from it, and the report names the place. `altitude_m` defaults to 0; `longitude_deg` and `name` are for display only |
 
-- **Neither:** 9.81 m/s², and the run log warns.
-- **Both:** they must agree to 0.01 m/s², else the config is rejected.
+- **Neither:** 9.81 $\mathrm{m/s^2}$, and the run log warns.
+- **Both:** they must agree to 0.01 $\mathrm{m/s^2}$, else the config is rejected.
 - **The place in the report:** from MVIS 0.4.1 the comment after the `gravity:` value names it;
   with `site:` the report names the site.
 - The value used and its source (`default`, `config` or `site`) are in `cam_imu.json`
@@ -383,6 +387,10 @@ The HTML report and `mvis verdict -c` read it. It is a consistency check, not gr
 All three cameras and four IMUs of the
 [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/) set, with the camera result of the
 example above as the prior.
+
+The file named below is the full recording: download it with
+`mvis datasets download --select mvis_4imus_3cams_full/april_01`. For the lite recording use the file
+`virig_4imus_3cams_april_01_lite.bag` and set `segment_length: 100.0`.
 
 ```yaml title="virig_3cams_cam_imu.yaml"
 gravity: 9.8013   # m/s², Newark, Delaware

@@ -106,14 +106,14 @@ See [Result formats](/reference/result-formats/).
 
 Joint camera–IMU calibration. It estimates:
 
-- **Extrinsics:** `T_CtoI`, the pose of each camera in the base IMU frame.
+- **Extrinsics:** ${}^{I}_{C}\mathbf{T}$, the pose of each camera in the base IMU frame.
   The base IMU is the first entry of `input.imu_topics`.
-- **Time offset `td`:** between each camera clock and the base IMU clock.
+- **Time offset $t_d$:** between each camera clock and the base IMU clock.
 - **Rolling-shutter readout:** when `estimate.camera.tr` is on.
 - **Camera intrinsics:** when `estimate.camera.intrinsics` is on.
 - **IMU intrinsics:** gyro and accelerometer scale and misalignment (`Dw`, `Da`), optional `Tg`.
 - **Biases:** gyro and accelerometer.
-- **`t_ga`:** the gyro-to-accelerometer time offset, for the base IMU and every auxiliary IMU that is not `gyro_only` ([why](/why/tga/)).
+- **$t_{ga}$:** the gyro-to-accelerometer time offset, for the base IMU and every auxiliary IMU that is not `gyro_only` ([why](/why/tga/)).
 - **Auxiliary IMUs:** extrinsics, time offset and intrinsics of every further IMU.
 
 ```bash
@@ -153,7 +153,7 @@ records the calibration, the topic mapping and which corrections ran.
 By default it applies every correction, in this order
 ([details](/concepts/imu-model/#what-mvis-apply-calib-does)):
 
-1. **`t_ga`:** re-samples the accelerometer at `t + t_ga`, when `t_ga` was calibrated.
+1. **`t_ga`:** re-samples the accelerometer at $t + t_{ga}$, when $t_{ga}$ was calibrated.
 2. **IMU intrinsics:** applies the inverse IMU model (`Dw`, `Da`, `Tg`) to every IMU.
 3. **Bias:** subtracts the calibrated static gyro and accelerometer bias, inside the same inverse model.
 4. **`td`:** re-stamps every camera and auxiliary IMU message onto the base IMU clock, using the header stamp.
@@ -173,7 +173,7 @@ mvis apply-calib --calib cam_imu_calib.yaml --in raw.bag --no-td --keep-bias
 | `--map` | derived | YAML `{base_imu_topic, mapping: {topic: sensor}}`. Rarely needed: the calibration stores each sensor's topic |
 | `--keep-bias` | off | Keep the static IMU biases (config `remove_bias: false`) |
 | `--no-imu-intrinsics` | off | Skip the inverse IMU model; remove only the bias (config `imu_intrinsics: false`) |
-| `--no-t-ga` | off | Skip the accelerometer `t_ga` re-sampling (config `t_ga: false`) |
+| `--no-t-ga` | off | Skip the accelerometer $t_{ga}$ re-sampling (config `t_ga: false`) |
 | `--no-td` | off | Keep the original header and record stamps (config `td: false`) |
 | `--undistort` | off | Also undistort mono8 images (config `undistort: true`) |
 | `--strict` | off | Stop with an error instead of passing data through (config `strict: true`). See below |
@@ -201,7 +201,7 @@ End-to-end check of a camera–IMU calibration on a ROS1 bag:
 
 On the corrected bag, IMU intrinsics must move to identity and biases to zero,
 while extrinsics and the stereo baseline must stay the same.
-A remaining `td` is reported as a warning only.
+A remaining $t_d$ is reported as a warning only.
 
 ```bash
 mvis roundtrip -c cam_imu.yaml
@@ -275,7 +275,7 @@ The checks cover:
 - reprojection error: median, P95, RMS
 - physical plausibility: focal aspect ratio, principal point, finite distortion
 - data: corner observations per camera
-- camera–IMU solves: solver status, iterations, `td`, IMU fit, IMU scale
+- camera–IMU solves: solver status, iterations, $t_d$, IMU fit, IMU scale
 - with `-c`: lever arm and stereo baseline against the config's `reference:` block
 
 ```bash
@@ -300,20 +300,21 @@ The catalog of benchmark datasets on Hugging Face
 Files go to `$MVIS_DATASETS`, by default a `Datasets` folder in your home directory.
 The shipped example configs refer to them as `${MVIS_DATASETS}/...`.
 
-The `calibench-vi/datasets` repository is gated: accept the terms on the Hub page, then set
-`HF_TOKEN` to a read token (or run `hf auth login`, after `pip install huggingface_hub`) before you download.
+Downloads need no Hugging Face account. If `HF_TOKEN` is set, or you ran `hf auth login`, MVIS sends that
+token, which raises the Hub's rate limit.
 
 See [Datasets](/datasets/).
 
 ```bash
 mvis datasets list
 mvis datasets list --dataset mvis_4imus_3cams
-mvis datasets download --select mvis_4imus_3cams/april_01    # about 7 GB
+mvis datasets download --select mvis_4imus_3cams/april_01    # one lite recording, 1.2 GB (OpenMVIS 0.4.4 or later; earlier versions fetch the full one, 6.9 GB)
 mvis datasets download --selection smoke
 mvis datasets verify --dataset mvis_4imus_3cams
 ```
 
-`mvis_4imus_3cams` is the catalog key of [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/).
+`mvis_4imus_3cams` is the catalog key of [VI-Rig 4 IMUs + 3 cams](/datasets/virig-4imus-3cams/). The full
+recordings have their own keys: `mvis_4imus_3cams_full`, `mvis_4imus_4cams_full`, `vi_sensor_rigs_5imus_full`.
 
 | Action | What it does |
 |---|---|

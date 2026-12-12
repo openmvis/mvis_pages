@@ -12,18 +12,18 @@ import WhyImuSetup from '../../../components/WhyImuSetup.astro';
 import WhyImuErrors from '../../../components/WhyImuErrors.astro';
 import WhyImuTake from '../../../components/WhyImuTake.astro';
 import WhyImuData from '../../../components/WhyImuData.astro';
-import WhyImuMath from '../../../components/WhyImuMath.astro';
+import M from '../../../components/M.astro';
 import data from '../../../data/why/imu.json';
 
-export const M = data.mono;
-export const S = data.stereo;
+export const mono = data.mono;
+export const stereo = data.stereo;
 export const mv = Object.fromEntries(data.mvis.map((d) => [d.id, d]));
 export const ov = data.online_values;
 export const mm = (v) => (v >= 100 ? v.toFixed(0) : v.toFixed(1));
 export const ms = (v) => (Number(v.toFixed(2)) < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 export const off = 1000;
-export const bothOff = M.recordings.filter((r) => r.raw > off && r.corrected > off).map((r) => r.id);
-export const kept = M.recordings.filter((r) => !bothOff.includes(r.id));
+export const bothOff = mono.recordings.filter((r) => r.raw > off && r.corrected > off).map((r) => r.id);
+export const kept = mono.recordings.filter((r) => !bothOff.includes(r.id));
 export const on = (fam, key) => fam.online_raw.find((o) => o.key === key);
 export const onc = (fam, key) => fam.online_corrected.find((o) => o.key === key);
 export const lowest = (fam) => fam.online_raw.reduce((a, b) => (b.baseline < a.baseline ? b : a));
@@ -75,14 +75,14 @@ These headsets have such errors: their accelerometers read about {da('valve_inde
 
 <WhyImuCards cam="mono" />
 
-- **More accurate:** the median mono error drops from {mm(M.main.ate.baseline)} to {mm(M.main.ate.treatment)} mm, and
-  {M.main.ate.wins} of {M.main.ate.n} recordings improve.
+- **More accurate:** the median mono error drops from {mm(mono.main.ate.baseline)} to {mm(mono.main.ate.treatment)} mm, and
+  {mono.main.ate.wins} of {mono.main.ate.n} recordings improve.
 - **More consistent:** the worst run drops from {mm(Math.max(...kept.map((r) => r.raw)))} to
   {mm(Math.max(...kept.map((r) => r.corrected)))} mm.{bothOff.length > 0 ? ` One recording, ${bothOff.join(', ')}, fails either way.` : ''}
-- **Stereo gains less:** {mm(S.main.ate.baseline)} → {mm(S.main.ate.treatment)} mm. Two cameras give their own
+- **Stereo gains less:** {mm(stereo.main.ate.baseline)} → {mm(stereo.main.ate.treatment)} mm. Two cameras give their own
   scale and hide part of the IMU error, so mono, which leans on the IMU most, gains most.
 
-<WhyImuTake>Corrected, mono error falls from {mm(M.main.ate.baseline)} to {mm(M.main.ate.treatment)} mm, and the spread across recordings shrinks.</WhyImuTake>
+<WhyImuTake>Corrected, mono error falls from {mm(mono.main.ate.baseline)} to {mm(mono.main.ate.treatment)} mm, and the spread across recordings shrinks.</WhyImuTake>
 
 ## 3. Online calibration does not catch up
 
@@ -92,15 +92,15 @@ runs online.
 
 <WhyImuOnline cam="mono" />
 
-- **It helps, but stays behind:** the most accurate setting, {lowest(M).label}, reaches {mm(lowest(M).baseline)} mm against
-  {mm(lowest(M).treatment)} mm for the MVIS-corrected data, which is more accurate on {lowest(M).wins} of {lowest(M).n}.
+- **It helps, but stays behind:** the most accurate setting, {lowest(mono).label}, reaches {mm(lowest(mono).baseline)} mm against
+  {mm(lowest(mono).treatment)} mm for the MVIS-corrected data, which is more accurate on {lowest(mono).wins} of {lowest(mono).n}.
 - **Even with the best setting per recording:** give each recording whichever online setting was most accurate there, and the MVIS-corrected
-  data still wins on {M.beats_every_online.k} of {M.beats_every_online.n} (stereo: {S.beats_every_online.k} of
-  {S.beats_every_online.n}).
+  data still wins on {mono.beats_every_online.k} of {mono.beats_every_online.n} (stereo: {stereo.beats_every_online.k} of
+  {stereo.beats_every_online.n}).
 - **Why:** online, the odometry gets only {Math.round(Math.min(...reached) * 100)}–{Math.round(Math.max(...reached) * 100)} % of the way to the
   MVIS accelerometer scale, and it has no gyro–accel offset $t_{ga}$ at all ([Why calibrate t_ga](/why/tga/)).
 - **On top of the correction it adds nothing:** online makes the MVIS-corrected data more accurate on only
-  {onc(M, 'imu_td').wins} of {onc(M, 'imu_td').n} (mono) and {onc(S, 'imu_td').wins} of {onc(S, 'imu_td').n}
+  {onc(mono, 'imu_td').wins} of {onc(mono, 'imu_td').n} (mono) and {onc(stereo, 'imu_td').wins} of {onc(stereo, 'imu_td').n}
   (stereo).
 
 <WhyImuTake>Calibrate offline, correct the recording, and leave the odometry's online calibration off.</WhyImuTake>
@@ -110,7 +110,7 @@ runs online.
 Calibrated online from zero, without MVIS's help, the camera time offset lands close to the MVIS value:
 
 <table>
-  <thead><tr><th>Headset</th><th>MVIS <WhyImuMath tex="t_d" /> (ms)</th><th>Online <WhyImuMath tex="t_d" /> (ms)</th></tr></thead>
+  <thead><tr><th>Headset</th><th>MVIS <M tex="t_d" /> (ms)</th><th>Online <M tex="t_d" /> (ms)</th></tr></thead>
   <tbody>{ov.map((d) => <tr><td>{d.label}</td><td>{ms(d.mvis_td_ms)}</td><td>{ms(d.ov_td_ms)}</td></tr>)}</tbody>
 </table>
 

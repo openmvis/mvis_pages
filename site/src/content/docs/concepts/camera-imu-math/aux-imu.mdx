@@ -16,7 +16,7 @@ place, along other axes and on another clock. MVIS solves, for each one:
   base-IMU time $t + t_{d,j}$.
 - **Its own intrinsics:** $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, in the
   same convention as the base IMU.
-- **Its own `t_ga`** and its own biases.
+- **Its own $t_{ga}$** and its own biases.
 
 Below we write $I_s$ for $I_{s_j}$. Symbols follow
 [Notation & glossary](/concepts/notation/). The base factor this builds on is
@@ -28,7 +28,7 @@ Below we write $I_s$ for $I_{s_j}$. Symbols follow
 |---|---|---|
 | calibration: ${}^{I}_{I_s}\mathbf{T}$, $t_{d,j}$, 24 intrinsics | 6 + 1 + 24 = 31 | one per auxiliary IMU |
 | velocity ${}^{G}\mathbf{v}_{I_s}$, biases $\mathbf{b}_{g,s}$, $\mathbf{b}_{a,s}$ | 9 | at the auxiliary knots |
-| `t_ga` of this IMU | 1 | one per auxiliary IMU |
+| $t_{ga}$ of this IMU | 1 | one per auxiliary IMU |
 
 The auxiliary IMU has no pose states of its own. Its poses come from the base
 trajectory, so every auxiliary factor pulls on the base states too.
@@ -63,7 +63,7 @@ $$
 ## The residual
 
 The auxiliary IMU's own readings are preintegrated over the knot interval,
-exactly as for the base IMU: corrected by its own biases, intrinsics and `t_ga`.
+exactly as for the base IMU: corrected by its own biases, intrinsics and $t_{ga}$.
 The residual is the same 15-row residual as the
 [base factor](/concepts/camera-imu-math/base-imu/#the-residual), evaluated on the
 auxiliary poses above and the auxiliary velocity and biases:
@@ -117,11 +117,11 @@ streams overlap by more than 10 s.
 ## Priors
 
 - **First knot:** velocity and biases, as for the base IMU (0.5 m/s, 0.01 rad/s,
-  0.1 m/s² by default).
+  0.1 $\mathrm{m/s^2}$ by default).
 - **Extrinsic and time offset:** free. `estimate.imu.extrinsics: false` or
   `estimate.imu.td: false` holds them at their start.
 - **Intrinsics:** staged as for the base IMU (`estimate.imu.intrinsics`).
-- **`t_ga`:** the same weak 10 ms prior as the base IMU.
+- **$t_{ga}$:** the same weak 10 ms prior as the base IMU.
 
 ## Gyro-only mode
 
@@ -148,7 +148,7 @@ $$
 | | Gyro-only IMU |
 |---|---|
 | **Solved** | extrinsic rotation (unless `estimate.imu.extrinsics: false`), $t_{d,j}$ (unless `estimate.imu.td: false`), gyro bias, and $\mathbf{D}_w$ unless `estimate.imu.intrinsics: pinned` |
-| **Held** | lever arm, $\mathbf{D}_a$, $\mathbf{T}_g$ and the triad rotation (`kalibr`, `rpng`), at their start values; no `t_ga` is solved |
+| **Held** | lever arm, $\mathbf{D}_a$, $\mathbf{T}_g$ and the triad rotation (`kalibr`, `rpng`), at their start values; no $t_{ga}$ is solved |
 | **States** | the gyro bias at each knot; no velocity or accel bias |
 
 The base IMU cannot be gyro-only: it needs its accelerometer for gravity and
