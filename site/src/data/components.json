@@ -620,6 +620,25 @@
      "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
     }
    ]
+  },
+  {
+   "slug": "geosun-gs200g",
+   "title": "Geosun GS-200G",
+   "name": "GS-200G",
+   "group": "Handheld scanners",
+   "href": "/devices/geosun-gs200g/",
+   "cameras": [
+    {
+     "count": 2,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×2</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -1002,8 +1021,8 @@
  ],
  "counts": {
   "cameras": {
-   "total": 55,
-   "not_known": 18,
+   "total": 57,
+   "not_known": 20,
    "by_maker": {
     "OmniVision": 19,
     "SmartSens": 15,
@@ -1011,8 +1030,8 @@
    }
   },
   "imus": {
-   "total": 23,
-   "not_known": 7,
+   "total": 24,
+   "not_known": 8,
    "by_maker": {
     "Bosch": 8,
     "TDK InvenSense": 8
@@ -1637,6 +1656,11 @@
     "name": "Lixel L2 Pro",
     "href": "/devices/xgrids-lixel-l2-pro/",
     "count": 2
+   },
+   {
+    "name": "GS-200G",
+    "href": "/devices/geosun-gs200g/",
+    "count": 2
    }
   ],
   "imus": [
@@ -1673,6 +1697,11 @@
    {
     "name": "Lixel L2 Pro",
     "href": "/devices/xgrids-lixel-l2-pro/",
+    "count": 1
+   },
+   {
+    "name": "GS-200G",
+    "href": "/devices/geosun-gs200g/",
     "count": 1
    }
   ]

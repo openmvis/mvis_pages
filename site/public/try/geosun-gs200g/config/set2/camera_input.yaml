@@ -1,0 +1,52 @@
+cameras:
+- id: 0
+  model: pinhole_kb4
+  intrinsics:
+    fx: 980.4689119948517
+    fy: 977.0916757487131
+    cx: 1757.8282918972172
+    cy: 1803.2733996335808
+  distortion:
+    model: kb4
+    coeffs:
+    - 0.043905587588411524
+    - -0.020760727752063557
+    - 0.0014007153312824501
+    - -0.00023262442556604214
+  image_size:
+  - 3600
+  - 3600
+  rolling_shutter_readout: 0.0
+  valid_domain:
+    fold_theta_rad: 1.9858714155821207
+    max_theta_rad: 1.9858714155821207
+    max_radius_px: 1707.3576070073218
+    corner_radius_px: 2577.8656978128975
+    covers_image: false
+- id: 1
+  model: pinhole_kb4
+  intrinsics:
+    fx: 982.2176439275584
+    fy: 978.1440194450439
+    cx: 1844.2902978484562
+    cy: 1794.2036618271695
+  distortion:
+    model: kb4
+    coeffs:
+    - 0.03624523623518261
+    - -0.012929667436469288
+    - -0.001683159739486788
+    - 0.0001814876074818418
+  image_size:
+  - 3600
+  - 3600
+  rolling_shutter_readout: 0.0
+  valid_domain:
+    fold_theta_rad: 2.0285942127141885
+    max_theta_rad: 2.0285942127141885
+    max_radius_px: 1716.2704248813423
+    corner_radius_px: 2581.1445363823295
+    covers_image: false
+extrinsics:
+  reference_camera: 0
+  transforms: []
