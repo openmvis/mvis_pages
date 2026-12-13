@@ -7,7 +7,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 ## Key facts
 
 - Install: `pip install "pymvis[apriltag,ros1]"` in a Python 3.11 or 3.12 environment on Linux or macOS (Windows tentative), then `mvis check --env --smoke`
-- Version: MVIS 0.1.0 on [PyPI](https://pypi.org/p/pymvis/); project DOI [10.5281/zenodo.24239182](https://doi.org/10.5281/zenodo.24239182)
+- Version: MVIS 0.4.4 on [PyPI](https://pypi.org/p/pymvis/); project DOI [10.5281/zenodo.24239182](https://doi.org/10.5281/zenodo.24239182)
 - Code licence: GPL-3.0-only, or a commercial licence ([License](https://openmvis.com/about/license/))
 - Data licence: every recording we host is CC BY 4.0, commercial use included; each set and folder is listed at https://openmvis.com/about/license/#datasets
 - Results licence: results computed on our datasets are CC BY 4.0, commercial use included; results you compute on your own recordings are yours
@@ -38,6 +38,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [Why calibrate t_ga](https://openmvis.com/why/tga/): the gyro–accel offset inside one IMU and how it shifts the camera–IMU time offset
 - [Why calibrate the board shape](https://openmvis.com/why/board-shape/): a non-flat board biases focal length, gyro scale and lever arm
 - [Why kb4 for fisheye](https://openmvis.com/why/kb4/): only kb4 projects rays past 90°
+- [Why take the board to the image edge](https://openmvis.com/why/image-edge/): on fisheye lenses, recordings with the board only near the lens axis put each lens about 1.7 to 2.7 mm too far in along its axis
 - [Why calibrate rolling shutter](https://openmvis.com/why/rolling-shutter/): treating a rolling-shutter camera as global shutter biases the camera time offset
 - [Why calibrate cameras together](https://openmvis.com/why/multi-camera/): one joint solve for camera-to-camera extrinsics and per-camera time offsets
 - [Why calibrate IMUs together](https://openmvis.com/why/multi-imu/): IMUs on one rig share neither a clock nor an origin
@@ -78,6 +79,8 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 ## Reference
 
 - [Configuration](https://openmvis.com/reference/configuration/), [CLI](https://openmvis.com/reference/cli/), [Result formats](https://openmvis.com/reference/result-formats/), [Python API](https://openmvis.com/reference/python-api/)
+- [Local gravity](https://openmvis.com/reference/local-gravity/): look up the gravity where your data was recorded, and the gravity line for a camera + IMU config
+- [File lists](https://openmvis.com/reference/file-lists/): every Calibench-VI file with its size, SHA-256 and download links, as JSON and CSV
 - [Capture database](https://openmvis.com/reference/database/): the .mvisdb file behind every run, what it holds and its tables
 - [Evaluation & metrics](https://openmvis.com/reference/evaluation/): how to tell whether a calibration is good, the verdict thresholds and the benchmark metrics
 

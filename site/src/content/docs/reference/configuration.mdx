@@ -334,7 +334,8 @@ Multi-IMU and expert keys:
 | `bound_intrinsics` | `false` | Keep free camera intrinsics in their valid range (for example `double_sphere` $\xi \in [-1, 1]$) |
 | `vision_imu_linearized` | `true` | With `vision_pose: imu`, the reprojection factor integrates the IMU once and corrects linearly, like the IMU factor; it integrates again only when `t_ga` or `td` moves far. `false` integrates at every evaluation |
 | `tga_relin_threshold_s` | `0.003` | Integrate an IMU's factors again when its $t_{ga}$ has moved more than this (s) from where they were integrated; `0` = never |
-| `max_interp_dt` | `0.3` | Frames between states further apart than this (s) are dropped |
+| `max_interp_dt` | `0.3` | Frames between states further apart than this (s) are dropped, unless `fill_state_gaps` adds a state |
+| `fill_state_gaps` | `true` | With more than one camera, add states at the other cameras' frames inside gaps of the base camera longer than `max_interp_dt`, so those frames are kept. `false` gives the 0.4.3 behaviour; no effect with one camera |
 | `lm_lambda_lower`, `lm_lambda_upper` | `0`, `100` | LM damping bounds |
 
 ### Gravity: `gravity` and `site`

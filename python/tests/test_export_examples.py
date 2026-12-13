@@ -363,7 +363,9 @@ def test_committed_example_has_a_photo_credit_and_clean_text(slug):
 
 
 def test_no_photo_carries_gps_exif():
-    for f in sorted((DATA / "photos").iterdir()):
+    photos = sorted(f for f in (DATA / "photos").rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    assert any(f.parent.name == "cutout_src" for f in photos)
+    for f in photos:
         exif = Image.open(f).getexif()
         assert not exif.get_ifd(0x8825) and 0x8825 not in exif, f.name
 

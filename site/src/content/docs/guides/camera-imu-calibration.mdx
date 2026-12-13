@@ -276,7 +276,7 @@ the standard deviation over the 15 recordings.
 
 | IMU | `Da` diagonal x / y / z, median | $t_{ga}$ ms, median |
 |---|---|---|
-| T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.697 (sd 0.135) |
+| T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.698 (sd 0.135) |
 | Xsens | 0.99997 / 0.99932 / 1.00093 | −0.466 (sd 0.237) |
 
 - **T265:** the `Da` diagonal sits 1.7 to 2.0 % above 1 on every axis.
@@ -337,7 +337,7 @@ offset. Without $t_{ga}$, that offset leaks into $t_d$.
 The T265 is the clearest case:
 
 - **IMU:** Bosch BMI055, 62.5 Hz accel interpolated to 200 Hz.
-- **Measured:** $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.697 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
+- **Measured:** $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.698 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
 - **Not a pure shift:** the delay changes with the motion, so one $t_{ga}$ is a compromise.
 
 Details in [IMU model](/concepts/imu-model/). Why it matters, with real numbers:

@@ -500,3 +500,11 @@ section[data-rp-section] .sl-heading-wrapper + p { margin-top: 0.3rem; font-size
 a.cl-src:hover { color: var(--sl-color-text-accent); }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 0; }
 .sd-chips .cl { font-size: 0.82rem; padding: 0.25rem 0.6rem 0.25rem 0.45rem; }
+
+/* Device photos are cut out (transparent WebP, python/data/photos/*.webp), so the plate behind them follows the theme:
+ * white in light, dark grey with a soft glow in dark (most devices are black and would vanish on pure black). */
+:root { --photo-bg: #fff; }
+:root[data-theme='dark'] { --photo-bg: radial-gradient(ellipse 62% 62% at 50% 52%, #3a3e46, #17181b); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --photo-bg: radial-gradient(ellipse 62% 62% at 50% 52%, #3a3e46, #17181b); }
+}

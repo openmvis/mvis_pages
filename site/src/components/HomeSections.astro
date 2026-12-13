@@ -26,12 +26,12 @@ import M from './M.astro';
   </section>
 
   <section class="mhs-band">
-    <h2>What Kalibr and Basalt do not cover</h2>
-    <p class="mhs-lede">Kalibr and Basalt are the open-source camera–IMU toolboxes most people use. Neither covers these six cases. See the <a href="/getting-started/comparison/">full comparison</a>.</p>
+    <h2>What MVIS solves for your rig</h2>
+    <p class="mhs-lede">Six things MVIS does that most camera–IMU calibration tools leave out. See <a href="/getting-started/comparison/">how it compares</a>.</p>
     <ol class="mhs-gaps">
       <li>
         <h3>Rolling shutter + IMU</h3>
-        <p>A rolling-shutter camera reads its rows one after another. MVIS solves that readout time together with the IMU. Kalibr's rolling-shutter tool is camera-only; Basalt has none.</p>
+        <p>A rolling-shutter camera reads its rows one after another. MVIS solves that readout time together with the IMU.</p>
         <p class="mhs-gap-links"><a href="/guides/rolling-shutter/">Guide</a><a href="/why/rolling-shutter/">Why calibrate rolling shutter</a></p>
       </li>
       <li>
@@ -41,12 +41,12 @@ import M from './M.astro';
       </li>
       <li>
         <h3>Board shape and pose</h3>
-        <p>MVIS solves the board pose and, optionally, one height per corner (<code>estimate.board_points</code>). Kalibr and Basalt assume a flat board. On our VI-Rig mount, a flat solve biases the focal length by up to 1 % and the gyro scale by about 1 %.</p>
+        <p>MVIS solves the board pose and, optionally, one height per corner (<code>estimate.board_points</code>). Most tools assume a flat board. On our VI-Rig mount, a flat solve biases the focal length by up to 1 % and the gyro scale by about 1 %.</p>
         <p class="mhs-gap-links"><a href="/why/board-shape/">Why calibrate the board shape</a></p>
       </li>
       <li>
         <h3>Gyro-to-accel time offset</h3>
-        <p><M tex="t_{ga}" /> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.</p>
+        <p><M tex="t_{ga}" /> is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs, so it does not leak into the camera time offset <M tex="t_d" />.</p>
         <p class="mhs-gap-links"><a href="/why/tga/">Why calibrate <M tex="t_{ga}" /></a></p>
       </li>
       <li>
@@ -63,22 +63,55 @@ import M from './M.astro';
   </section>
 
   <section class="mhs-band">
-    <h2>New: a 360° camera with back-to-back fisheye lenses</h2>
+    <h2>A 360° camera with back-to-back fisheye lenses</h2>
     <div class="mhs-x6">
       <div>
         <p class="mhs-lede">A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.</p>
         <p class="mhs-lede">The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.</p>
         <p class="mhs-lede"><a href="/devices/insta360-x6/">Device page</a> · <a href="/why/image-edge/">Why the image edge matters</a></p>
       </div>
-      <figure>
-        <video src="/media/sensors/insta360-x6/demo0.mp4" poster="/media/sensors/insta360-x6/demo0.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption>The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Everything except the board is blurred.</figcaption>
+      <figure class="mhs-x6fig">
+        <div class="mhs-x6pair">
+          <svg viewBox="0 0 280 300" role="img" aria-labelledby="x6fig-a">
+            <title id="x6fig-a">Top view of a 360° camera: the front and back lenses each see about 200°, so they overlap only in two thin bands at the sides.</title>
+            <text x="0" y="14" class="h">Top view</text>
+            <path d="M152,150 L134.7,46.5 A105,105 0 1 1 134.7,253.5 Z" fill="#2563EB" fill-opacity=".18" stroke="#2563EB" stroke-width="1.5" />
+            <path d="M128,150 L145.3,46.5 A105,105 0 1 0 145.3,253.5 Z" fill="#EA580C" fill-opacity=".18" stroke="#EA580C" stroke-width="1.5" />
+            <path d="M140,78.2 L134.7,46.5 A105,105 0 0 1 145.3,46.5 Z M140,221.8 L145.3,253.5 A105,105 0 0 1 134.7,253.5 Z" fill="#7C3AED" />
+            <rect x="124" y="122" width="32" height="56" rx="8" fill="var(--sl-color-bg)" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="156" cy="150" r="7" fill="#2563EB" /><circle cx="124" cy="150" r="7" fill="#EA580C" />
+            <line x1="140" y1="44" x2="140" y2="34" stroke="#7C3AED" stroke-width="1.5" />
+            <text x="140" y="29" text-anchor="middle" class="l" fill="#7C3AED">seen by both lenses</text>
+            <line x1="140" y1="256" x2="140" y2="268" stroke="#7C3AED" stroke-width="1.5" />
+            <text x="140" y="284" text-anchor="middle" class="l" fill="#7C3AED">only these thin bands</text>
+            <text x="205" y="146" text-anchor="middle" class="l" fill="#2563EB">front lens</text>
+            <text x="205" y="162" text-anchor="middle" class="s">about 200°</text>
+            <text x="75" y="146" text-anchor="middle" class="l" fill="#EA580C">back lens</text>
+            <text x="75" y="162" text-anchor="middle" class="s">about 200°</text>
+          </svg>
+          <svg viewBox="0 0 280 300" role="img" aria-labelledby="x6fig-b">
+            <title id="x6fig-b">A real front-lens frame with the board near the image edge; a rolling shutter reads the rows top to bottom over 14.6 ms.</title>
+            <defs><clipPath id="x6fig-clip"><rect x="20" y="24" width="210" height="178" rx="6" /></clipPath></defs>
+            <text x="0" y="14" class="h">A real front-lens frame</text>
+            <image href="/media/hero/x6_cam0.jpg" x="20" y="24" width="210" height="210" clip-path="url(#x6fig-clip)" preserveAspectRatio="xMidYMin slice" />
+            <g stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-dasharray="4 4">
+              <line x1="20" y1="60" x2="230" y2="60" /><line x1="20" y1="96" x2="230" y2="96" /><line x1="20" y1="132" x2="230" y2="132" /><line x1="20" y1="168" x2="230" y2="168" />
+            </g>
+            <line x1="246" y1="28" x2="246" y2="192" stroke="currentColor" stroke-width="1.5" />
+            <path d="M240,186 L246,198 L252,186 Z" fill="currentColor" />
+            <text x="125" y="226" text-anchor="middle" class="l">Rows are read top to bottom</text>
+            <text x="125" y="244" text-anchor="middle" class="s">over 14.6 ms while the camera moves,</text>
+            <text x="125" y="261" text-anchor="middle" class="s">and the board sits near the image edge</text>
+          </svg>
+        </div>
+        <figcaption>Our own Insta360 X6. Each lens sees about 200°, so they overlap only in a thin band; each row of the image is taken at a slightly different time. Everything except the board is blurred. <a href="/devices/insta360-x6/">Watch the calibration replay</a></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="mhs-band">
     <h2>What the graph estimates</h2>
+    <p class="mhs-lede">New to these terms? <a href="/getting-started/parameters/">What gets calibrated</a> explains each one with a small picture.</p>
     <div class="mhs-state">
       <table>
         <thead>
@@ -87,10 +120,10 @@ import M from './M.astro';
         <tbody>
           <tr><td class="q">Intrinsics + distortion</td><td class="sym"><M tex={"f,\\ c,\\ k"} /></td><td class="per">camera</td><td class="unit">px</td><td>Eight models, mixable within one rig</td></tr>
           <tr><td class="q">Camera–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{C}\\mathbf{T}"} /></td><td class="per">camera</td><td class="unit">m · log(R) rad</td><td>Every camera to the base IMU, the reference IMU of the rig</td></tr>
-          <tr><td class="q">Camera time offset</td><td class="sym"><M tex={"t_d"} /></td><td class="per">camera</td><td class="unit">ms</td><td>About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU</td></tr>
+          <tr><td class="q">Camera time offset</td><td class="sym"><M tex={"t_d"} /></td><td class="per">camera</td><td class="unit">ms</td><td>About −116 ms of USB lag on the VI-Rig ELP stereo, median over 15 recordings</td></tr>
           <tr><td class="q">Rolling-shutter readout</td><td class="sym"><M tex={"t_r"} /></td><td class="per">camera</td><td class="unit">ms</td><td>Each corner projected at its own row time</td></tr>
           <tr><td class="q">IMU–IMU extrinsics</td><td class="sym"><M tex={"{}^{I}_{I_s}\\mathbf{T}"} /></td><td class="per">aux IMU</td><td class="unit">m · log(R) rad</td><td>Plus a per-IMU time offset</td></tr>
-          <tr><td class="q">IMU intrinsics</td><td class="sym"><M tex={"\\mathbf{D}_w,\\ \\mathbf{D}_a"} /></td><td class="per">IMU</td><td class="unit">—</td><td><code>kalibr</code>, <code>rpng</code> or <code>calyx</code> convention</td></tr>
+          <tr><td class="q">IMU intrinsics</td><td class="sym"><M tex={"\\mathbf{D}_w,\\ \\mathbf{D}_a"} /></td><td class="per">IMU</td><td class="unit">—</td><td>Scale and misalignment per axis, in one of three conventions</td></tr>
           <tr><td class="q">Gyro–accel offset</td><td class="sym"><M tex={"t_{ga}"} /></td><td class="per">IMU</td><td class="unit">ms</td><td>About −6.7 ms on the T265 IMU over 15 recordings; <a href="/why/tga/">why calibrate <M tex="t_{ga}" /></a></td></tr>
           <tr><td class="q">Biases</td><td class="sym"><M tex={"\\mathbf{b}_g,\\ \\mathbf{b}_a"} /></td><td class="per">IMU</td><td class="unit">rad/s · <M tex={"\\mathrm{m/s^2}"} /></td><td>Along the whole trajectory</td></tr>
           <tr><td class="q">Board pose + trajectory</td><td class="sym"><M tex={"{}^{G}_{B}\\mathbf{T},\\ {}^{G}_{I}\\mathbf{T}(t)"} /></td><td class="per">recording</td><td class="unit">m · log(R) rad</td><td>Chessboard, AprilGrid or ArUco targets</td></tr>
@@ -116,14 +149,14 @@ import M from './M.astro';
         </ul>
       </div>
       <div>
-        <h2>Checked against Kalibr on TUM-VI</h2>
+        <h2>How much MVIS repeats on our VI-Rig</h2>
         <div class="mhs-figs">
-          <div class="mhs-fig"><b>0.2<small>px</small></b><p>largest median focal-length (fx, fy) difference from Kalibr; principal point within 0.35 px. Camera-only stereo, 8 raw recordings, view angles cut to 85° or less for every tool</p></div>
-          <div class="mhs-fig"><b>&lt;0.1<small>mm</small></b><p>median stereo-baseline difference, inside the 0.1 mm run-to-run spread; same 8 recordings</p></div>
-          <div class="mhs-fig"><b>1.8<small>mm</small></b><p>largest median lever-arm difference (camera position in the IMU frame), 4 raw and 4 512×512 recordings. Kalibr was given MVIS's intrinsics and baseline here</p></div>
-          <div class="mhs-fig"><b>0.9<small>ms</small></b><p>median camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits <M tex="t_{ga}" /> (−1.5 to −1.6 ms here), which Kalibr does not have</p></div>
+          <div class="mhs-fig"><b>0.4<small>mm</small></b><p>spread of the camera–IMU distance (lever arm) over 15 recordings; rolling-shutter ELP stereo with two IMUs</p></div>
+          <div class="mhs-fig"><b>0.12<small>ms</small></b><p>spread of the rolling-shutter readout <M tex="t_r" /> (about 16.6 ms), solved with the IMUs; same 15 recordings</p></div>
+          <div class="mhs-fig"><b>0.09<small>mm</small></b><p>spread of the ELP stereo baseline (59.2 mm); the T265 fisheye pair: 0.04 mm (camera only)</p></div>
+          <div class="mhs-fig"><b>0.13<small>ms</small></b><p>spread of <M tex="t_{ga}" /> on the T265 IMU (about −6.7 ms), estimated by default</p></div>
         </div>
-        <p class="mhs-cap">Benchmark batch 2026-11-30a. See the <a href="/benchmark/results/">Leaderboard</a> and each <a href="/devices/">device's calibration</a>.</p>
+        <p class="mhs-cap">Repeatability, not accuracy: how much the answer changes from one recording to the next (standard deviation); there is no ground truth. Batch 2026-11-30a. See the <a href="/benchmark/results/virig-4imus-4cams/">VI-Rig results</a>.</p>
       </div>
     </div>
   </section>
@@ -143,7 +176,7 @@ import M from './M.astro';
 <span class="c"># check the result: PASS / FAIL</span>
 <span class="p">$ </span>mvis roundtrip -c cam_imu.yaml</pre>
         <p class="mhs-cap">One self-contained HTML report per run.</p>
-        <p class="mhs-cap">Package <code>pymvis</code> 0.1.0 on <a href="https://pypi.org/p/pymvis/">PyPI</a> · command <code>mvis</code> · <a href="/about/license/">GPL-3.0-only or commercial</a> · DOI <a href="https://doi.org/10.5281/zenodo.24239182">10.5281/zenodo.24239182</a></p>
+        <p class="mhs-cap">Package <code>pymvis</code> on <a href="https://pypi.org/p/pymvis/">PyPI</a> · source on <a href="https://github.com/openmvis/openmvis">GitHub</a> · command <code>mvis</code> · <a href="/about/license/">GPL-3.0-only or commercial</a> · DOI <a href="https://doi.org/10.5281/zenodo.24239182">10.5281/zenodo.24239182</a></p>
       </div>
       <div>
         <h2>Checking a calibration</h2>
@@ -153,7 +186,7 @@ import M from './M.astro';
         <dl class="mhs-facts">
           <div><dt>Inputs</dt><dd>ROS1 and ROS2 bags, EuRoC/ASL folders, image folders, timestamped images</dd></div>
           <div><dt>Targets</dt><dd>AprilGrid, chessboard, ArUco</dd></div>
-          <div><dt>Interop</dt><dd>Reads and writes Kalibr <code>camchain</code> and <code>camchain-imucam</code></dd></div>
+          <div><dt>Interop</dt><dd>Reads and writes <code>camchain</code> and <code>camchain-imucam</code> YAML files</dd></div>
           <div><dt>Export</dt><dd><code>mvis apply-calib</code> writes a copy of a raw ROS1 bag with the calibration applied</dd></div>
         </dl>
       </div>
@@ -206,7 +239,7 @@ import M from './M.astro';
           <li><a href="/contribute/submit-dataset/">Submit a dataset</a></li>
           <li><a href="/contribute/submit-results/">Submit results</a></li>
           <li><a href="/devices/">Device wiki</a></li>
-          <li><a href="https://github.com/openmvis" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/openmvis/openmvis/issues" target="_blank" rel="noopener">Report a problem on GitHub</a></li>
         </ul>
       </div>
       <figure class="mhs-visitors">
@@ -228,7 +261,13 @@ import M from './M.astro';
   .mhs-band { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--sl-color-hairline); }
   .mhs-x6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .mhs-x6 figure { margin: 16px 0 0; }
-  .mhs-x6 video { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .mhs-x6pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 520px) { .mhs-x6pair { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  .mhs-x6fig svg { width: 100%; height: auto; display: block; color: var(--sl-color-white); }
+  .mhs-x6fig svg .h { font-size: 13px; font-weight: 600; fill: currentColor; }
+  .mhs-x6fig svg .l { font-size: 13px; font-weight: 600; }
+  .mhs-x6fig svg .l:not([fill]) { fill: currentColor; }
+  .mhs-x6fig svg .s { font-size: 12px; fill: var(--sl-color-gray-3); }
   .mhs-x6 figcaption { font-size: 13px; color: var(--sl-color-gray-3); margin-top: 8px; }
   .mhs-x6 a { color: var(--sl-color-accent); text-underline-offset: 3px; }
   @media (max-width: 800px) { .mhs-x6 { grid-template-columns: minmax(0, 1fr); } }

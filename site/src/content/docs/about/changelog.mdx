@@ -48,6 +48,50 @@ in the datasets. Notable changes come newest first.
   in `calibench-vi/community` are CC BY 4.0, commercial use included.
 - **New datasets** that we host are published under CC BY 4.0.
 
+## MVIS 0.4.4
+
+Released on 2026-12-03 ([PyPI](https://pypi.org/project/pymvis/0.4.4/),
+[Zenodo](https://doi.org/10.5281/zenodo.24791625)). A multi-camera camera–IMU
+solve can differ from 0.4.3 where gap-fill states are added; set
+`solve.fill_state_gaps: false` for the 0.4.3 behaviour.
+
+- **Lite downloads:** the VI-Rig keys `mvis_4imus_3cams`, `mvis_4imus_4cams` and
+  `vi_sensor_rigs_5imus` download the lite recordings. The full ones are the keys
+  ending in `_full`.
+- **`mvis datasets shrink`:** writes a smaller copy of a ROS1 bag for calibration:
+  the images of the motion window, fewer frames, optionally JPEG or PNG.
+- **Fisheye edge views** (`board.detection.edge_views`, off by default): board
+  detection at the rim of fisheye cameras.
+- **Gap-fill states** (`solve.fill_state_gaps`, on by default, no effect with one
+  camera): frames of the other cameras inside gaps of the base camera get states
+  and are no longer dropped.
+- **Coverage warning:** with `window_mode: motion`, a run warns when a camera's
+  detections span less than 90 % of the chosen window.
+- **Fixed:** the motion window no longer starts before the recording when the
+  first IMU messages carry stale stamps.
+
+## MVIS 0.4.3
+
+Released on 2026-12-01 ([PyPI](https://pypi.org/project/pymvis/0.4.3/)). No
+solver change: the same config gives the same calibration as on 0.4.2.
+
+- **Fixed:** `mvis datasets download` failed with "404 Not Found" for the
+  recordings in `calibench-vi/datasets`. Downloads need no account.
+
+## MVIS 0.4.2
+
+Released on 2026-12-01 ([PyPI](https://pypi.org/project/pymvis/0.4.2/),
+[Zenodo](https://doi.org/10.5281/zenodo.24720260)). The same config gives the
+same calibration as on 0.4.1.
+
+- **Run database kept:** a camera–IMU run with no `input.cache_dir` saves
+  `<summary stem>.mvisdb` next to its summary (`output.save_mvisdb`, on by
+  default), so the run can be read again later, for example with
+  `Twin.from_mvisdb`.
+- **Read-only database:** `DatabaseManager(read_only=True)` opens a `.mvisdb`
+  without changing it.
+- **Fixed:** a EuRoC IMU stream stored as `imu0` matches a config topic `/imu0`.
+
 ## MVIS 0.4.1
 
 Released on 2026-11-25 ([PyPI](https://pypi.org/project/pymvis/0.4.1/),

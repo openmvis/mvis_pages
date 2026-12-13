@@ -16,7 +16,7 @@ examples:
     description: One MVIS camera + IMU run on our own rig, with three global-shutter cameras and four IMUs solved together.
     ours: true
     maker: OpenMVIS
-    image: {file: vi-rig.jpg, alt: "VI-Rig: three cameras and four IMUs on one white frame", credit: "Photo: OpenMVIS"}
+    image: {file: vi-rig.webp, alt: "VI-Rig: three cameras and four IMUs on one white frame", credit: "Photo: OpenMVIS"}
     clip: virig3
     card:
       rig: 3 global-shutter cameras + 4 IMUs (100–500 Hz) on one frame
@@ -60,7 +60,7 @@ examples:
     description: One MVIS camera + IMU run on our own rig, with two global-shutter and two rolling-shutter cameras and four IMUs solved together.
     ours: true
     maker: OpenMVIS
-    image: {file: vi-rig.jpg, alt: "VI-Rig frame, shown in its 3-camera setup; this recording swaps the Blackfly for an ELP rolling-shutter stereo pair", credit: "Photo: OpenMVIS (3-camera setup)"}
+    image: {file: vi-rig.webp, alt: "VI-Rig frame, shown in its 3-camera setup; this recording swaps the Blackfly for an ELP rolling-shutter stereo pair", credit: "Photo: OpenMVIS (3-camera setup)"}
     clip: virig4
     card:
       rig: T265 fisheye pair (global) + ELP stereo (rolling) + 4 IMUs (100–500 Hz) on one frame
@@ -104,7 +104,7 @@ examples:
     description: One MVIS camera + IMU run on our own rig, with two T265 fisheye pairs and five IMUs solved together.
     ours: true
     maker: OpenMVIS
-    image: {file: vi-rig.jpg, alt: "VI-Rig frame, shown in its 3-camera setup; this recording carries two T265 units and five IMUs", credit: "Photo: OpenMVIS (3-camera setup)"}
+    image: {file: vi-rig.webp, alt: "VI-Rig frame, shown in its 3-camera setup; this recording carries two T265 units and five IMUs", credit: "Photo: OpenMVIS (3-camera setup)"}
     clip: virig5
     card:
       rig: Two T265 fisheye pairs (global) + 5 IMUs (100–500 Hz) on one frame
@@ -148,7 +148,7 @@ examples:
     nav: TUM-VI
     description: One MVIS camera + IMU run on the TUM-VI calibration data, compared with TUM's published Kalibr calibration.
     maker: TUM Computer Vision Group
-    image: {file: tum-vi-rig.jpg, alt: "TUM-VI sensor rig: two fisheye cameras, IMU board and a small PC, with motion-capture markers", credit: "Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0", url: "https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset"}
+    image: {file: tum-vi-rig.webp, alt: "TUM-VI sensor rig: two fisheye cameras, IMU board and a small PC, with motion-capture markers", credit: "Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed", url: "https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset"}
     clip: tumvi
     card:
       rig: Stereo $1024^2$ fisheye + BMI160 @ 200 Hz
@@ -204,7 +204,7 @@ examples:
     nav: Monado (Reverb G2)
     description: One MVIS camera + IMU run on the Monado SLAM calibration data of an HP Reverb G2, compared with Monado's own calibration.
     maker: Collabora · Monado SLAM Datasets
-    image: {file: hp-reverb-g2.jpg, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html"}
+    image: {file: hp-reverb-g2.webp, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html"}
     clip: mgc
     card:
       rig: HP Reverb G2, tracking-camera pair + IMU @ 1 kHz
@@ -266,7 +266,7 @@ examples:
     nav: Looper Insight 9
     description: One MVIS camera + IMU run on a hand-held Looper Insight 9 recording, with the rolling-shutter colour camera solved alongside the global-shutter pair.
     maker: Looper Robotics
-    image: {file: looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
+    image: {file: looper-insight9.webp, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
     clip: looper
     card:
       rig: 2 mono + 1 rolling-shutter colour camera + IMU @ 400 Hz
@@ -313,7 +313,7 @@ examples:
     nav: UZH-FPV
     description: One MVIS camera + IMU run on the UZH-FPV Snapdragon Flight indoor 45° calibration recording, the bag whose motion calibrates the IMU most reliably, compared with the dataset's own Kalibr calibration.
     maker: UZH Robotics and Perception Group
-    image: {file: uzh-fpv-drone.jpg, alt: "The UZH-FPV racing quadrotor with its Snapdragon Flight board, mDAVIS346 camera and motion-capture prism", credit: "Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4", url: "https://rpg.ifi.uzh.ch/docs/ICRA19_Delmerico.pdf"}
+    image: {file: uzh-fpv-drone.webp, alt: "The UZH-FPV racing quadrotor with its Snapdragon Flight board, mDAVIS346 camera and motion-capture prism", credit: "Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4", url: "https://rpg.ifi.uzh.ch/docs/ICRA19_Delmerico.pdf"}
     clip: uzhs
     card:
       rig: Snapdragon Flight stereo + IMU

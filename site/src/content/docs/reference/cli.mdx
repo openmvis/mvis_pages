@@ -324,6 +324,7 @@ recordings have their own keys: `mvis_4imus_3cams_full`, `mvis_4imus_4cams_full`
 | `convert` | Convert a third-party dataset from its native format to ROS1 bags |
 | `export-recipes` | Write stand-alone conversion scripts for datasets that cannot be re-hosted |
 | `upload` | Maintainers only: push converted bags to the Hub |
+| `shrink` | Write a smaller copy of a ROS1 bag for calibration: keep the images of the motion window, thin the frames, optionally JPEG or PNG (`--in`, `--out`, `--window`, `--codec`; see `mvis datasets shrink --help`) |
 
 | Flag | Default | Meaning |
 |---|---|---|

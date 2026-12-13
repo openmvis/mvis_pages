@@ -46,7 +46,7 @@ sensors:
       type: "Tracking camera: global-shutter fisheye stereo with a Bosch BMI055 IMU"
       maker: {name: Intel RealSense, url: "https://dev.realsenseai.com/docs/tracking-camera-t265/"}
       links: {product: "https://dev.realsenseai.com/docs/tracking-camera-t265/", product_label: "RealSense T265 page"}
-      image: {kind: photo, file: intel-t265.jpg, alt: "Intel RealSense T265, front view", credit: "Photo: Intel, T265 launch press release", url: "https://www.intc.com/news-events/press-releases/detail/97/intel-announces-new-class-of-realsense-stand-alone"}
+      image: {kind: photo, file: intel-t265.webp, alt: "Intel RealSense T265, front view", credit: "Photo: Intel, T265 launch press release", url: "https://www.intc.com/news-events/press-releases/detail/97/intel-announces-new-class-of-realsense-stand-alone"}
       foot: "Maker values from Intel's specification page, archived copy of 2026-10-30 (Intel has since removed the page); discontinued · 1 recording"
       key_specs:
         cameras: {v: "848 × 800 fisheye stereo", tag: maker, src: "https://web.archive.org/web/20261030190401/https://www.intel.com/content/www/us/en/products/sku/192742/intel-realsense-tracking-camera-t265/specifications.html"}
@@ -96,7 +96,7 @@ sensors:
       type: "Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU"
       maker: {name: RealSense, url: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/"}
       links: {product: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/", product_label: "RealSense product page", more: [{label: SDK, url: "https://github.com/realsenseai/librealsense"}]}
-      image: {kind: photo, file: realsense-d455.jpg, alt: "RealSense D455 depth camera, front view", credit: "Photo: RealSense, D455 product page", url: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/"}
+      image: {kind: photo, file: realsense-d455.webp, alt: "RealSense D455 depth camera, front view", credit: "Photo: RealSense, D455 product page", url: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/"}
       foot: "Maker values checked 2026-11-13 · 1 recording, 90 s"
       key_specs:
         cameras: {v: "848 × 480 here: IR stereo + RGB", tag: measured}
@@ -147,7 +147,7 @@ sensors:
       type: "Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU"
       maker: {name: RealSense, url: "https://www.realsenseai.com/products/d456-usb/"}
       links: {product: "https://www.realsenseai.com/products/d456-usb/", product_label: "RealSense product page", more: [{label: SDK, url: "https://github.com/realsenseai/librealsense"}]}
-      image: {kind: photo, file: realsense-d456.jpg, alt: "RealSense D456 depth camera with water splashing over it", credit: "Photo: RealSense, D456 product page", url: "https://www.realsenseai.com/products/d456-usb/"}
+      image: {kind: photo, file: realsense-d456.webp, alt: "RealSense D456 depth camera with water splashing over it", credit: "Photo: RealSense, D456 product page", url: "https://www.realsenseai.com/products/d456-usb/"}
       foot: "Maker values checked 2026-11-13 · 1 recording, 90 s"
       key_specs:
         cameras: {v: "848 × 480 here: IR stereo + RGB", tag: measured}
@@ -199,7 +199,7 @@ sensors:
       type: "Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU"
       maker: {name: RealSense, url: "https://www.realsenseai.com/products/depth-camera-d435i/"}
       links: {product: "https://www.realsenseai.com/products/depth-camera-d435i/", product_label: "RealSense product page", more: [{label: SDK, url: "https://github.com/realsenseai/librealsense"}]}
-      image: {kind: photo, file: realsense-d435i.jpg, alt: "RealSense D435i depth camera, front view", credit: "Photo: RealSense, D435i product page", url: "https://www.realsenseai.com/products/depth-camera-d435i/"}
+      image: {kind: photo, file: realsense-d435i.webp, alt: "RealSense D435i depth camera, front view", credit: "Photo: RealSense, D435i product page", url: "https://www.realsenseai.com/products/depth-camera-d435i/"}
       foot: "Maker values checked 2026-11-14 · 4 recordings, 50 to 95 s"
       key_specs:
         cameras: {v: "640 × 480 here: RGB + IR stereo", tag: measured}
@@ -254,7 +254,7 @@ sensors:
       type: "Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU"
       maker: {name: Orbbec, url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
       links: {product: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/", product_label: "Orbbec product page", more: [{label: SDK, url: "https://github.com/orbbec/OrbbecSDK_v2"}]}
-      image: {kind: photo, file: orbbec-gemini2.jpg, alt: "Orbbec Gemini 2 depth camera, front view", credit: "Photo: Orbbec, Gemini 2 product page", url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
+      image: {kind: photo, file: orbbec-gemini2.webp, alt: "Orbbec Gemini 2 depth camera, front view", credit: "Photo: Orbbec, Gemini 2 product page", url: "https://www.orbbec.com/products/stereo-vision-camera/gemini-2/"}
       foot: "Maker values from the Orbbec product page and Gemini 2 datasheet, read 2026-12-02 · 1 recording, 102 s"
       key_specs:
         cameras: {v: "IR stereo 1280 × 800 + RGB 1920 × 1080", tag: measured}
@@ -332,7 +332,7 @@ sensors:
             url: https://hessian-matrix.github.io/RoboBaton_Neo_docs/quick-start.html
       image:
         kind: photo
-        file: robobaton-neo.jpg
+        file: robobaton-neo.webp
         alt: RoboBaton Neo in its case, front view
         credit: "Photo: RoboBaton"
         url: https://hessian-matrix.github.io/RoboBaton_Neo_docs/
@@ -428,7 +428,7 @@ sensors:
         product_label: Astra S56D product page
       image:
         kind: photo
-        file: astra-s56.jpg
+        file: astra-s56.webp
         alt: SENSING Astra S56D stereo camera, front view with its two lenses
         credit: "Photo: SENSING TECH (Astra S56D)"
         url: https://www.sensing-world.com/en/h-pd-353.html
@@ -500,7 +500,7 @@ sensors:
       type: "Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU"
       maker: {name: Stereolabs, url: "https://www.stereolabs.com/"}
       links: {product: "https://www.stereolabs.com/en-us/products/zed-2", product_label: "Stereolabs product page", more: [{label: WHUVID dataset, url: "https://github.com/SleepEarlyLiveLong/WHUVID"}]}
-      image: {kind: photo, file: zed2.jpg, alt: "Stereolabs ZED stereo camera, front view (the current ZED 2i, as on the product page)", credit: "Photo: Stereolabs, ZED 2 product page", url: "https://www.stereolabs.com/en-us/products/zed-2"}
+      image: {kind: photo, file: zed2.webp, alt: "Stereolabs ZED stereo camera, front view (the current ZED 2i, as on the product page)", credit: "Photo: Stereolabs, ZED 2 product page", url: "https://www.stereolabs.com/en-us/products/zed-2"}
       foot: "Values measured in the WHUVID calibration recording · Maker values from the Stereolabs ZED 2 page, read 2026-11-17"
       key_specs:
         cameras: {v: "2 × 1280×720 in the recording", tag: dataset, src: "https://github.com/SleepEarlyLiveLong/WHUVID"}
@@ -563,7 +563,7 @@ sensors:
       type: "Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO"
       maker: {name: Looper Robotics, url: "https://looper-robotics.com/"}
       links: {product: "https://looper-robotics.com/home/product/insight-9/"}
-      image: {kind: photo, file: looper-insight9.jpg, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
+      image: {kind: photo, file: looper-insight9.webp, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page", url: "https://looper-robotics.com/home/product/insight-9/"}
       foot: "Maker values checked 2026-11-03 for the retail Insight 9 · 4 chessboard recordings of our own unit, 36 to 61 s, blurred except the board · 10 hand-held recordings of about 66 s · 2 robot-arm recordings of about 58 s"
       key_specs:
         cameras: {v: "2 mono 544×640, 1 colour 1920×1080", tag: maker, src: "https://looper-robotics.com/home/product/insight-9/"}
@@ -604,7 +604,7 @@ sensors:
       type: "Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU"
       maker: {name: DIBULI, url: "https://dibuli.com"}
       links: {product: "https://dibuli.com/index.html", more: [{label: Spec sheet, url: "https://dibuli.com/content/docs/Prism-A4L-product-specification.pdf"}, {label: Example data, url: "https://files.dibuli.com/sharing/public/Prism/datasets/"}, {label: SDK, url: "https://github.com/DIBULI/Prism-SDK"}]}
-      image: {kind: photo, file: dibuli-prism-a4l.jpg, alt: "Prism-A4L cameras around an optional LiDAR, beside the capture box", credit: "Photo: DIBULI, product page. LiDAR shown is optional", url: "https://dibuli.com/index.html"}
+      image: {kind: photo, file: dibuli-prism-a4l.webp, alt: "Prism-A4L cameras around an optional LiDAR, beside the capture box", credit: "Photo: DIBULI, product page. LiDAR shown is optional", url: "https://dibuli.com/index.html"}
       foot: "Maker values checked 2026-11-03 · 2 recordings · Data on Hugging Face"
       key_specs:
         cameras: {v: "1–4 × SC130GS, 1280×1024 MJPEG", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
@@ -656,7 +656,7 @@ sensors:
         - {item: Email, v: sales@aili-light.com, url: "mailto:sales@aili-light.com"}
         - {item: Phone, v: "+86 755 2721 8150", url: "tel:+8675527218150"}
       links: {product: "https://www.aili-light.com/machine-vision-stereo-camera/AVS111C-X-machine-vision-stereo-camera.html", product_label: "Closest model: AVS111C-Y"}
-      image: {kind: photo, file: alg-avs111c.png, alt: "ALG AVS111C-Y stereo camera module", credit: "Photo: ALG Tech, AVS111C-Y product page. Closest published model; exact model not confirmed", url: "https://www.aili-light.com/machine-vision-stereo-camera/AVS111C-X-machine-vision-stereo-camera.html"}
+      image: {kind: photo, file: alg-avs111c.webp, alt: "ALG AVS111C-Y stereo camera module", credit: "Photo: ALG Tech, AVS111C-Y product page. Closest published model; exact model not confirmed", url: "https://www.aili-light.com/machine-vision-stereo-camera/AVS111C-X-machine-vision-stereo-camera.html"}
       foot: "Values measured in the 148 s recording · Maker values from the AVS111C-Y product page, read 2026-11-06"
       key_specs:
         cameras: {v: "2 × 1280×800", tag: measured}
@@ -710,7 +710,7 @@ sensors:
         - {item: Email, v: sales@aili-light.com, url: "mailto:sales@aili-light.com"}
         - {item: Phone, v: "+86 755 2721 8150", url: "tel:+8675527218150"}
       links: {product: "https://docs.alg-tech.com/en/camera-products/stereo-cameras/avs115d-y-stereo-camera", product_label: "ALG AVS115D-Y product page"}
-      image: {kind: photo, file: alg-avs115d.jpg, alt: "ALG AVS115D-Y stereo camera module", credit: "Photo: ALG Tech, AVS115D-Y product page", url: "https://docs.alg-tech.com/en/camera-products/stereo-cameras/avs115d-y-stereo-camera"}
+      image: {kind: photo, file: alg-avs115d.webp, alt: "ALG AVS115D-Y stereo camera module", credit: "Photo: ALG Tech, AVS115D-Y product page", url: "https://docs.alg-tech.com/en/camera-products/stereo-cameras/avs115d-y-stereo-camera"}
       foot: "Values measured in the 163 s and 101 s recordings · Maker values from the AVS115D-Y product page, read 2026-11-14"
       key_specs:
         cameras: {v: "2 × 1920×1920", tag: measured}
@@ -763,7 +763,7 @@ sensors:
       contact:
         - {item: Email, v: support@tujian.com, url: "mailto:support@tujian.com"}
       links: {product: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/contents.html", product_label: "Product documentation", more: [{label: SDK, url: "https://github.com/Cyperstereo/CyperstereoSDK"}, {label: Calibration guide, url: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/tools/calibration_tool.html"}]}
-      image: {kind: photo, file: cyperstereo.jpg, alt: "CyperStereo controller board with four camera boards on cables", credit: "Photo: Tujian, CyperStereo product manual", url: "https://tujian.tech"}
+      image: {kind: photo, file: cyperstereo.webp, alt: "CyperStereo controller board with four camera boards on cables", credit: "Photo: Tujian, CyperStereo product manual", url: "https://tujian.tech"}
       foot: "Values measured in this recording · Maker values from the CyperStereo product manual, read 2026-11-11"
       key_specs:
         cameras: {v: "4 × 1280×1024 RGB", tag: measured}
@@ -812,7 +812,7 @@ sensors:
         - {item: Email, v: cannychow@dghpdz.cn, url: "mailto:cannychow@dghpdz.cn"}
         - {item: Office phone, v: "+86 769 8798 9852", url: "tel:+8676987989852"}
       links: {product: "https://www.hampotech.com/3372-wifi-ego-camera-module-for-egocentric-data-collection-global-shutter-stereo-6-axis-imu-sd-recording-product/", product_label: "Closest model: 3372"}
-      image: {kind: photo, file: hampo.jpg, alt: "Hampo USB-3372 camera board", credit: "Photo: Hampo, USB-3372 launch note. Closest published model; exact model not confirmed", url: "https://www.hampotech.com/news/hampo-launches-wifi-and-bluetooth-enabled-ego-camera-module-for-untethered-embodied-ai-data-collection/"}
+      image: {kind: photo, file: hampo.webp, alt: "Hampo USB-3372 camera board", credit: "Photo: Hampo, USB-3372 launch note. Closest published model; exact model not confirmed", url: "https://www.hampotech.com/news/hampo-launches-wifi-and-bluetooth-enabled-ego-camera-module-for-untethered-embodied-ai-data-collection/"}
       foot: "Values measured in this recording · Data on Hugging Face"
       key_specs:
         cameras: {v: "2 × 1600×1200, H.264, 30 fps, colour", tag: measured}
@@ -858,7 +858,7 @@ sensors:
       type: "Head-worn stereo headset: colour rolling-shutter fisheye cameras, 9-DoF IMU"
       maker: {name: General Intelligence Labs, url: "https://www.gilabs.xyz/"}
       links: {product: "https://www.gilabs.xyz/products/ego1"}
-      image: {kind: photo, file: gi-ego1gs.jpg, alt: "GI headset on a mannequin head, three-quarter view", credit: "Photo: General Intelligence Labs, GI EGO1GS product page", url: "https://www.gilabs.xyz/products/ego1gs"}
+      image: {kind: photo, file: gi-ego1gs.webp, alt: "GI headset camera, three-quarter view", credit: "Photo: General Intelligence Labs, GI EGO1GS product page", url: "https://www.gilabs.xyz/products/ego1gs"}
       foot: "Maker values checked 2026-11-03 · 1 recording, 30.1 s"
       key_specs:
         cameras: {v: "2× 1080p, 30 fps, colour", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
@@ -907,7 +907,7 @@ sensors:
       type: "Head-worn stereo headset: colour global-shutter cameras, 9-DoF IMU, stereo audio"
       maker: {name: General Intelligence Labs, url: "https://www.gilabs.xyz/"}
       links: {product: "https://www.gilabs.xyz/products/ego1gs"}
-      image: {kind: photo, file: gi-ego1gs-front.jpg, alt: "GI EGO1GS on a mannequin head, front view", credit: "Photo: General Intelligence Labs, GI EGO1GS product page", url: "https://www.gilabs.xyz/products/ego1gs"}
+      image: {kind: photo, file: gi-ego1gs-front.webp, alt: "GI EGO1GS on its head strap, front view", credit: "Photo: General Intelligence Labs, GI EGO1GS product page", url: "https://www.gilabs.xyz/products/ego1gs"}
       foot: "Maker values checked 2026-11-03 · 2 recordings, 30.1 s each"
       key_specs:
         cameras: {v: "Dual 1080p, 30 fps, colour", tag: maker, src: "https://www.gilabs.xyz/blog/ego1gs-vs-project-aria-vs-ego-oscar"}
@@ -976,7 +976,7 @@ sensors:
       type: "Head-worn stereo fisheye camera with a 6-axis IMU, recording to a memory card"
       maker: {name: "Borme", url: "https://www.alibaba.com/product-detail/1080P-Global-Shutter-Binocular-IMU-Camera_1601882874490.html"}
       links: {product: "https://www.alibaba.com/product-detail/1080P-Global-Shutter-Binocular-IMU-Camera_1601882874490.html", product_label: "Alibaba listing"}
-      image: {kind: photo, file: xq20.jpg, alt: "XQ20 head-worn stereo camera on its strap", credit: "Image: the supplier's XQ20 spec sheet"}
+      image: {kind: photo, file: xq20.webp, alt: "XQ20 head-worn stereo camera on its strap", credit: "Image: the supplier's XQ20 spec sheet"}
       foot: "Supplier values from their spec sheet, received 2026-10-21 · Borme's listing, read 2026-11-04 · 2 units · Data on Hugging Face"
       key_specs:
         cameras: {v: "2 × 1920×1200, H.265", tag: supplier}
@@ -1022,7 +1022,7 @@ sensors:
       type: "VR headset with a global-shutter fisheye stereo pair and a 1 kHz IMU"
       maker: {name: Valve, url: "https://www.valvesoftware.com/"}
       links: {product: "https://store.steampowered.com/app/1059530/"}
-      image: {kind: photo, file: valve-index.jpg, alt: "Valve Index headset", credit: "Image: Valve, Steam store page", url: "https://store.steampowered.com/app/1059530/"}
+      image: {kind: photo, file: valve-index.webp, alt: "Valve Index headset", credit: "Image: Valve, Steam store page", url: "https://store.steampowered.com/app/1059530/"}
       foot: "Values from the Monado SLAM Datasets · 1 recording shown"
       key_specs:
         cameras: {v: "2 × 960×960, 54 Hz, grayscale", tag: dataset}
@@ -1068,7 +1068,7 @@ sensors:
       type: "VR headset with four tracking cameras and a 1 kHz IMU"
       maker: {name: HP, url: "https://www.hp.com/"}
       links: {product: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html", product_label: "HP announcement"}
-      image: {kind: photo, file: hp-reverb-g2.jpg, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html"}
+      image: {kind: photo, file: hp-reverb-g2.webp, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html"}
       foot: "Values from the Monado SLAM Datasets · 3 pair recordings, stitched into one rig"
       key_specs:
         cameras: {v: "4 × 640×480, 30 Hz, grayscale", tag: dataset}
@@ -1112,7 +1112,7 @@ sensors:
       type: "VR headset with two tracking cameras and a 1 kHz IMU"
       maker: {name: Samsung, url: "https://www.samsung.com/"}
       links: {product: "https://news.samsung.com/br/samsung-apresenta-o-novo-hmd-odyssey-no-brasil", product_label: "Samsung announcement"}
-      image: {kind: photo, file: samsung-odyssey-plus.jpg, alt: "Samsung HMD Odyssey+ headset", credit: "Photo: Samsung Newsroom Brasil", url: "https://news.samsung.com/br/samsung-apresenta-o-novo-hmd-odyssey-no-brasil"}
+      image: {kind: photo, file: samsung-odyssey-plus.webp, alt: "Samsung HMD Odyssey+ headset", credit: "Photo: Samsung Newsroom Brasil", url: "https://news.samsung.com/br/samsung-apresenta-o-novo-hmd-odyssey-no-brasil"}
       foot: "Values from the Monado SLAM Datasets · 1 recording shown"
       key_specs:
         cameras: {v: "2 × 640×480, 30 Hz, grayscale", tag: dataset}
@@ -1172,7 +1172,7 @@ sensors:
       type: "360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU"
       maker: {name: Insta360, url: "https://www.insta360.com/"}
       links: {product: "https://www.insta360.com/product/insta360-oners/1inch-360", product_label: "Insta360 product page", more: [{label: Hilti-Trimble SLAM Challenge 2026, url: "https://hilti-trimble-challenge.com/dataset-2026"}, {label: Dataset paper, url: "https://arxiv.org/abs/2607.06464"}]}
-      image: {kind: photo, file: insta360-one-rs-1inch-360.jpg, alt: "Insta360 ONE RS 1-Inch 360 Edition, front view", credit: "Photo: Insta360, store page", url: "https://store.insta360.com/product/one_rs_1_inch_360"}
+      image: {kind: photo, file: insta360-one-rs-1inch-360.webp, alt: "Insta360 ONE RS 1-Inch 360 Edition, front view", credit: "Photo: Insta360, store page", url: "https://store.insta360.com/product/one_rs_1_inch_360"}
       foot: "Values measured in the Hilti-Trimble SLAM Challenge 2026 calibration recordings · 2 recordings, put together as one rig"
       key_specs:
         cameras: {v: "2 × 1472×1440 at 30 Hz in the recordings", tag: dataset, src: "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/main/docs/sensors.md"}
@@ -1256,7 +1256,7 @@ sensors:
       type: "360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU"
       maker: {name: Insta360, url: "https://www.insta360.com/"}
       links: {product: "https://www.insta360.com/product/insta360-x6", product_label: "Insta360 X6"}
-      image: {kind: photo, file: insta360-x6.jpg, alt: "Insta360 X6 360° camera, screen side", credit: "Photo: Insta360, X6 specs page", url: "https://www.insta360.com/specs/x6"}
+      image: {kind: photo, file: insta360-x6.webp, alt: "Insta360 X6 360° camera, screen side", credit: "Photo: Insta360, X6 specs page", url: "https://www.insta360.com/specs/x6"}
       foot: "Values measured in our own recordings · 2 recordings, both lenses + IMU"
       key_specs:
         cameras: {v: "2 × 1920×1920 at 30 fps here; 2 × 3840×3840 in a second mode", tag: measured}
@@ -1376,7 +1376,7 @@ sensors:
       type: "Handheld LiDAR scanner: two back-to-back rolling-shutter fisheyes with a 200 Hz IMU"
       maker: {name: XGRIDS, url: "https://www.xgrids.com/"}
       links: {product: "https://www.xgrids.com/lixell2pro", product_label: "XGRIDS Lixel L2 Pro"}
-      image: {kind: photo, file: xgrids-lixel-l2-pro.jpg, alt: "XGRIDS Lixel L2 Pro scanner with a phone mounted on top", credit: "Photo: XGRIDS, Lixel L2 Pro product page", url: "https://www.xgrids.com/lixell2pro"}
+      image: {kind: photo, file: xgrids-lixel-l2-pro.webp, alt: "XGRIDS Lixel L2 Pro scanner on its stand, side view with one fisheye camera", credit: "Photo: XGRIDS, via Masterfoto product page", url: "https://www.masterfoto.lv/en/3d-printers-materials/7128-xgrids-lixel-l2-pro-32300.html"}
       foot: "Values measured in our own recordings · 3 recordings, both fisheyes + IMU"
       key_specs:
         cameras: {v: "2 × 4000×3000 at about 3 Hz here; 2 × 48 MP", tag: measured}
@@ -1447,7 +1447,7 @@ sensors:
       type: "Handheld SLAM LiDAR scanner: two rolling-shutter fisheyes with a 200 Hz IMU"
       maker: {name: Geosun, url: "https://www.geosunlidar.com/"}
       links: {product: "https://www.geosunlidar.com/sale-53571959-geosun-gs-200g-lightweight-livox-mid-360-handheld-slam-system-for-indoor-outdoor-mapping.html", product_label: "Geosun GS-200G"}
-      image: {kind: photo, file: geosun-gs200g.jpg, alt: "Geosun GS-200G handheld scanner on its stand", credit: "Photo: Geosun, GS-200G product page", url: "https://www.geosunlidar.com/sale-53571959-geosun-gs-200g-lightweight-livox-mid-360-handheld-slam-system-for-indoor-outdoor-mapping.html"}
+      image: {kind: photo, file: geosun-gs200g.webp, alt: "Geosun GS-200G handheld scanner on its stand", credit: "Photo: Geosun, GS-200G product page", url: "https://www.geosunlidar.com/sale-53571959-geosun-gs-200g-lightweight-livox-mid-360-handheld-slam-system-for-indoor-outdoor-mapping.html"}
       foot: "Values measured in our own recordings · 3 recordings, both fisheyes + IMU"
       key_specs:
         cameras: {v: "2 × 3600×3600 at 1.25 Hz here; 2 × 20 MP", tag: measured}

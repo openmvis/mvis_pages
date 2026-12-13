@@ -69,12 +69,12 @@ const cards = slugs.map((slug) => {
   .xg-card { margin: 0; min-width: 0; }
   .xg-card a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; border: 1px solid var(--sl-color-hairline); border-radius: 0.6rem; overflow: hidden; background: var(--sl-color-bg); transition: border-color 0.15s, transform 0.15s; }
   .xg-card a:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
-  .xg-media { position: relative; aspect-ratio: 3 / 2; background: #fff; border-bottom: 1px solid var(--sl-color-hairline); overflow: hidden; }
+  .xg-media { position: relative; aspect-ratio: 3 / 2; background: var(--photo-bg); border-bottom: 1px solid var(--sl-color-hairline); overflow: hidden; }
   .xg-media img, .xg-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .xg-media video { display: none; opacity: 0; transition: opacity 0.25s; background: #000; }
   .xg-card.playing .xg-media video { opacity: 1; }
   .xg-rib { position: absolute; top: 0.6rem; left: 0.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 99px; background: var(--sl-color-accent); color: var(--sl-color-black); }
-  /* Solid scrim, not glass: product photos sit on white. */
+  /* Solid scrim, not glass: it sits on photos and on the white or dark plate. */
   .xg-cred { position: absolute; right: 0; bottom: 0; max-width: 100%; font-size: 0.66rem; line-height: 1.3; padding: 0.15rem 0.45rem; background: rgba(17, 17, 17, 0.78); color: #f3f3f3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-top-left-radius: 0.35rem; }
   .xg-body { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.9rem 0.9rem; flex: 1; min-width: 0; }
   .xg-maker { font-size: 0.75rem; font-weight: 600; color: var(--sl-color-gray-3); line-height: 1.3; text-transform: uppercase; letter-spacing: 0.03em; }

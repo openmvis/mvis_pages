@@ -67,6 +67,7 @@ Set `board_type` and the fields for your board:
 | AprilGrid | `apriltag` | `rows`, `cols`, `tag_size` (m), `tag_spacing` (ratio), `tag_family` | `apriltag` |
 | Chessboard | `chessboard` | `rows`, `cols` (inner corners), `square_size` (m) | — |
 | ArUco | `aruco` | `rows`, `cols`, `marker_size`, `marker_separation`, `aruco_dict` | `aruco` |
+| ChArUco | `charuco` | `rows`, `cols` (squares), `square_size` (m), `marker_size` (m), `aruco_dict` | `aruco` |
 
 A Kalibr AprilGrid target YAML loads in Python with
 `mvis.detection.apriltag_board.AprilTagBoard.from_kalibr_yaml`; in a config,
