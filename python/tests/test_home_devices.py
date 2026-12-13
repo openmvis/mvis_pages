@@ -1,5 +1,4 @@
-"""Homepage device band: every device page has its small photo, the photos stay small, and each has its tone."""
-import importlib.util
+"""Homepage device band: every device page has its small photo, the photos stay small, and they are cut out."""
 import json
 from pathlib import Path
 
@@ -22,13 +21,13 @@ def test_home_photos_stay_small():
         assert json.loads(f.read_text())["card"]["maker"]
 
 
-def test_every_photo_has_a_tone_and_tone_reads_the_border():
-    tones = json.loads((SITE / "src/data/home-tone.json").read_text())
-    assert set(tones) == {f.stem for f in THUMBS.glob("*.webp")} and set(tones.values()) <= {0, 1, 2}
-    spec = importlib.util.spec_from_file_location("ehd", SITE / "scripts/export_home_devices.py")
-    ehd = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(ehd)
-    framed = Image.new("RGB", (40, 30), (255, 255, 255))
-    framed.paste((0, 0, 0), (5, 5, 35, 25))  # a dark object on white: the border decides
-    assert [ehd.tone(Image.new("RGB", (40, 30), c)) for c in ((10, 10, 10), (180, 180, 180), (252, 252, 252))] == [0, 1, 2]
-    assert ehd.tone(framed) == 2
+def test_device_photos_are_cut_out():
+    """A photo with its own background would hide the card's theme plate (white in light, dark grey in dark).
+    Covers the homepage thumbnails, the device cards and headers, and the example cards."""
+    cards = [SITE / "public" / json.loads(f.read_text())["card"]["image"].lstrip("/") for f in (SITE / "src/data/sensors").glob("*.json")]
+    assert all(c.suffix == ".webp" for c in cards), "device photos are cut-outs: python site/scripts/cutout_photos.py <slug>"
+    photos = [*THUMBS.glob("*.webp"), *(SITE / "public/media/sensors").glob("*/*.webp"), *(SITE / "public/media/examples").glob("*/*.webp")]
+    assert len(photos) > 50
+    for f in photos:
+        im = Image.open(f)
+        assert im.mode == "RGBA" and im.getchannel("A").getextrema()[0] == 0, f"{f.name}: make a transparent cut-out first"

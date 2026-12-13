@@ -11,7 +11,7 @@ The package is `pymvis`; you import it as `mvis`.
 
 ```python
 import mvis
-print(mvis.__version__)   # 0.1.0
+print(mvis.__version__)   # e.g. 0.4.4
 ```
 
 :::note[A map, not generated docs]
@@ -27,7 +27,7 @@ MVIS 0.x releases may change the Python API and the config schema; the
 |---|---|
 | `mvis.core` | Result types (`Observation`, `CameraParams`, `CalibrationResult`), the config dataclasses, timing |
 | `mvis.camera` | One `CameraModel` class per camera model: projection, Jacobians and unprojection in one place |
-| `mvis.detection` | Boards (chessboard, AprilGrid, ArUco), detectors, frame quality, corner subsampling |
+| `mvis.detection` | Boards (chessboard, AprilGrid, ArUco, ChArUco), detectors, frame quality, corner subsampling |
 | `mvis.io` | Data sources, the streaming detection pipeline, image decoding, the camera–IMU loader, output writers, Kalibr and Basalt files |
 | `mvis.imu` | IMU intrinsic models (`kalibr`, `rpng`, `calyx`), resampling, Allan-variance analysis |
 | `mvis.calibration` | First guess, factor graph, camera-only and camera–IMU pipelines, outlier rejection |

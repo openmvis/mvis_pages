@@ -136,6 +136,7 @@ export default defineConfig({
           label: 'Getting started',
           items: [
             { label: 'Overview', link: '/getting-started/overview/' },
+            { label: 'What gets calibrated', link: '/getting-started/parameters/' },
             { label: 'Comparison vs Kalibr / Basalt', link: '/getting-started/comparison/' },
             { label: 'Requirements', link: '/getting-started/requirements/' },
             { label: 'Installation', link: '/getting-started/installation/' },
