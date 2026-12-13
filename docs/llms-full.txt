@@ -17,15 +17,15 @@ It reads ROS1 and ROS2 bags through rosbags, so ROS does not need to be installe
 
 VI-Rig, our own rig: up to 5 IMUs and 4 cameras across its recordings. They are in Datasets.
 
-## What Kalibr and Basalt do not cover
+## What MVIS solves for your rig
 
-Kalibr and Basalt are the open-source camera–IMU toolboxes most people use. Neither covers these six cases. See the full comparison.
+Six things MVIS does that most camera–IMU calibration tools leave out. See how it compares.
 
 -
 
 ### Rolling shutter + IMU
 
-A rolling-shutter camera reads its rows one after another. MVIS solves that readout time together with the IMU. Kalibr's rolling-shutter tool is camera-only; Basalt has none.
+A rolling-shutter camera reads its rows one after another. MVIS solves that readout time together with the IMU.
 Guide Why calibrate rolling shutter
 
 -
@@ -39,14 +39,14 @@ Example Config
 
 ### Board shape and pose
 
-MVIS solves the board pose and, optionally, one height per corner (estimate.board_points). Kalibr and Basalt assume a flat board. On our VI-Rig mount, a flat solve biases the focal length by up to 1 % and the gyro scale by about 1 %.
+MVIS solves the board pose and, optionally, one height per corner (estimate.board_points). Most tools assume a flat board. On our VI-Rig mount, a flat solve biases the focal length by up to 1 % and the gyro scale by about 1 %.
 Why calibrate the board shape
 
 -
 
 ### Gyro-to-accel time offset
 
-$t_{ga}$ is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs. Kalibr and Basalt use one IMU clock, so the offset leaks into the camera time offset.
+$t_{ga}$ is the time offset between an IMU's gyroscope and its accelerometer. MVIS fits it by default in camera–IMU runs, so it does not leak into the camera time offset $t_d$.
 Why calibrate $t_{ga}$
 
 -
@@ -63,23 +63,24 @@ Guide
 mvis roundtrip applies the calibration to its own data and calibrates again. It reports PASS or FAIL without ground truth, and exits non-zero on FAIL so it can run in CI.
 Guide
 
-## New: a 360° camera with back-to-back fisheye lenses
+## A 360° camera with back-to-back fisheye lenses
 
 A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.
 The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.
 Device page · Why the image edge matters
 
-The 3D scene MVIS recovered from the front-lens recording of our Insta360 X6. Everything except the board is blurred.
+Our own Insta360 X6. Each lens sees about 200°, so they overlap only in a thin band; each row of the image is taken at a slightly different time. Everything except the board is blurred. Watch the calibration replay
 
 ## What the graph estimates
 
+New to these terms? What gets calibrated explains each one with a small picture.
 Quantity | Symbol | Per | Unit | Notes |
 Intrinsics + distortion | $f,\ c,\ k$ | camera | px | Eight models, mixable within one rig |
 Camera–IMU extrinsics | ${}^{I}_{C}\mathbf{T}$ | camera | m · log(R) rad | Every camera to the base IMU, the reference IMU of the rig |
-Camera time offset | $t_d$ | camera | ms | About −123 ms of USB lag on the VI-Rig ELP stereo, against the Xsens IMU |
+Camera time offset | $t_d$ | camera | ms | About −116 ms of USB lag on the VI-Rig ELP stereo, median over 15 recordings |
 Rolling-shutter readout | $t_r$ | camera | ms | Each corner projected at its own row time |
 IMU–IMU extrinsics | ${}^{I}_{I_s}\mathbf{T}$ | aux IMU | m · log(R) rad | Plus a per-IMU time offset |
-IMU intrinsics | $\mathbf{D}_w,\ \mathbf{D}_a$ | IMU | — | kalibr, rpng or calyx convention |
+IMU intrinsics | $\mathbf{D}_w,\ \mathbf{D}_a$ | IMU | — | Scale and misalignment per axis, in one of three conventions |
 Gyro–accel offset | $t_{ga}$ | IMU | ms | About −6.7 ms on the T265 IMU over 15 recordings; why calibrate $t_{ga}$ |
 Biases | $\mathbf{b}_g,\ \mathbf{b}_a$ | IMU | rad/s · $\mathrm{m/s^2}$ | Along the whole trajectory |
 Board pose + trajectory | ${}^{G}_{B}\mathbf{T},\ {}^{G}_{I}\mathbf{T}(t)$ | recording | m · log(R) rad | Chessboard, AprilGrid or ArUco targets |
@@ -96,17 +97,17 @@ Board shape | $h_m$ | corner | mm | Optional, off by default; on for our VI-Rig 
 - ucmUnified camera
 - omni_radtanOmnidirectional
 
-## Checked against Kalibr on TUM-VI
+## How much MVIS repeats on our VI-Rig
 
-0.2pxlargest median focal-length (fx, fy) difference from Kalibr; principal point within 0.35 px. Camera-only stereo, 8 raw recordings, view angles cut to 85° or less for every tool
+0.4mmspread of the camera–IMU distance (lever arm) over 15 recordings; rolling-shutter ELP stereo with two IMUs
 
-<0.1mmmedian stereo-baseline difference, inside the 0.1 mm run-to-run spread; same 8 recordings
+0.12msspread of the rolling-shutter readout $t_r$ (about 16.6 ms), solved with the IMUs; same 15 recordings
 
-1.8mmlargest median lever-arm difference (camera position in the IMU frame), 4 raw and 4 512×512 recordings. Kalibr was given MVIS's intrinsics and baseline here
+0.09mmspread of the ELP stereo baseline (59.2 mm); the T265 fisheye pair: 0.04 mm (camera only)
 
-0.9msmedian camera time offset above Kalibr's; Basalt is within 0.1 ms of Kalibr. MVIS also fits $t_{ga}$ (−1.5 to −1.6 ms here), which Kalibr does not have
+0.13msspread of $t_{ga}$ on the T265 IMU (about −6.7 ms), estimated by default
 
-Benchmark batch 2026-11-30a. See the Leaderboard and each device's calibration.
+Repeatability, not accuracy: how much the answer changes from one recording to the next (standard deviation); there is no ground truth. Batch 2026-11-30a. See the VI-Rig results.
 
 # install (Python 3.11 or 3.12)
 $ pip install "pymvis[apriltag,ros1]"
@@ -120,7 +121,7 @@ $ mvis cam-imu -c cam_imu.yaml
 # check the result: PASS / FAIL
 $ mvis roundtrip -c cam_imu.yaml
 One self-contained HTML report per run.
-Package pymvis 0.1.0 on PyPI · command mvis · GPL-3.0-only or commercial · DOI 10.5281/zenodo.24239182
+Package pymvis on PyPI · source on GitHub · command mvis · GPL-3.0-only or commercial · DOI 10.5281/zenodo.24239182
 
 ## Checking a calibration
 
@@ -130,7 +131,7 @@ Inputs: ROS1 and ROS2 bags, EuRoC/ASL folders, image folders, timestamped images
 
 Targets: AprilGrid, chessboard, ArUco
 
-Interop: Reads and writes Kalibr camchain and camchain-imucam
+Interop: Reads and writes camchain and camchain-imucam YAML files
 
 Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration applied
 
@@ -139,18 +140,14 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 24 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
-- Dibuli Prism-A4L
-- Looper Robotics Insight 9
-- Intel RealSense T265
-- Valve Index
-- XGRIDS Lixel L2 Pro
-- General Intelligence Labs GI Ego1
-- General Intelligence Labs GI EGO1GS
-- Stereolabs ZED 2
 - ALG Tech AVS111C-Y stereo
 - ALG Tech AVS115D-Y stereo
 - Borme XQ20 stereo headset
+- Dibuli Prism-A4L
+- General Intelligence Labs GI Ego1
+- General Intelligence Labs GI EGO1GS
 - Hampo Stereo module
+- Looper Robotics Insight 9
 - RoboBaton Neo
 - SENSING TECH Astra S56
 - Tujian CyperStereo
@@ -158,11 +155,15 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - HP Reverb G2
 - Insta360 ONE RS 1-Inch 360
 - Insta360 X6
+- Intel RealSense T265
 - Orbbec Gemini 2
 - RealSense D435i
 - RealSense D455
 - RealSense D456
 - Samsung Odyssey+
+- Stereolabs ZED 2
+- Valve Index
+- XGRIDS Lixel L2 Pro
 
 - Browse the device wiki →
 Recordings and units from
@@ -176,7 +177,7 @@ Recordings and units from
 - RoboBaton
 - SENSING TECH
 - Feekass
-Also calibrated, from public datasets
+Also calibrated
 
 - Geosun
 -
@@ -224,7 +225,7 @@ OpenMVIS is open: the toolbox, the benchmark records and our own VI-Rig recordin
 - Submit a dataset
 - Submit results
 - Device wiki
-- GitHub
+- Report a problem on GitHub
 
 Visitors to this page.
 
@@ -325,7 +326,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-07.
+- Last change: 2026-12-12.
 
 ### Hosted recordings
 
@@ -646,7 +647,7 @@ gyroscope and an accelerometer.
 - Runs on: Linux and macOS (Windows tentative), Python 3.11 and 3.12, with no ROS install.
 See Requirements.
 
-- Code: github.com/openmvis/openmvis.
+- Source code and issues: github.com/openmvis/openmvis.
 
 OpenMVIS, the project around MVIS, also publishes calibration
 datasets, a benchmark against Kalibr and
@@ -655,7 +656,8 @@ Basalt, and a device wiki of calibrated sensors.
 ## What it solves
 
 MVIS solves the quantities below from one recording, in a camera solve and
-then a camera–IMU solve.
+then a camera–IMU solve. Each one is drawn and explained in
+What gets calibrated.
 
 Quantity | Scope | Notes |
 Camera intrinsics + distortion | per camera | Focal length, image centre and lens model. Eight models, mixable in one rig (Camera model) |
@@ -774,7 +776,7 @@ Round-trip PASS/FAIL validation | Yes, roundtrip | No | No |
 Batch sweep over a dataset family | Yes, input.bags | No | No |
 Dataset download + check | Yes, mvis datasets | No | No |
 Trajectory model | discrete factor graph | continuous-time B-spline | continuous-time B-spline |
-Boards | AprilGrid, chessboard, ArUco | AprilGrid, chessboard, circles | AprilGrid |
+Boards | AprilGrid, chessboard, ArUco, ChArUco | AprilGrid, chessboard, circles | AprilGrid |
 Input | ROS1/ROS2 bag, EuRoC, image folders | ROS bag | ROS bag, EuRoC |
 Runs without ROS | Yes, pure Python | No | Yes, C++ build, no ROS |
 Platforms | Linux, macOS, Windows (tentative) (Python 3.11–3.12) | Linux (ROS 1, or Docker) | Linux, macOS |
@@ -906,6 +908,7 @@ Board | board_type | Required fields | Extra needed |
 AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (ratio), tag_family | apriltag |
 Chessboard | chessboard | rows, cols (inner corners), square_size (m) | — |
 ArUco | aruco | rows, cols, marker_size, marker_separation, aruco_dict | aruco |
+ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict | aruco |
 
 A Kalibr AprilGrid target YAML loads in Python with
 mvis.detection.apriltag_board.AprilTagBoard.from_kalibr_yaml; in a config,
@@ -948,7 +951,7 @@ tentative), Python 3.11 or 3.12.
 
 ## 1. Install from PyPI
 
-MVIS 0.1.0 is on PyPI as pymvis. Install it into
+MVIS 0.4.4 is on PyPI as pymvis. Install it into
 a fresh Python 3.11 or 3.12 virtual environment, then check the install:
 
 python3.12 -m venv .venv && source .venv/bin/activate # or python3.11
@@ -1002,7 +1005,7 @@ reports. Extras add board detectors, bag readers and tools:
 
 Extra | Installs | Needed for |
 apriltag | aprilgrid | AprilGrid boards |
-aruco | opencv-contrib-python ($\lt 4.12$) | ArUco boards |
+aruco | opencv-contrib-python ($\lt 4.12$) | ArUco and ChArUco boards |
 ros1 | rosbags ($\ge 0.11.6$) | ROS1 and ROS2 bags, read in pure Python with no ROS install |
 mcap | mcap, mcap-protobuf-support, PyAV | Converting MCAP recordings |
 viz | rerun-sdk | The Rerun 3D viewer (rerun_visualization: true) |
@@ -2552,7 +2555,7 @@ the Xsens $t_{ga}$, for example, is −0.47 ms there against −0.82 ms here. sd
 the standard deviation over the 15 recordings.
 
 IMU | Da diagonal x / y / z, median | $t_{ga}$ ms, median |
-T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.697 (sd 0.135) |
+T265 IMU | 1.01989 / 1.01905 / 1.01668 | −6.698 (sd 0.135) |
 Xsens | 0.99997 / 0.99932 / 1.00093 | −0.466 (sd 0.237) |
 
 - T265: the Da diagonal sits 1.7 to 2.0 % above 1 on every axis.
@@ -2625,7 +2628,7 @@ The T265 is the clearest case:
 
 - IMU: Bosch BMI055, 62.5 Hz accel interpolated to 200 Hz.
 
-- Measured: $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.697 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
+- Measured: $t_{ga}$ −6.74 ms on recording 01 with the Xsens as base, and −6.698 ms median over 15 recordings with the T265 IMU as base and the Kalibr IMU model (section 5).
 
 - Not a pure shift: the delay changes with the motion, so one $t_{ga}$ is a compromise.
 
@@ -4497,6 +4500,130 @@ images are from the Double Sphere paper’s data (Usenko et al., 2018); please c
 - Why calibrate the board shape
 
 - Why calibrate $t_{ga}$
+
+
+---
+
+# Why take the board to the image edge | OpenMVIS
+
+URL: https://openmvis.com/why/image-edge/
+
+This page shows what board coverage does to a real fisheye calibration. You need no setup.
+Data: our recordings of an Insta360 X6, a 360° camera with two back-to-back fisheye
+lenses and one IMU.
+
+The answer first:
+
+- Near the axis only, the lens moves: with the board kept near the lens axis, each lens lands 1.7 to 2.7 mm
+too far in along its own axis, and its focal length comes out 0.6 to 0.8 % too long.
+
+- The fit looks better, not worse: the median reprojection error is smaller in the biased solves.
+
+- No warning: the solves converge and repeat among themselves.
+
+- The fix is in the recording: take the board from the image centre out to the image edge. Then both
+lenses give the same focal length and a lens position that repeats to about 0.2 mm.
+
+How to record it: Calibration motion.
+
+## The setup
+
+- Lens axis: the direction the lens looks along. A corner’s field angle is its angle from that axis.
+
+- Lens position: where the lens sits relative to the IMU. Here we look at its part along the lens axis.
+
+- Camera: two fisheye lenses, 3840×3840 each, rolling shutter, one built-in IMU.
+
+- Solve: one lens + IMU per recording. Kannala-Brandt fisheye model (kb4), intrinsics and rolling-shutter
+readout free.
+
+- Two kinds of recording:
+
+Recordings | Where the board was seen |
+Near the axis only (5 per lens) | 95 % of the corners within 52° of the lens axis |
+Centre + edge (6 per lens) | from the axis out to about 95°; 11 to 13 % of the corners beyond 70° |
+
+## 1. Near the axis only, each lens lands too far in
+
+Each dot is one recording; the bar is the mean.
+
+| Front lens, near the axis | Front lens, centre + edge | Back lens, near the axis | Back lens, centre + edge |
+Position along the lens axis (mm) | 9.92 (sd 0.42) | 11.62 (sd 0.18) | 16.23 (sd 0.55) | 18.92 (sd 0.15) |
+Focal length (px) | 1045.9 (sd 0.7) | 1039.7 (sd 0.4) | 1047.6 (sd 1.4) | 1039.6 (sd 0.3) |
+Median reprojection error (px) | 0.31–0.38 | 0.39–0.51 | 0.30–0.35 | 0.47–0.65 |
+
+- The lens moves along its axis: 1.7 mm (front) and 2.7 mm (back) closer to the IMU with the board near the
+axis only.
+
+- The focal length moves with it: +0.6 % and +0.8 %.
+
+- The two lenses disagree near the axis and agree with the edge: 1045.9 against 1047.6 px, then 1039.7
+against 1039.6 px. Both lenses are of the same type.
+
+- The spread drops: from about 0.5 mm to under 0.2 mm.
+
+## 2. Why the solver cannot tell
+
+- Near the axis, two things look the same: moving the lens a few millimetres along its axis and changing the
+focal length by a fraction of a percent both scale the board in the image. With corners only near the axis,
+the solve can trade one for the other.
+
+- Towards the edge they differ: at a large field angle, a shift along the axis moves a corner sideways in
+the image in a way the focal length cannot copy. Corners there separate the two.
+
+- Within one recording the lens does not move: we solved one centre + edge recording three times, with only
+the corners at 0–25°, at 25–70° and at 70–100°, and the lens model held fixed. The lens position stayed
+within 0.5 mm. The shift comes from the lens model being loose, not from the edge corners being bad.
+
+## 3. The reprojection error does not show it
+
+- The biased solves fit better: 0.30–0.38 px against 0.39–0.65 px. Corners near the image edge are harder
+to detect, so a recording that goes there has a larger error and a better calibration.
+
+- Repeating the recording does not show it either: five recordings near the axis agree with each other to
+about 0.5 mm, around the wrong value.
+
+- What does show it: a second recording with different coverage. If the lens position or the focal length
+moves by more than the spread, the coverage was not enough.
+
+Conclusion:
+
+- Take the board to the image edge on a wide lens, in the same recording as the centre.
+
+- Do not judge by the reprojection error alone.
+
+- Check with different coverage, not with a repeat of the same motion.
+
+## Limits
+
+- One unit, one board, one room. There is no independent reference: “too far in” means against the
+centre + edge solves, which agree with each other, not against a measured truth.
+- These recordings are not on the Hub yet. The numbers are ours. Two later recordings of the same
+unit, with both lenses, are published on the device page.
+- Two lenses in one solve is weaker for the second lens. MVIS uses a frame of the second lens only
+when the base lens sees the board in the same frame, so the second lens sees the board only near its edge.
+This page uses one lens per solve for that reason.
+- One lens type. The size of the shift on other lenses is not measured here. The reasoning holds
+for any wide lens.
+- Who ran it: we recorded and solved everything.
+
+## Data
+
+- Recordings: Insta360 X6, 12 centre + edge recordings, not on the Hub yet.
+
+- Centre + edge values: the results page, batch 2026-11-28.
+
+- Near-axis values: 10 earlier recordings of the same unit, not on the Hub.
+
+- Not affiliated with or endorsed by Insta360.
+
+## Related
+
+- Calibration motion
+
+- Why kb4 for fisheye
+
+- Camera model
 
 
 ---
@@ -9872,7 +9999,7 @@ Shows: Two T265 units that are not synced to each other, tied through five IMUs 
 
 ## Public datasets
 
-- Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0
+- Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed
 TUM Computer Vision Group TUM-VI Rig: Stereo $1024^2$ fisheye + BMI160 @ 200 Hz
 Format: ROS1 bag
 Shows: One MVIS run vs TUM's published Kalibr calibration
@@ -18802,6 +18929,8 @@ $\mathrm{Log}(\mathbf{R})$ | the inverse of $\mathrm{Exp}$; the rotvec fields of
 
 ## Calibration state
 
+New to these? What gets calibrated shows each one in a picture.
+
 The calibration state is the set of quantities we estimate.
 Intrinsics describe a sensor itself; extrinsics give its pose in the base-IMU frame $\{I\}$.
 The Per column says whether a quantity exists once per camera, per rolling-shutter (RS) camera, per IMU or per auxiliary IMU.
@@ -20670,7 +20799,8 @@ sigma_v0, sigma_bg0, sigma_ba0 | 0.5, 0.01, 0.1 | Priors on the first state’s 
 bound_intrinsics | false | Keep free camera intrinsics in their valid range (for example double_sphere $\xi \in [-1, 1]$) |
 vision_imu_linearized | true | With vision_pose: imu, the reprojection factor integrates the IMU once and corrects linearly, like the IMU factor; it integrates again only when t_ga or td moves far. false integrates at every evaluation |
 tga_relin_threshold_s | 0.003 | Integrate an IMU’s factors again when its $t_{ga}$ has moved more than this (s) from where they were integrated; 0 = never |
-max_interp_dt | 0.3 | Frames between states further apart than this (s) are dropped |
+max_interp_dt | 0.3 | Frames between states further apart than this (s) are dropped, unless fill_state_gaps adds a state |
+fill_state_gaps | true | With more than one camera, add states at the other cameras’ frames inside gaps of the base camera longer than max_interp_dt, so those frames are kept. false gives the 0.4.3 behaviour; no effect with one camera |
 lm_lambda_lower, lm_lambda_upper | 0, 100 | LM damping bounds |
 
 ### Gravity: gravity and site
@@ -21136,6 +21266,7 @@ verify | Check the local files’ sizes and checksums |
 convert | Convert a third-party dataset from its native format to ROS1 bags |
 export-recipes | Write stand-alone conversion scripts for datasets that cannot be re-hosted |
 upload | Maintainers only: push converted bags to the Hub |
+shrink | Write a smaller copy of a ROS1 bag for calibration: keep the images of the motion window, thin the frames, optionally JPEG or PNG (--in, --out, --window, --codec; see mvis datasets shrink --help) |
 
 Flag | Default | Meaning |
 --dataset | all | One dataset key, for example mvis_4imus_3cams |
@@ -21394,7 +21525,7 @@ The package is pymvis; you import it as mvis.
 
 import mvis
 
-print ( mvis.__version__ ) # 0.1.0
+print ( mvis.__version__ ) # e.g. 0.4.4
 
 A map, not generated docs
 We wrote this page by hand from the MVIS 0.1.0 source.
@@ -21407,7 +21538,7 @@ changelog lists what changed.
 Module | Contents |
 mvis.core | Result types (Observation, CameraParams, CalibrationResult), the config dataclasses, timing |
 mvis.camera | One CameraModel class per camera model: projection, Jacobians and unprojection in one place |
-mvis.detection | Boards (chessboard, AprilGrid, ArUco), detectors, frame quality, corner subsampling |
+mvis.detection | Boards (chessboard, AprilGrid, ArUco, ChArUco), detectors, frame quality, corner subsampling |
 mvis.io | Data sources, the streaming detection pipeline, image decoding, the camera–IMU loader, output writers, Kalibr and Basalt files |
 mvis.imu | IMU intrinsic models (kalibr, rpng, calyx), resampling, Allan-variance analysis |
 mvis.calibration | First guess, factor graph, camera-only and camera–IMU pipelines, outlier rejection |
@@ -21583,6 +21714,210 @@ it computes residuals with the same code the solver minimised.
 - mvis.camera holds each model’s projection, Jacobian and unprojection together.
 
 - mvis.calibration.factors.camera_projection is shared by the solver and the HTML report.
+
+
+---
+
+# Local gravity | OpenMVIS
+
+URL: https://openmvis.com/reference/local-gravity/
+
+A camera + IMU solve holds the gravity magnitude fixed. Gravity is most of what an
+accelerometer measures, so the accelerometer scale (Da) takes up any error in it.
+Set the gravity where the data was recorded:
+
+cam_imu.yaml
+gravity : 9.8013 # m/s², Newark, Delaware
+
+Or give the place instead, with site:. MVIS takes the latitude and altitude and computes
+WGS84 normal gravity from them, and the report then names the city:
+site: {latitude_deg: 39.68, altitude_m: 40, name: "Newark, Delaware"} (name is only a
+label). You may give both keys if they agree within 0.01 $\mathrm{m/s^2}$. From MVIS 0.4.1 the report
+names the place in the comment after the gravity: value; with site: it names the site.
+
+- Without either key: MVIS uses 9.81 $\mathrm{m/s^2}$ and the run log warns. The accelerometer scale
+then reads high by 9.81 / g. In Shenzhen g is 0.23 % below 9.81, so the scale reads 0.23 % high;
+at the equator 0.30 % high; in central Europe close to zero.
+
+- A measured value from a gravity survey also goes in gravity:.
+
+- site: takes coordinates, not a city name: names repeat (Córdoba, Spain and Córdoba, Argentina),
+and a site outside any city still has coordinates. The calculator below finds them from a city name.
+
+- Precision: anywhere in the right city is enough. One degree of latitude moves g by
+at most 0.01 %, 100 m of altitude by 0.003 %. Altitude matters only for high places
+(Kunming −0.06 %, Lhasa −0.11 %).
+
+Requires MVIS 0.4.0 or later. The keys and their checks are in
+Configuration.
+
+## Calculator
+
+Type your city and pick it from the list: about 34,000 places, every one with more than
+15,000 people, with their latitude and altitude. You don’t need the longitude, and the altitude
+only matters above about 300 m. Or press Use my location: your browser asks first, and the
+location stays on this page. You can also type the latitude and altitude yourself.
+
+The calculator uses the same formula as MVIS (WGS84 normal gravity with the free-air
+correction) and runs in your browser: nothing you type is sent anywhere. It gives the
+gravity: line to copy, and the site: line under it if you prefer to give the place.
+With your own coordinates, put your label in place of “your place”.
+
+The city list is from GeoNames (CC BY 4.0). The table under
+the calculator lists common recording places.
+
+City
+
+Longitude is not needed. Altitude only matters above about 300 m.
+Latitude [°]
+north +, south − Altitude [m]
+above sea level – $\mathrm{m/s^2}$ At the 9.81 default the accelerometer scale would be off by – Place | latitude_deg | altitude_m | $g$ [$\mathrm{m/s^2}$] | Bias at 9.81 |
+Singapore | 1.35 | 15 | 9.7803 | +0.30 % |
+Bangalore | 12.97 | 920 | 9.7801 | +0.31 % |
+Mexico City | 19.43 | 2240 | 9.7791 | +0.32 % |
+Hong Kong | 22.32 | 10 | 9.7877 | +0.23 % |
+Shenzhen | 22.54 | 20 | 9.7879 | +0.23 % |
+São Paulo | −23.55 | 760 | 9.7862 | +0.24 % |
+Abu Dhabi | 24.45 | 5 | 9.7892 | +0.21 % |
+Kunming | 25.04 | 1890 | 9.7837 | +0.27 % |
+Lhasa | 29.65 | 3650 | 9.7817 | +0.29 % |
+Wuhan | 30.59 | 25 | 9.7936 | +0.17 % |
+Shanghai | 31.23 | 5 | 9.7942 | +0.16 % |
+Córdoba, Argentina | −31.42 | 400 | 9.7931 | +0.17 % |
+Sydney | −33.87 | 20 | 9.7963 | +0.14 % |
+Tokyo | 35.68 | 40 | 9.7978 | +0.12 % |
+Seoul | 37.57 | 40 | 9.7994 | +0.11 % |
+San Francisco | 37.77 | 15 | 9.7997 | +0.11 % |
+Washington, DC | 38.90 | 20 | 9.8007 | +0.10 % |
+Newark, Delaware | 39.68 | 40 | 9.8013 | +0.09 % |
+Denver | 39.74 | 1610 | 9.7965 | +0.14 % |
+Beijing | 39.90 | 45 | 9.8015 | +0.09 % |
+Boston | 42.36 | 10 | 9.8038 | +0.06 % |
+Zurich | 47.37 | 410 | 9.8071 | +0.03 % |
+Dübendorf (UZH-FPV) | 47.40 | 440 | 9.8070 | +0.03 % |
+Seattle | 47.61 | 50 | 9.8084 | +0.02 % |
+Munich | 48.14 | 520 | 9.8074 | +0.03 % |
+Paris | 48.86 | 35 | 9.8096 | 0.00 % |
+London | 51.51 | 15 | 9.8120 | −0.02 % |
+
+
+---
+
+# File lists | OpenMVIS
+
+URL: https://openmvis.com/reference/file-lists/
+
+Every file of the Calibench-VI datasets has a plain link, and two file lists name them all. This page is for scripts:
+the link form, one file with curl, Python or MATLAB, the fields of the lists and a folder download. To browse a set’s
+files, use the download table on its dataset page or device page.
+
+## The link
+
+The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
+the file’s path:
+
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+
+https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+
+- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
+
+- calibench-vi/community: one folder per device, with its recordings, configs and results.
+
+- Licence: see License. Please cite the datasets you use.
+
+## Get one file
+
+curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
+
+import urllib.request
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
+
+urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
+
+url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
+
+websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
+
+This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
+this page ourselves, and we have not confirmed that MATLAB reads the JPEG CompressedImage messages of a lite
+recording; the full recordings hold raw images.
+
+Need the full recording? Take its link from the Full column of the table on the dataset page,
+which also says when you need it, or the form field of the file lists below. For this recording it is
+https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
+
+## The file lists
+
+Two lists name every file, for scripts:
+
+List | JSON | CSV |
+calibench-vi/datasets | datasets.json | datasets.csv |
+calibench-vi/community | community.json | community.csv |
+
+Each row has:
+
+- folder, path: where the file is in the repository.
+
+- bytes: its size.
+
+- sha256: its checksum. Small text files have none.
+
+- url: the link to the newest version of the file.
+
+- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
+change if we correct a file later. The JSON names that version as commit.
+
+- kind: an older field, kept for scripts that use it: lite or full for the recordings of the three VI-Rig
+AprilGrid sets (their _raw twins also say full); empty for every other file, the sweep and ROS 2 files too.
+Use form instead.
+
+- form: which form of a recording the file is: full, lite, ros2 (the lite recording as one ROS 2
+.mcap file) or raw (the as-recorded twin of a full recording); empty for every file that is not a recording.
+
+- set, recording: the set and the recording the file belongs to, the same for all forms of one recording
+(the row of the download table on the dataset page); empty for every file that is not a recording.
+
+Download one folder from the list:
+
+list = webread( " https://openmvis.com/downloads/datasets.json " );
+
+files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ismember({list.files.form}, { ' lite ' , '' }));
+
+opts = weboptions( " Timeout " , Inf );
+
+for k = 1 :numel(files)
+
+[~, name, ext] = fileparts(files(k).path);
+
+websave([name ext], files(k).url_fixed, opts);
+
+end
+
+import json, os, urllib.request
+
+files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
+
+for f in files:
+
+if f[ " folder " ] == " virig-5imus-4cams " and f[ " form " ] in ( " lite " , "" ):
+
+urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
+
+This fetches the 7 lite recordings and the small files, 7.7 GB, and not the full recordings (27.8 GB) or the ROS 2
+files (7.7 GB). For those, test for form equal to full or ros2.
+
+With MVIS installed, mvis datasets download does the same and checks every file; see
+Datasets.
+
+## Limits
+
+- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
+meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
+
+- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
+resumes.
 
 
 ---
@@ -22432,6 +22767,7 @@ Hilti | Hilti 2022, Hilti 2023 handheld | download recipes |
 Autonomous Systems Lab, ETH Zurich | EuRoC MAV | download recipes |
 GRASP Laboratory, University of Pennsylvania | PennCOSYVIO | download recipes |
 Steffen Urban | Urban fisheye (ImprovedOcamCalib) | download recipes |
+WHUVID authors, Wuhan University | WHUVID (calibration recording; Chen et al., Remote Sensing 14(9) 2033, 2022) | the ZED 2 page |
 
 The Monado and TUM-VIE frame-camera recordings are CC BY 4.0, which lets us host
 converted copies under
@@ -22599,6 +22935,57 @@ pages and the Hugging Face dataset cards point to it.
 in calibench-vi/community are CC BY 4.0, commercial use included.
 
 - New datasets that we host are published under CC BY 4.0.
+
+## MVIS 0.4.4
+
+Released on 2026-12-03 (PyPI,
+Zenodo). A multi-camera camera–IMU
+solve can differ from 0.4.3 where gap-fill states are added; set
+solve.fill_state_gaps: false for the 0.4.3 behaviour.
+
+- Lite downloads: the VI-Rig keys mvis_4imus_3cams, mvis_4imus_4cams and
+vi_sensor_rigs_5imus download the lite recordings. The full ones are the keys
+ending in _full.
+
+- mvis datasets shrink: writes a smaller copy of a ROS1 bag for calibration:
+the images of the motion window, fewer frames, optionally JPEG or PNG.
+
+- Fisheye edge views (board.detection.edge_views, off by default): board
+detection at the rim of fisheye cameras.
+
+- Gap-fill states (solve.fill_state_gaps, on by default, no effect with one
+camera): frames of the other cameras inside gaps of the base camera get states
+and are no longer dropped.
+
+- Coverage warning: with window_mode: motion, a run warns when a camera’s
+detections span less than 90 % of the chosen window.
+
+- Fixed: the motion window no longer starts before the recording when the
+first IMU messages carry stale stamps.
+
+## MVIS 0.4.3
+
+Released on 2026-12-01 (PyPI). No
+solver change: the same config gives the same calibration as on 0.4.2.
+
+- Fixed: mvis datasets download failed with “404 Not Found” for the
+recordings in calibench-vi/datasets. Downloads need no account.
+
+## MVIS 0.4.2
+
+Released on 2026-12-01 (PyPI,
+Zenodo). The same config gives the
+same calibration as on 0.4.1.
+
+- Run database kept: a camera–IMU run with no input.cache_dir saves
+<summary stem>.mvisdb next to its summary (output.save_mvisdb, on by
+default), so the run can be read again later, for example with
+Twin.from_mvisdb.
+
+- Read-only database: DatabaseManager(read_only=True) opens a .mvisdb
+without changing it.
+
+- Fixed: a EuRoC IMU stream stored as imu0 matches a config topic /imu0.
 
 ## MVIS 0.4.1
 
@@ -22811,14 +23198,14 @@ their release version and release date.
 
 URL: https://openmvis.com/about/roadmap/
 
-Use this page to see what we plan after MVIS 0.4.1, the current release. These
+Use this page to see what we plan after MVIS 0.4.4, the current release. These
 are intentions, not commitments with dates. What shipped is on the
 Changelog.
 
 ## Toolbox
 
 Item | Status |
-pip install pymvis from PyPI | done: pypi.org/p/pymvis, 0.4.1 since 2026-11-25 |
+pip install pymvis from PyPI | done: pypi.org/p/pymvis, 0.4.4 since 2026-12-03 |
 Public code repository | done: github.com/openmvis/openmvis |
 One camera + one IMU | done: see Single-IMU rigs below |
 ChArUco boards | done in 0.3.0 |
@@ -24061,327 +24448,189 @@ IMUs
 
 ---
 
-# File lists | OpenMVIS
+# What gets calibrated | OpenMVIS
 
-URL: https://openmvis.com/reference/file-lists/
+URL: https://openmvis.com/getting-started/parameters/
 
-Every file of the Calibench-VI datasets has a plain link, and two file lists name them all. This page is for scripts:
-the link form, one file with curl, Python or MATLAB, the fields of the lists and a folder download. To browse a set’s
-files, use the download table on its dataset page or device page.
+Use this page to see what each number in a calibration result means.
+Each parameter has a plain name, its symbol, its unit, one sentence, one picture and, where we have one,
+a typical value from our own VI-Rig dataset.
 
-## The link
+The symbols are the ones on Notation & glossary.
+Typical values are medians over the 15 recordings of VI-Rig 4 IMUs + 4 cams
+(results).
 
-The files live in two Hugging Face repositories. A file’s link is the repository, then resolve/main/, then
-the file’s path:
+## Camera
 
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/<path>
+### Focal length
 
-https://huggingface.co/datasets/calibench-vi/community/resolve/main/<path>
+Symbol $f_u, f_v$ · Unit px · In result files fx, fy
 
-- calibench-vi/datasets: our VI-Rig recordings, the partner sets and the converted third-party sets.
+How strongly the lens magnifies, counted in pixels: a longer focal length makes the same scene bigger in the image.
 
-- calibench-vi/community: one folder per device, with its recordings, configs and results.
+The same scene through a short and a long focal length. Longer means a bigger image: more zoom, a narrower view.
 
-- Licence: see License. Please cite the datasets you use.
+On VI-Rig: about 428 px for each rolling-shutter stereo camera, about 287 px for each fisheye camera.
+More: Camera model.
 
-## Get one file
+### Principal point
 
-curl -L -O https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag
+Symbol $c_u, c_v$ · Unit px · In result files cx, cy
 
-import urllib.request
+The pixel where the lens axis meets the image; it sits near the image centre but rarely exactly on it.
 
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag "
+The principal point is a few pixels away from the image centre on most cameras.
 
-urllib.request. urlretrieve ( url , " virig_4imus_3cams_april_01_lite.bag " )
+On VI-Rig: about (351, 266) px on the left rolling-shutter camera.
+More: Camera model.
 
-url = " https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/virig_4imus_3cams_april_01_lite.bag " ;
+### Lens distortion
 
-websave( " virig_4imus_3cams_april_01_lite.bag " , url, weboptions( " Timeout " , Inf ));
+Symbol $\mathbf{d}_i$ · Unit none · In result files distortion
 
-This is a lite recording, over a gigabyte, so the MATLAB call sets no time limit. We have not run the MATLAB lines on
-this page ourselves, and we have not confirmed that MATLAB reads the JPEG CompressedImage messages of a lite
-recording; the full recordings hold raw images.
+How the lens bends straight lines; the coefficients undo the bend, and the camera model sets how many there are.
 
-Need the full recording? Take its link from the Full column of the table on the dataset page,
-which also says when you need it, or the form field of the file lists below. For this recording it is
-https://huggingface.co/datasets/calibench-vi/datasets/resolve/main/virig-4imus-3cams/full/virig_4imus_3cams_april_01.bag.
+A wide lens bends the straight lines of the board. The distortion coefficients describe that bend so it can be undone.
 
-## The file lists
+Lens | Usual model | Coefficients |
+Normal lens | radtan | $k_1, k_2, p_1, p_2$ |
+Fisheye | kb4 | $k_1 \dots k_4$ |
+Very wide | double_sphere, eucm, ucm | two or one: $\xi, \alpha$ or $\alpha, \beta$ or $\alpha$ |
 
-Two lists name every file, for scripts:
+On VI-Rig: the fisheye cameras use kb4, with four small coefficients (all below 0.04 in size).
+More: Camera model, choosing one.
 
-List | JSON | CSV |
-calibench-vi/datasets | datasets.json | datasets.csv |
-calibench-vi/community | community.json | community.csv |
+## Camera and IMU
 
-Each row has:
+### Camera position and rotation
 
-- folder, path: where the file is in the repository.
+Symbol ${}^{I}_{C_i}\mathbf{T}$: lever arm ${}^{I}\mathbf{p}_{C_i}$ and rotation ${}^{I}_{C_i}\mathbf{R}$ · Unit mm and rad · In result files T_CtoI, p_CinI_mm, rotvec
 
-- bytes: its size.
+Where each camera sits on the rig and which way it points, measured from the base IMU.
 
-- sha256: its checksum. Small text files have none.
+Top view of a rig. The lever arm is the offset from the IMU to the camera; the rotation is how far the camera is turned against the IMU axes, reported as a rotation vector in rad.
 
-- url: the link to the newest version of the file.
+In a camera-only run there is no IMU, so each camera is placed relative to the reference camera instead.
+On VI-Rig: the left rolling-shutter camera sits 143 mm from the base IMU.
+More: Notation, rotations as vectors.
 
-- url_fixed: the link to the file as it was when the list was made. Use it when your results must not
-change if we correct a file later. The JSON names that version as commit.
+### Extra IMU position and rotation
 
-- kind: an older field, kept for scripts that use it: lite or full for the recordings of the three VI-Rig
-AprilGrid sets (their _raw twins also say full); empty for every other file, the sweep and ROS 2 files too.
-Use form instead.
+Symbol ${}^{I}_{I_{s_j}}\mathbf{T}$ · Unit mm and rad · In result files T_IstoI, p_IsinI_mm, rotvec
 
-- form: which form of a recording the file is: full, lite, ros2 (the lite recording as one ROS 2
-.mcap file) or raw (the as-recorded twin of a full recording); empty for every file that is not a recording.
+Where each extra IMU sits and which way it points, measured from the base IMU (the first IMU in the config).
 
-- set, recording: the set and the recording the file belongs to, the same for all forms of one recording
-(the row of the download table on the dataset page); empty for every file that is not a recording.
+The same idea for a second IMU: an offset and a rotation from the base IMU. Each extra IMU also gets its own clock offset (next section).
 
-Download one folder from the list:
+On VI-Rig: the extra IMU sits about 124 mm from the base IMU.
+More: Why calibrate: multi-IMU.
 
-list = webread( " https://openmvis.com/downloads/datasets.json " );
+## Timing
 
-files = list.files(startsWith({list.files.path}, " virig-5imus-4cams/ " ) & ismember({list.files.form}, { ' lite ' , '' }));
+### Rolling-shutter readout
 
-opts = weboptions( " Timeout " , Inf );
+Symbol $t_{r,i}$ · Unit ms · In result files rolling_shutter_readout (in s)
 
-for k = 1 :numel(files)
+The time a rolling-shutter camera takes to read its image, from the top row to the bottom row.
 
-[~, name, ext] = fileparts(files(k).path);
+The rows are read one after another. A straight pole that moves while the rows are read comes out slanted. Global-shutter cameras read every row at once, so their readout is 0.
 
-websave([name ext], files(k).url_fixed, opts);
+It is off by default; turn it on with estimate.camera.tr for rolling-shutter cameras.
+On VI-Rig: about 16.6 ms on each rolling-shutter stereo camera.
+More: Why calibrate: rolling shutter, Camera model, rolling shutter.
 
-end
+### Camera clock offset
 
-import json, os, urllib.request
+Symbol $t_{d,i}$ · Unit ms · In result files td_ms
 
-files = json. load ( urllib.request. urlopen ( " https://openmvis.com/downloads/datasets.json " )) [ " files " ]
+How early or late a camera’s timestamps are against the base-IMU clock.
 
-for f in files:
+$t_I = t_C + t_d$. A positive $t_d$ means the image was taken later than its stamp says. USB cameras often stamp frames late, so their offset is negative.
 
-if f[ " folder " ] == " virig-5imus-4cams " and f[ " form " ] in ( " lite " , "" ):
+In a camera-only run, it is the offset between cameras that are not hardware-synced, against the reference camera.
+On VI-Rig: about −116 ms on the rolling-shutter stereo cameras against the base IMU, mostly USB lag.
+More: Notation, time.
 
-urllib.request. urlretrieve ( f [ " url_fixed " ] , os.path. basename ( f [ " path " ]))
-
-This fetches the 7 lite recordings and the small files, 7.7 GB, and not the full recordings (27.8 GB) or the ROS 2
-files (7.7 GB). For those, test for form equal to full or ros2.
+The extra IMUs get the same kind of offset, $t_{d,j}$, against the base IMU.
+On VI-Rig the extra IMU’s is about 7.2 ms.
 
-With MVIS installed, mvis datasets download does the same and checks every file; see
-Datasets.
+### Gyro-accel time offset
 
-## Limits
+Symbol $t_{ga}$ · Unit ms · In result files t_ga_ms
 
-- Many files at once: Hugging Face limits how fast one address may fetch without an account. A person never
-meets the limit. A script that pulls hundreds of files may be slowed. A free account’s token raises the limit.
+Inside one IMU, the accelerometer samples are stamped a little off from the gyroscope samples.
 
-- Resume: a broken download of a large file starts again unless your tool resumes. curl -C - -L -O <link>
-resumes.
+The same motion seen by the gyro and the accel of one IMU. The accel bump arrives a few ms late: the accel reading stamped $t$ was sampled at $t - t_{ga}$.
 
+It is on by default for every IMU with an accelerometer.
+On VI-Rig: about −6.7 ms on the T265 IMU.
+More: Why calibrate: $t_{ga}$.
 
----
+## IMU
 
-# Local gravity | OpenMVIS
+### Scale and misalignment
 
-URL: https://openmvis.com/reference/local-gravity/
+Symbol $\mathbf{D}_w$ (gyro), $\mathbf{D}_a$ (accel) · Unit none (1 = perfect) · In result files Dw, Da
 
-A camera + IMU solve holds the gravity magnitude fixed. Gravity is most of what an
-accelerometer measures, so the accelerometer scale (Da) takes up any error in it.
-Set the gravity where the data was recorded:
+Each axis reads a little too much or too little (scale), and the three axes are not quite at right angles (misalignment).
 
-cam_imu.yaml
-gravity : 9.8013 # m/s², Newark, Delaware
+$\mathbf{D}_w$ and $\mathbf{D}_a$ correct both errors: they turn a raw reading into the true value. They are 1 on the diagonal for a perfect sensor.
 
-Or give the place instead, with site:. MVIS takes the latitude and altitude and computes
-WGS84 normal gravity from them, and the report then names the city:
-site: {latitude_deg: 39.68, altitude_m: 40, name: "Newark, Delaware"} (name is only a
-label). You may give both keys if they agree within 0.01 $\mathrm{m/s^2}$. From MVIS 0.4.1 the report
-names the place in the comment after the gravity: value; with site: it names the site.
+On VI-Rig: the T265 accel correction is about 1.02 on each axis, so its readings are scaled up by about 2 %.
+The gyro corrections stay within 0.4 % of 1.
+More: IMU model, Why calibrate: IMU.
 
-- Without either key: MVIS uses 9.81 $\mathrm{m/s^2}$ and the run log warns. The accelerometer scale
-then reads high by 9.81 / g. In Shenzhen g is 0.23 % below 9.81, so the scale reads 0.23 % high;
-at the equator 0.30 % high; in central Europe close to zero.
+MVIS can write this correction in three ways (see IMU model, three conventions); they describe the same sensor.
 
-- A measured value from a gravity survey also goes in gravity:.
+### Gyro-to-accel rotation
 
-- site: takes coordinates, not a city name: names repeat (Córdoba, Spain and Córdoba, Argentina),
-and a site outside any city still has coordinates. The calculator below finds them from a city name.
+Symbol ${}^{I}_{w}\mathbf{R}$ or ${}^{I}_{a}\mathbf{R}$ · Unit rad
 
-- Precision: anywhere in the right city is enough. One degree of latitude moves g by
-at most 0.01 %, 100 m of altitude by 0.003 %. Altitude matters only for high places
-(Kunming −0.06 %, Lhasa −0.11 %).
+The gyro and the accelerometer are separate parts inside the IMU, and they sit slightly turned against each other.
 
-Requires MVIS 0.4.0 or later. The keys and their checks are in
-Configuration.
+The two parts of one IMU, drawn as two sets of axes. The accel axes are turned a little against the gyro axes.
 
-## Calculator
+Off by default; turn it on with imu.intrinsics: dw_da_r or full. More: IMU model.
 
-Type your city and pick it from the list: about 34,000 places, every one with more than
-15,000 people, with their latitude and altitude. You don’t need the longitude, and the altitude
-only matters above about 300 m. Or press Use my location: your browser asks first, and the
-location stays on this page. You can also type the latitude and altitude yourself.
+### G-sensitivity
 
-The calculator uses the same formula as MVIS (WGS84 normal gravity with the free-air
-correction) and runs in your browser: nothing you type is sent anywhere. It gives the
-gravity: line to copy, and the site: line under it if you prefer to give the place.
-With your own coordinates, put your label in place of “your place”.
+Symbol $\mathbf{T}_g$ · Unit $\mathrm{rad/s}$ per $\mathrm{m/s^2}$
 
-The city list is from GeoNames (CC BY 4.0). The table under
-the calculator lists common recording places.
+Pushing the IMU makes the gyro think it is turning a little.
 
-City
+A push along a straight line shows up in the gyro as a small turn that did not happen.
 
-Longitude is not needed. Altitude only matters above about 300 m.
-Latitude [°]
-north +, south − Altitude [m]
-above sea level – $\mathrm{m/s^2}$ At the 9.81 default the accelerometer scale would be off by – Place | latitude_deg | altitude_m | $g$ [$\mathrm{m/s^2}$] | Bias at 9.81 |
-Singapore | 1.35 | 15 | 9.7803 | +0.30 % |
-Bangalore | 12.97 | 920 | 9.7801 | +0.31 % |
-Mexico City | 19.43 | 2240 | 9.7791 | +0.32 % |
-Hong Kong | 22.32 | 10 | 9.7877 | +0.23 % |
-Shenzhen | 22.54 | 20 | 9.7879 | +0.23 % |
-São Paulo | −23.55 | 760 | 9.7862 | +0.24 % |
-Abu Dhabi | 24.45 | 5 | 9.7892 | +0.21 % |
-Kunming | 25.04 | 1890 | 9.7837 | +0.27 % |
-Lhasa | 29.65 | 3650 | 9.7817 | +0.29 % |
-Wuhan | 30.59 | 25 | 9.7936 | +0.17 % |
-Shanghai | 31.23 | 5 | 9.7942 | +0.16 % |
-Córdoba, Argentina | −31.42 | 400 | 9.7931 | +0.17 % |
-Sydney | −33.87 | 20 | 9.7963 | +0.14 % |
-Tokyo | 35.68 | 40 | 9.7978 | +0.12 % |
-Seoul | 37.57 | 40 | 9.7994 | +0.11 % |
-San Francisco | 37.77 | 15 | 9.7997 | +0.11 % |
-Washington, DC | 38.90 | 20 | 9.8007 | +0.10 % |
-Newark, Delaware | 39.68 | 40 | 9.8013 | +0.09 % |
-Denver | 39.74 | 1610 | 9.7965 | +0.14 % |
-Beijing | 39.90 | 45 | 9.8015 | +0.09 % |
-Boston | 42.36 | 10 | 9.8038 | +0.06 % |
-Zurich | 47.37 | 410 | 9.8071 | +0.03 % |
-Dübendorf (UZH-FPV) | 47.40 | 440 | 9.8070 | +0.03 % |
-Seattle | 47.61 | 50 | 9.8084 | +0.02 % |
-Munich | 48.14 | 520 | 9.8074 | +0.03 % |
-Paris | 48.86 | 35 | 9.8096 | 0.00 % |
-London | 51.51 | 15 | 9.8120 | −0.02 % |
+Off by default; turn it on with imu.intrinsics: full. More: IMU model.
 
+### Biases
 
----
+Symbol $\mathbf{b}_g$ (gyro), $\mathbf{b}_a$ (accel) · Unit $\mathrm{rad/s}$ and $\mathrm{m/s^2}$
 
-# Why take the board to the image edge | OpenMVIS
+The small reading an IMU gives when it is not moving.
 
-URL: https://openmvis.com/why/image-edge/
+A bias drifts slowly, so MVIS solves it along the whole recording instead of as one number.
 
-This page shows what board coverage does to a real fisheye calibration. You need no setup.
-Data: our recordings of an Insta360 X6, a 360° camera with two back-to-back fisheye
-lenses and one IMU.
+More: IMU model.
 
-The answer first:
+## Board
 
-- Near the axis only, the lens moves: with the board kept near the lens axis, each lens lands 1.7 to 2.7 mm
-too far in along its own axis, and its focal length comes out 0.6 to 0.8 % too long.
+### Board shape
 
-- The fit looks better, not worse: the median reprojection error is smaller in the biased solves.
+Symbol $h_m$ · Unit mm
 
-- No warning: the solves converge and repeat among themselves.
+How far each board corner stands off a flat plane; a bent board that is treated as flat biases the focal length, the gyro scale and the lever arm.
 
-- The fix is in the recording: take the board from the image centre out to the image edge. Then both
-lenses give the same focal length and a lens position that repeats to about 0.2 mm.
+One height per corner: how far it stands off the flat plane.
 
-How to record it: Calibration motion.
+Off by default; turn it on with estimate.board_points. More: Why calibrate: board shape.
 
-## The setup
+## Inputs, not results
 
-- Lens axis: the direction the lens looks along. A corner’s field angle is its angle from that axis.
+These are not calibrated
 
-- Lens position: where the lens sits relative to the IMU. Here we look at its part along the lens axis.
+- IMU noise ($\mathbf{n}_g, \mathbf{n}_a, \mathbf{n}_{bg}, \mathbf{n}_{ba}$): you give them in the config as sigma_g, sigma_a, sigma_bg, sigma_ba.
 
-- Camera: two fisheye lenses, 3840×3840 each, rolling shutter, one built-in IMU.
+- Gravity $g$: comes from gravity: or site: (9.81 $\mathrm{m/s^2}$ by default) and is never solved. Only its direction is found.
+See Local gravity.
 
-- Solve: one lens + IMU per recording. Kannala-Brandt fisheye model (kb4), intrinsics and rolling-shutter
-readout free.
-
-- Two kinds of recording:
-
-Recordings | Where the board was seen |
-Near the axis only (5 per lens) | 95 % of the corners within 52° of the lens axis |
-Centre + edge (6 per lens) | from the axis out to about 95°; 11 to 13 % of the corners beyond 70° |
-
-## 1. Near the axis only, each lens lands too far in
-
-Each dot is one recording; the bar is the mean.
-
-| Front lens, near the axis | Front lens, centre + edge | Back lens, near the axis | Back lens, centre + edge |
-Position along the lens axis (mm) | 9.92 (sd 0.42) | 11.62 (sd 0.18) | 16.23 (sd 0.55) | 18.92 (sd 0.15) |
-Focal length (px) | 1045.9 (sd 0.7) | 1039.7 (sd 0.4) | 1047.6 (sd 1.4) | 1039.6 (sd 0.3) |
-Median reprojection error (px) | 0.31–0.38 | 0.39–0.51 | 0.30–0.35 | 0.47–0.65 |
-
-- The lens moves along its axis: 1.7 mm (front) and 2.7 mm (back) closer to the IMU with the board near the
-axis only.
-
-- The focal length moves with it: +0.6 % and +0.8 %.
-
-- The two lenses disagree near the axis and agree with the edge: 1045.9 against 1047.6 px, then 1039.7
-against 1039.6 px. Both lenses are of the same type.
-
-- The spread drops: from about 0.5 mm to under 0.2 mm.
-
-## 2. Why the solver cannot tell
-
-- Near the axis, two things look the same: moving the lens a few millimetres along its axis and changing the
-focal length by a fraction of a percent both scale the board in the image. With corners only near the axis,
-the solve can trade one for the other.
-
-- Towards the edge they differ: at a large field angle, a shift along the axis moves a corner sideways in
-the image in a way the focal length cannot copy. Corners there separate the two.
-
-- Within one recording the lens does not move: we solved one centre + edge recording three times, with only
-the corners at 0–25°, at 25–70° and at 70–100°, and the lens model held fixed. The lens position stayed
-within 0.5 mm. The shift comes from the lens model being loose, not from the edge corners being bad.
-
-## 3. The reprojection error does not show it
-
-- The biased solves fit better: 0.30–0.38 px against 0.39–0.65 px. Corners near the image edge are harder
-to detect, so a recording that goes there has a larger error and a better calibration.
-
-- Repeating the recording does not show it either: five recordings near the axis agree with each other to
-about 0.5 mm, around the wrong value.
-
-- What does show it: a second recording with different coverage. If the lens position or the focal length
-moves by more than the spread, the coverage was not enough.
-
-Conclusion:
-
-- Take the board to the image edge on a wide lens, in the same recording as the centre.
-
-- Do not judge by the reprojection error alone.
-
-- Check with different coverage, not with a repeat of the same motion.
-
-## Limits
-
-- One unit, one board, one room. There is no independent reference: “too far in” means against the
-centre + edge solves, which agree with each other, not against a measured truth.
-- These recordings are not on the Hub yet. The numbers are ours. Two later recordings of the same
-unit, with both lenses, are published on the device page.
-- Two lenses in one solve is weaker for the second lens. MVIS uses a frame of the second lens only
-when the base lens sees the board in the same frame, so the second lens sees the board only near its edge.
-This page uses one lens per solve for that reason.
-- One lens type. The size of the shift on other lenses is not measured here. The reasoning holds
-for any wide lens.
-- Who ran it: we recorded and solved everything.
-
-## Data
-
-- Recordings: Insta360 X6, 12 centre + edge recordings, not on the Hub yet.
-
-- Centre + edge values: the results page, batch 2026-11-28.
-
-- Near-axis values: 10 earlier recordings of the same unit, not on the Hub.
-
-- Not affiliated with or endorsed by Insta360.
-
-## Related
-
-- Calibration motion
-
-- Why kb4 for fisheye
-
-- Camera model
+- Board poses, trajectory and velocity: solved, but they describe the recording, not the sensors.
