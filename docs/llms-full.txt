@@ -65,11 +65,19 @@ Guide
 
 ## A 360° camera with back-to-back fisheye lenses
 
-A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.
+A 360° camera has two rolling-shutter lenses of about 193° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.
 The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.
 Device page · Why the image edge matters
 
-Our own Insta360 X6. Each lens sees about 200°, so they overlap only in a thin band; each row of the image is taken at a slightly different time. Everything except the board is blurred. Watch the calibration replay
+Top view
+seen by both seen by both front lensabout 193° back lensabout 193°
+The two lenses overlap only in two thin bands at the sides.
+
+A real front-lens frame
+
+Each line is 1 ms of readout: the rows are read top to bottom in 14.6 ms while the camera moves. Below the blue line: the previous frame, not read yet.
+
+Our own Insta360 X6. 193° per lens is the value stored in the camera's video file. The frame is slowed about 200×; everything except the board is blurred. Watch the calibration replay
 
 ## What the graph estimates
 
@@ -137,7 +145,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-24 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+25 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - ALG Tech AVS111C-Y stereo
@@ -146,6 +154,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - Dibuli Prism-A4L
 - General Intelligence Labs GI Ego1
 - General Intelligence Labs GI EGO1GS
+- Hampo 3436
 - Hampo Stereo module
 - Looper Robotics Insight 9
 - RoboBaton Neo
@@ -326,7 +335,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-12.
+- Last change: 2026-12-13.
 
 ### Hosted recordings
 
@@ -359,6 +368,7 @@ Orbbec Gemini 2 | CC BY 4.0 | OpenMVIS | 2026-12-02 |
 Dibuli Prism-A4L | CC BY 4.0 | Dibuli, public example data | 2026-11-26 |
 XQ20 | CC BY 4.0 | Feekass | 2026-11-26 |
 Hampo stereo module | CC BY 4.0 | Hampo | 2026-11-26 |
+Hampo 3436 | CC BY 4.0 | Hampo | 2026-12-13 |
 ALG AVS115D-Y | CC BY 4.0 | ALG Tech | 2026-11-26 |
 ALG AVS111C-Y | CC BY 4.0 | ALG Tech | 2026-11-26 |
 Looper Insight 9, robot-arm recordings | CC BY 4.0 | Looper Robotics | 2026-11-26 |
@@ -11435,6 +11445,8 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handhel
 
 ## Head-worn cameras
 
+- Hampo 3436 Head-worn stereo ego camera: colour global-shutter fisheye cameras and a 6-axis IMU SmartSens SC235HGS ×2 IMU not known Global shutter 2 cameras 495 Hz IMU
+
 - General Intelligence Labs GI Ego1 Head-worn stereo headset: colour rolling-shutter fisheye cameras, 9-DoF IMU SmartSens SC3336 ×2 Bosch BNO055 Rolling shutter 2 cameras 200 Hz IMU
 
 - General Intelligence Labs GI EGO1GS Head-worn stereo headset: colour global-shutter cameras, 9-DoF IMU, stereo audio Camera not known ×2 IMU not known Global shutter 2 cameras 400 Hz IMU
@@ -14601,7 +14613,7 @@ URL: https://openmvis.com/devices/hampo/
 
 ## Demo and values
 
-Stereo fisheye colour module from Dongguan Hampo Electronic Technology (翰普), with an IMU at about 500 Hz. One recording, solved as stereo and as cam0 alone.
+Stereo fisheye colour module from Dongguan Hampo Electronic Technology (翰普), with an IMU at about 500 Hz. One recording, solved as stereo and as cam0 alone. A newer unit from Hampo has its own page: [Hampo 3436](/devices/hampo-3436/).
 The 3D scene MVIS recovered from this recording.
 
 Reprojection median 0.27 px
@@ -14845,6 +14857,205 @@ results/stereo/cam_imu.json | 4.9 kB |
 results/stereo/cam_imu_calib.yaml | 5.2 kB |
 results/stereo/camchain-imucam.yaml | 1.9 kB |
 results/stereo/report.html | 10.5 MB |
+
+No account needed. File list: JSON · CSV.
+
+
+---
+
+# Hampo 3436 camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/hampo-3436/
+
+## Demo and values
+
+Head-worn stereo ego camera from Dongguan Hampo Electronic Technology (翰普), with two colour global-shutter fisheye cameras and a 6-axis IMU on a headband. Hampo says it is the 3372 design with a small PCB change for its mass-production housing. One 95-second recording of an AprilGrid, solved with MVIS for camera, IMU and time offsets.
+The 3D scene MVIS recovered from this recording.
+
+Reprojection median 0.24 px
+cam0–cam1 baseline 65.0 mm
+cam0 $t_d$ −2.60 ms
+cam0 lever arm 34.8 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | −31.8, −0.6, +14.1 | 34.8 | [−0.006, +0.004, +0.005] | −2.60 | 144° × 99° |
+cam1 | +33.2, −0.5, +14.1 | 36.1 | [−0.001, −0.005, +0.005] | −2.58 | 143° × 99° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: 144° × 99°, corners reach 76° from the axis · cam1: 143° × 99°, corners reach 74° from the axis
+
+cam0 cam1
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ +0.64 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.64 ± 0.46 ms.
+Gyro scale x+4.77 %
+Gyro scale y+5.51 %
+Gyro scale z+6.13 %
+Accel scale x−0.06 %
+Accel scale y+0.03 %
+Accel scale z−0.25 %
+−8 %0+8 %
+
+Timing cam0 $t_d$ −2.60 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$−2.60 ms
+cam1 $t_d$−2.58 ms
+IMU $t_{ga}$+0.64 ms
+−10 ms0+10 ms
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 597.62 |
+fy px | 597.40 |
+cx px | 969.51 |
+cy px | 561.56 |
+k1 | 0.23002 |
+k2 | −0.00504 |
+k3 | −0.03575 |
+k4 | 0.01142 |
+Lever x mm | −31.81 |
+Lever y mm | −0.61 |
+Lever z mm | +14.07 |
+log(R) rad | [−0.0064, +0.0039, +0.0048] |
+$t_d$ ms | −2.595 |
+Reprojection px | 0.383 |
+cam1 |
+fx px | 600.98 |
+fy px | 601.33 |
+cx px | 955.55 |
+cy px | 582.08 |
+k1 | 0.22640 |
+k2 | 0.00410 |
+k3 | −0.04189 |
+k4 | 0.01276 |
+Lever x mm | +33.20 |
+Lever y mm | −0.47 |
+Lever z mm | +14.14 |
+log(R) rad | [−0.0009, −0.0048, +0.0045] |
+$t_d$ ms | −2.577 |
+Reprojection px | 0.431 |
+IMU |
+$t_{ga}$ ms | +0.64 ± 0.46 |
+
+## Limits
+
+- One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
+- Gyro scale solves 5 to 6 % above 1 on all axes. The IMU part isn't known, so we have not confirmed the cause.
+- The recorder cuts off the last accelerometer sample of every frame; the bag fills each one in by interpolation.
+- Gravity is set for Dongguan, the maker's city; where the recording was made isn't on record.
+
+## Specifications
+
+Published by the maker |
+Design | The 3372 design with a small PCB change for the mass-production housing |
+Image sensors | SmartSens SC235HGS on Hampo's listing for the 3372; not confirmed on this unit |
+Measured in these recordings |
+Shutter | Global: a rolling-shutter readout solved free comes out at 0.06 to 0.29 ms and changes nothing else |
+Cameras | 2 × 1920×1200 at 30 fps, colour, in one side-by-side H.264 stream |
+IMU | 6-axis, 495 Hz measured, 500 Hz set, carried in the video stream |
+Sync | Both cameras share one frame time; the stream gives each camera's exposure start and length |
+Calibrated field of view | cam0 144° × 99° · cam1 143° × 99° |
+
+Sales contact Provided by the maker
+Name | 周宇华, sales manager |
+Email | cannychow@dghpdz.cn |
+Office phone | +86 769 8798 9852 |
+
+## How it was run
+
+- Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-13.
+
+## Dataset
+
+Recording | 94.9 s, 2,848 frames per camera |
+Format | One H.264 file with both cameras side by side and the IMU in the stream, converted to EuRoC layout |
+Frames | Normal frames, nothing blurred |
+Board | AprilGrid 6×6, tag 35.2 mm, spacing 0.3 |
+Bags, configs and results | Calibench-VI community, hampo-3436/ |
+Licence | see License |
+
+AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 15 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Download (about 1.3 GB) from the 3436 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "hampo-3436/README.md" --include "hampo-3436/config/*" --include "hampo-3436/data/hampo_3436_01_lite.bag" \
+--local-dir calibench-community
+cd calibench-community/hampo-3436
+
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in data/full/); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad. The page values come from a newer MVIS than pymvis 0.4.4 on PyPI; with 0.4.4 the lite solve comes within 0.17 mm, 0.003 ms and 3.7 mrad of them.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
+## Download
+
+Recording | Lite (GB)default | Full (GB) | Result | Config |
+hampo_3436_01 | 1.3 | 2.1 | full lite full · yaml lite · yaml | full lite |
+All 1 | 1.3 | 2.1 | |
+
+Lite (default): the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download. Full: the whole recording as hosted. Results: OpenMVIS 0.4.4. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 22 files, 17.2 MB
+File | Size |
+README.md | 4.0 kB |
+april.yaml | 77 B |
+config/cam_imu.yaml | 772 B |
+config/cam_only_cam0.yaml | 573 B |
+config/cam_only_cam1.yaml | 573 B |
+config/camera_input.yaml | 1.2 kB |
+config/lite/cam_imu.yaml | 782 B |
+config/lite/camera_input.yaml | 1.2 kB |
+config/lite/provenance.json | 243 B |
+config/provenance.json | 1.7 kB |
+data/full/hampo_3436_01.provenance.json | 936 B |
+data/hampo_3436_01.provenance.json | 936 B |
+data/hampo_3436_01_lite.bag.shrink.json | 742 B |
+data/hampo_3436_01_lite.provenance.json | 650 B |
+results/cam_imu.json | 5.1 kB |
+results/cam_imu_calib.yaml | 5.5 kB |
+results/camchain-imucam.yaml | 1.9 kB |
+results/lite/cam_imu.json | 5.2 kB |
+results/lite/cam_imu_calib.yaml | 5.5 kB |
+results/lite/camchain-imucam.yaml | 1.9 kB |
+results/lite/report.html | 8.2 MB |
+results/report.html | 9.0 MB |
 
 No account needed. File list: JSON · CSV.
 
@@ -22825,9 +23036,10 @@ Hampo
 ### Hampo
 
 Dongguan Hampo Electronic Technology
-Stereo fisheye module recording
+Two stereo fisheye recordings: the stereo module and the 3436
 
 - Hampo stereo module
+- Hampo 3436
 Thanks to Zhou Yuhua (周宇华), sales manager
 cannychow@dghpdz.cn
 
@@ -24142,18 +24354,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-24 devices calibrated
-57 + 24 cameras + IMUs on them
+25 devices calibrated
+59 + 25 cameras + IMUs on them
 5 chip makers named
-28 / 81 parts not known
+29 / 84 parts not known
 
-Image sensors 37 of 57 cameras named, on the devices below
+Image sensors 39 of 59 cameras named, on the devices below
 
-OmniVision 19 SmartSens 15 Sony 3 not known 20
+OmniVision 19 SmartSens 17 Sony 3 not known 20
 
-IMU chips 16 of 24 IMUs named, on the devices below
+IMU chips 16 of 25 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 8 not known 8
+Bosch 8 TDK InvenSense 8 not known 9
 
 ### OmniVision
 
@@ -24168,12 +24380,12 @@ Image sensors · 19 cameras on devices · 18 in datasets
 
 ### SmartSens
 
-Image sensors · 15 cameras on devices · 2 in datasets
+Image sensors · 17 cameras on devices · 2 in datasets
 
 - SC132GS Neo Insight 9 ×2 Looper Insight 9 ×2
 - SC130GS Prism-A4L ×4
 - SC136HGS CyperStereo ×4
-- SC235HGS Stereo module ×2
+- SC235HGS Stereo module ×2 3436 ×2
 - SC3336 GI Ego1 ×2
 
 ### Sony
@@ -24226,8 +24438,8 @@ Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 X
 
 ### Not known
 
-IMU chips · 8 IMUs on 8 devices
-Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro GS-200G
+IMU chips · 9 IMUs on 9 devices
+Gemini 2 Astra S56 Stereo module 3436 GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro GS-200G
 Tracking modules
 Device | Image sensor | IMU chip |
 Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
@@ -24278,6 +24490,9 @@ Hampo stereo module 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing fo
 
 Head-worn cameras
 Device | Image sensor | IMU chip |
+Hampo 3436 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · Hampo: the 3436 is the 3372 design; not confirmed on this unit
+| IMU not known
+|
 GI Ego1 2 cameras · 1 IMU | SmartSens SC3336 ×2 device tree in GI's public firmware ego-v0.1.2 · read from firmware 0.1.2; our recording ran firmware 1.0.x
 | Bosch BNO055 setup file in GI's public firmware ego-v0.1.2 · outputs about 100 Hz; our recordings match
 |

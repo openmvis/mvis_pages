@@ -402,6 +402,31 @@
    ]
   },
   {
+   "slug": "hampo-3436",
+   "title": "Hampo 3436",
+   "name": "3436",
+   "group": "Head-worn cameras",
+   "href": "/devices/hampo-3436/",
+   "cameras": [
+    {
+     "maker": "SmartSens",
+     "part": "SC235HGS",
+     "note": "Hampo: the 3436 is the 3372 design; not confirmed on this unit",
+     "via": "Hampo listing for the 3372",
+     "url": "https://hampotech.en.made-in-china.com/product/EzSYVaWDufhm/China-Hampo-Head-Worn-USB-Stereo-EGO-Camera-Global-Shutter-Dual-Lens-Microsecond-Imu-Sync-Robot-Learning-Vio-Slam-Research-3840X1080.html",
+     "count": 2,
+     "src": "Maker",
+     "html": "<span class=\"cl cam\" title=\"Hampo listing for the 3372 · Hampo: the 3436 is the 3372 design; not confirmed on this unit\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t><b>SmartSens</b> <span class=p>SC235HGS</span> <span class=x>×2</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
+  },
+  {
    "slug": "gi-ego1",
    "title": "GI Ego1",
    "name": "GI Ego1",
@@ -1021,17 +1046,17 @@
  ],
  "counts": {
   "cameras": {
-   "total": 57,
+   "total": 59,
    "not_known": 20,
    "by_maker": {
     "OmniVision": 19,
-    "SmartSens": 15,
+    "SmartSens": 17,
     "Sony": 3
    }
   },
   "imus": {
-   "total": 24,
-   "not_known": 8,
+   "total": 25,
+   "not_known": 9,
    "by_maker": {
     "Bosch": 8,
     "TDK InvenSense": 8
@@ -1180,7 +1205,7 @@
    "kind": "cameras",
    "maker": "SmartSens",
    "key": "smartsens",
-   "on_devices": 15,
+   "on_devices": 17,
    "in_datasets": 2,
    "parts": [
     {
@@ -1238,6 +1263,12 @@
       {
        "name": "Stereo module",
        "href": "/devices/hampo/",
+       "count": 2,
+       "dataset": false
+      },
+      {
+       "name": "3436",
+       "href": "/devices/hampo-3436/",
        "count": 2,
        "dataset": false
       }
@@ -1677,6 +1708,11 @@
    {
     "name": "Stereo module",
     "href": "/devices/hampo/",
+    "count": 1
+   },
+   {
+    "name": "3436",
+    "href": "/devices/hampo-3436/",
     "count": 1
    },
    {
