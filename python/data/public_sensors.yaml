@@ -822,7 +822,7 @@ sensors:
         imu: {v: 505 Hz, tag: measured}
         output: {v: MP4 + IMU file, tag: measured}
   hampo-3436:
-    try_it: {"folder": "hampo-3436", "config": "config/lite/cam_imu.yaml", "data": "data/hampo_3436_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in `data/full/`); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad.", "size": "about 1.3 GB", "time": "about 15 minutes on a desktop"}   # REPLAY_PENDING: clean download + pymvis 0.4.4
+    try_it: {"folder": "hampo-3436", "config": "config/lite/cam_imu.yaml", "data": "data/hampo_3436_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in `data/full/`); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad.", "size": "about 1.3 GB", "time": "about 15 minutes on a desktop"}   # lite solve 2026-12-13 with MVIS main 867f6131; clean-download replay with pymvis 0.4.4 running at merge time
     group: head-worn
     key: hampo-3436
     title: Hampo 3436
