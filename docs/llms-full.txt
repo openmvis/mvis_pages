@@ -15005,6 +15005,60 @@ Licence | see License |
 
 AprilGrid 6 × 6, 264 × 264 mm. Standard pattern, to scale
 
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 15 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Download (about 1.3 GB) from the 3436 folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "hampo-3436/README.md" --include "hampo-3436/config/*" --include "hampo-3436/data/hampo_3436_01_lite.bag" \
+--local-dir calibench-community
+cd calibench-community/hampo-3436
+
+- Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in data/full/); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad. The page values come from a newer MVIS than pymvis 0.4.4 on PyPI; with 0.4.4 the lite solve comes within 0.17 mm, 0.003 ms and 3.7 mrad of them.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
+## Download
+
+Recording | Lite (GB)default | Full (GB) | Result | Config |
+hampo_3436_01 | 1.3 | 2.1 | full lite full · yaml lite · yaml | full lite |
+All 1 | 1.3 | 2.1 | |
+
+Lite (default): the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download. Full: the whole recording as hosted. Results: OpenMVIS 0.4.4. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 22 files, 17.2 MB
+File | Size |
+README.md | 4.0 kB |
+april.yaml | 77 B |
+config/cam_imu.yaml | 772 B |
+config/cam_only_cam0.yaml | 573 B |
+config/cam_only_cam1.yaml | 573 B |
+config/camera_input.yaml | 1.2 kB |
+config/lite/cam_imu.yaml | 782 B |
+config/lite/camera_input.yaml | 1.2 kB |
+config/lite/provenance.json | 243 B |
+config/provenance.json | 1.7 kB |
+data/full/hampo_3436_01.provenance.json | 936 B |
+data/hampo_3436_01.provenance.json | 936 B |
+data/hampo_3436_01_lite.bag.shrink.json | 742 B |
+data/hampo_3436_01_lite.provenance.json | 650 B |
+results/cam_imu.json | 5.1 kB |
+results/cam_imu_calib.yaml | 5.5 kB |
+results/camchain-imucam.yaml | 1.9 kB |
+results/lite/cam_imu.json | 5.2 kB |
+results/lite/cam_imu_calib.yaml | 5.5 kB |
+results/lite/camchain-imucam.yaml | 1.9 kB |
+results/lite/report.html | 8.2 MB |
+results/report.html | 9.0 MB |
+
+No account needed. File list: JSON · CSV.
+
 
 ---
 
