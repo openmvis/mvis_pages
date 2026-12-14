@@ -66,46 +66,44 @@ import M from './M.astro';
     <h2>A 360° camera with back-to-back fisheye lenses</h2>
     <div class="mhs-x6">
       <div>
-        <p class="mhs-lede">A 360° camera has two rolling-shutter lenses of about 200° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.</p>
+        <p class="mhs-lede">A 360° camera has two rolling-shutter lenses of about 193° each, facing opposite ways. They share only a thin ring at the image edge. MVIS solves both lenses, their readout time and the IMU in one run; our example is our own Insta360 X6.</p>
         <p class="mhs-lede">The lens that faces the board repeats to about 0.2 mm over six recordings. The second lens is used only in frames where the first one also sees the board: it keeps 36 % of its corners in our recording and comes out about 1 mm further from the IMU. Read each lens from the recording where it faces the board.</p>
         <p class="mhs-lede"><a href="/devices/insta360-x6/">Device page</a> · <a href="/why/image-edge/">Why the image edge matters</a></p>
       </div>
       <figure class="mhs-x6fig">
         <div class="mhs-x6pair">
-          <svg viewBox="0 0 280 300" role="img" aria-labelledby="x6fig-a">
-            <title id="x6fig-a">Top view of a 360° camera: the front and back lenses each see about 200°, so they overlap only in two thin bands at the sides.</title>
-            <text x="0" y="14" class="h">Top view</text>
-            <path d="M152,150 L134.7,46.5 A105,105 0 1 1 134.7,253.5 Z" fill="#2563EB" fill-opacity=".18" stroke="#2563EB" stroke-width="1.5" />
-            <path d="M128,150 L145.3,46.5 A105,105 0 1 0 145.3,253.5 Z" fill="#EA580C" fill-opacity=".18" stroke="#EA580C" stroke-width="1.5" />
-            <path d="M140,78.2 L134.7,46.5 A105,105 0 0 1 145.3,46.5 Z M140,221.8 L145.3,253.5 A105,105 0 0 1 134.7,253.5 Z" fill="#7C3AED" />
-            <rect x="124" y="122" width="32" height="56" rx="8" fill="var(--sl-color-bg)" stroke="currentColor" stroke-width="1.5" />
-            <circle cx="156" cy="150" r="7" fill="#2563EB" /><circle cx="124" cy="150" r="7" fill="#EA580C" />
-            <line x1="140" y1="44" x2="140" y2="34" stroke="#7C3AED" stroke-width="1.5" />
-            <text x="140" y="29" text-anchor="middle" class="l" fill="#7C3AED">seen by both lenses</text>
-            <line x1="140" y1="256" x2="140" y2="268" stroke="#7C3AED" stroke-width="1.5" />
-            <text x="140" y="284" text-anchor="middle" class="l" fill="#7C3AED">only these thin bands</text>
-            <text x="205" y="146" text-anchor="middle" class="l" fill="#2563EB">front lens</text>
-            <text x="205" y="162" text-anchor="middle" class="s">about 200°</text>
-            <text x="75" y="146" text-anchor="middle" class="l" fill="#EA580C">back lens</text>
-            <text x="75" y="162" text-anchor="middle" class="s">about 200°</text>
-          </svg>
-          <svg viewBox="0 0 280 300" role="img" aria-labelledby="x6fig-b">
-            <title id="x6fig-b">A real front-lens frame with the board near the image edge; a rolling shutter reads the rows top to bottom over 14.6 ms.</title>
-            <defs><clipPath id="x6fig-clip"><rect x="20" y="24" width="210" height="178" rx="6" /></clipPath></defs>
-            <text x="0" y="14" class="h">A real front-lens frame</text>
-            <image href="/media/hero/x6_cam0.jpg" x="20" y="24" width="210" height="210" clip-path="url(#x6fig-clip)" preserveAspectRatio="xMidYMin slice" />
-            <g stroke="#fff" stroke-opacity=".6" stroke-width="1" stroke-dasharray="4 4">
-              <line x1="20" y1="60" x2="230" y2="60" /><line x1="20" y1="96" x2="230" y2="96" /><line x1="20" y1="132" x2="230" y2="132" /><line x1="20" y1="168" x2="230" y2="168" />
-            </g>
-            <line x1="246" y1="28" x2="246" y2="192" stroke="currentColor" stroke-width="1.5" />
-            <path d="M240,186 L246,198 L252,186 Z" fill="currentColor" />
-            <text x="125" y="226" text-anchor="middle" class="l">Rows are read top to bottom</text>
-            <text x="125" y="244" text-anchor="middle" class="s">over 14.6 ms while the camera moves,</text>
-            <text x="125" y="261" text-anchor="middle" class="s">and the board sits near the image edge</text>
-          </svg>
+          <div class="mhs-x6panel">
+            <p class="mhs-x6h">Top view</p>
+            <div class="mhs-x6media">
+              <svg viewBox="0 0 300 300" role="img" aria-label="Top view of a 360° camera: the front and back lenses each see about 193°, so they overlap only in two thin bands at the sides.">
+                <path d="M158,150 L144.6,32.1 A118,118 0 1 1 144.6,267.9 Z" fill="#2563EB" fill-opacity=".18" stroke="#2563EB" stroke-width="1.5" />
+                <path d="M142,150 L155.4,32.1 A118,118 0 1 0 155.4,267.9 Z" fill="#EA580C" fill-opacity=".18" stroke="#EA580C" stroke-width="1.5" />
+                <path d="M150,79.8 L144.6,32.1 A118,118 0 0 1 155.4,32.1 Z M150,220.2 L155.4,267.9 A118,118 0 0 1 144.6,267.9 Z" fill="#7C3AED" />
+                <rect x="142" y="126" width="16" height="48" rx="6" fill="var(--sl-color-bg)" stroke="currentColor" stroke-width="1.5" />
+                <circle cx="158" cy="150" r="5" fill="#2563EB" /><circle cx="142" cy="150" r="5" fill="#EA580C" />
+              </svg>
+              <span class="mhs-x6lab mhs-x6both" style="top: 4.5%">seen by both</span>
+              <span class="mhs-x6lab mhs-x6both" style="top: 95.5%">seen by both</span>
+              <span class="mhs-x6lab" style="left: 72%; top: 50%"><b class="mhs-x6front">front lens</b>about 193°</span>
+              <span class="mhs-x6lab" style="left: 28%; top: 50%"><b class="mhs-x6back">back lens</b>about 193°</span>
+            </div>
+            <p class="mhs-x6cap">The two lenses overlap only in two thin bands at the sides.</p>
+          </div>
+          <div class="mhs-x6panel">
+            <p class="mhs-x6h">A real front-lens frame</p>
+            <div class="mhs-x6media">
+              <video class="mhs-x6vid" src="/media/home/x6_readout.mp4" poster="/media/home/x6_readout.jpg" muted loop playsinline preload="metadata" aria-label="A real front-lens frame being read out, slowed about 200 times. Horizontal guide lines mark every millisecond of the 14.6 ms readout; a line sweeps from the top row to the bottom row and the guides turn solid as it passes. Rows below the line still show the previous frame. Each board tag gets a dot when its row is read: the board is read between 4.8 and 9.4 ms, while the camera turns about 4°."></video>
+            </div>
+            <p class="mhs-x6cap">Each line is 1 ms of readout: the rows are read top to bottom in 14.6 ms while the camera moves. Below the blue line: the previous frame, not read yet.</p>
+          </div>
         </div>
-        <figcaption>Our own Insta360 X6. Each lens sees about 200°, so they overlap only in a thin band; each row of the image is taken at a slightly different time. Everything except the board is blurred. <a href="/devices/insta360-x6/">Watch the calibration replay</a></figcaption>
+        <figcaption>Our own Insta360 X6. 193° per lens is the value stored in the camera's video file. The frame is slowed about 200×; everything except the board is blurred. <a href="/devices/insta360-x6/">Watch the calibration replay</a></figcaption>
       </figure>
+      <script>
+        // Play the readout clip unless the reader asked for less motion; without JS the poster (the finished frame) shows.
+        const v = document.querySelector<HTMLVideoElement>('.mhs-x6vid');
+        if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+      </script>
     </div>
   </section>
 
@@ -261,13 +259,19 @@ import M from './M.astro';
   .mhs-band { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid var(--sl-color-hairline); }
   .mhs-x6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
   .mhs-x6 figure { margin: 16px 0 0; }
-  .mhs-x6pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .mhs-x6pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
   @media (max-width: 520px) { .mhs-x6pair { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
-  .mhs-x6fig svg { width: 100%; height: auto; display: block; color: var(--sl-color-white); }
-  .mhs-x6fig svg .h { font-size: 13px; font-weight: 600; fill: currentColor; }
-  .mhs-x6fig svg .l { font-size: 13px; font-weight: 600; }
-  .mhs-x6fig svg .l:not([fill]) { fill: currentColor; }
-  .mhs-x6fig svg .s { font-size: 12px; fill: var(--sl-color-gray-3); }
+  .mhs-x6panel { display: flex; flex-direction: column; min-width: 0; }
+  .mhs-x6h { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--sl-color-white); }
+  .mhs-x6media { position: relative; aspect-ratio: 1 / 1; }
+  .mhs-x6media svg, .mhs-x6vid { width: 100%; height: 100%; display: block; color: var(--sl-color-white); }
+  .mhs-x6vid { object-fit: cover; border-radius: 8px; background: #000; }
+  .mhs-x6lab { position: absolute; left: 50%; transform: translate(-50%, -50%); font-size: 13px; line-height: 1.3; text-align: center; color: var(--sl-color-gray-3); white-space: nowrap; pointer-events: none; }
+  .mhs-x6lab b { display: block; font-weight: 600; }
+  .mhs-x6both { font-weight: 600; color: #7C3AED; background: var(--sl-color-bg); padding: 0 4px; border-radius: 4px; }
+  .mhs-x6front { color: #2563EB; } .mhs-x6back { color: #EA580C; }
+  :root[data-theme='dark'] .mhs-x6front { color: #60A5FA; } :root[data-theme='dark'] .mhs-x6back { color: #FB923C; } :root[data-theme='dark'] .mhs-x6both { color: #A78BFA; }
+  .mhs-x6cap { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--sl-color-gray-3); }
   .mhs-x6 figcaption { font-size: 13px; color: var(--sl-color-gray-3); margin-top: 8px; }
   .mhs-x6 a { color: var(--sl-color-accent); text-underline-offset: 3px; }
   @media (max-width: 800px) { .mhs-x6 { grid-template-columns: minmax(0, 1fr); } }
