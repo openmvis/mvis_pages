@@ -57,8 +57,8 @@ export const partners: Partner[] = [
   },
   {
     name: 'Hampo', full: 'Dongguan Hampo Electronic Technology', site: 'https://www.hampotech.com/',
-    shared: 'Stereo fisheye module recording',
-    devices: [{ label: 'Hampo stereo module', href: '/devices/hampo/' }],
+    shared: 'Two stereo fisheye recordings: the stereo module and the 3436',
+    devices: [{ label: 'Hampo stereo module', href: '/devices/hampo/' }, { label: 'Hampo 3436', href: '/devices/hampo-3436/' }],
     people: ['Zhou Yuhua (周宇华), sales manager'],
     contact: [{ label: 'cannychow@dghpdz.cn', href: 'mailto:cannychow@dghpdz.cn' }],
   },

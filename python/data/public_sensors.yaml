@@ -778,7 +778,7 @@ sensors:
     key: hampo
     title: Hampo stereo module
     description: Stereo fisheye colour module from Hampo with a 500 Hz IMU, calibrated with MVIS as stereo and as cam0 alone.
-    lead: Stereo fisheye colour module from Dongguan Hampo Electronic Technology (翰普), with an IMU at about 500 Hz. One recording, solved as stereo and as cam0 alone.
+    lead: "Stereo fisheye colour module from Dongguan Hampo Electronic Technology (翰普), with an IMU at about 500 Hz. One recording, solved as stereo and as cam0 alone. A newer unit from Hampo has its own page: [Hampo 3436](/devices/hampo-3436/)."
     card: {name: "Stereo module", maker: Hampo, tags: [2 cameras, 505 Hz IMU]}
     components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
       cameras:
@@ -821,6 +821,57 @@ sensors:
         baseline: {auto: baseline}
         imu: {v: 505 Hz, tag: measured}
         output: {v: MP4 + IMU file, tag: measured}
+  hampo-3436:
+    try_it: {"folder": "hampo-3436", "config": "config/lite/cam_imu.yaml", "data": "data/hampo_3436_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in `data/full/`); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad.", "size": "about 1.3 GB", "time": "about 15 minutes on a desktop"}   # REPLAY_PENDING: clean download + pymvis 0.4.4
+    group: head-worn
+    key: hampo-3436
+    title: Hampo 3436
+    description: Head-worn global-shutter fisheye stereo with a 6-axis IMU at about 500 Hz, calibrated with MVIS on one recording.
+    lead: Head-worn stereo ego camera from Dongguan Hampo Electronic Technology (翰普), with two colour global-shutter fisheye cameras and a 6-axis IMU on a headband. Hampo says it is the 3372 design with a small PCB change for its mass-production housing. One 95-second recording of an AprilGrid, solved with MVIS for camera, IMU and time offsets.
+    card: {name: "3436", maker: Hampo, tags: [Global shutter, 2 cameras, 495 Hz IMU]}
+    components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
+      cameras:
+        - {maker: SmartSens, part: SC235HGS, count: 2, src: maker, via: "Hampo listing for the 3372", url: "https://hampotech.en.made-in-china.com/product/EzSYVaWDufhm/China-Hampo-Head-Worn-USB-Stereo-EGO-Camera-Global-Shutter-Dual-Lens-Microsecond-Imu-Sync-Robot-Learning-Vio-Slam-Research-3840X1080.html", note: "Hampo: the 3436 is the 3372 design; not confirmed on this unit"}
+      imus:
+        - {}
+    hardware:
+      - [Shutter, "Global: a rolling-shutter readout solved free comes out at 0.06 to 0.29 ms and changes nothing else", Measured]
+      - [Cameras, "2 × 1920×1200 at 30 fps, colour, in one side-by-side H.264 stream", Measured]
+      - [IMU, "6-axis, 495 Hz measured, 500 Hz set, carried in the video stream", Measured]
+      - [Sync, "Both cameras share one frame time; the stream gives each camera's exposure start and length", Measured]
+      - [Design, "The 3372 design with a small PCB change for the mass-production housing", Maker]
+      - [Image sensors, "SmartSens SC235HGS on Hampo's listing for the 3372; not confirmed on this unit", Maker]
+    dataset:
+      - [Recording, "94.9 s, 2,848 frames per camera"]
+      - [Format, "One H.264 file with both cameras side by side and the IMU in the stream, converted to EuRoC layout"]
+      - [Frames, "Normal frames, nothing blurred"]
+      - [Board, "AprilGrid 6×6, tag 35.2 mm, spacing 0.3"]
+      - ["Bags, configs and results", "__HUB:community/hampo-3436/__"]
+      - [Licence, "__LICENCE:community-hampo-3436__"]
+    method: "Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-13."
+    limits:
+      - One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
+      - Gyro scale solves 5 to 6 % above 1 on all axes. The IMU part isn't known, so we have not confirmed the cause.
+      - The recorder cuts off the last accelerometer sample of every frame; the bag fills each one in by interpolation.
+      - Gravity is set for Dongguan, the maker's city; where the recording was made isn't on record.
+    demo: {from: "hampo-3436_small", note: "The 3D scene MVIS recovered from this recording."}
+    header:
+      type: "Head-worn stereo ego camera: colour global-shutter fisheye cameras and a 6-axis IMU"
+      maker: {name: Dongguan Hampo Electronic Technology, url: "https://www.hampotech.com/"}
+      contact:
+        - {item: Name, v: "周宇华, sales manager"}
+        - {item: Email, v: cannychow@dghpdz.cn, url: "mailto:cannychow@dghpdz.cn"}
+        - {item: Office phone, v: "+86 769 8798 9852", url: "tel:+8676987989852"}
+      links: {product: "https://www.hampotech.com/3372-wifi-ego-camera-module-for-egocentric-data-collection-global-shutter-stereo-6-axis-imu-sd-recording-product/", product_label: "Same design: 3372"}
+      image: {kind: photo, file: hampo-3436.webp, alt: "Hampo 3436 stereo camera on its headband", credit: "Photo: Hampo, sent with the recording"}
+      foot: "Values measured in this recording · 1 recording, 94.9 s"
+      key_specs:
+        cameras: {v: "2 × 1920×1200, 30 fps, colour", tag: measured}
+        shutter: {v: Global, tag: measured, also: {v: "Global (3372 listing)", tag: maker, src: "https://hampotech.en.made-in-china.com/product/EzSYVaWDufhm/China-Hampo-Head-Worn-USB-Stereo-EGO-Camera-Global-Shutter-Dual-Lens-Microsecond-Imu-Sync-Robot-Learning-Vio-Slam-Research-3840X1080.html"}}
+        fov: {auto: fov}
+        baseline: {auto: baseline}
+        imu: {v: "6-axis, 495 Hz", tag: measured}
+        output: {v: "One H.264 file, IMU in the stream", tag: measured}
   gi-ego1:
     try_it: {"folder": "gi-ego1", "config": "config/cam_imu.yaml", "data": "data/gi_ego1_01.bag", "size": "about 980 MB", "time": "about 6 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: head-worn

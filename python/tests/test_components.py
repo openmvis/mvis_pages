@@ -148,7 +148,8 @@ def test_committed_catalog_matches_the_plan_totals():
     """Devices: 48 cameras and 20 IMUs; cameras without a named chip 11, IMUs 4 (2026-11-24: 45 after the second chip search
     on 2026-11-20, plus the D435i infrared pair, calibrated since 2026-11-24; 2026-11-25: plus the Astra S56's one calibrated
     camera and its IMU, chips not published; 2026-12-02: 53 / 16 / 22 / 6 with the Orbbec Gemini 2, three cameras and an
-    IMU, chips not published)."""
+    IMU, chips not published; 2026-12-13: 59 / 20 / 25 / 9 with the Hampo 3436, two cameras named on Hampo's 3372 listing
+    and an IMU not known)."""
     pub = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))
     c = C.catalog(pub, DATASETS, "/devices/", "/r/")["counts"]
-    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (57, 20, 24, 8)
+    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (59, 20, 25, 9)
