@@ -7,7 +7,8 @@ Needs rembg with SAM (not part of the site build): conda create -n rembg python=
     python site/scripts/cutout_photos.py vi-rig tum-vi-rig      # named photos
     python site/scripts/cutout_photos.py                        # every photo in python/data/photos/cutout_prompts.json
 
-Mask: SAM, one prompt per part (python/data/photos/cutout_prompts.json), or isnet when a photo has no prompts. Source:
+Mask: SAM, one prompt per part (python/data/photos/cutout_prompts.json), or isnet when a photo has no prompts; a source
+that is already transparent keeps its own alpha. Source:
 python/data/photos/cutout_src/<slug>.jpg when present (1600 wide), else python/data/photos/<slug>.jpg|png.
 Then: drop specks, fill small enclosed holes, closed-form matting in a thin band at the edge, unmix the old background
 from edge pixels, and fit to the card. A side the photo itself crops stays on the card edge.
@@ -30,10 +31,15 @@ WORK, W, H, MARGIN, BAND = 1600, 800, 533, 0.06, 3
 
 
 def source(slug: str) -> Image.Image:
+    """RGB, or RGBA when the file is already cut out (a maker PNG with transparency)."""
     f = PHOTOS / "cutout_src" / f"{slug}.jpg"
     if not f.exists():
         f = next(p for p in (PHOTOS / f"{slug}.jpg", PHOTOS / f"{slug}.png") if p.exists())
-    im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(f))
+    has_alpha = "A" in im.getbands() or "transparency" in im.info
+    im = im.convert("RGBA") if has_alpha else im.convert("RGB")
+    if has_alpha and np.asarray(im)[..., 3].min() == 255:
+        im = im.convert("RGB")
     return im.resize((WORK, round(im.height * WORK / im.width)), Image.LANCZOS)
 
 
@@ -106,7 +112,12 @@ if __name__ == "__main__":
     for slug in sys.argv[1:] or list(PROMPTS):
         spec = PROMPTS.get(slug)
         im = source(slug)
-        out = card(matte(im, clean(mask(im, spec, sam), spec["hole"] if spec else 300)))
+        if im.mode == "RGBA":
+            # already cut out: keep its alpha. Converting to RGB would bring back what the maker hid under
+            # alpha 0 (alg-avs111c: a floor reflection, which isnet then cut as a ragged band under the device)
+            out = card(np.asarray(im).astype(np.float64) / 255)
+        else:
+            out = card(matte(im, clean(mask(im, spec, sam), spec["hole"] if spec else 300)))
         dst = PHOTOS / f"{slug}.webp"
         out.save(dst, "WEBP", quality=88, method=6, alpha_quality=100)
         copies = [p for p in PUBLIC.glob(f"*/*/{slug}.webp") if p.parts[-3] in ("sensors", "examples")]
