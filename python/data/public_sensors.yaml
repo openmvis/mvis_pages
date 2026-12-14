@@ -833,7 +833,7 @@ sensors:
       cameras:
         - {maker: SmartSens, part: SC235HGS, count: 2, src: maker, via: "Hampo listing for the 3372", url: "https://hampotech.en.made-in-china.com/product/EzSYVaWDufhm/China-Hampo-Head-Worn-USB-Stereo-EGO-Camera-Global-Shutter-Dual-Lens-Microsecond-Imu-Sync-Robot-Learning-Vio-Slam-Research-3840X1080.html", note: "Hampo: the 3436 is the 3372 design; not confirmed on this unit"}
       imus:
-        - {}
+        - {maker: TDK InvenSense, part: ICM-42688-P, src: maker, via: "named by Hampo's EGO project manager, no public link"}
     hardware:
       - [Shutter, "Global: a rolling-shutter readout solved free comes out at 0.06 to 0.29 ms and changes nothing else", Measured]
       - [Cameras, "2 × 1920×1200 at 30 fps, colour, in one side-by-side H.264 stream", Measured]
@@ -841,6 +841,7 @@ sensors:
       - [Sync, "Both cameras share one frame time; the stream gives each camera's exposure start and length", Measured]
       - [Design, "The 3372 design with a small PCB change for the mass-production housing", Maker]
       - [Image sensors, "SmartSens SC235HGS on Hampo's listing for the 3372; not confirmed on this unit", Maker]
+      - [IMU chip, "TDK ICM-42688-P, named by Hampo. Its accelerometer at ±8 g (4096 LSB/g) fits this recording; its gyroscope at ±1000 °/s (32.8 LSB/(°/s)) reads 5 to 6 % low here", Maker]
     dataset:
       - [Recording, "94.9 s, 2,848 frames per camera"]
       - [Format, "One H.264 file with both cameras side by side and the IMU in the stream, converted to EuRoC layout"]
@@ -851,7 +852,7 @@ sensors:
     method: "Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-13."
     limits:
       - One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
-      - Gyro scale solves 5 to 6 % above 1 on all axes. The IMU part isn't known, so we have not confirmed the cause.
+      - Gyro scale solves 5 to 6 % above 1 on all axes, against a scale tolerance of about 0.5 % for the ICM-42688-P. The cause is likely in how the recorder converts the gyro data; not confirmed.
       - The recorder cuts off the last accelerometer sample of every frame; the bag fills each one in by interpolation.
       - Gravity is set for Dongguan, the maker's city; where the recording was made isn't on record.
     demo: {from: "hampo-3436_small", note: "The 3D scene MVIS recovered from this recording."}

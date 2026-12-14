@@ -421,8 +421,12 @@
    ],
    "imus": [
     {
+     "maker": "TDK InvenSense",
+     "part": "ICM-42688-P",
+     "via": "named by Hampo's EGO project manager, no public link",
      "count": 1,
-     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+     "src": "Maker",
+     "html": "<span class=\"cl imu\" title=\"named by Hampo&#x27;s EGO project manager, no public link\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>TDK InvenSense</b> <span class=p>ICM-42688-P</span></span></span>"
     }
    ]
   },
@@ -1056,10 +1060,10 @@
   },
   "imus": {
    "total": 25,
-   "not_known": 9,
+   "not_known": 8,
    "by_maker": {
     "Bosch": 8,
-    "TDK InvenSense": 8
+    "TDK InvenSense": 9
    }
   }
  },
@@ -1518,7 +1522,7 @@
    "kind": "imus",
    "maker": "TDK InvenSense",
    "key": "tdk-invensense",
-   "on_devices": 8,
+   "on_devices": 9,
    "in_datasets": 5,
    "parts": [
     {
@@ -1552,6 +1556,18 @@
       {
        "name": "AVS115D-Y stereo",
        "href": "/devices/alg-avs115d/",
+       "count": 1,
+       "dataset": false
+      }
+     ]
+    },
+    {
+     "part": "ICM-42688-P",
+     "tags": [],
+     "uses": [
+      {
+       "name": "3436",
+       "href": "/devices/hampo-3436/",
        "count": 1,
        "dataset": false
       }
@@ -1708,11 +1724,6 @@
    {
     "name": "Stereo module",
     "href": "/devices/hampo/",
-    "count": 1
-   },
-   {
-    "name": "3436",
-    "href": "/devices/hampo-3436/",
     "count": 1
    },
    {
