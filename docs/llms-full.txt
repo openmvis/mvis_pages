@@ -14520,15 +14520,20 @@ $t_{ga}$ ms | −0.11 ± 0.25 |
 
 Published by the maker |
 Maker | Shenzhen Tujian Intelligent Technology (深圳市图间智能科技有限公司) |
-Image sensor | SmartSens SC136HGS, RGB, global shutter, back-illuminated, 4 × 4 µm pixels |
-Wide lenses (cam2, cam3) | 1.67 mm, F2.0, M12; 200° diagonal, 174° × 139° |
-Narrow lenses (cam0, cam1) | 1.79 mm, F2.0, M12; 160° diagonal, 133° × 112° |
-Synchronization | Camera to camera 10 µs, camera to IMU 100 µs on the sheet; identical camera stamps in this recording |
+Image sensor | SmartSens SC136HGS (SmartGS-2 Plus), RGB, global shutter, 4 × 4 µm pixels, 1/2.7" |
+Cameras | 4 × 1280×1024; 10, 15, 20, 30 or 60 fps selectable (60 nominal) |
+Wide lenses (outer pair, cam2, cam3) | 1.67 mm, F2.0, M12, 3 MP; 200° diagonal, 174° × 139°; distortion under 43.6 % |
+Narrow lenses (middle pair, cam0, cam1) | 1.79 mm, F2.0, M12, 3 MP; 160° diagonal, 133° × 112°; distortion under 22.4 % |
+Synchronization | FPGA hardware sync: camera to camera under 10 µs, camera to IMU under 100 µs; identical camera stamps in this recording |
+External sync | 1 PPS + GPRMC in or out over GPIO, trigger input; several modules or a Livox Mid-360 can share one time base |
+IMU | 200, 400 or 800 Hz selectable |
 IMU chip | Bosch BMI088 |
-Link and power | USB 3.0, UVC; 1.5–2 W at 5 V |
+Size and weight | Controller 7.6 × 3.0 cm, camera boards 2.5 × 2.5 cm; 65 g |
+Link and power | USB 3.0, UVC, firmware update over USB; 1.5–2 W at 5 V |
+Operating temperature | −20 °C to 70 °C |
 Measured in these recordings |
-Cameras | 4 × 1280×1024; 30 fps on the sheet, 15 Hz in this recording |
-IMU | 200 Hz |
+Camera rate here | 15 Hz in this recording |
+IMU rate here | 200 Hz in this recording |
 Calibrated field of view | cam0 131° × 110° · cam1 131° × 110° · cam2 170° × 137° · cam3 ~170° × 137° |
 
 Sales contact Provided by the maker
@@ -24483,8 +24488,8 @@ ALG AVS111C-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
 ALG AVS115D-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
 | TDK InvenSense ICM-45686 named by ALG, no public link
 |
-CyperStereo four-camera module 4 cameras · 1 IMU | SmartSens SC136HGS ×4 maker's product manual, no public link
-| Bosch BMI088 maker's product manual, no public link
+CyperStereo four-camera module 4 cameras · 1 IMU | SmartSens SC136HGS ×4 maker's product manual v2, no public link
+| Bosch BMI088 maker's product manual v2, no public link
 |
 Hampo stereo module 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · the closest published model; our unit is not confirmed to be a 3372
 | IMU not known
