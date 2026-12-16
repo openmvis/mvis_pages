@@ -292,3 +292,29 @@ def test_discussion_blocks_are_escaped_and_optional():
     assert h.index("one") < h.index("<table") < h.index("end")
     c = discussion_html({"discussion": [{"title": "T", "text": ["Turn on `a: {b: <c>}`."], "after": ["`d`"]}]})
     assert "<p>Turn on <code>a: {b: &lt;c&gt;}</code>.</p>" in c and c.endswith("<p><code>d</code></p>")
+
+
+NEO = {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_to": "2026-12-16"}
+
+
+def test_visit_count_sits_under_the_chips_with_a_bar_per_week_and_a_foot_link(variant):
+    from mvis_site.lint import public_problems
+    html = _header(variant, dict(F.pub_entry("photo"), _visits=NEO))
+    seen = html[html.index("<p class=sd-seen"):html.index("</p>", html.index("<p class=sd-seen")) + 4]
+    assert "<b>49</b> visits since 2026-11-20" in seen and seen.count("<rect") == 4
+    assert all(f'height="{h}"' in seen for h in ("10", "5.7", "3.8")) and 'aria-label="Visits per week, oldest first: 21, 12, 8, 8"' in seen
+    assert html.index("class=sd-chips") < html.index("class=sd-seen") < html.index("<figure class=sd-plate")
+    assert H.e(H.VISITS_FOOT.format("2026-12-16")) + ' <a href="/about/license/#analytics">How we count</a></p>' in html
+    assert "visitor" not in html.lower() and public_problems(seen) == [] and public_problems(H.VISITS_FOOT) == []
+
+
+def test_no_count_under_the_threshold_or_without_an_entry(variant):
+    plain = _header(variant, F.pub_entry("photo"))
+    assert "sd-seen" not in plain and H.VISITS_HOW not in plain
+    assert _header(variant, dict(F.pub_entry("photo"), _visits=dict(NEO, visits=9))) == plain
+
+
+def test_a_zero_week_is_a_stub_on_the_baseline():
+    svg = H.visits_bars([3, 5, 0, 4])
+    assert svg.count("class=z") == 1 and '<rect class=z x="9" y="9" width="3" height="1" rx=".75"/>' in svg
+    assert 'viewBox="0 0 16.5 10" width="16.5"' in svg

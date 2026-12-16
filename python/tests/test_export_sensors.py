@@ -1,3 +1,4 @@
+import datetime
 import json
 import shutil
 
@@ -255,3 +256,58 @@ def test_figure_json_cuts_float_noise_and_keeps_the_rest():
     b = {"xyz": [[-0.006552033990114329, 0.09978512339318111]], "n": 3, "label": "cam0", "t": [1875.7, 0.0]}
     assert X.figure_json(a) == X.figure_json(b)          # last-digit platform noise is gone
     assert json.loads(X.figure_json(a)) == {"xyz": [[-0.006552034, 0.09978512]], "n": 3, "label": "cam0", "t": [1875.7, 0.0]}
+
+
+def _visits(**devices):
+    return {"counted_from": "2026-11-13", "counted_to": "2026-12-16",
+            "devices": devices or {"rig-photo": {"visits": 12, "since": "2026-11-18", "weekly": [3, 5, 0, 4]}}}
+
+
+def _row(**kw):
+    return {"visits": 12, "since": "2026-11-18", "weekly": [3, 5, 0, 4], **kw}
+
+
+@pytest.mark.parametrize("doc, match", [
+    (_visits(nope=_row()), "nope: not in public_sensors"),
+    (_visits(**{"rig-photo": _row(visits=9, weekly=[9])}), "at least 10"),
+    (_visits(**{"rig-photo": _row(visits=True)}), "at least 10"),
+    (_visits(**{"rig-photo": _row(visits=10)}), "sum to no more"),
+    (_visits(**{"rig-photo": _row(weekly=[0, 5, 4])}), "start with a visit"),
+    (_visits(**{"rig-photo": _row(weekly=[])}), "1 to 5"),
+    (_visits(**{"rig-photo": _row(weekly=[2] * 6)}), "1 to 5"),
+    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "1 to 5"),
+    (_visits(**{"rig-photo": _row(since="2026-11-12")}), "outside"),
+    (_visits(**{"rig-photo": _row(since="2026-12-17")}), "outside"),
+    (_visits(**{"rig-photo": _row(since=datetime.date(2026, 11, 18))}), "since must be a quoted"),
+    (_visits(**{"rig-photo": _row(raw_sessions=20)}), "exactly visits, since and weekly"),
+    ({**_visits(), "counted_to": datetime.date(2026, 12, 16)}, "counted_to must be a quoted"),
+    ({**_visits(), "total": 12}, "exactly counted_from"),
+])
+def test_check_visits_names_each_problem(doc, match):
+    found = X.check_visits(doc, {"rig-photo"})
+    assert any(match in x for x in found), found
+
+
+def test_the_committed_visits_file_is_public_safe():
+    text = (DATA / "device_visits.yaml").read_text()
+    doc = yaml.safe_load(text)
+    assert X.check_visits(doc, set(X.public_sensors()["sensors"])) == []
+    assert "components" not in doc["devices"] and "raw_sessions" not in text and list(doc["devices"]) == sorted(doc["devices"])
+    v = X.device_visits(X.public_sensors())
+    assert v["robobaton-neo"] == {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_to": "2026-12-16"}
+
+
+def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(X, "DATA", tmp_path)
+    assert X.device_visits({"sensors": {}}) == {}
+    (tmp_path / "device_visits.yaml").write_text(yaml.safe_dump(_visits()))
+    with pytest.raises(SystemExit, match="rig-photo: not in public_sensors"):
+        X.device_visits({"sensors": {}})
+
+
+def test_render_shows_the_count_only_on_the_page_with_an_entry(world):
+    v = {"rig-photo": {**_row(), "counted_to": "2026-12-16"}}
+    plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", v)
+    head = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"])["parts"]["header"] for s in ("rig-photo", "rig-groups", "rig-old")}
+    assert "sd-seen" in head["rig-photo"] and "sd-seen" not in head["rig-groups"] and "sd-seen" not in head["rig-old"]
+    assert "<b>12</b> visits since 2026-11-18" in head["rig-photo"] and plan.problems == []

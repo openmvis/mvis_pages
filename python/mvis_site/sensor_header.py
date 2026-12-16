@@ -58,6 +58,33 @@ def fov_spec(v: dict) -> dict:
     return {"item": "Calibrated field of view", "v": " · ".join(f"cam{i} {fov_pair(f)}" for i, f in enumerate(v["fov"]))}
 
 
+MIN_VISITS = 10   # pages under this many visits show no count; the mira publish script uses the same constant
+VISITS_HOW = "/about/license/#analytics"
+VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
+
+
+def visits_bars(weekly: list[int]) -> str:
+    """A tiny bar mark, one bar per week, oldest first; 1 unit = 1 px. A zero week is a stub on the baseline."""
+    top = max(weekly)
+    bars = []
+    for i, w in enumerate(weekly):
+        h = max(1, round(10 * w / top, 1))
+        z = " class=z" if w == 0 else ""
+        bars.append(f'<rect{z} x="{4.5 * i:g}" y="{round(10 - h, 1):g}" width="3" height="{h:g}" rx=".75"/>')
+    width = f"{4.5 * len(weekly) - 1.5:g}"
+    label = "Visits per week, oldest first: " + ", ".join(map(str, weekly))
+    return f'<svg viewBox="0 0 {width} 10" width="{width}" height="10" role=img aria-label="{e(label)}">{"".join(bars)}</svg>'
+
+
+def visits_html(v: dict | None) -> str:
+    """The visit count under the part chips; nothing without an entry or under MIN_VISITS."""
+    if not v or v["visits"] < MIN_VISITS:
+        return ""
+    tip = (f"Outside visits to this page from {v['since']} to {v['counted_to']}. A visit is the first view of the page from one browser "
+           "in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right.")
+    return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span><b>{v["visits"]}</b> visits since {e(v["since"])}</span></p>'
+
+
 KEY_ROWS = [("cameras", "Cameras"), ("shutter", "Shutter"), ("fov", "Field of view"), ("baseline", "Baseline"), ("imu", "IMU"), ("output", "Output")]
 
 def thanks_html(t: dict | None) -> str:
@@ -103,10 +130,12 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     cap = f'<a href="{e(img["url"])}">{e(img["credit"])}</a>' if img.get("url") else e(img["credit"])
     comps = p["components"]  # one label per part, each ending in its source; the Cameras and IMUs page lists them all
     chips = '<p class=sd-chips>' + "".join(label_html(k, x, link=True) for k in KINDS for x in comps[k]) + '</p>'
-    return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}</div>'
+    seen = visits_html(p.get("_visits"))
+    seen_foot = f' · {e(VISITS_FOOT.format(p["_visits"]["counted_to"]))} <a href="{VISITS_HOW}">How we count</a>' if seen else ""
+    return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}{seen}</div>'
             f'<figure class=sd-plate><div class=sd-frame>{art}</div><figcaption>{cap}</figcaption></figure>'
             f'<div class=sd-cta><div class=sd-buttons>{btn}</div>{more}</div>'
-            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}</p></div></div>{thanks_html(p.get("thanks"))}</div>')
+            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{seen_foot}</p></div></div>{thanks_html(p.get("thanks"))}</div>')
 
 
 def _decode(a):
