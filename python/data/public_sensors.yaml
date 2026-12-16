@@ -730,19 +730,24 @@ sensors:
     card: {name: "CyperStereo", maker: Tujian, tags: [Global shutter, 4 cameras, 200 Hz IMU]}
     components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
       cameras:
-        - {maker: SmartSens, part: SC136HGS, count: 4, src: maker, via: "maker's product manual, no public link"}
+        - {maker: SmartSens, part: SC136HGS, count: 4, src: maker, via: "maker's product manual v2, no public link"}
       imus:
-        - {maker: Bosch, part: BMI088, src: maker, via: "maker's product manual, no public link"}
+        - {maker: Bosch, part: BMI088, src: maker, via: "maker's product manual v2, no public link"}
     hardware:
       - [Maker, Shenzhen Tujian Intelligent Technology (深圳市图间智能科技有限公司), Maker]
-      - [Image sensor, "SmartSens SC136HGS, RGB, global shutter, back-illuminated, 4 × 4 µm pixels", Maker]
-      - [Cameras, "4 × 1280×1024; 30 fps on the sheet, 15 Hz in this recording", Measured]
-      - ["Wide lenses (cam2, cam3)", "1.67 mm, F2.0, M12; 200° diagonal, 174° × 139°", Maker]
-      - ["Narrow lenses (cam0, cam1)", "1.79 mm, F2.0, M12; 160° diagonal, 133° × 112°", Maker]
-      - [Synchronization, "Camera to camera 10 µs, camera to IMU 100 µs on the sheet; identical camera stamps in this recording", Maker]
-      - [IMU, "200 Hz", Measured]
+      - [Image sensor, "SmartSens SC136HGS (SmartGS-2 Plus), RGB, global shutter, 4 × 4 µm pixels, 1/2.7\"", Maker]
+      - [Cameras, "4 × 1280×1024; 10, 15, 20, 30 or 60 fps selectable (60 nominal)", Maker]
+      - [Camera rate here, "15 Hz in this recording", Measured]
+      - ["Wide lenses (outer pair, cam2, cam3)", "1.67 mm, F2.0, M12, 3 MP; 200° diagonal, 174° × 139°; distortion under 43.6 %", Maker]
+      - ["Narrow lenses (middle pair, cam0, cam1)", "1.79 mm, F2.0, M12, 3 MP; 160° diagonal, 133° × 112°; distortion under 22.4 %", Maker]
+      - [Synchronization, "FPGA hardware sync: camera to camera under 10 µs, camera to IMU under 100 µs; identical camera stamps in this recording", Maker]
+      - [External sync, "1 PPS + GPRMC in or out over GPIO, trigger input; several modules or a Livox Mid-360 can share one time base", Maker]
+      - [IMU, "200, 400 or 800 Hz selectable", Maker]
+      - [IMU rate here, "200 Hz in this recording", Measured]
       - [IMU chip, Bosch BMI088, Maker]
-      - [Link and power, "USB 3.0, UVC; 1.5–2 W at 5 V", Maker]
+      - [Size and weight, "Controller 7.6 × 3.0 cm, camera boards 2.5 × 2.5 cm; 65 g", Maker]
+      - [Link and power, "USB 3.0, UVC, firmware update over USB; 1.5–2 W at 5 V", Maker]
+      - [Operating temperature, "−20 °C to 70 °C", Maker]
     dataset:
       - [Recordings, "1 recording, 39.5 s, hand-held. 593 frames per camera, 7,893 IMU samples"]
       - [Format, ROS1 bag]
@@ -764,13 +769,13 @@ sensors:
         - {item: Email, v: support@tujian.com, url: "mailto:support@tujian.com"}
       links: {product: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/contents.html", product_label: "Product documentation", more: [{label: SDK, url: "https://github.com/Cyperstereo/CyperstereoSDK"}, {label: Calibration guide, url: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/tools/calibration_tool.html"}]}
       image: {kind: photo, file: cyperstereo.webp, alt: "CyperStereo controller board with four camera boards on cables", credit: "Photo: Tujian, CyperStereo product manual", url: "https://tujian.tech"}
-      foot: "Values measured in this recording · Maker values from the CyperStereo product manual, read 2026-11-11"
+      foot: "Values measured in this recording · Maker values from the CyperStereo product manual v2 (Tujian), read 2026-12-14"
       key_specs:
         cameras: {v: "4 × 1280×1024 RGB", tag: measured}
         shutter: {v: Global, tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/contents.html"}
         fov: {auto: fov, also: {v: "160° and 200° diagonal", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/contents.html"}}
         baseline: {auto: baseline}
-        imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI088", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
+        imu: {v: "200 Hz", tag: measured, also: {v: "Bosch BMI088, 200/400/800 Hz", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
         output: {v: "ROS bag", tag: measured, also: {v: "USB 3.0, UVC", tag: maker, src: "https://cyperstereo-sdk-docs-zh-cn.readthedocs.io/zh-cn/latest/src/product/spec_c100.html"}}
   hampo:
     try_it: {"folder": "hampo", "config": "config/lite/stereo/cam_imu.yaml", "data": "data/hampo_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.7 GB, in `data/full/`); the lite solve differs from them by at most 0.11 mm, 0.009 ms and 0.03 mrad. The single-camera solve runs on the same recording with `config/lite/cam0/cam_imu.yaml`.", "size": "about 2.2 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-06; replayed 2026-12-06 from a fresh Hub download with pymvis 0.4.4: matches the published lite solve
