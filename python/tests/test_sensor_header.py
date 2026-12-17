@@ -325,18 +325,18 @@ def test_under_ten_weeks_of_counts_the_pill_is_unchanged():
 
 def test_after_ten_weeks_the_pill_adds_the_recent_visits():
     seen = H.visits_html(dict(NEO, counted_to="2027-01-22"))   # 70 days
-    assert "<span><b>49</b> visits in the last 10 weeks · 49 since 2026-11-20</span>" in seen and seen.count("<rect") == 4
+    assert "<span><b>49</b> / <b>49</b> visits (last 10 weeks / since 2026-11-20)</span>" in seen and seen.count("<rect") == 4
     assert "The last 10 weeks run from 2026-11-13 to 2027-01-22." in seen
     assert 'aria-label="Visits per week, oldest first: 21, 12, 8, 8"' in seen
     late = H.visits_html(dict(NEO, weekly=[3, 0, 9], counted_to="2027-03-01"))
-    assert "<b>12</b> visits in the last 10 weeks · 49 since 2026-11-20" in late and "from 2026-12-21 to 2027-03-01" in late
+    assert "<b>12</b> / <b>49</b> visits (last 10 weeks / since 2026-11-20)" in late and "from 2026-12-21 to 2027-03-01" in late
 
 
 def test_after_ten_weeks_a_quiet_page_keeps_its_total_without_bars(variant):
     from mvis_site.lint import public_problems
     quiet = dict(NEO, weekly=[], counted_to="2027-03-01")
     seen = H.visits_html(quiet)
-    assert "<span><b>49</b> visits since 2026-11-20 · none in the last 10 weeks</span>" in seen and "<svg" not in seen and "Bars" not in seen
+    assert "<span><b>0</b> / <b>49</b> visits (last 10 weeks / since 2026-11-20)</span>" in seen and "<svg" not in seen and "Bars" not in seen
     html = _header(variant, dict(F.pub_entry("photo"), _visits=quiet))
     assert seen in html and H.VISITS_HOW in html and "visitor" not in html.lower() and public_problems(seen) == []
 

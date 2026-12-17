@@ -95,11 +95,11 @@ def visits_html(v: dict | None) -> str:
     start = (date.fromisoformat(v["counted_to"]) - timedelta(days=RECENT_DAYS)).isoformat()
     tip += f" The last {MAX_WEEKS} weeks run from {start} to {v['counted_to']}."
     recent = sum(v["weekly"])
-    if not recent:
+    if not recent:   # a quiet page keeps its total, with no bars
         tip = tip.replace(" Bars: visits per week, newest on the right.", "")
-        return f'<p class=sd-seen title="{e(tip)}"><span><b>{v["visits"]}</b> visits since {e(v["since"])} · none in the last {MAX_WEEKS} weeks</span></p>'
-    return (f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}'
-            f'<span><b>{recent}</b> visits in the last {MAX_WEEKS} weeks · {v["visits"]} since {e(v["since"])}</span></p>')
+    bars = visits_bars(v["weekly"]) if recent else ""
+    return (f'<p class=sd-seen title="{e(tip)}">{bars}<span><b>{recent}</b> / <b>{v["visits"]}</b> visits '
+            f'(last {MAX_WEEKS} weeks / since {e(v["since"])})</span></p>')
 
 
 KEY_ROWS = [("cameras", "Cameras"), ("shutter", "Shutter"), ("fov", "Field of view"), ("baseline", "Baseline"), ("imu", "IMU"), ("output", "Output")]
