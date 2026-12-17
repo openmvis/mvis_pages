@@ -294,7 +294,7 @@ def test_discussion_blocks_are_escaped_and_optional():
     assert "<p>Turn on <code>a: {b: &lt;c&gt;}</code>.</p>" in c and c.endswith("<p><code>d</code></p>")
 
 
-NEO = {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_to": "2026-12-16"}
+NEO = {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_from": "2026-11-13", "counted_to": "2026-12-16"}
 
 
 def test_visit_count_sits_under_the_chips_with_a_bar_per_week_and_a_foot_link(variant):
@@ -312,6 +312,33 @@ def test_no_count_under_the_threshold_or_without_an_entry(variant):
     plain = _header(variant, F.pub_entry("photo"))
     assert "sd-seen" not in plain and H.VISITS_HOW not in plain
     assert _header(variant, dict(F.pub_entry("photo"), _visits=dict(NEO, visits=9))) == plain
+
+
+# The pill as it rendered before the last-10-weeks number; under 10 weeks of counts it must not change by a byte.
+NEO_PILL = '<p class=sd-seen title="Outside visits to this page from 2026-11-20 to 2026-12-16. A visit is the first view of the page from one browser in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right."><svg viewBox="0 0 16.5 10" width="16.5" height="10" role=img aria-label="Visits per week, oldest first: 21, 12, 8, 8"><rect x="0" y="0" width="3" height="10" rx=".75"/><rect x="4.5" y="4.3" width="3" height="5.7" rx=".75"/><rect x="9" y="6.2" width="3" height="3.8" rx=".75"/><rect x="13.5" y="6.2" width="3" height="3.8" rx=".75"/></svg><span><b>49</b> visits since 2026-11-20</span></p>'
+
+
+def test_under_ten_weeks_of_counts_the_pill_is_unchanged():
+    assert H.visits_html(NEO) == NEO_PILL
+    assert H.visits_html(dict(NEO, counted_to="2027-01-21")) == NEO_PILL.replace("2026-12-16", "2027-01-21")   # 69 days
+
+
+def test_after_ten_weeks_the_pill_adds_the_recent_visits():
+    seen = H.visits_html(dict(NEO, counted_to="2027-01-22"))   # 70 days
+    assert "<span><b>49</b> visits in the last 10 weeks · 49 since 2026-11-20</span>" in seen and seen.count("<rect") == 4
+    assert "The last 10 weeks run from 2026-11-13 to 2027-01-22." in seen
+    assert 'aria-label="Visits per week, oldest first: 21, 12, 8, 8"' in seen
+    late = H.visits_html(dict(NEO, weekly=[3, 0, 9], counted_to="2027-03-01"))
+    assert "<b>12</b> visits in the last 10 weeks · 49 since 2026-11-20" in late and "from 2026-12-21 to 2027-03-01" in late
+
+
+def test_after_ten_weeks_a_quiet_page_keeps_its_total_without_bars(variant):
+    from mvis_site.lint import public_problems
+    quiet = dict(NEO, weekly=[], counted_to="2027-03-01")
+    seen = H.visits_html(quiet)
+    assert "<span><b>49</b> visits since 2026-11-20 · none in the last 10 weeks</span>" in seen and "<svg" not in seen and "Bars" not in seen
+    html = _header(variant, dict(F.pub_entry("photo"), _visits=quiet))
+    assert seen in html and H.VISITS_HOW in html and "visitor" not in html.lower() and public_problems(seen) == []
 
 
 def test_a_zero_week_is_a_stub_on_the_baseline():
