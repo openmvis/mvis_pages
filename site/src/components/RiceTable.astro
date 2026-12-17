@@ -1,0 +1,32 @@
+---
+// Every calibrated camera of /concepts/atlas-rice/: how many 16 px patches get a ray, how many the board checked, and
+// how many frames turn sharply. Data: src/data/atlas/rice.json (export_atlas_rice.py).
+import rice from '../data/atlas/rice.json';
+
+const pct = (a: number, n: number) => { const p = (100 * a) / n; return a === n ? '100 %' : `${Math.min(p, 99.9).toFixed(1)} %`; };
+---
+<div class="not-content rp-tw rt">
+  <table>
+    <thead><tr><th>Camera</th><th>With a ray</th><th>Board corner nearby</th><th>Sharp turns</th><th>Widest ray</th><th>Patches</th><th>Image [px]</th><th>Model</th></tr></thead>
+    <tbody>
+      {rice.devices.map((d: any) => d.cams.map((c: any, i: number) => (
+        <tr class={i ? '' : 'rt-first'}>
+          <th scope="row"><a href={d.page}>{d.label.split(':')[0]}</a> cam{c.id}</th>
+          <td>{pct(c.ray, c.n)}</td><td>{pct(c.seen, c.n)}</td><td>{c.turn}</td><td>{c.max_ray_deg.toFixed(1)}°</td>
+          <td>{c.n.toLocaleString('en-US')}</td><td>{c.size.join(' × ')}</td><td><code>{c.model}</code></td>
+        </tr>
+      )))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .rt { margin-block: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.35rem 0.45rem; text-align: right; white-space: nowrap; }
+  thead th { white-space: normal; vertical-align: bottom; border-bottom: 1px solid var(--sl-color-gray-4); }
+  th:first-child, th:last-child, td:last-child { text-align: left; }
+  tbody th { font-weight: 500; background: none; }
+  a { color: var(--sl-color-accent); }
+  .rt-first > * { border-top: 1px solid var(--sl-color-hairline); }
+</style>

@@ -1,0 +1,178 @@
+---
+// Device picker + two linked views of one camera's RICE frames: patches on the image, rays and frames on the unit
+// sphere. The first camera is drawn at build time (that is the whole figure without JavaScript); the script below
+// redraws with the same functions, src/scripts/rice-figure.js, and loads the data only when the figure comes near.
+import rice from '../data/atlas/rice.json';
+import { STATUS, describe, imageSvg, nearest, sphereSvg } from '../scripts/rice-figure.js';
+
+// Every camera has one frame of its public recording, resized, in public/media/concepts/atlas-rice/.
+const cams = rice.devices.flatMap((d: any) => d.cams.filter((c: any) => c.samples).map((c: any) => {
+  const key = `${d.slug}-cam${c.id}`;
+  return { key, cam: c, name: `${d.label.split(':')[0]} cam${c.id}`, model: c.model,
+    src: `/media/concepts/atlas-rice/${key}.jpg` };
+}));
+const first = cams[0];
+const start = nearest(first.cam, 0.8 * first.cam.size[0], 0.2 * first.cam.size[1]);
+const text = describe(start);
+const swatch = ['rf-k0', 'rf-k1', 'rf-k2', 'rf-k3'];
+---
+<figure class="not-content rf" data-rice>
+  <div class="rf-pick" role="group" aria-label="Choose a camera" hidden>
+    {cams.map((c, i) => (
+      <button type="button" data-cam={c.key} data-src={c.src} aria-pressed={String(i === 0)}>{c.name}<small>{c.model}</small></button>
+    ))}
+  </div>
+  <div class="rf-two">
+    <div>
+      <p class="rf-h">Image and patches</p>
+      <div class="rf-view rf-img" data-view="image" role="group" aria-label="Patches on the image. Arrow keys choose a patch."
+        set:html={imageSvg(first.cam, start, first.src)} />
+    </div>
+    <div>
+      <p class="rf-h">Rays and frames on the unit sphere</p>
+      <div class="rf-view rf-sph" data-view="sphere" role="group" aria-label="Unit sphere. Arrow keys turn it."
+        set:html={sphereSvg(first.cam, start)} />
+    </div>
+  </div>
+  <div class="rf-out" aria-live="polite">
+    <b data-o="where">{text.where}</b> <span data-o="ray">{text.ray}</span><br />
+    <span>Frame as log(R): <span data-o="log">{text.log}</span></span><br />
+    <span>Status: <span data-o="status">{text.status}</span></span>
+  </div>
+  <ul class="rf-legend">
+    {[3, 1, 2, 0].map((k) => <li><i class={swatch[k]}></i>{k === 3 ? 'no shading: ' : ''}{STATUS[k]}</li>)}
+    <li><i class="rf-kp"></i>one 16 px patch you can select; only some are drawn. The yellow box marks your choice and can be larger than the patch.</li>
+  </ul>
+  <p class="rf-legend"><span><b>Sphere:</b> <b class="rf-lx">x</b> <b class="rf-ly">y</b> <b class="rf-lz">z</b> are the frame axes, z is the ray.
+    Coloured frame: board corner nearby. Grey frame: none nearby. Dashed ring: 90° off the optical axis.</span></p>
+  <figcaption class="fig-note">
+    <span data-js hidden>Tap a patch or a frame. Drag the sphere to turn it. With the keyboard: Tab to a view, then the arrow keys.</span>
+    One grid cell spans <span data-o="cell">{first.cam.step}</span> patches each way.
+  </figcaption>
+</figure>
+
+<script>
+  import dataUrl from '../data/atlas/rice.json?url';   // fetched, not import(): a dynamic import here would change the search script's chunks
+  import { VIEW, clicked, describe, imageSvg, move, nearest, sphereNearest, sphereSvg } from '../scripts/rice-figure.js';
+
+  async function start(fig: HTMLElement) {
+    const rice = await (await fetch(dataUrl)).json();
+    const cams: Record<string, any> = {};
+    for (const d of rice.devices as any[]) for (const c of d.cams) cams[`${d.slug}-cam${c.id}`] = c;
+    const img = fig.querySelector<HTMLElement>('[data-view="image"]')!, sph = fig.querySelector<HTMLElement>('[data-view="sphere"]')!;
+    const out = (k: string) => fig.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const buttons = [...fig.querySelectorAll<HTMLButtonElement>('[data-cam]')];
+    let src = buttons[0].dataset.src!, cam = cams[buttons[0].dataset.cam!], view = { ...VIEW }, sel: number[];
+
+    const drawSphere = () => { sph.innerHTML = sphereSvg(cam, sel, view); };
+    const choose = (patch: number[]) => {
+      sel = patch;
+      img.innerHTML = imageSvg(cam, sel, src);
+      drawSphere();
+      const t: Record<string, string> = describe(sel);
+      for (const k in t) out(k).textContent = t[k];
+      out('cell').textContent = cam.step;
+    };
+    const corner = () => nearest(cam, 0.8 * cam.size[0], 0.2 * cam.size[1]);
+    for (const b of buttons) b.addEventListener('click', () => {
+      src = b.dataset.src!; cam = cams[b.dataset.cam!]; view = { ...VIEW };
+      for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+      choose(corner());
+    });
+
+    // Pointer position in the SVG's own units.
+    const at = (box: HTMLElement, e: PointerEvent | MouseEvent) => {
+      const svg = box.querySelector('svg')!;
+      return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse());
+    };
+    img.addEventListener('click', (e) => { const p = at(img, e); choose(clicked(cam, p.x, p.y)); });
+
+    let drag: { x: number; y: number; yaw: number; pitch: number; moved: boolean } | null = null;
+    sph.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ...view, moved: false }; sph.setPointerCapture(e.pointerId); });
+    sph.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      turnTo(drag.yaw + dx * 0.5, drag.pitch + dy * 0.5);
+    });
+    sph.addEventListener('pointerup', (e) => {
+      if (drag && !drag.moved) { const p = at(sph, e); choose(sphereNearest(cam, p.x, p.y, view)); }
+      drag = null;
+    });
+    sph.addEventListener('pointercancel', () => { drag = null; });
+    const turnTo = (yaw: number, pitch: number) => { view = { yaw, pitch: Math.max(-90, Math.min(90, pitch)) }; drawSphere(); };
+
+    const ARROW: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    img.addEventListener('keydown', (e) => { const a = ARROW[e.key]; if (a) { e.preventDefault(); choose(move(cam, sel, ...a)); } });
+    sph.addEventListener('keydown', (e) => { const a = ARROW[e.key]; if (a) { e.preventDefault(); turnTo(view.yaw + 10 * a[0], view.pitch + 10 * a[1]); } });
+
+    img.tabIndex = sph.tabIndex = 0;
+    fig.classList.add('rf-live');
+    fig.querySelectorAll<HTMLElement>('.rf-pick, [data-js]').forEach((x) => { x.hidden = false; });
+    choose(corner());
+  }
+
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { seen.unobserve(e.target); start(e.target as HTMLElement); }
+  }, { rootMargin: '400px' });
+  document.querySelectorAll('[data-rice]').forEach((f) => seen.observe(f));
+</script>
+
+<style is:global>
+  /* The SVG text is set by script, so these rules cannot be scoped; every class starts with rf-. */
+  :root { --rf-x: #c8372d; --rf-y: #1c8a4c; --rf-z: #2a66cc; --rf-turn: #b45309; }
+  :root[data-theme='dark'] { --rf-x: #ff7b70; --rf-y: #4fd08a; --rf-z: #7fb0ff; --rf-turn: #fbbf24; }
+  .rf { margin: 1.25rem 0; container-type: inline-size; }
+  .rf-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); gap: 0.4rem; margin-bottom: 0.9rem; }
+  .rf-pick[hidden] { display: none; }
+  .rf-pick button { min-height: 44px; padding: 0.3rem 0.6rem; border: 1px solid var(--sl-color-hairline); border-radius: 0.4rem;
+    background: var(--sl-color-bg); color: var(--sl-color-text); font: inherit; font-size: 0.85rem; line-height: 1.25; text-align: left; cursor: pointer; }
+  .rf-pick button small { display: block; color: var(--sl-color-gray-3); font-family: var(--sl-font-mono); font-size: 0.72rem; }
+  .rf-pick button:hover { border-color: var(--sl-color-accent); }
+  .rf-pick button[aria-pressed='true'] { border-color: var(--sl-color-accent); box-shadow: inset 0 0 0 1px var(--sl-color-accent); }
+  .rf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+  .rf-two > div { min-width: 0; }
+  .rf-h { margin: 0 0 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--sl-color-gray-2); }
+  .rf-view { border-radius: 0.4rem; }
+  .rf-view svg { display: block; width: 100%; max-height: 27rem; margin-inline: auto; }
+  .rf-view:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+  .rf-live .rf-img { cursor: crosshair; }
+  .rf-live .rf-sph { cursor: grab; touch-action: pan-y; user-select: none; }
+  .rf-view path, .rf-view rect, .rf-view circle { vector-effect: non-scaling-stroke; }
+  .rf-blank { fill: var(--sl-color-gray-5); }
+  .rf-c0 { fill: url(#rf-h0); } .rf-c1 { fill: url(#rf-h1); }
+  #rf-h0 rect { fill: #000; fill-opacity: 0.62; } #rf-h0 path { stroke: #fff; stroke-opacity: 0.55; vector-effect: none; }
+  #rf-h1 rect { fill: #000; fill-opacity: 0.28; } #rf-h1 path { stroke: #fff; stroke-opacity: 0.75; vector-effect: none; }
+  .rf-c2 { fill: #f59e0b; stroke: #f59e0b; stroke-width: 2; }
+  .rf-edge { stroke: #000; stroke-opacity: 0.45; stroke-width: 3; fill: none; }   /* keeps the white lines visible on a bright photo */
+  .rf-grid { stroke: #fff; stroke-opacity: 0.28; fill: none; }
+  .rf-dots { fill: none; stroke: #fff; stroke-opacity: 0.9; }
+  .rf-img .rf-halo { fill: none; stroke: #000; stroke-width: 6; }
+  .rf-sel { fill: none; stroke: #ffd24a; stroke-width: 3; }
+  .rf-ball { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-4); }
+  .rf-ring { fill: none; stroke: var(--sl-color-gray-5); }
+  .rf-rim { fill: none; stroke: var(--sl-color-gray-3); stroke-dasharray: 4 3; }
+  .rf-axis { stroke: var(--sl-color-gray-3); fill: none; }
+  .rf-off { stroke: var(--sl-color-gray-4); stroke-width: 1.2; }
+  .rf-x { stroke: var(--rf-x); } .rf-y { stroke: var(--rf-y); } .rf-z { stroke: var(--rf-z); }
+  .rf-x, .rf-y, .rf-z { stroke-width: 1.5; fill: none; }
+  .rf-big { stroke-width: 4; stroke-linecap: round; }
+  .rf-sph .rf-halo { stroke: var(--sl-color-bg); stroke-width: 8; stroke-linecap: round; }
+  .rf-ray { stroke: var(--sl-color-white); stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .rf-turn { fill: var(--rf-turn); fill-opacity: 0.75; }
+  .rf-view text { font-size: 13px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--sl-color-bg); stroke-width: 3px; }
+  .rf-view .rf-lab { font-size: 10px; font-weight: 400; fill: var(--sl-color-gray-2); }
+  text.rf-lx { fill: var(--rf-x); } text.rf-ly { fill: var(--rf-y); } text.rf-lz { fill: var(--rf-z); }
+  b.rf-lx { color: var(--rf-x); } b.rf-ly { color: var(--rf-y); } b.rf-lz { color: var(--rf-z); }
+  .rf-out { margin-top: 0.8rem; min-height: 5.2rem; font-size: 0.9rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .rf-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin: 0.6rem 0; padding: 0; font-size: 0.85rem; color: var(--sl-color-gray-2); }
+  .rf-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .rf-legend i { flex: none; width: 1.5rem; height: 1.1rem; border: 1px solid var(--sl-color-gray-4); border-radius: 0.2rem; }
+  .rf-k3 { background: transparent; }
+  .rf-legend .rf-kp { width: 1.1rem; background: var(--sl-color-gray-5); box-shadow: inset 0 0 0 3px var(--sl-color-gray-5), inset 0 0 0 5px #fff; }
+  .rf-k1 { background: repeating-linear-gradient(45deg, #fff 0 2px, #585858 2px 7px); }
+  .rf-k2 { background: #f59e0b; }
+  .rf-k0 { background: repeating-linear-gradient(-45deg, #aaa 0 1.5px, #222 1.5px 5px); }
+  @container (max-width: 35rem) { .rf-two { grid-template-columns: 1fr; } .rf-view svg { max-height: 22rem; } .rf-pick { grid-template-columns: 1fr 1fr; } }
+</style>

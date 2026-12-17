@@ -212,6 +212,7 @@ export default defineConfig({
           items: [
             { label: 'Notation & glossary', link: '/concepts/notation/' },
             { label: 'Camera model', link: '/concepts/camera-model/' },
+            { label: 'Atlas camera input', link: '/concepts/atlas-rice/' },
             { label: 'IMU model', link: '/concepts/imu-model/' },
             {
               label: 'Camera–IMU calibration math',

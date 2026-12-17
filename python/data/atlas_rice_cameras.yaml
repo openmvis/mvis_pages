@@ -1,0 +1,61 @@
+# Cameras on /concepts/atlas-rice/. Every value is one OpenMVIS calibration of a public recording, the same run as on
+# the linked page (that page's JSON rounds K and d to 5 decimals). Read by site/scripts/export_atlas_rice.py.
+#
+#   K      fx fy cx cy [px]; pixel (0, 0) is the centre of the first pixel
+#   d      radtan k1 k2 p1 p2 | equidistant, kb4 k1..k4 | eucm alpha beta
+#   r, t   p_cam = exp(r) p_cam0 + t: r in rad, t in mm
+#   th     largest angle off the optical axis of a board corner used by the solve [deg]
+#   topic  the image topic in the public recording (Dibuli: our cam0 is its /cam1, our cam1 its /cam0)
+#   figure true = the JSON also holds the patches the figure draws
+devices:
+  - slug: virig-4imus-3cams
+    label: "VI-Rig: 4 IMUs + 3 cameras"
+    page: /benchmark/examples/virig-4imus-3cams/
+    cams:
+      - {id: 0, topic: /blackfly/image_raw, model: radtan, size: [720, 540], K: [448.09983, 447.47535, 371.78814, 280.90431], d: [-0.31501213, 0.08470226, -0.00025599, -0.0002737], r: [0, 0, 0], t: [0, 0, 0], th: 55.4, figure: true}
+      - {id: 1, topic: /t265/fisheye1/image_raw, model: equidistant, size: [848, 800], K: [286.76326, 286.4192, 415.72169, 403.02887], d: [-0.00012689, 0.0286642, -0.02596565, 0.00206017], r: [0.01083, -0.00694, -0.012], t: [33.564, -54.66, -30.331], th: 64.7, figure: true}
+      - {id: 2, topic: /t265/fisheye2/image_raw, model: equidistant, size: [848, 800], K: [286.69526, 286.1472, 415.20521, 397.36511], d: [-0.00311707, 0.03661342, -0.03465537, 0.00555045], r: [0.00824, -0.01278, -0.013], t: [-30.188, -54.108, -30.285], th: 67.8}
+  - slug: realsense-d435i
+    label: RealSense D435i
+    page: /devices/realsense-d435i/
+    cams:
+      - {id: 0, topic: /cam0, model: radtan, size: [640, 480], K: [598.8269, 599.51365, 331.24659, 247.45342], d: [0.10513965, -0.21837607, 0.00169709, -0.00096736], r: [0, 0, 0], t: [0, 0, 0], th: 33.4}
+      - {id: 1, topic: /cam1, model: radtan, size: [640, 480], K: [386.40446, 387.46866, 322.28668, 236.8056], d: [0.00240511, -0.00217716, 0.00020076, -0.00039652], r: [0.00105, -0.00606, -0.00527], t: [-14.64, 0.292, -0.077], th: 45.4, figure: true}
+      - {id: 2, topic: /cam2, model: radtan, size: [640, 480], K: [386.19663, 387.28358, 322.72811, 237.13102], d: [0.00202301, -0.00080051, 0.00018435, -0.00054693], r: [0.0017, -0.00574, -0.00526], t: [-64.712, 0.382, -0.043], th: 45.8}
+  - slug: looper-insight9
+    label: Looper Insight 9
+    run: Robot arm 1
+    page: /devices/looper-insight9/
+    cams:
+      - {id: 0, topic: /cam0, model: equidistant, size: [544, 640], K: [333.86629, 333.86967, 271.89457, 318.2108], d: [-0.01990188, 0.01019698, -0.01095166, 0.00199408], r: [0, 0, 0], t: [0, 0, 0], th: 65.0, figure: true}
+      - {id: 1, topic: /cam1, model: equidistant, size: [544, 640], K: [333.8885, 333.90671, 269.25571, 318.1256], d: [-0.01928777, 0.0047916, -0.00015273, -0.00482686], r: [0.00162, 0.00296, -0.00153], t: [-99.213, 0.206, 0.141], th: 65.9}
+      - {id: 2, topic: /cam2, model: equidistant, size: [1920, 1088], K: [775.57447, 775.61721, 959.84043, 535.91627], d: [-0.03243581, -0.00776876, 0.01296306, -0.00658374], r: [-0.00002, 0.0024, 1.57047], t: [-0.032, -49.746, 0.812], th: 62.2, figure: true}
+  - slug: xq20
+    label: XQ20
+    run: Unit A
+    page: /devices/xq20/
+    cams:
+      - {id: 0, topic: /cam0/image_raw, model: equidistant, size: [1920, 1200], K: [601.56402, 601.46692, 965.26591, 632.087], d: [0.22798003, 0.50517452, -0.48094166, 0.17631346], r: [0, 0, 0], t: [0, 0, 0], th: 64.2, figure: true}
+      - {id: 1, topic: /cam1/image_raw, model: equidistant, size: [1920, 1200], K: [601.324, 601.3263, 952.65339, 563.79547], d: [0.23524678, 0.49041825, -0.46903379, 0.17016504], r: [-0.00902, -0.00637, -0.0005], t: [-60.308, 0.133, 0.182], th: 64.0}
+  - slug: tum-vi
+    label: TUM-VI
+    page: /benchmark/examples/tum-vi/
+    cams:
+      - {id: 0, topic: /cam0/image_raw, model: kb4, size: [1024, 1024], K: [382.76707, 382.75051, 509.8638, 514.16077], d: [0.00475522, -0.00353241, 0.00136654, -0.00060584], r: [0, 0, 0], t: [0, 0, 0], th: 79.7, figure: true}
+      - {id: 1, topic: /cam1/image_raw, model: kb4, size: [1024, 1024], K: [381.36351, 381.36406, 505.28573, 510.17737], d: [0.00521894, -0.00238465, 0.00033782, -0.00030734], r: [0.04735, -0.00076, 0.00079], t: [-101.108, -1.764, -1.488], th: 81.6}
+  - slug: dibuli-prism-a4l
+    label: Dibuli Prism-A4L
+    run: 1000 µs
+    page: /devices/dibuli-prism-a4l/
+    cams:
+      - {id: 0, topic: /cam1, model: eucm, size: [1280, 1024], K: [462.85228, 462.4092, 637.1212, 523.23598], d: [0.6583304, 1.0764293], r: [0, 0, 0], t: [0, 0, 0], th: 90.9, figure: true}
+      - {id: 1, topic: /cam0, model: eucm, size: [1280, 1024], K: [463.21148, 462.75727, 622.43862, 465.02409], d: [0.66082761, 1.06497493], r: [-0.0243, -1.55922, -0.01544], t: [-76.851, 1.829, -37.025], th: 97.5, figure: true}
+      - {id: 2, topic: /cam2, model: eucm, size: [1280, 1024], K: [464.86981, 464.39422, 603.73749, 507.12296], d: [0.657002, 1.08015325], r: [-0.01264, 0.0074, 0.00653], t: [74.775, 0.588, -1.053], th: 88.1}
+      - {id: 3, topic: /cam3, model: eucm, size: [1280, 1024], K: [463.85711, 463.88243, 637.30636, 488.19791], d: [0.66031363, 1.07278014], r: [-0.01269, 1.57919, 0.01736], t: [76.634, 0.563, -111.963], th: 91.3}
+  - slug: insta360-x6
+    label: Insta360 X6
+    run: Board at the front lens
+    page: /devices/insta360-x6/
+    cams:
+      - {id: 0, topic: /cam0/image_raw/compressed, model: kb4, size: [1920, 1920], K: [519.01064, 518.85722, 962.21735, 961.08552], d: [0.09305691, -0.02478489, 0.00191787, -0.00051244], r: [0, 0, 0], t: [0, 0, 0], th: 104.8, figure: true}
+      - {id: 1, topic: /cam1/image_raw/compressed, model: kb4, size: [1920, 1920], K: [518.32638, 518.10495, 960.20517, 961.81299], d: [0.09097226, -0.02224964, 0.00061707, -0.00029082], r: [0.0092, -3.13906, -0.00241], t: [-0.473, -0.026, -31.432], th: 102.9}
