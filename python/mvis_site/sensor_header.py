@@ -174,7 +174,7 @@ def proc_preview(v: dict) -> str:
 PROCESS_VIEWS_LEAD = ("<p>The path of the rig around the board, as MVIS solved it. To explore it:</p><ul class=list>"
                       "<li>Press <b>Play</b> or drag the bar to follow the path.</li><li>Use the <b>view buttons</b> to change the view.</li>"
                       "<li>Pick a <b>camera card</b> to put that camera on the frustum, the pyramid that shows its view.</li></ul>"
-                      "<p>Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.</p>")
+                      "<p>Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.</p>")
 
 
 def views_mb(v: dict) -> str:

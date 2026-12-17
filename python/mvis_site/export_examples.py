@@ -276,7 +276,7 @@ def process_part(slug: str, v: dict | None) -> str:
     if not v:
         return f"<div class=\"demo empty\"><b>Player waiting for the solve.</b> {PENDING}</div>"
     return ("<p>MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. "
-            "Press <b>Play</b> or drag the bar; pick a camera card to look through that camera. We publish no camera images.</p>"
+            "Press <b>Play</b> or drag the bar; pick a camera card to look through that camera. This player shows no camera images.</p>"
             + process_block(slug, v, 0, f"/media/examples/{slug}"))
 
 
