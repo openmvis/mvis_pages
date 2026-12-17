@@ -307,7 +307,7 @@ attribution to OpenMVIS and a link to the page.
 Exceptions, which keep their own terms:
 
 - Clips and figures made from a recording. Clips and figures on the homepage,
-the example pages and the device pages carry the licence of the recording
+the example pages, the device pages and the Atlas page carry the licence of the recording
 they are made from. Every recording is listed under Datasets.
 
 - Product photos on the device pages belong to their makers. Each is
@@ -458,6 +458,14 @@ Astro + Starlight | MIT |
 We count visits with GoatCounter on every page
 and MapMyVisitors on the homepage; neither uses
 cookies.
+
+Device pages with at least 10 visits show a count under the title. A visit is
+the first view of a page from one browser within 8 hours, so it is not a count
+of people. We take the count from our GoatCounter export about once a month,
+after leaving out crawlers and our own views. Each count starts on the date
+shown next to it, and no earlier than 2026-11-13, when our export starts.
+GoatCounter misses most visits from mainland China, so the counts run low.
+Pages with fewer visits show no count.
 
 ## Citing
 
@@ -4504,6 +4512,8 @@ images are from the Double Sphere paper’s data (Usenko et al., 2018); please c
 ## Related
 
 - Camera model
+
+- Atlas camera input and RICE: rays past 90° on a real lens
 
 - Camera calibration: choose a fisheye model
 
@@ -10085,7 +10095,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -10283,7 +10293,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -10490,7 +10500,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -10683,7 +10693,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -10871,7 +10881,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -11063,7 +11073,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -11256,7 +11266,7 @@ Reprojection is how far, in pixels, the detected corners lie from where the solv
 
 ## Calibration process
 
-MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. We publish no camera images.
+MVIS's own player, from this run: the detected board corners, then the rig's path as the solve refines it. Press Play or drag the bar; pick a camera card to look through that camera. This player shows no camera images.
 
 ## Solved rig
 
@@ -11503,7 +11513,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -11681,7 +11691,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -11886,7 +11896,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -12092,7 +12102,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -12357,7 +12367,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -12577,7 +12587,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -12748,7 +12758,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -12917,7 +12927,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -13133,7 +13143,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -13570,7 +13580,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -13884,7 +13894,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -14122,7 +14132,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -14395,7 +14405,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -14640,7 +14650,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -14892,7 +14902,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -15092,7 +15102,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -15291,7 +15301,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -15590,7 +15600,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -15855,7 +15865,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -16030,7 +16040,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -16254,7 +16264,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -16439,7 +16449,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -16727,7 +16737,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -17100,7 +17110,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -17444,7 +17454,7 @@ The path of the rig around the board, as MVIS solved it. To explore it:
 - Press Play or drag the bar to follow the path.
 - Use the view buttons to change the view.
 - Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. We publish no camera images.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
 
 ## Solved rig
 
@@ -19484,6 +19494,9 @@ It gives the same pixels as kb4 there.
 
 - Catadioptric (lens plus mirror): omni_radtan. It is experimental.
 
+Every model also gives the ray of a pixel. Atlas camera input and RICE shows those rays on
+real cameras.
+
 ### When a fit diverges
 
 Wide-FoV models can diverge on stereo
@@ -19578,6 +19591,322 @@ shutter_type : rolling
 
 In a camera–IMU config, use camera_input.estimate_readout: true (or per camera in camera_input.cameras[i]), or estimate.camera.tr: true.
 Practical guidance: Rolling shutter.
+
+
+---
+
+# Atlas camera input and RICE | OpenMVIS
+
+URL: https://openmvis.com/concepts/atlas-rice/
+
+Atlas is World Labs’ model that generates new views of a world. You tell it where
+each camera is and how its lens sees. It reads this through RICE (Rigid Invariant Camera Encoding): each image patch gets a
+small coordinate frame along its viewing ray, and Atlas compares patches by the relative pose of their frames.
+
+This page checks whether an OpenMVIS calibration can supply that camera input,
+on real calibrated devices.
+
+The answer first:
+
+- Yes, for the lenses Atlas names, in their usual form: each has an MVIS model that gives the same pixels. The paper
+prints no lens equations, so we used the textbook ones.
+
+- Mostly, for the devices: 8 of 19 cameras give a frame for every patch. The other 11 lose
+some image corners. The lowest is VI-Rig cam1 with 70 % of its patches.
+
+- Yes, for the poses inside a rig: the calibrated extrinsics are the relative camera poses. The path of a
+moving rig must come from somewhere else.
+
+- Exceptions:
+
+- MVIS has no Brown–Conrady model with a third radial term $k_3$, and no Kannala–Brandt model with asymmetric terms.
+The paper does not say whether Atlas’s data uses them.
+
+- Where the lens model ends, a patch has no ray.
+
+- On a lens that sees about 90° straight up or down, frames turn sharply near that spot.
+
+- Not run through Atlas: its code and weights are not released. We checked the camera input, not the images
+Atlas would make from it.
+
+## What Atlas takes as camera input
+
+- Patches: the image is split into patches of 16 × 16 pixels.
+
+- One ray per patch: the direction in which the camera sees the patch’s centre. This is where the lens model enters.
+
+- One pose per image: where the camera was and how it was turned.
+
+- RICE: the encoding that brings these into Atlas’s attention. It builds one frame per patch from ray and pose, the
+ray frame, and uses only the relative pose of two frames.
+
+- On this page: we build the ray frames and call them RICE frames. The attention step is inside Atlas.
+
+What it is not: Atlas is not a calibration method. It takes the poses as input and does not predict them. A
+calibration comes first.
+
+## Lenses: Atlas and MVIS
+
+- Setup: we projected rays with MVIS and with the textbook formula, $f = 500$ px, every 0.25° off axis, in 24 directions.
+
+- Agrees to: the last tested angle off axis up to which the two stay within $10^{-5}$ px. So 89.75° means all angles
+tested below 90°.
+
+- Stated or assumed: the first column says where the lens is named. The formula behind each name is our assumption.
+
+Atlas lens | MVIS model and settings | Status | Agrees to | Largest error up to there |
+Pinhole (paper); Rectilinear (blog demo) | radtan, all coefficients 0 | Exact | 89.75° | $0$ px |
+Barrel (paper), here $k_1 = -0.25$ | radtan, only $k_1$ used | Exact | 49°, where this lens folds | $0$ px |
+Pincushion (paper), here $k_1 = 0.25$ | radtan, only $k_1$ used | Exact | 89.75° | $0$ px |
+Brown–Conrady (paper) | radtan: $k_1\ k_2\ p_1\ p_2$ | Exact without $k_3$ | 89° | $7.9\times 10^{-6}$ px |
+Brown–Conrady with $k_3$ | none | Not supported | – | see below |
+Kannala–Brandt (paper) | kb4 | Exact with four terms | 114.25°, where this lens folds | $5.1\times 10^{-13}$ px |
+Equidistant fisheye (paper, blog demo) | kb4, all coefficients 0 | Exact | 179.75° | $6.4\times 10^{-13}$ px |
+Stereographic (blog demo) | ucm, $\alpha = 0.5$, fx = $f$ | Exact at that value | 179.75° | $1.5\times 10^{-7}$ px |
+Equisolid (blog demo) | double_sphere, $\xi = 1$, $\alpha = 1$, fx = $2f$ | Exact at those values | 179.75° | $5.1\times 10^{-13}$ px |
+Kannala–Brandt with asymmetric terms | none | Not supported | – | – |
+
+The Brown–Conrady row uses the coefficients of VI-Rig cam0, the Kannala–Brandt row those of TUM-VI cam0.
+
+- Decentered, not tested: the blog demo also has a Decentered tab, without a formula. If it means tangential terms,
+radtan covers them with $p_1\ p_2$.
+
+- The paper’s camera data: it names Kannala–Brandt and Brown–Conrady, but not how many coefficients. So we cannot tell
+whether it uses $k_3$ or the asymmetric terms.
+
+- What a missing $k_3$ costs: in our made-up example (640 × 480, $f = 500$ px, $k_3 = -0.02$), dropping it moves
+pixels by up to 13.3 px. Refitting $k_1\ k_2\ p_1\ p_2$ leaves
+0.12 px RMS and at most 1.9 px.
+
+- Exact values are not held in a solve: MVIS has no setting that fixes one coefficient, such as $\alpha = 0.5$.
+
+- Camera-only runs always estimate all of them.
+
+- Camera–IMU runs estimate or pin the whole lens, focal length included.
+
+- This does not matter for a real lens: the fitted coefficients describe it, and rays come from any MVIS model.
+
+- More than Atlas names: eucm, double_sphere, fov and omni_radtan also give rays. The paper does not mention them.
+
+Equations: Camera model.
+
+## RICE in four steps
+
+-
+Pixel to ray. Take the centre $(u, v)$ of patch $i$ and invert the lens model $\Pi$. The ray $\mathbf{d}_i$ has length 1.
+
+$\mathbf{d}_i = \Pi^{-1}(u, v)$
+
+-
+Ray to frame. Let $\mathbf{z}_i$ point along the ray. The image’s down direction $\mathbf{e}_y = [0\ 1\ 0]^\top$
+fixes the turn around it.
+
+$\begin{aligned}
+\mathbf{z}_i &= \mathbf{d}_i \\[2pt]
+\mathbf{x}_i &= \frac{\mathbf{e}_y \times \mathbf{z}_i}{\lVert \mathbf{e}_y \times \mathbf{z}_i \rVert} \\[2pt]
+\mathbf{y}_i &= \mathbf{z}_i \times \mathbf{x}_i
+\end{aligned}$
+
+-
+Add the camera pose. With the camera’s rotation ${}^{W}_{C}\mathbf{R}$ and position ${}^{W}\mathbf{p}_{C}$:
+
+$\mathbf{T}_i = \begin{bmatrix} {}^{W}_{C}\mathbf{R}\,[\mathbf{x}_i\ \mathbf{y}_i\ \mathbf{z}_i] & {}^{W}\mathbf{p}_{C} \\ \mathbf{0} & 1 \end{bmatrix}$
+
+-
+Compare two patches. Atlas only uses the relative pose of two patches:
+
+$\mathbf{M}_{ij} = \mathbf{T}_i^{-1}\,\mathbf{T}_j$
+
+- The world frame drops out: moving the whole rig changes no $\mathbf{M}_{ij}$.
+
+- Inside one image only the lens matters: the camera pose cancels. Intrinsics are enough.
+
+- Between images the relative pose and the scale matter too.
+
+- Stated or assumed: the axis directions and $\mathbf{M}_{ij}$ are from the paper. It does not say which pixel value
+is a patch centre; we use the geometric centre.
+
+## Try it: patches and rays of real cameras
+
+Every camera below uses its published MVIS calibration. Pick a camera, then a patch.
+
+Image and patches
+
+Rays and frames on the unit sphere
+
+Patch at pixel (551.5, 109.5) 31.9° off the optical axis, 68.6° from the image's vertical axis
+Frame as log(R): [0.368, 0.418, −0.079] rad
+Status: ray, and a board corner was found near this patch
+
+- no shading: ray, and a board corner was found near this patch
+- ray, but no board corner was found near this patch
+- ray, but the frame turns sharply to the next patch
+- the model gives no ray
+- one 16 px patch you can select; only some are drawn. The yellow box marks your choice and can be larger than the patch.
+Sphere: x y z are the frame axes, z is the ray.
+Coloured frame: board corner nearby. Grey frame: none nearby. Dashed ring: 90° off the optical axis.
+Tap a patch or a frame. Drag the sphere to turn it. With the keyboard: Tab to a view, then the arrow keys.
+One grid cell spans 4 patches each way.
+
+- Narrow or wide: the D435i covers a small cap of the sphere, the X6 more than half of it.
+
+- One-sided coverage: on Dibuli cam1, the board was only seen on one side of the image.
+
+- Empty corners: VI-Rig cam1 is a round fisheye image. Its model gives no ray near the corners.
+
+## All cameras, one by one
+
+Camera | With a ray | Board corner nearby | Sharp turns | Widest ray | Patches | Image [px] | Model |
+VI-Rig cam0 | 100 % | 91.6 % | 0 | 54.8° | 1,485 | 720 × 540 | radtan |
+VI-Rig cam1 | 69.8 % | 40.3 % | 0 | 87.2° | 2,650 | 848 × 800 | equidistant |
+VI-Rig cam2 | 75.8 % | 42.9 % | 0 | 89.9° | 2,650 | 848 × 800 | equidistant |
+RealSense D435i cam0 | 100 % | 99.9 % | 0 | 33.9° | 1,200 | 640 × 480 | radtan |
+RealSense D435i cam1 | 100 % | 96.9 % | 0 | 45.4° | 1,200 | 640 × 480 | radtan |
+RealSense D435i cam2 | 100 % | 96.2 % | 0 | 45.4° | 1,200 | 640 × 480 | radtan |
+Looper Insight 9 cam0 | 100 % | 90.1 % | 0 | 73.2° | 1,360 | 544 × 640 | equidistant |
+Looper Insight 9 cam1 | 100 % | 93.5 % | 0 | 75.3° | 1,360 | 544 × 640 | equidistant |
+Looper Insight 9 cam2 | 97.8 % | 64.8 % | 0 | 86.8° | 8,160 | 1920 × 1088 | equidistant |
+XQ20 cam0 | 100 % | 66.0 % | 0 | 66.7° | 9,000 | 1920 × 1200 | equidistant |
+XQ20 cam1 | 100 % | 62.5 % | 0 | 66.9° | 9,000 | 1920 × 1200 | equidistant |
+TUM-VI cam0 | 99.4 % | 70.9 % | 0 | 111.3° | 4,096 | 1024 × 1024 | kb4 |
+TUM-VI cam1 | 99.9 % | 71.2 % | 0 | 116.4° | 4,096 | 1024 × 1024 | kb4 |
+Dibuli Prism-A4L cam0 | 99.7 % | 93.1 % | 0 | 119.5° | 5,120 | 1280 × 1024 | eucm |
+Dibuli Prism-A4L cam1 | 99.4 % | 64.1 % | 0 | 120.5° | 5,120 | 1280 × 1024 | eucm |
+Dibuli Prism-A4L cam2 | 99.6 % | 90.9 % | 0 | 120.4° | 5,120 | 1280 × 1024 | eucm |
+Dibuli Prism-A4L cam3 | 99.7 % | 62.5 % | 0 | 119.4° | 5,120 | 1280 × 1024 | eucm |
+Insta360 X6 cam0 | 84.2 % | 79.7 % | 36 | 112.0° | 14,400 | 1920 × 1920 | kb4 |
+Insta360 X6 cam1 | 84.5 % | 74.5 % | 35 | 113.4° | 14,400 | 1920 × 1920 | kb4 |
+
+- With a ray: these patches get a valid RICE frame. For the others, the pixel lies past the point where the lens model ends: its fold, or 90° for equidistant.
+
+- Board corner nearby: a detected corner within 32 px (our choice), and no further off axis than the widest corner the solve
+used. Elsewhere the ray is the model’s extrapolation: valid, but not checked by the calibration board.
+
+- Lowest coverage: VI-Rig cam1 and cam2, with 40 % and 43 %.
+On Dibuli cam1 and cam3, both XQ20 cameras and Looper cam2, the board missed more than a third of the patches.
+
+- Checks: every ray projects back to its pixel within $10^{-5}$ px, and every frame is a rotation to $10^{-15}$.
+This tests the math, not how accurate each calibration is.
+
+- Sharp turns: patches whose frame turns more than 30° to a neighbour, see the next section.
+
+- Widest ray: the largest angle off the optical axis of any patch with a ray.
+
+- Patches: 16 px at the camera’s full resolution.
+
+## Straight up and down: the two sharp spots
+
+The frame needs $\mathbf{e}_y \times \mathbf{z}_i$. For a ray straight down or up the image’s vertical axis, this is zero
+and the frame has no x axis. Close to it, the x axis swings round from patch to patch. The paper does not discuss this.
+
+Insta360 X6 cam0 at the bottom of the image, seen along the image's vertical axis (circle in the middle). One arrow per
+16 px patch: its frame's x axis. Orange and thick: more than 30° away from a neighbour's.
+
+- What drives it: the image must reach close to 90° straight up or down. A wide lens alone is not enough: TUM-VI and
+Dibuli have rays past 110°, but their images stop 14° or more from the vertical axis.
+
+- At full size only the Insta360 X6 shows it: 36 patches on cam0 and 35 on cam1 turn more than
+30° to a neighbour. The limit of 30° is our choice.
+
+- At the paper’s largest image size the X6 image shrinks to 720 × 720. Then it is 39 and
+37 of 2,025 patches, about 2 %.
+VI-Rig cam1 then has 2 such patches too, outside the part the board reached.
+
+- These frames are still valid. No patch centre hits the axis exactly. Only the change between neighbours is large.
+
+- Effect on Atlas: unknown without the model.
+
+- Simple way around it: crop the top and bottom of the image.
+
+## Two cameras: calibrated extrinsics
+
+Here the relative pose $\mathbf{M}_{ij}$ goes from a patch of VI-Rig cam0 (radtan) to one of cam1 (equidistant). Each pair has
+nearly the same viewing direction, 1.0° to 1.7° apart. The two patches need not show the same object.
+
+Pair | cam0 patch [px] | cam1 patch [px] | $\log(\mathbf{R})$ of $\mathbf{M}_{ij}$ [rad] | Translation of $\mathbf{M}_{ij}$ [mm] |
+centre | 375.5, 285.5 | 423.5, 407.5 | [−0.0164, 0.0256, 0.0121] | [−34.3, 54.3, 30.3] |
+top left | 119.5, 125.5 | 247.5, 295.5 | [0.0183, −0.0061, 0.0192] | [−11.5, 65.9, 23.7] |
+bottom right | 599.5, 445.5 | 567.5, 503.5 | [0.0061, 0.0164, 0.0108] | [−44.6, 48.3, 26.8] |
+
+- Two lens models, one format: after step 1 both cameras are only rays and poses.
+
+- World frame: we moved the rig by 20 random rigid motions, for 1,453,840 patch pairs. No entry of
+$\mathbf{M}_{ij}$ changed by more than $10^{-14}$.
+
+- Scale: MVIS gives metres. The paper rescales each scene by its depth, which a calibration does not contain.
+
+## Get the rays from your own calibration
+
+This reads an MVIS camera–IMU result and builds steps 1 and 2 for one camera:
+
+import numpy as np
+
+from mvis.camera import create_camera_model
+
+from mvis.camera.batch import bearings_many
+
+from mvis.recalib import load_rig_calib
+
+cam = load_rig_calib ( " cam_imu_calib.yaml " ).cams[ 0 ]
+
+lens = create_camera_model ( cam.model , * cam.K , distortion_coeffs = cam.dist )
+
+w, h = 1024 , 1024 # your image size
+
+u, v = np. meshgrid ( * (np. arange ( n // 16 ) * 16 + n % 16 / 2 + 7.5 for n in (w, h)) )
+
+z = bearings_many ( lens , np. stack ( [ u, v ], - 1 )) # (rows, cols, 3); NaN = no ray
+
+x = np. cross ( [ 0 , 1 , 0 ], z )
+
+x /= np.linalg. norm ( x , axis =- 1 , keepdims = True )
+
+frames = np. stack ( [ x, np. cross ( z , x ) , z ], - 1 ) # (rows, cols, 3, 3)
+
+- Version: run with the public release v0.4.4 and with the MVIS code behind this page.
+
+- kb4: complete, also past 90°.
+
+- radtan on a wide lens: bearings_many can miss rays the lens has. On VI-Rig cam0 it returns 730 of 1,485.
+Fill the gaps with ray(cam.model, cal, (u, v), tol_px=1e-9) from mvis.analysis.views.geometry, where cal is
+K followed by dist. It found the other 755.
+
+- eucm, ucm and double_sphere: bearings_many stops at 90°. Past it, use unproject_eucm, unproject_ucm or
+unproject_double_sphere from mvis.calibration.factors.custom_projections.
+
+- Resized or cropped image: map the new patch centres back to the original pixels first. The calibration stays as it is.
+
+## Limits
+
+- Nothing was run through Atlas: there is no released code or model. World Labs plans a release in early 2027.
+- Lens formulas are assumed: the paper and the blog name the lenses without equations.
+- Wide lenses: the widest view the paper states is 120°. Valid input for the X6 does not mean good images.
+- Image corners: the paper does not say what to do with a patch that has no ray.
+- Rolling shutter: Atlas gives each image one pose. MVIS calibrates the readout time, but the paper does not mention such an input.
+- Moving cameras: a calibration has no trajectory of your scene. Take the poses from SLAM or structure from motion.
+- Calibration accuracy: not tested here. See each device’s page.
+- Who ran it: we ran every calibration and every check.
+
+## Sources and data
+
+- Paper: World Labs, Atlas: Autoregressive View Synthesis from Reconstruction to Generation, arXiv:2612.12474: RICE in Sec. 3.2 and App. A.3,
+lenses in Sec. 3.4, App. A.3.3 and Table H2. Blog: worldlabs.ai.
+
+- Our figures: drawn from our own calibrations; none is taken from the paper or the blog.
+
+- MVIS code: 5dbf929 (2026-12-14) for all rays and projections.
+
+- Calibrations: the runs on the device and example pages linked in the table.
+
+- Recordings: all are public. Licences and owners are on the licence page. The photos are single frames from them, resized.
+
+## Related
+
+- Camera model
+
+- Why kb4 for fisheye
+
+- Device wiki
 
 
 ---
