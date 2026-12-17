@@ -145,7 +145,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 
 ## Devices calibrated so far
 
-25 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
+26 devices from 18 makers (ALG Tech, Borme, Dibuli, General Intelligence Labs, Hampo, Looper Robotics, RoboBaton, SENSING TECH, Tujian, Geosun, HP, Insta360, Intel RealSense, Orbbec, Samsung, Stereolabs, Valve, XGRIDS), plus our own VI-Rig. Each has a page with its calibration, the data and the results.
 
 - OpenMVIS VI-Rig
 - ALG Tech AVS111C-Y stereo
@@ -157,6 +157,7 @@ Export: mvis apply-calib writes a copy of a raw ROS1 bag with the calibration ap
 - Hampo 3436
 - Hampo Stereo module
 - Looper Robotics Insight 9
+- RoboBaton 4P
 - RoboBaton Neo
 - SENSING TECH Astra S56
 - Tujian CyperStereo
@@ -335,7 +336,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-13.
+- Last change: 2026-12-17.
 
 ### Hosted recordings
 
@@ -361,6 +362,7 @@ RealSense D455 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 RealSense D456 | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 CyperStereo four-camera module | CC BY 4.0 | CyperStereo | 2026-11-25 |
 RoboBaton Neo | CC BY 4.0 | Shared by the maker | 2026-11-25 |
+RoboBaton 4P | CC BY 4.0 | Shared by the maker | 2026-12-17 |
 SENSING Astra S56 | CC BY 4.0 | Shared by the maker | 2026-11-27 |
 XGRIDS Lixel L2 Pro | CC BY 4.0 | OpenMVIS | 2026-12-04 |
 Geosun GS-200G | CC BY 4.0 | OpenMVIS | 2026-12-12 |
@@ -459,10 +461,11 @@ We count visits with GoatCounter on every page
 and MapMyVisitors on the homepage; neither uses
 cookies.
 
-Device pages with at least 10 visits show a count under the title. A visit is
-the first view of a page from one browser within 8 hours, so it is not a count
-of people. We take the count from our GoatCounter export about once a month,
-after leaving out crawlers and our own views. Each count starts on the date
+Device pages with at least 10 visits show a count under the title. Once we
+have 10 weeks of counts, the count also shows the visits in the last 10 weeks. A visit
+is the first view of a page from one browser within 8 hours, so it is not a
+count of people. We take the count from our GoatCounter export about once a month,
+after leaving out crawlers and our own views. Each total starts on the date
 shown next to it, and no earlier than 2026-11-13, when our export starts.
 GoatCounter misses most visits from mainland China, so the counts run low.
 Pages with fewer visits show no count.
@@ -11437,6 +11440,8 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handhel
 
 - RoboBaton Neo VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU SmartSens SC132GS TDK InvenSense ICM-42670-P Global shutter 1 camera 200 Hz IMU
 
+- RoboBaton 4P Four-camera colour fisheye unit with a 6-axis IMU Camera not known ×4 TDK InvenSense ICM-42688-P 4 cameras 800 Hz IMU
+
 - SENSING TECH Astra S56 Stereo camera: wide-angle global-shutter cameras with a 400 Hz IMU Camera not known IMU not known Global shutter 1 camera 400 Hz IMU
 
 - Stereolabs ZED 2 Stereo depth camera: two rolling-shutter cameras with a 400 Hz IMU OmniVision OV4689 ×2 Bosch BMI270 Rolling shutter 2 cameras 400 Hz IMU
@@ -12729,6 +12734,236 @@ results/cam_imu.json | 3.5 kB |
 results/cam_imu_calib.yaml | 3.8 kB |
 results/camchain-imucam.yaml | 751 B |
 results/report.html | 6.0 MB |
+
+No account needed. File list: JSON · CSV.
+
+
+---
+
+# RoboBaton 4P camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/robobaton-4p/
+
+## Demo and values
+
+Four-camera unit from RoboBaton. Four colour fisheye cameras on small cabled boards connect to one controller with a 6-axis IMU. In this recording the cameras are mounted as a ring that looks outward, about 90° apart, so only neighbouring cameras share a view. One 104-second recording of an AprilGrid, solved as four cameras + IMU.
+The 3D scene MVIS recovered as the board travels once around the rig, 24 to 80 s of the recording.
+
+Reprojection median 0.17 px
+cam0–cam1 baseline 83.2 mm
+cam0 $t_d$ +2.76 ms
+cam0 lever arm 48.9 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +25.4, +41.6, +3.0 | 48.9 | [+0.741, +1.752, +1.770] | +2.76 | 147° × 126° |
+cam1 | +25.5, −41.6, +1.3 | 48.8 | [+1.498, +0.603, +0.619] | +2.71 | 147° × 126° |
+cam2 | −45.8, −40.5, +2.9 | 61.2 | [+1.477, −0.617, −0.612] | +2.83 | 147° × 126° |
+cam3 | −45.6, +41.4, +2.1 | 61.6 | [+0.709, −1.764, −1.750] | +2.90 | 148° × 127° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: 147° × 126°, corners reach 92° from the axis · cam1: 147° × 126°, corners reach 92° from the axis · cam2: 147° × 126°, corners reach 91° from the axis · cam3: 148° × 127°, corners reach 93° from the axis
+
+cam0 cam1 cam2 cam3
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ +0.34 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.34 ± 0.44 ms.
+Gyro scale x+0.05 %
+Gyro scale y+0.03 %
+Gyro scale z+0.16 %
+Accel scale x−0.12 %
+Accel scale y−0.06 %
+Accel scale z−0.57 %
+−8 %0+8 %
+
+Timing cam0 $t_d$ +2.76 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+2.76 ms
+cam1 $t_d$+2.71 ms
+cam2 $t_d$+2.83 ms
+cam3 $t_d$+2.90 ms
+IMU $t_{ga}$+0.34 ms
+−10 ms0+10 ms
+
+Board shape peak to peak 0.3 mm
+The calibration board isn't perfectly flat, so this solve estimated the height of every corner off the flat board along with the calibration. The board's mean plane and tilt belong to its pose, so a flat board shows only noise here.
+Height of each corner off the flat board: peak to peak 0.3 mm, rms 0.1 mm. Numbers are the tag column and row (row 0 at the bottom). Hover or tap a corner for its value.
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 475.00 |
+fy px | 474.79 |
+cx px | 642.92 |
+cy px | 548.81 |
+k1 | 0.03514 |
+k2 | −0.00038 |
+k3 | 0.00126 |
+k4 | −0.00115 |
+Lever x mm | +25.44 |
+Lever y mm | +41.61 |
+Lever z mm | +3.05 |
+log(R) rad | [+0.7407, +1.7523, +1.7703] |
+$t_d$ ms | +2.762 |
+Reprojection px | 0.273 |
+cam1 |
+fx px | 474.49 |
+fy px | 473.94 |
+cx px | 640.93 |
+cy px | 545.53 |
+k1 | 0.03559 |
+k2 | −0.00134 |
+k3 | 0.00176 |
+k4 | −0.00121 |
+Lever x mm | +25.51 |
+Lever y mm | −41.56 |
+Lever z mm | +1.32 |
+log(R) rad | [+1.4976, +0.6026, +0.6192] |
+$t_d$ ms | +2.715 |
+Reprojection px | 0.241 |
+cam2 |
+fx px | 474.15 |
+fy px | 473.86 |
+cx px | 639.86 |
+cy px | 546.61 |
+k1 | 0.03503 |
+k2 | −0.00087 |
+k3 | 0.00200 |
+k4 | −0.00132 |
+Lever x mm | −45.77 |
+Lever y mm | −40.47 |
+Lever z mm | +2.86 |
+log(R) rad | [+1.4766, −0.6165, −0.6117] |
+$t_d$ ms | +2.830 |
+Reprojection px | 0.255 |
+cam3 |
+fx px | 472.11 |
+fy px | 472.40 |
+cx px | 642.09 |
+cy px | 549.60 |
+k1 | 0.03381 |
+k2 | 0.00080 |
+k3 | 0.00019 |
+k4 | −0.00087 |
+Lever x mm | −45.57 |
+Lever y mm | +41.41 |
+Lever z mm | +2.10 |
+log(R) rad | [+0.7087, −1.7642, −1.7497] |
+$t_d$ ms | +2.895 |
+Reprojection px | 0.241 |
+IMU |
+$t_{ga}$ ms | +0.34 ± 0.44 |
+
+## Limits
+
+- One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
+- The cameras are on cables, so the camera positions belong to this mounting, not to every 4P.
+- Solving the first or the second half alone moves the camera positions by up to 2 mm, and cam0 by up to 3 mm in the second half, where it rarely sees the board.
+- Four camera-pair solves without the IMU agree with the camera-to-camera positions within 1 mm, and the loop around the ring closes to 1.7 mm and 1 mrad.
+- The rig was never turned upside down, so the accelerometer's z scale and z bias are hard to tell apart: the scale moves by about 0.3 % between solves.
+- $t_{ga}$ is about 0.3 ms and within its uncertainty, so it can't be told apart from zero here.
+- The shutter type is not stated by the maker. It is treated as global.
+
+## Specifications
+
+Published by the maker |
+Maker | RoboBaton (documentation site; company name not given there) |
+Cameras | 4 × 1280×1088 colour, 25 to 60 fps selectable |
+Lens | Two versions: A is 148.4° × 126.6°, 193.8° diagonal; B is 115.6° × 96.8°, 157.2° diagonal. The solved focal lengths fit version A |
+IMU chip | TDK ICM-42688-P; not confirmed on this unit |
+Size | Controller 85.9 × 56.1 mm, camera boards 30.0 × 26.2 mm |
+Link and power | Ethernet, USB-C, two UARTs; 12 to 24 V |
+Measured in these recordings |
+Images in the recording | 4 × 1280×1088 at 30 Hz, JPEG, 3 ms exposure |
+IMU | 6-axis, 798 Hz measured, 800 Hz set |
+Sync | Camera stamps within 0.08 ms of each other; the IMU logged one sync pulse per frame |
+Calibrated field of view | cam0 147° × 126° · cam1 147° × 126° · cam2 147° × 126° · cam3 148° × 127° |
+
+## How it was run
+
+- All four cameras and the IMU together. Kannala-Brandt (kb4) fisheye intrinsics seeded from four single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board shape is estimated per corner. IMU noise is the MVIS default. Gravity is the local value of Guangzhou, 9.788 $\mathrm{m/s^2}$. Solved 2026-12-17.
+
+## Dataset
+
+Recording | 1 recording, 103.9 s. 3,118 frames per camera, 82,973 IMU samples, none dropped |
+Format | ROS1 bag: JPEG images and IMU |
+Board | AprilGrid 6×6, tag 88 mm, spacing 0.3, as printed on the board |
+Data | Calibench-VI community, robobaton-4p/data/. The recording as one ROS1 bag, joined from its two parts, with no message changed. Recorded by RoboBaton. |
+Configs and results | Calibench-VI community, robobaton-4p/ |
+Licence | see License |
+
+AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 30 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Download (about 1.7 GB) from the 4P folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "robobaton-4p/*" \
+--local-dir calibench-community
+cd calibench-community/robobaton-4p
+
+- Calibrate:mvis cam-imu -c config/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
+## Download
+
+Recording | Full (GB) | Result | Config |
+robobaton_4p_01 | 1.7 | open open · yaml | yaml |
+All 1 | 1.7 | |
+
+Full: the whole recording as hosted. Results: OpenMVIS 0.4.5. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 14 files, 11.8 MB
+File | Size |
+README.md | 2.1 kB |
+april.yaml | 76 B |
+config/cam_imu.yaml | 897 B |
+config/cam_only_cam0.yaml | 608 B |
+config/cam_only_cam1.yaml | 608 B |
+config/cam_only_cam2.yaml | 608 B |
+config/cam_only_cam3.yaml | 608 B |
+config/camera_input.yaml | 2.3 kB |
+config/provenance.json | 1.2 kB |
+data/robobaton_4p_01.provenance.json | 660 B |
+results/cam_imu.json | 8.3 kB |
+results/cam_imu_calib.yaml | 9.1 kB |
+results/camchain-imucam.yaml | 4.2 kB |
+results/report.html | 11.8 MB |
 
 No account needed. File list: JSON · CSV.
 
@@ -16962,19 +17197,19 @@ Have another camera or IMU module? Send us a recording and we calibrate it with 
 
 Recordings in insta360-x6/
 Recording | Full (GB) | Result | Config |
-back_01 | 1.3 | open open · yaml | yaml |
-back_02 | 1.6 | open open · yaml | yaml |
-back_03 | 1.7 | open open · yaml | yaml |
-back_04 | 1.3 | open open · yaml | yaml |
-back_05 | 1.5 | open open · yaml | yaml |
-back_06 | 1.3 | open open · yaml | yaml |
-front_01 | 1.3 | open open · yaml | yaml |
-front_02 | 1.4 | open open · yaml | yaml |
-front_03 | 1.5 | open open · yaml | yaml |
-front_04 | 1.7 | open open · yaml | yaml |
-front_05 | 1.9 | open open · yaml | yaml |
-front_06 | 1.7 | open open · yaml | yaml |
-All 12 | 18 | |
+back_01 | 2.7 | open open · yaml | yaml |
+back_02 | 3.3 | open open · yaml | yaml |
+back_03 | 3.4 | open open · yaml | yaml |
+back_04 | 2.6 | open open · yaml | yaml |
+back_05 | 3.1 | open open · yaml | yaml |
+back_06 | 2.6 | open open · yaml | yaml |
+front_01 | 2.6 | open open · yaml | yaml |
+front_02 | 2.8 | open open · yaml | yaml |
+front_03 | 2.9 | open open · yaml | yaml |
+front_04 | 3.2 | open open · yaml | yaml |
+front_05 | 3.7 | open open · yaml | yaml |
+front_06 | 3.4 | open open · yaml | yaml |
+All 12 | 36 | |
 
 Full: the whole recording as hosted. Results: version not recorded. What the forms are.
 
@@ -16983,9 +17218,9 @@ Browse this folder on the Hub.
 
 Recordings in both-lenses-1920/
 Recording | Full (GB) | Result | Config |
-back_01 | 1.4 | open open · yaml | yaml |
-front_01 | 1.8 | open open · yaml | yaml |
-All 2 | 3.2 | |
+back_01 | 2.8 | open open · yaml | yaml |
+front_01 | 3.4 | open open · yaml | yaml |
+All 2 | 6.2 | |
 
 Full: the whole recording as hosted. Results: OpenMVIS main 32106f93. What the forms are.
 
@@ -16994,7 +17229,7 @@ Browse this folder on the Hub.
 
 Configs, results and other files: 76 files, 70.4 MB
 File | Size |
-README.md | 8.1 kB |
+README.md | 8.3 kB |
 aprilgrid_6x6.yaml | 78 B |
 config/back_01.yaml | 850 B |
 config/back_02.yaml | 850 B |
@@ -23382,9 +23617,10 @@ RoboBaton
 
 ### RoboBaton
 
-Calibration recording of their Neo VIO module, hosted on the Hub (community/robobaton-neo)
+Calibration recordings of their Neo VIO module and 4P four-camera unit, hosted on the Hub (community)
 
 - Neo
+- 4P
 
 SENSING TECH
 
@@ -24689,18 +24925,18 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 
 - Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
-25 devices calibrated
-59 + 25 cameras + IMUs on them
+26 devices calibrated
+63 + 26 cameras + IMUs on them
 5 chip makers named
-28 / 84 parts not known
+32 / 89 parts not known
 
-Image sensors 39 of 59 cameras named, on the devices below
+Image sensors 39 of 63 cameras named, on the devices below
 
-OmniVision 19 SmartSens 17 Sony 3 not known 20
+OmniVision 19 SmartSens 17 Sony 3 not known 24
 
-IMU chips 17 of 25 IMUs named, on the devices below
+IMU chips 18 of 26 IMUs named, on the devices below
 
-Bosch 8 TDK InvenSense 9 not known 8
+Bosch 8 TDK InvenSense 10 not known 8
 
 ### OmniVision
 
@@ -24757,11 +24993,11 @@ IMU chips · 8 IMUs on devices · 6 in datasets
 
 ### TDK InvenSense
 
-IMU chips · 9 IMUs on devices · 5 in datasets
+IMU chips · 10 IMUs on devices · 5 in datasets
 
 - ICM-42670-P Neo
+- ICM-42688-P 4P 3436
 - ICM-45686 Prism-A4L AVS111C-Y stereo AVS115D-Y stereo
-- ICM-42688-P 3436
 - ICM-20602 Teardown Dataset Index Reverb G2 Odyssey+ Monado MIC Monado MGC Monado MOC
 - ICM-40609 ONE RS 1-Inch 360
 - MPU-6500 UZH-FPV
@@ -24769,8 +25005,8 @@ IMU chips · 9 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 20 cameras on 10 devices
-Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
+Image sensors · 24 cameras on 11 devices
+Gemini 2 ×3 4P ×4 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
 
 ### Not known
 
@@ -24797,6 +25033,9 @@ Camera not known
 |
 RoboBaton Neo 1 camera · 1 IMU | SmartSens SC132GS maker's device-config file, no public link
 | TDK InvenSense ICM-42670-P RoboBaton Neo docs
+|
+RoboBaton 4P 4 cameras · 1 IMU | Camera not known ×4
+| TDK InvenSense ICM-42688-P RoboBaton 4P docs · not confirmed on this unit: the docs don't list the 800 Hz rate of this recording
 |
 SENSING Astra S56 1 camera · 1 IMU | Camera not known
 | IMU not known

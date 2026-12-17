@@ -64,8 +64,8 @@ export const partners: Partner[] = [
   },
   {
     name: 'RoboBaton', site: 'https://hessian-matrix.github.io/RoboBaton_Neo_docs/',
-    shared: 'Calibration recording of their Neo VIO module, hosted on the Hub (community/robobaton-neo)',
-    devices: [{ label: 'Neo', href: '/devices/robobaton-neo/' }],
+    shared: 'Calibration recordings of their Neo VIO module and 4P four-camera unit, hosted on the Hub (community)',
+    devices: [{ label: 'Neo', href: '/devices/robobaton-neo/' }, { label: '4P', href: '/devices/robobaton-4p/' }],
     // people: pending the contact's OK to be named (2026-11-19)
   },
   {

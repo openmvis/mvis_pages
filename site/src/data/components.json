@@ -185,6 +185,31 @@
    ]
   },
   {
+   "slug": "robobaton-4p",
+   "title": "RoboBaton 4P",
+   "name": "4P",
+   "group": "Tracking modules",
+   "href": "/devices/robobaton-4p/",
+   "cameras": [
+    {
+     "count": 4,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×4</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "maker": "TDK InvenSense",
+     "part": "ICM-42688-P",
+     "note": "not confirmed on this unit: the docs don't list the 800 Hz rate of this recording",
+     "via": "RoboBaton 4P docs",
+     "url": "https://4p-docs.readthedocs.io/zh-cn/latest/getting-started/Product_Introduction.html",
+     "count": 1,
+     "src": "Maker",
+     "html": "<span class=\"cl imu\" title=\"RoboBaton 4P docs · not confirmed on this unit: the docs don&#x27;t list the 800 Hz rate of this recording\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>TDK InvenSense</b> <span class=p>ICM-42688-P</span></span></span>"
+    }
+   ]
+  },
+  {
    "slug": "astra-s56",
    "title": "SENSING Astra S56",
    "name": "Astra S56",
@@ -1050,8 +1075,8 @@
  ],
  "counts": {
   "cameras": {
-   "total": 59,
-   "not_known": 20,
+   "total": 63,
+   "not_known": 24,
    "by_maker": {
     "OmniVision": 19,
     "SmartSens": 17,
@@ -1059,11 +1084,11 @@
    }
   },
   "imus": {
-   "total": 25,
+   "total": 26,
    "not_known": 8,
    "by_maker": {
     "Bosch": 8,
-    "TDK InvenSense": 9
+    "TDK InvenSense": 10
    }
   }
  },
@@ -1522,7 +1547,7 @@
    "kind": "imus",
    "maker": "TDK InvenSense",
    "key": "tdk-invensense",
-   "on_devices": 9,
+   "on_devices": 10,
    "in_datasets": 5,
    "parts": [
     {
@@ -1532,6 +1557,24 @@
       {
        "name": "Neo",
        "href": "/devices/robobaton-neo/",
+       "count": 1,
+       "dataset": false
+      }
+     ]
+    },
+    {
+     "part": "ICM-42688-P",
+     "tags": [],
+     "uses": [
+      {
+       "name": "4P",
+       "href": "/devices/robobaton-4p/",
+       "count": 1,
+       "dataset": false
+      },
+      {
+       "name": "3436",
+       "href": "/devices/hampo-3436/",
        "count": 1,
        "dataset": false
       }
@@ -1556,18 +1599,6 @@
       {
        "name": "AVS115D-Y stereo",
        "href": "/devices/alg-avs115d/",
-       "count": 1,
-       "dataset": false
-      }
-     ]
-    },
-    {
-     "part": "ICM-42688-P",
-     "tags": [],
-     "uses": [
-      {
-       "name": "3436",
-       "href": "/devices/hampo-3436/",
        "count": 1,
        "dataset": false
       }
@@ -1663,6 +1694,11 @@
     "name": "Gemini 2",
     "href": "/devices/orbbec-gemini2/",
     "count": 3
+   },
+   {
+    "name": "4P",
+    "href": "/devices/robobaton-4p/",
+    "count": 4
    },
    {
     "name": "Astra S56",
