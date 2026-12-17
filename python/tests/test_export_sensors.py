@@ -273,9 +273,10 @@ def _row(**kw):
     (_visits(**{"rig-photo": _row(visits=True)}), "at least 10"),
     (_visits(**{"rig-photo": _row(visits=10)}), "sum to no more"),
     (_visits(**{"rig-photo": _row(weekly=[0, 5, 4])}), "start with a visit"),
-    (_visits(**{"rig-photo": _row(weekly=[])}), "1 to 10"),
-    (_visits(**{"rig-photo": _row(weekly=[2] * 11)}), "1 to 10"),
-    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "1 to 10"),
+    (_visits(**{"rig-photo": _row(weekly=[])}), "empty only once the counts span 10 weeks"),
+    (_visits(**{"rig-photo": _row(weekly=[2] * 11)}), "0 to 10"),
+    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "0 to 10"),
+    (_visits(**{"rig-photo": _row(weekly=None)}), "0 to 10"),
     (_visits(**{"rig-photo": _row(since="2026-11-12")}), "outside"),
     (_visits(**{"rig-photo": _row(since="2026-12-17")}), "outside"),
     (_visits(**{"rig-photo": _row(since=datetime.date(2026, 11, 18))}), "since must be a quoted"),
@@ -294,7 +295,7 @@ def test_the_committed_visits_file_is_public_safe():
     assert X.check_visits(doc, set(X.public_sensors()["sensors"])) == []
     assert "components" not in doc["devices"] and "raw_sessions" not in text and list(doc["devices"]) == sorted(doc["devices"])
     v = X.device_visits(X.public_sensors())
-    assert v["robobaton-neo"] == {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_to": "2026-12-16"}
+    assert v["robobaton-neo"] == {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_from": "2026-11-13", "counted_to": "2026-12-16"}
 
 
 def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, monkeypatch):
@@ -306,7 +307,7 @@ def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, mon
 
 
 def test_render_shows_the_count_only_on_the_page_with_an_entry(world):
-    v = {"rig-photo": {**_row(), "counted_to": "2026-12-16"}}
+    v = {"rig-photo": {**_row(), "counted_from": "2026-11-13", "counted_to": "2026-12-16"}}
     plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", v)
     head = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"])["parts"]["header"] for s in ("rig-photo", "rig-groups", "rig-old")}
     assert "sd-seen" in head["rig-photo"] and "sd-seen" not in head["rig-groups"] and "sd-seen" not in head["rig-old"]
@@ -316,3 +317,14 @@ def test_render_shows_the_count_only_on_the_page_with_an_entry(world):
 def test_ten_weekly_bars_pass():
     doc = _visits(**{"rig-photo": _row(visits=20, weekly=[2] * 10)})
     assert X.check_visits(doc, {"rig-photo"}) == []
+
+
+def test_empty_weekly_passes_once_the_counts_span_ten_weeks():
+    doc = {**_visits(**{"rig-photo": _row(weekly=[])}), "counted_to": "2027-01-22"}
+    assert X.check_visits(doc, {"rig-photo"}) == []
+    assert X.check_visits({**doc, "counted_to": "2027-01-21"}, {"rig-photo"}) != []
+
+
+def test_a_date_that_does_not_exist_is_named():
+    found = X.check_visits({**_visits(), "counted_to": "2027-02-30"}, {"rig-photo"})
+    assert found == ["counted_to must be a quoted YYYY-MM-DD date"]

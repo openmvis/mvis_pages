@@ -15,6 +15,7 @@ import copy
 import hashlib
 import json
 import re
+from datetime import date
 import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,7 +26,7 @@ from . import DATA, assets
 from .components import catalog, problems as component_problems
 from .lint import process_strings, public_problems, strip_urls
 from .results import expand_root, load_all_series, load_variant, refuse_frames, solve_config
-from .sensor_header import MAX_WEEKS, MIN_VISITS, header_parts
+from .sensor_header import MAX_WEEKS, MIN_VISITS, header_parts, recent_shown
 from .sensor_parts import demo_keys, parts_for
 from .site_files import SENSOR_BASE, mdx, overview_mdx, sensor_json, sensor_nav, site_css, site_js
 
@@ -82,7 +83,11 @@ def check_visits(doc: dict, slugs: set[str]) -> list[str]:
     """Problems in device_visits.yaml: its keys, quoted ISO dates, known slugs, the threshold and the weekly bins."""
     if not isinstance(doc, dict) or set(doc) != {"counted_from", "counted_to", "devices"}:
         return ["device_visits.yaml needs exactly counted_from, counted_to and devices"]
-    day = lambda x: isinstance(x, str) and bool(_DAY.match(x))
+    def day(x):  # a real calendar date, so the pill's date math cannot fail later
+        try:
+            return isinstance(x, str) and bool(_DAY.match(x)) and bool(date.fromisoformat(x))
+        except ValueError:
+            return False
     out = [f"{k} must be a quoted YYYY-MM-DD date" for k in ("counted_from", "counted_to") if not day(doc[k])]
     if out:
         return out
@@ -99,15 +104,18 @@ def check_visits(doc: dict, slugs: set[str]) -> list[str]:
             out.append(f"{slug}: since must be a quoted YYYY-MM-DD date")
         elif not doc["counted_from"] <= r["since"] <= doc["counted_to"]:
             out.append(f"{slug}: since {r['since']} is outside {doc['counted_from']} to {doc['counted_to']}")
-        if not isinstance(w, list) or not 1 <= len(w) <= MAX_WEEKS or any(type(x) is not int or x < 0 for x in w):
-            out.append(f"{slug}: weekly needs 1 to {MAX_WEEKS} whole numbers, none negative")
+        if not isinstance(w, list) or len(w) > MAX_WEEKS or any(type(x) is not int or x < 0 for x in w):
+            out.append(f"{slug}: weekly needs 0 to {MAX_WEEKS} whole numbers, none negative")
+        elif not w:   # no visits in the last weeks; only meaningful once the counts span them
+            if not recent_shown(doc["counted_from"], doc["counted_to"]):
+                out.append(f"{slug}: weekly may be empty only once the counts span {MAX_WEEKS} weeks")
         elif w[0] == 0 or type(n) is int and sum(w) > n:
             out.append(f"{slug}: weekly must start with a visit and sum to no more than visits")
     return out
 
 
 def device_visits(pub: dict) -> dict:
-    """Per slug: visits, since, weekly and counted_to from device_visits.yaml; {} without the file."""
+    """Per slug: visits, since, weekly, counted_from and counted_to from device_visits.yaml; {} without the file."""
     path = DATA / "device_visits.yaml"
     if not path.exists():
         return {}
@@ -115,7 +123,7 @@ def device_visits(pub: dict) -> dict:
     found = check_visits(doc, set(pub["sensors"]))
     if found:
         raise SystemExit("device_visits.yaml:\n" + "\n".join(found))
-    return {slug: {**r, "counted_to": doc["counted_to"]} for slug, r in doc["devices"].items()}
+    return {slug: {**r, "counted_from": doc["counted_from"], "counted_to": doc["counted_to"]} for slug, r in doc["devices"].items()}
 
 
 def collect(pub: dict, solve_cfg: dict) -> dict:

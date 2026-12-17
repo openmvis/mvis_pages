@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 
 import base64
+from datetime import date, timedelta
 import re
 
 import numpy as np
@@ -62,6 +63,12 @@ MIN_VISITS = 10   # pages under this many visits show no count; the mira publish
 MAX_WEEKS = 10    # at most this many weekly bars; the mira publish script keeps the same number
 VISITS_HOW = "/about/license/#analytics"
 VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
+RECENT_DAYS = 7 * MAX_WEEKS   # the pill adds the last-10-weeks number once the counts span this many days
+
+
+def recent_shown(counted_from: str, counted_to: str) -> bool:
+    """True once the counts span the full bar window, so the bars' sum is the visits in the last MAX_WEEKS weeks."""
+    return (date.fromisoformat(counted_to) - date.fromisoformat(counted_from)).days >= RECENT_DAYS
 
 
 def visits_bars(weekly: list[int]) -> str:
@@ -83,7 +90,16 @@ def visits_html(v: dict | None) -> str:
         return ""
     tip = (f"Outside visits to this page from {v['since']} to {v['counted_to']}. A visit is the first view of the page from one browser "
            "in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right.")
-    return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span><b>{v["visits"]}</b> visits since {e(v["since"])}</span></p>'
+    if not recent_shown(v["counted_from"], v["counted_to"]):   # under 10 weeks of counts: recent = total, one number
+        return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span><b>{v["visits"]}</b> visits since {e(v["since"])}</span></p>'
+    start = (date.fromisoformat(v["counted_to"]) - timedelta(days=RECENT_DAYS)).isoformat()
+    tip += f" The last {MAX_WEEKS} weeks run from {start} to {v['counted_to']}."
+    recent = sum(v["weekly"])
+    if not recent:   # a quiet page keeps its total, with no bars
+        tip = tip.replace(" Bars: visits per week, newest on the right.", "")
+    bars = visits_bars(v["weekly"]) if recent else ""
+    return (f'<p class=sd-seen title="{e(tip)}">{bars}<span><b>{recent}</b> / <b>{v["visits"]}</b> visits '
+            f'(last {MAX_WEEKS} weeks / since {e(v["since"])})</span></p>')
 
 
 KEY_ROWS = [("cameras", "Cameras"), ("shutter", "Shutter"), ("fov", "Field of view"), ("baseline", "Baseline"), ("imu", "IMU"), ("output", "Output")]
