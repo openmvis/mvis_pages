@@ -59,6 +59,7 @@ def fov_spec(v: dict) -> dict:
 
 
 MIN_VISITS = 10   # pages under this many visits show no count; the mira publish script uses the same constant
+MAX_WEEKS = 10    # at most this many weekly bars; the mira publish script keeps the same number
 VISITS_HOW = "/about/license/#analytics"
 VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
 

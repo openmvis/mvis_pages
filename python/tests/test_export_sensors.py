@@ -273,9 +273,9 @@ def _row(**kw):
     (_visits(**{"rig-photo": _row(visits=True)}), "at least 10"),
     (_visits(**{"rig-photo": _row(visits=10)}), "sum to no more"),
     (_visits(**{"rig-photo": _row(weekly=[0, 5, 4])}), "start with a visit"),
-    (_visits(**{"rig-photo": _row(weekly=[])}), "1 to 5"),
-    (_visits(**{"rig-photo": _row(weekly=[2] * 6)}), "1 to 5"),
-    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "1 to 5"),
+    (_visits(**{"rig-photo": _row(weekly=[])}), "1 to 10"),
+    (_visits(**{"rig-photo": _row(weekly=[2] * 11)}), "1 to 10"),
+    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "1 to 10"),
     (_visits(**{"rig-photo": _row(since="2026-11-12")}), "outside"),
     (_visits(**{"rig-photo": _row(since="2026-12-17")}), "outside"),
     (_visits(**{"rig-photo": _row(since=datetime.date(2026, 11, 18))}), "since must be a quoted"),
@@ -311,3 +311,8 @@ def test_render_shows_the_count_only_on_the_page_with_an_entry(world):
     head = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"])["parts"]["header"] for s in ("rig-photo", "rig-groups", "rig-old")}
     assert "sd-seen" in head["rig-photo"] and "sd-seen" not in head["rig-groups"] and "sd-seen" not in head["rig-old"]
     assert "<b>12</b> visits since 2026-11-18" in head["rig-photo"] and plan.problems == []
+
+
+def test_ten_weekly_bars_pass():
+    doc = _visits(**{"rig-photo": _row(visits=20, weekly=[2] * 10)})
+    assert X.check_visits(doc, {"rig-photo"}) == []
