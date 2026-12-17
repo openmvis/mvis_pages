@@ -11440,7 +11440,7 @@ Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handhel
 
 - RoboBaton Neo VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU SmartSens SC132GS TDK InvenSense ICM-42670-P Global shutter 1 camera 200 Hz IMU
 
-- RoboBaton 4P Four-camera colour fisheye unit with a 6-axis IMU Camera not known ×4 TDK InvenSense ICM-42688-P 4 cameras 800 Hz IMU
+- RoboBaton 4P Four-camera colour fisheye unit with a 6-axis IMU SmartSens SC132 ×4 TDK InvenSense ICM-42688-P 4 cameras 800 Hz IMU
 
 - SENSING TECH Astra S56 Stereo camera: wide-angle global-shutter cameras with a 400 Hz IMU Camera not known IMU not known Global shutter 1 camera 400 Hz IMU
 
@@ -12889,13 +12889,14 @@ $t_{ga}$ ms | +0.34 ± 0.44 |
 - Four camera-pair solves without the IMU agree with the camera-to-camera positions within 1 mm, and the loop around the ring closes to 1.7 mm and 1 mrad.
 - The rig was never turned upside down, so the accelerometer's z scale and z bias are hard to tell apart: the scale moves by about 0.3 % between solves.
 - $t_{ga}$ is about 0.3 ms and within its uncertainty, so it can't be told apart from zero here.
-- The shutter type is not stated by the maker. It is treated as global.
+- The shutter type is not stated by the maker. It is treated as global: SmartSens makes the SC132 the maker names as a global-shutter sensor.
 
 ## Specifications
 
 Published by the maker |
 Maker | RoboBaton (documentation site; company name not given there) |
 Cameras | 4 × 1280×1088 colour, 25 to 60 fps selectable |
+Camera chip | SmartSens, likely the SC132 (RoboBaton, by message 2026-12-17) |
 Lens | Two versions: A is 148.4° × 126.6°, 193.8° diagonal; B is 115.6° × 96.8°, 157.2° diagonal. The solved focal lengths fit version A |
 IMU chip | TDK ICM-42688-P; not confirmed on this unit |
 Size | Controller 85.9 × 56.1 mm, camera boards 30.0 × 26.2 mm |
@@ -24928,11 +24929,11 @@ Every camera and IMU we have calibrated, by who made the chip. A label names a p
 26 devices calibrated
 63 + 26 cameras + IMUs on them
 5 chip makers named
-32 / 89 parts not known
+28 / 89 parts not known
 
-Image sensors 39 of 63 cameras named, on the devices below
+Image sensors 43 of 63 cameras named, on the devices below
 
-OmniVision 19 SmartSens 17 Sony 3 not known 24
+OmniVision 19 SmartSens 21 Sony 3 not known 20
 
 IMU chips 18 of 26 IMUs named, on the devices below
 
@@ -24951,9 +24952,10 @@ Image sensors · 19 cameras on devices · 18 in datasets
 
 ### SmartSens
 
-Image sensors · 17 cameras on devices · 2 in datasets
+Image sensors · 21 cameras on devices · 2 in datasets
 
 - SC132GS Neo Insight 9 ×2 Looper Insight 9 ×2
+- SC132 4P ×4
 - SC130GS Prism-A4L ×4
 - SC136HGS CyperStereo ×4
 - SC235HGS Stereo module ×2 3436 ×2
@@ -25005,8 +25007,8 @@ IMU chips · 10 IMUs on devices · 5 in datasets
 
 ### Not known
 
-Image sensors · 24 cameras on 11 devices
-Gemini 2 ×3 4P ×4 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
+Image sensors · 20 cameras on 10 devices
+Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
 
 ### Not known
 
@@ -25034,7 +25036,7 @@ Camera not known
 RoboBaton Neo 1 camera · 1 IMU | SmartSens SC132GS maker's device-config file, no public link
 | TDK InvenSense ICM-42670-P RoboBaton Neo docs
 |
-RoboBaton 4P 4 cameras · 1 IMU | Camera not known ×4
+RoboBaton 4P 4 cameras · 1 IMU | SmartSens SC132 ×4 RoboBaton, by message 2026-12-17, no public link · the maker named SmartSens for certain and the SC132 as likely
 | TDK InvenSense ICM-42688-P RoboBaton 4P docs · not confirmed on this unit: the docs don't list the 800 Hz rate of this recording
 |
 SENSING Astra S56 1 camera · 1 IMU | Camera not known
