@@ -1,0 +1,50 @@
+---
+// Insta360 X6 cam0 close to the image's vertical axis, seen along that axis: one arrow per 16 px patch, the direction
+// of its frame's x axis. Data: `pole` in src/data/atlas/rice.json (angles in degrees: to the image's right, forward).
+import rice from '../data/atlas/rice.json';
+
+const cam: any = rice.devices.find((d) => d.slug === 'insta360-x6')!.cams[0];
+const S = 18, lim = 8.6, len = 0.62;
+const rows = cam.pole.patches.map(([r, f, t]: number[]) => {
+  const x = Math.sin((r * Math.PI) / 180), z = Math.sin((f * Math.PI) / 180), n = Math.hypot(x, z);
+  return { r: r * S, f: -f * S, dx: (z / n) * len * S, dy: (x / n) * len * S, hot: t > rice.turn_limit_deg };
+});
+const ticks = [-8, -4, 0, 4, 8];
+---
+<figure class="not-content rpole">
+  <svg viewBox={`${-lim * S - 34} ${-lim * S - 6} ${2 * lim * S + 44} ${2 * lim * S + 44}`} role="img"
+    aria-label={`${rows.length} patches of the Insta360 X6 near the ${cam.pole.end} end of the vertical axis. Their x axes point right in front of the axis, left behind it, and swing through a full turn around it.`}>
+    <defs>
+      {['rpole-a', 'rpole-h'].map((id) => (
+        <marker id={id} viewBox="0 0 6 6" refX="4" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path class={id} d="M0,0L6,3L0,6z" /></marker>
+      ))}
+    </defs>
+    {ticks.map((t) => (
+      <g>
+        <path class="g" d={`M${t * S},${-lim * S}V${lim * S}M${-lim * S},${t * S}H${lim * S}`} />
+        <text x={t * S} y={lim * S + 13}>{`${t}°`.replace('-', '−')}</text>
+        <text x={-lim * S - 5} y={-t * S + 4} class="e">{`${t}°`.replace('-', '−')}</text>
+      </g>
+    ))}
+    <text x="0" y={lim * S + 30}>right of the vertical axis</text>
+    <text transform={`translate(${-lim * S - 27},0) rotate(-90)`}>towards the front</text>
+    {rows.map((p: any) => (
+      <path class={p.hot ? 'a hot' : 'a'} marker-end={`url(#${p.hot ? 'rpole-h' : 'rpole-a'})`} d={`M${p.r - p.dx / 2},${p.f - p.dy / 2}l${p.dx},${p.dy}`} />
+    ))}
+    <circle class="o" r="4" />
+  </svg>
+  <figcaption class="fig-note">Insta360 X6 cam0 at the {cam.pole.end} of the image, seen along the image's vertical axis (circle in the middle). One arrow per
+    16 px patch: its frame's <b>x</b> axis. Orange and thick: more than {rice.turn_limit_deg}° away from a neighbour's.</figcaption>
+</figure>
+
+<style>
+  .rpole { max-width: 27rem; margin: 1rem 0; }
+  svg { display: block; width: 100%; }
+  .g { stroke: var(--sl-color-gray-5); fill: none; }
+  text { font-size: 10px; text-anchor: middle; fill: var(--sl-color-gray-2); }
+  text.e { text-anchor: end; }
+  .a { stroke: var(--rf-x); stroke-width: 1.4; fill: none; }
+  .hot { stroke: var(--rf-turn); stroke-width: 2.4; }
+  .rpole-a { fill: var(--rf-x); } .rpole-h { fill: var(--rf-turn); }
+  .o { fill: none; stroke: var(--sl-color-white); stroke-width: 1.5; }
+</style>

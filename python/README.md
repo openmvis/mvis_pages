@@ -15,6 +15,7 @@ python/
 | Module | What it does |
 |---|---|
 | `geometry` | rotations as log(R), lens fits, field of view, baseline |
+| `rice` | per-patch ray frames, patch classes and textbook lens formulas of `/concepts/atlas-rice/`; MVIS's rays are passed in by `export_atlas_rice.py`, which needs an MVIS environment |
 | `results` | reads MVIS run folders; `solve_config` takes the only slice of the private config the export may see |
 | `markup` | HTML shared with the maintainer's private report pages (tables, SVG charts, the AprilGrid) |
 | `lint` | `public_problems` (BANNED patterns), `refusals` (/home/, HF_TOKEN and the login name of whoever runs it) |
