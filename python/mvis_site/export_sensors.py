@@ -26,7 +26,7 @@ from . import DATA, assets
 from .components import catalog, problems as component_problems
 from .lint import process_strings, public_problems, strip_urls
 from .results import expand_root, load_all_series, load_variant, refuse_frames, solve_config
-from .sensor_header import MAX_WEEKS, header_parts
+from .sensor_header import MAX_WEEKS, header_parts, visits_card_html, visits_foot_html, visits_html
 from .sensor_parts import demo_keys, parts_for
 from .site_files import SENSOR_BASE, mdx, overview_mdx, sensor_json, sensor_nav, site_css, site_js
 
@@ -129,6 +129,23 @@ def device_visits(pub: dict) -> dict:
     return {slug: {**r, "counted_from": doc["counted_from"], "counted_to": doc["counted_to"], "top": top} for slug, r in doc["devices"].items()}
 
 
+VISITS_JSON = "site/src/data/visits.json"
+
+
+def visits_json(pub: dict) -> str:
+    """site/src/data/visits.json: per slug the card line, the header pill and the foot note, rendered from
+    device_visits.yaml alone (no private config), plus the "New page" line for a page the count has not reached.
+    PageTitle.astro and SensorGrid.astro read it at build time. Without device_visits.yaml: no lines at all."""
+    vis = device_visits(pub)
+    doc = {"counted_to": next(iter(vis.values()))["counted_to"] if vis else None, "new": visits_card_html(None) if vis else "",
+           "devices": {s: {"card": visits_card_html(v), "pill": visits_html(v), "foot": visits_foot_html(v)} for s, v in sorted(vis.items())}}
+    text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+    found = public_problems(strip_urls(text))
+    if found:
+        raise SystemExit("visits.json: public lint failed:\n" + "\n".join(found))
+    return text
+
+
 def collect(pub: dict, solve_cfg: dict) -> dict:
     """Per public sensor: its loaded runs (public labels), repeatability sets, board and recording sha256."""
     roots = solve_cfg["roots"]
@@ -145,7 +162,7 @@ def collect(pub: dict, solve_cfg: dict) -> dict:
     return out
 
 
-def render(pub: dict, collected: dict, media: Path, photos: Path, visits: dict | None = None) -> Plan:
+def render(pub: dict, collected: dict, media: Path, photos: Path) -> Plan:
     """The whole export as data. Works on a copy of pub; reads only the lib's own asset files."""
     pub = copy.deepcopy(pub)
     tags = assets.apriltag()
@@ -161,8 +178,6 @@ def render(pub: dict, collected: dict, media: Path, photos: Path, visits: dict |
         if not p.get("header", {}).get("image", {}).get("file"):
             raise ValueError(f"{slug}: needs a header with an image file; the Sensors overview card shows it")
         parts = parts_for(slug, p, {"board": c["board"]}, vs, c["series"], pub["data_url"], f"/media/sensors/{slug}", tags)
-        if visits:   # None: the page went live after the count, its card says "New page"
-            p["_visits"] = visits.get(slug)
         header_parts(slug, p, vs, parts)
         txt = json.dumps(sensor_json(slug, p, parts, vs), ensure_ascii=False)
         m = mdx(slug, p)
@@ -259,7 +274,7 @@ def main(site: Path, private_config: Path, media: Path, slug: str | None = None,
     comps, found = components_json(pub, public_datasets())
     if found:  # before render: the cards draw these labels, and a bad block would stop there with a bare KeyError
         raise SystemExit("Components or public lint failed, nothing written:\n" + "\n".join(found))
-    plan = render(part, collect(part, cfg), Path(media), DATA / "photos", device_visits(pub))
+    plan = render(part, collect(part, cfg), Path(media), DATA / "photos")
     plan.texts[COMPONENTS] = comps
     if skip:
         nav = json.dumps(sensor_nav(pub), indent=1) + "\n"

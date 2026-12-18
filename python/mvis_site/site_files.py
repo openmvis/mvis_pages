@@ -6,7 +6,7 @@ import re
 
 from .assets import EXTRA_DARK, EXTRA_LIGHT
 from .components import labels
-from .sensor_header import HEADER_PARTS, TRY_PART, live_try, visits_card_html
+from .sensor_header import HEADER_PARTS, TRY_PART, live_try
 from .sensor_parts import PARTS, PLOTLY_LOCAL, rig_json
 
 SENSOR_BASE = "/devices/"  # the Device wiki; old /sensors/ and /benchmark/sensors/ addresses redirect here (site/src/data/moved.json)
@@ -14,14 +14,14 @@ GENERATOR = "site/scripts/export_sensors.py from python/data/public_sensors.yaml
 
 
 def card_for(slug: str, p: dict) -> dict:
-    """Overview card: photo, maker, short name, type, tags, the chip labels and the visits line. The card's own fields win over the page's full title and maker."""
+    """Overview card: photo, maker, short name, type, tags and the chip labels (the visits line comes from visits.json). The card's own fields win over the page's full title and maker."""
     h = p["header"]
     img = h["image"]
     m = h.get("maker", {})
     card = p["card"]
     return {"title": card.get("name", p["title"]), "href": f"{SENSOR_BASE}{slug}/", "image": f"/media/sensors/{slug}/{img['file']}",
             "alt": img["alt"], "maker": card.get("maker") or (m.get("name") if m.get("url") else None), "type": h["type"], "tags": card["tags"],
-            "components": labels(p["components"]), "seen": visits_card_html(p["_visits"]) if "_visits" in p else ""}
+            "components": labels(p["components"])}
 
 
 def page_description(p: dict) -> str:
