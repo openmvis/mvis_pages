@@ -150,7 +150,8 @@ def test_committed_catalog_matches_the_plan_totals():
     camera and its IMU, chips not published; 2026-12-02: 53 / 16 / 22 / 6 with the Orbbec Gemini 2, three cameras and an
     IMU, chips not published; 2026-12-13: 59 / 20 / 25 / 8 with the Hampo 3436, two cameras named on Hampo's 3372 listing
     and its IMU, a TDK ICM-42688-P named by Hampo; 2026-12-17: 63 / 24 / 26 / 8 with the
-    RoboBaton 4P, four cameras with no chip named and the IMU its docs name)."""
+    RoboBaton 4P, four cameras with no chip named and the IMU its docs name; 2026-12-17 later: 63 / 20 / 26 / 8, the 4P's
+    cameras named SmartSens SC132 by RoboBaton)."""
     pub = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))
     c = C.catalog(pub, DATASETS, "/devices/", "/r/")["counts"]
-    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (63, 24, 26, 8)
+    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (63, 20, 26, 8)
