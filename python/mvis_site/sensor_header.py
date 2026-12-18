@@ -61,7 +61,7 @@ def fov_spec(v: dict) -> dict:
 
 MAX_WEEKS = 10    # at most this many weekly bars; the mira publish script keeps the same number
 VISITS_HOW = "/about/license/#analytics"
-VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
+VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count daily."
 VISITS_PILL, VISITS_FOOT_MARK = "<!--visits:pill-->", "<!--visits:foot-->"   # filled by PageTitle.astro
 RECENT_DAYS = 7 * MAX_WEEKS   # the pill adds the last-10-weeks number once the counts span this many days
 
