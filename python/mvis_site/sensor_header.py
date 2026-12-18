@@ -62,6 +62,7 @@ def fov_spec(v: dict) -> dict:
 MAX_WEEKS = 10    # at most this many weekly bars; the mira publish script keeps the same number
 VISITS_HOW = "/about/license/#analytics"
 VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
+VISITS_PILL, VISITS_FOOT_MARK = "<!--visits:pill-->", "<!--visits:foot-->"   # filled by PageTitle.astro
 RECENT_DAYS = 7 * MAX_WEEKS   # the pill adds the last-10-weeks number once the counts span this many days
 
 
@@ -96,23 +97,30 @@ def visits_html(v: dict | None) -> str:
            "in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right.")
     if not v["visits"]:
         tip = tip.replace(" Bars: visits per week, newest on the right.", "")
-        return f'<p class=sd-seen title="{e(tip)}"><span>No visits counted yet since {e(v["since"])}</span></p>'
+        return f'<p class=sd-seen data-pagefind-ignore title="{e(tip)}"><span>No visits counted yet since {e(v["since"])}</span></p>'
     if not recent_shown(v["counted_from"], v["counted_to"]):   # under 10 weeks of counts: recent = total, one number
-        return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span>{_visits_word(v["visits"])} since {e(v["since"])}</span></p>'
+        return f'<p class=sd-seen data-pagefind-ignore title="{e(tip)}">{visits_bars(v["weekly"])}<span>{_visits_word(v["visits"])} since {e(v["since"])}</span></p>'
     start = (date.fromisoformat(v["counted_to"]) - timedelta(days=RECENT_DAYS)).isoformat()
     tip += f" The last {MAX_WEEKS} weeks run from {start} to {v['counted_to']}."
     recent = sum(v["weekly"])
     if not recent:   # a quiet page keeps its total, with no bars
         tip = tip.replace(" Bars: visits per week, newest on the right.", "")
     bars = visits_bars(v["weekly"]) if recent else ""
-    return (f'<p class=sd-seen title="{e(tip)}">{bars}<span><b>{recent}</b> / <b>{v["visits"]}</b> visits '
+    return (f'<p class=sd-seen data-pagefind-ignore title="{e(tip)}">{bars}<span><b>{recent}</b> / <b>{v["visits"]}</b> visits '
             f'(last {MAX_WEEKS} weeks / since {e(v["since"])})</span></p>')
+
+
+def visits_foot_html(v: dict | None) -> str:
+    """The note after the specifications foot on a page with a count; nothing without one."""
+    if not v:
+        return ""
+    return f'<span data-pagefind-ignore> · {e(VISITS_FOOT.format(v["counted_to"]))} <a href="{VISITS_HOW}">How we count</a></span>'
 
 
 def visits_card_html(v: dict | None) -> str:
     """The quiet visits line at the foot of a /devices/ card. None = the page went live after the count: "New page"."""
     if v is None:
-        return ('<span class=sg-seen title="This page went live after the last count. Its visits show after the next update.">'
+        return ('<span class=sg-seen data-pagefind-ignore title="This page went live after the last count. Its visits show after the next update.">'
                 '<span class=sg-n>New page</span><span class=sg-sep aria-hidden=true>·</span><span class="sg-since sg-wide">counted from the next update</span></span>')
     n, weekly = v["visits"], v["weekly"]
     days = (date.fromisoformat(v["counted_to"]) - date.fromisoformat(v["since"])).days + 1
@@ -126,7 +134,7 @@ def visits_card_html(v: dict | None) -> str:
         tip = (f"No outside visits counted since this page went live on {v['since']} (counted to {v['counted_to']}). "
                "Most visits from mainland China are not counted.")
         num = "<span class=sg-n><span class=sg-wide>No visits counted yet</span><span class=sg-narrow>No visits yet</span></span>"
-    return (f'<span class=sg-seen title="{e(tip)}">{visits_bars(weekly, v["top"])}{num}'
+    return (f'<span class=sg-seen data-pagefind-ignore title="{e(tip)}">{visits_bars(weekly, v["top"])}{num}'
             f'<span class=sg-sep aria-hidden=true>·</span><span class=sg-since>since {e(v["since"])}</span></span>')
 
 
@@ -175,12 +183,12 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     cap = f'<a href="{e(img["url"])}">{e(img["credit"])}</a>' if img.get("url") else e(img["credit"])
     comps = p["components"]  # one label per part, each ending in its source; the Cameras and IMUs page lists them all
     chips = '<p class=sd-chips>' + "".join(label_html(k, x, link=True) for k in KINDS for x in comps[k]) + '</p>'
-    seen = visits_html(p.get("_visits"))
-    seen_foot = f' · {e(VISITS_FOOT.format(p["_visits"]["counted_to"]))} <a href="{VISITS_HOW}">How we count</a>' if seen else ""
-    return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}{seen}</div>'
+    # The visit count is not baked in: PageTitle.astro fills these markers from site/src/data/visits.json, so a daily
+    # refresh rewrites one file instead of every page's data (site/scripts/export_visits.py).
+    return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}{VISITS_PILL}</div>'
             f'<figure class=sd-plate><div class=sd-frame>{art}</div><figcaption>{cap}</figcaption></figure>'
             f'<div class=sd-cta><div class=sd-buttons>{btn}</div>{more}</div>'
-            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{seen_foot}</p></div></div>{thanks_html(p.get("thanks"))}</div>')
+            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{VISITS_FOOT_MARK}</p></div></div>{thanks_html(p.get("thanks"))}</div>')
 
 
 def _decode(a):

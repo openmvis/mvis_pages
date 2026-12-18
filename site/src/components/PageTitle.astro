@@ -2,11 +2,14 @@
 // Sensor pages with a `sensor` frontmatter key, and example pages with an `example` key, get the datasheet header in
 // place of the plain title. Styles come from SensorPage / ExamplePart in the MDX body, so other pages load nothing extra.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import visits from '../data/visits.json';   // written by site/scripts/export_visits.py
 
 const sensors = import.meta.glob('../data/sensors/*.json', { eager: true }) as Record<string, { default: any }>;
 const examples = import.meta.glob('../data/examples/*.json', { eager: true }) as Record<string, { default: any }>;
 const data = Astro.locals.starlightRoute.entry.data as any;
+const v = (visits.devices as Record<string, { pill: string; foot: string }>)[data.sensor];
 const html = data.sensor ? sensors[`../data/sensors/${data.sensor}.json`]?.default.parts.header
+    .replace('<!--visits:pill-->', v?.pill ?? '').replace('<!--visits:foot-->', v?.foot ?? '')
   : data.example ? examples[`../data/examples/${data.example}.json`]?.default.parts.header : null;
 ---
 

@@ -307,19 +307,37 @@ def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, mon
         X.device_visits({"sensors": {}})
 
 
-def test_render_counts_every_listed_page_and_marks_the_others_new(world):
-    v = {"rig-photo": {**_row(), "counted_from": "2026-11-13", "counted_to": "2026-12-16", "top": 5}}
-    plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", v)
-    js = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"]) for s in ("rig-photo", "rig-groups", "rig-old")}
-    head = {s: j["parts"]["header"] for s, j in js.items()}
-    assert "sd-seen" in head["rig-photo"] and "sd-seen" not in head["rig-groups"] and "sd-seen" not in head["rig-old"]
-    assert "<b>12</b> visits since 2026-11-18" in head["rig-photo"] and plan.problems == []
-    assert "<b>12</b> visits" in js["rig-photo"]["card"]["seen"] and "New page" in js["rig-old"]["card"]["seen"]
+def test_render_bakes_no_visits_only_markers(world):
+    plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos")
+    for s in ("rig-photo", "rig-groups", "rig-old"):
+        j = json.loads(plan.texts[f"site/src/data/sensors/{s}.json"])
+        assert "seen" not in j["card"] and "sd-seen" not in j["parts"]["header"]
+        assert j["parts"]["header"].count("<!--visits:pill-->") == 1 and j["parts"]["header"].count("<!--visits:foot-->") == 1
 
 
-def test_without_a_visits_file_cards_have_no_line(world):
-    plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", {})
-    assert json.loads(plan.texts["site/src/data/sensors/rig-photo.json"])["card"]["seen"] == ""
+def test_visits_json_has_card_pill_and_foot_per_counted_page_and_a_new_line(tmp_path, monkeypatch):
+    monkeypatch.setattr(X, "DATA", tmp_path)
+    assert json.loads(X.visits_json({"sensors": {}})) == {"counted_to": None, "new": "", "devices": {}}
+    (tmp_path / "device_visits.yaml").write_text(yaml.safe_dump(_visits()))
+    doc = json.loads(X.visits_json({"sensors": {"rig-photo": {}, "rig-old": {}}}))
+    assert doc["counted_to"] == "2026-12-16" and list(doc["devices"]) == ["rig-photo"] and "New page" in doc["new"]
+    r = doc["devices"]["rig-photo"]
+    assert "<b>12</b> visits since 2026-11-18" in r["pill"] and "<b>12</b> visits" in r["card"] and "How we count" in r["foot"]
+
+
+def test_the_committed_visits_json_is_fresh_and_the_built_site_matches_it():
+    text = (DATA.parent.parent / X.VISITS_JSON).read_text(encoding="utf-8")
+    assert text == X.visits_json(X.public_sensors()), "rerun site/scripts/export_visits.py"
+    assert "raw_sessions" not in text and "first_hit" not in text
+    built = DATA.parent.parent / "docs/devices/index.html"
+    counted = json.loads(text)["counted_to"]
+    assert f"counted to {counted}" in built.read_text(encoding="utf-8"), "docs/ was built with other counts; rebuild after export_visits.py"
+
+
+def test_every_committed_device_page_has_both_visit_markers():
+    for f in sorted((DATA.parent.parent / "site/src/data/sensors").glob("*.json")):
+        h = json.loads(f.read_text(encoding="utf-8"))["parts"]["header"]
+        assert h.count("<!--visits:pill-->") == 1 and h.count("<!--visits:foot-->") == 1 and "sd-seen" not in h, f.name
 
 
 def test_ten_weekly_bars_pass_once_older_weeks_drop_off():

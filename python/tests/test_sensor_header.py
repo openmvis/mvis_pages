@@ -297,28 +297,28 @@ def test_discussion_blocks_are_escaped_and_optional():
 NEO = {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_from": "2026-11-13", "counted_to": "2026-12-16"}
 
 
-def test_visit_count_sits_under_the_chips_with_a_bar_per_week_and_a_foot_link(variant):
+def test_the_header_holds_visit_markers_under_the_chips_and_in_the_foot(variant):
     from mvis_site.lint import public_problems
-    html = _header(variant, dict(F.pub_entry("photo"), _visits=NEO))
-    seen = html[html.index("<p class=sd-seen"):html.index("</p>", html.index("<p class=sd-seen")) + 4]
-    assert "<b>49</b> visits since 2026-11-20" in seen and seen.count("<rect") == 4
+    html = _header(variant, F.pub_entry("photo"))
+    assert html.index("class=sd-chips") < html.index(H.VISITS_PILL) < html.index("<figure class=sd-plate")
+    assert html.index("<p class=sd-foot>") < html.index(H.VISITS_FOOT_MARK) < html.index("</p>", html.index("<p class=sd-foot>")) + 1
+    seen = H.visits_html(NEO)
+    assert "<b>49</b> visits since 2026-11-20" in seen and seen.count("<rect") == 4 and "data-pagefind-ignore" in seen
     assert all(f'height="{h}"' in seen for h in ("10", "5.7", "3.8")) and 'aria-label="Visits per week, oldest first: 21, 12, 8, 8"' in seen
-    assert html.index("class=sd-chips") < html.index("class=sd-seen") < html.index("<figure class=sd-plate")
-    assert H.e(H.VISITS_FOOT.format("2026-12-16")) + ' <a href="/about/license/#analytics">How we count</a></p>' in html
-    assert "visitor" not in html.lower() and public_problems(seen) == [] and public_problems(H.VISITS_FOOT) == []
+    foot = H.visits_foot_html(NEO)
+    assert H.e(H.VISITS_FOOT.format("2026-12-16")) + ' <a href="/about/license/#analytics">How we count</a></span>' in foot
+    assert H.visits_foot_html(None) == "" and "visitor" not in seen.lower() and public_problems(seen) == [] and public_problems(H.VISITS_FOOT) == []
 
 
 def test_small_counts_and_zero_show_and_no_entry_shows_nothing(variant):
-    plain = _header(variant, F.pub_entry("photo"))
-    assert "sd-seen" not in plain and H.VISITS_HOW not in plain
-    assert _header(variant, dict(F.pub_entry("photo"), _visits=None)) == plain
+    assert H.visits_html(None) == ""
     assert "<b>1</b> visit since 2026-11-20" in H.visits_html(dict(NEO, visits=1, weekly=[0, 1, 0, 0]))
     zero = H.visits_html(dict(NEO, visits=0, weekly=[0, 0, 0, 0]))
     assert "No visits counted yet since 2026-11-20" in zero and "<svg" not in zero and "Bars" not in zero
 
 
 # The pill as it rendered before the last-10-weeks number; under 10 weeks of counts it must not change by a byte.
-NEO_PILL = '<p class=sd-seen title="Outside visits to this page from 2026-11-20 to 2026-12-16. A visit is the first view of the page from one browser in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right."><svg viewBox="0 0 16.5 10" width="16.5" height="10" role=img aria-label="Visits per week, oldest first: 21, 12, 8, 8"><rect x="0" y="0" width="3" height="10" rx=".75"/><rect x="4.5" y="4.3" width="3" height="5.7" rx=".75"/><rect x="9" y="6.2" width="3" height="3.8" rx=".75"/><rect x="13.5" y="6.2" width="3" height="3.8" rx=".75"/></svg><span><b>49</b> visits since 2026-11-20</span></p>'
+NEO_PILL = '<p class=sd-seen data-pagefind-ignore title="Outside visits to this page from 2026-11-20 to 2026-12-16. A visit is the first view of the page from one browser in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right."><svg viewBox="0 0 16.5 10" width="16.5" height="10" role=img aria-label="Visits per week, oldest first: 21, 12, 8, 8"><rect x="0" y="0" width="3" height="10" rx=".75"/><rect x="4.5" y="4.3" width="3" height="5.7" rx=".75"/><rect x="9" y="6.2" width="3" height="3.8" rx=".75"/><rect x="13.5" y="6.2" width="3" height="3.8" rx=".75"/></svg><span><b>49</b> visits since 2026-11-20</span></p>'
 
 
 def test_under_ten_weeks_of_counts_the_pill_is_unchanged():
@@ -340,8 +340,7 @@ def test_after_ten_weeks_a_quiet_page_keeps_its_total_without_bars(variant):
     quiet = dict(NEO, weekly=[0] * 10, counted_to="2027-03-01")
     seen = H.visits_html(quiet)
     assert "<span><b>0</b> / <b>49</b> visits (last 10 weeks / since 2026-11-20)</span>" in seen and "<svg" not in seen and "Bars" not in seen
-    html = _header(variant, dict(F.pub_entry("photo"), _visits=quiet))
-    assert seen in html and H.VISITS_HOW in html and "visitor" not in html.lower() and public_problems(seen) == []
+    assert "visitor" not in seen.lower() and public_problems(seen) == []
 
 
 def test_a_zero_week_is_a_stub_on_the_baseline():
@@ -355,7 +354,7 @@ CARD = dict(NEO, top=21)
 
 def test_card_line_uses_one_square_root_scale():
     seen = H.visits_card_html(dict(CARD, weekly=[21, 12, 8, 8]))
-    assert seen.startswith("<span class=sg-seen") and "<span class=sg-n><b>49</b> visits</span>" in seen and "since 2026-11-20" in seen
+    assert seen.startswith("<span class=sg-seen data-pagefind-ignore") and "<span class=sg-n><b>49</b> visits</span>" in seen and "since 2026-11-20" in seen
     assert [f'height="{h}"' in seen for h in ("10", "7.8", "6.6")] == [True] * 3   # 1 + 9 * sqrt(w / 21)
     small = H.visits_card_html(dict(CARD, visits=2, since="2026-11-13", weekly=[0, 2, 0, 0, 0]))   # 34 days: "Last 4 weeks" shows
     assert '<rect class=z x="0" y="9" width="3" height="1"' in small and 'height="3.8"' in small and "<b>2</b> visits" in small
