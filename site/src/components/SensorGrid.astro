@@ -21,6 +21,7 @@ const cards = slugs.map((slug) => {
           <span class="sg-type">{c.type}</span>
           <span class="sg-cl" set:html={[...c.components.cameras, ...c.components.imus].map((x: { html: string }) => x.html).join('')} />
           <span class="sg-tags">{c.tags.map((t: string) => <span>{t}</span>)}</span>
+          {c.seen && <Fragment set:html={c.seen} />}
         </div>
       </a>
     </li>
@@ -47,6 +48,19 @@ const cards = slugs.map((slug) => {
     .sg-card a:hover .sg-name { color: var(--sl-color-text-accent); }
   }
   /* Phones: two columns, whole 3:2 photo on top. The type line waits for the sensor's page, so names and tags stay readable. */
+  /* Visits line (python/mvis_site/sensor_header.visits_card_html): grey, under a hairline, one bar scale for every card. */
+  .sg-body :global(.sg-seen) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; row-gap: 0.1rem; margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px solid var(--sl-color-hairline); font-size: 0.72rem; line-height: 1.35; color: var(--sl-color-gray-3); font-variant-numeric: tabular-nums; }
+  .sg-body :global(.sg-seen b) { font-weight: 600; color: var(--sl-color-text); }
+  .sg-body :global(.sg-seen svg) { flex: none; display: block; fill: var(--sl-color-gray-3); fill-opacity: 0.8; }
+  .sg-body :global(.sg-seen svg .z) { fill-opacity: 0.45; }
+  .sg-body :global(.sg-seen .sg-sep) { opacity: 0.7; }
+  .sg-body :global(.sg-seen .sg-narrow) { display: none; }
+  @media (max-width: 34rem) {
+    .sg-body :global(.sg-seen) { font-size: 0.68rem; column-gap: 0.3rem; }
+    .sg-body :global(.sg-seen .sg-sep), .sg-body :global(.sg-seen .sg-wide) { display: none; }
+    .sg-body :global(.sg-seen .sg-narrow) { display: inline; }
+    .sg-body :global(.sg-seen .sg-since) { flex-basis: 100%; }
+  }
   @media (max-width: 34rem) {
     .sg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
     .sg-body { padding: 0.55rem 0.6rem 0.65rem; gap: 0.15rem; }

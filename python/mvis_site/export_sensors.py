@@ -26,7 +26,7 @@ from . import DATA, assets
 from .components import catalog, problems as component_problems
 from .lint import process_strings, public_problems, strip_urls
 from .results import expand_root, load_all_series, load_variant, refuse_frames, solve_config
-from .sensor_header import MAX_WEEKS, MIN_VISITS, header_parts, recent_shown
+from .sensor_header import MAX_WEEKS, header_parts
 from .sensor_parts import demo_keys, parts_for
 from .site_files import SENSOR_BASE, mdx, overview_mdx, sensor_json, sensor_nav, site_css, site_js
 
@@ -80,7 +80,8 @@ _DAY = re.compile(r"\d{4}-\d\d-\d\d$")
 
 
 def check_visits(doc: dict, slugs: set[str]) -> list[str]:
-    """Problems in device_visits.yaml: its keys, quoted ISO dates, known slugs, the threshold and the weekly bins."""
+    """Problems in device_visits.yaml: its keys, quoted ISO dates, known slugs, the counts and the weekly bins (one per
+    7 days from `since` to counted_to, edges at the day after counted_to, at most the last MAX_WEEKS)."""
     if not isinstance(doc, dict) or set(doc) != {"counted_from", "counted_to", "devices"}:
         return ["device_visits.yaml needs exactly counted_from, counted_to and devices"]
     def day(x):  # a real calendar date, so the pill's date math cannot fail later
@@ -98,24 +99,25 @@ def check_visits(doc: dict, slugs: set[str]) -> list[str]:
             out.append(f"{slug}: needs exactly visits, since and weekly")
             continue
         n, w = r["visits"], r["weekly"]
-        if type(n) is not int or n < MIN_VISITS:
-            out.append(f"{slug}: visits must be a whole number of at least {MIN_VISITS}")
+        if type(n) is not int or n < 0:
+            out.append(f"{slug}: visits must be a whole number, 0 or more")
         if not day(r["since"]):
             out.append(f"{slug}: since must be a quoted YYYY-MM-DD date")
-        elif not doc["counted_from"] <= r["since"] <= doc["counted_to"]:
+            continue
+        if not doc["counted_from"] <= r["since"] <= doc["counted_to"]:
             out.append(f"{slug}: since {r['since']} is outside {doc['counted_from']} to {doc['counted_to']}")
-        if not isinstance(w, list) or len(w) > MAX_WEEKS or any(type(x) is not int or x < 0 for x in w):
-            out.append(f"{slug}: weekly needs 0 to {MAX_WEEKS} whole numbers, none negative")
-        elif not w:   # no visits in the last weeks; only meaningful once the counts span them
-            if not recent_shown(doc["counted_from"], doc["counted_to"]):
-                out.append(f"{slug}: weekly may be empty only once the counts span {MAX_WEEKS} weeks")
-        elif w[0] == 0 or type(n) is int and sum(w) > n:
-            out.append(f"{slug}: weekly must start with a visit and sum to no more than visits")
+            continue
+        bins = -(-((date.fromisoformat(doc["counted_to"]) - date.fromisoformat(r["since"])).days + 1) // 7)   # same formula as the mira publish script
+        if not isinstance(w, list) or len(w) != min(bins, MAX_WEEKS) or any(type(x) is not int or x < 0 for x in w):
+            out.append(f"{slug}: weekly needs {min(bins, MAX_WEEKS)} whole numbers (one per week since {r['since']}, at most {MAX_WEEKS}), none negative")
+        elif type(n) is int and (sum(w) > n or bins <= MAX_WEEKS and sum(w) != n):
+            out.append(f"{slug}: weekly must sum to visits while every week since {r['since']} is shown")
     return out
 
 
 def device_visits(pub: dict) -> dict:
-    """Per slug: visits, since, weekly, counted_from and counted_to from device_visits.yaml; {} without the file."""
+    """Per slug: visits, since, weekly, counted_from, counted_to and top (the busiest week on any card, for the shared
+    bar scale on /devices/) from device_visits.yaml; {} without the file."""
     path = DATA / "device_visits.yaml"
     if not path.exists():
         return {}
@@ -123,7 +125,8 @@ def device_visits(pub: dict) -> dict:
     found = check_visits(doc, set(pub["sensors"]))
     if found:
         raise SystemExit("device_visits.yaml:\n" + "\n".join(found))
-    return {slug: {**r, "counted_from": doc["counted_from"], "counted_to": doc["counted_to"]} for slug, r in doc["devices"].items()}
+    top = max((x for r in doc["devices"].values() for x in r["weekly"]), default=0)
+    return {slug: {**r, "counted_from": doc["counted_from"], "counted_to": doc["counted_to"], "top": top} for slug, r in doc["devices"].items()}
 
 
 def collect(pub: dict, solve_cfg: dict) -> dict:
@@ -158,8 +161,8 @@ def render(pub: dict, collected: dict, media: Path, photos: Path, visits: dict |
         if not p.get("header", {}).get("image", {}).get("file"):
             raise ValueError(f"{slug}: needs a header with an image file; the Sensors overview card shows it")
         parts = parts_for(slug, p, {"board": c["board"]}, vs, c["series"], pub["data_url"], f"/media/sensors/{slug}", tags)
-        if visits and slug in visits:
-            p["_visits"] = visits[slug]
+        if visits:   # None: the page went live after the count, its card says "New page"
+            p["_visits"] = visits.get(slug)
         header_parts(slug, p, vs, parts)
         txt = json.dumps(sensor_json(slug, p, parts, vs), ensure_ascii=False)
         m = mdx(slug, p)

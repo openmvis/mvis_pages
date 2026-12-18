@@ -59,7 +59,6 @@ def fov_spec(v: dict) -> dict:
     return {"item": "Calibrated field of view", "v": " · ".join(f"cam{i} {fov_pair(f)}" for i, f in enumerate(v["fov"]))}
 
 
-MIN_VISITS = 10   # pages under this many visits show no count; the mira publish script uses the same constant
 MAX_WEEKS = 10    # at most this many weekly bars; the mira publish script keeps the same number
 VISITS_HOW = "/about/license/#analytics"
 VISITS_FOOT = "Visits counted to {} from our site statistics, without our own views and known crawlers; we update the count about once a month."
@@ -71,12 +70,13 @@ def recent_shown(counted_from: str, counted_to: str) -> bool:
     return (date.fromisoformat(counted_to) - date.fromisoformat(counted_from)).days >= RECENT_DAYS
 
 
-def visits_bars(weekly: list[int]) -> str:
-    """A tiny bar mark, one bar per week, oldest first; 1 unit = 1 px. A zero week is a stub on the baseline."""
-    top = max(weekly)
+def visits_bars(weekly: list[int], top: int | None = None) -> str:
+    """A tiny bar mark, one bar per week, oldest first, at most 10 px tall. Alone, a page's busiest week is full height;
+    with `top` (the busiest week on any card) every card shares one square-root scale. A zero week is a 1 px stub."""
+    peak = max(weekly)
     bars = []
     for i, w in enumerate(weekly):
-        h = max(1, round(10 * w / top, 1))
+        h = 1 if not w else round(1 + 9 * (w / top) ** 0.5, 1) if top else max(1, round(10 * w / peak, 1))
         z = " class=z" if w == 0 else ""
         bars.append(f'<rect{z} x="{4.5 * i:g}" y="{round(10 - h, 1):g}" width="3" height="{h:g}" rx=".75"/>')
     width = f"{4.5 * len(weekly) - 1.5:g}"
@@ -84,14 +84,21 @@ def visits_bars(weekly: list[int]) -> str:
     return f'<svg viewBox="0 0 {width} 10" width="{width}" height="10" role=img aria-label="{e(label)}">{"".join(bars)}</svg>'
 
 
+def _visits_word(n: int) -> str:
+    return f"<b>{n}</b> visit" + ("" if n == 1 else "s")
+
+
 def visits_html(v: dict | None) -> str:
-    """The visit count under the part chips; nothing without an entry or under MIN_VISITS."""
-    if not v or v["visits"] < MIN_VISITS:
+    """The visit count under the part chips, small counts and 0 included; nothing without an entry."""
+    if not v:
         return ""
     tip = (f"Outside visits to this page from {v['since']} to {v['counted_to']}. A visit is the first view of the page from one browser "
            "in 8 hours; we leave out our own views and known crawlers. Bars: visits per week, newest on the right.")
+    if not v["visits"]:
+        tip = tip.replace(" Bars: visits per week, newest on the right.", "")
+        return f'<p class=sd-seen title="{e(tip)}"><span>No visits counted yet since {e(v["since"])}</span></p>'
     if not recent_shown(v["counted_from"], v["counted_to"]):   # under 10 weeks of counts: recent = total, one number
-        return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span><b>{v["visits"]}</b> visits since {e(v["since"])}</span></p>'
+        return f'<p class=sd-seen title="{e(tip)}">{visits_bars(v["weekly"])}<span>{_visits_word(v["visits"])} since {e(v["since"])}</span></p>'
     start = (date.fromisoformat(v["counted_to"]) - timedelta(days=RECENT_DAYS)).isoformat()
     tip += f" The last {MAX_WEEKS} weeks run from {start} to {v['counted_to']}."
     recent = sum(v["weekly"])
@@ -100,6 +107,27 @@ def visits_html(v: dict | None) -> str:
     bars = visits_bars(v["weekly"]) if recent else ""
     return (f'<p class=sd-seen title="{e(tip)}">{bars}<span><b>{recent}</b> / <b>{v["visits"]}</b> visits '
             f'(last {MAX_WEEKS} weeks / since {e(v["since"])})</span></p>')
+
+
+def visits_card_html(v: dict | None) -> str:
+    """The quiet visits line at the foot of a /devices/ card. None = the page went live after the count: "New page"."""
+    if v is None:
+        return ('<span class=sg-seen title="This page went live after the last count. Its visits show after the next update.">'
+                '<span class=sg-n>New page</span><span class=sg-sep aria-hidden=true>·</span><span class="sg-since sg-wide">counted from the next update</span></span>')
+    n, weekly = v["visits"], v["weekly"]
+    days = (date.fromisoformat(v["counted_to"]) - date.fromisoformat(v["since"])).days + 1
+    if n:
+        tip = f"{n} outside visit{'' if n == 1 else 's'} to this page since {v['since']}, counted to {v['counted_to']}."
+        if days >= 28:
+            tip += f" Last 4 weeks: {sum(weekly[-4:])}."
+        tip += " Bars: visits per week, oldest first, same scale on every card."
+        num = f"<span class=sg-n>{_visits_word(n)}</span>"
+    else:
+        tip = (f"No outside visits counted since this page went live on {v['since']} (counted to {v['counted_to']}). "
+               "Most visits from mainland China are not counted.")
+        num = "<span class=sg-n><span class=sg-wide>No visits counted yet</span><span class=sg-narrow>No visits yet</span></span>"
+    return (f'<span class=sg-seen title="{e(tip)}">{visits_bars(weekly, v["top"])}{num}'
+            f'<span class=sg-sep aria-hidden=true>·</span><span class=sg-since>since {e(v["since"])}</span></span>')
 
 
 KEY_ROWS = [("cameras", "Cameras"), ("shutter", "Shutter"), ("fov", "Field of view"), ("baseline", "Baseline"), ("imu", "IMU"), ("output", "Output")]

@@ -12,9 +12,9 @@ from mvis_site import site_files as S
 def test_card_takes_its_own_name_and_maker_first():
     p = F.pub_entry("photo")
     card = S.card_for("rig", p)
-    assert {k: v for k, v in card.items() if k != "components"} == {"title": "Rig", "href": "/devices/rig/", "image": "/media/sensors/rig/rig.jpg",
+    assert {k: v for k, v in card.items() if k not in ("components", "seen")} == {"title": "Rig", "href": "/devices/rig/", "image": "/media/sensors/rig/rig.jpg",
                                                                      "alt": "The rig", "maker": "Maker Co", "type": "Stereo module", "tags": p["card"]["tags"]}
-    assert card["components"] == labels(p["components"])
+    assert card["components"] == labels(p["components"]) and card["seen"] == ""
     p["card"]["maker"] = "Short"
     assert S.card_for("rig", p)["maker"] == "Short"
     q = F.pub_entry("old")
