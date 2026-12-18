@@ -308,10 +308,13 @@ def test_visit_count_sits_under_the_chips_with_a_bar_per_week_and_a_foot_link(va
     assert "visitor" not in html.lower() and public_problems(seen) == [] and public_problems(H.VISITS_FOOT) == []
 
 
-def test_no_count_under_the_threshold_or_without_an_entry(variant):
+def test_small_counts_and_zero_show_and_no_entry_shows_nothing(variant):
     plain = _header(variant, F.pub_entry("photo"))
     assert "sd-seen" not in plain and H.VISITS_HOW not in plain
-    assert _header(variant, dict(F.pub_entry("photo"), _visits=dict(NEO, visits=9))) == plain
+    assert _header(variant, dict(F.pub_entry("photo"), _visits=None)) == plain
+    assert "<b>1</b> visit since 2026-11-20" in H.visits_html(dict(NEO, visits=1, weekly=[0, 1, 0, 0]))
+    zero = H.visits_html(dict(NEO, visits=0, weekly=[0, 0, 0, 0]))
+    assert "No visits counted yet since 2026-11-20" in zero and "<svg" not in zero and "Bars" not in zero
 
 
 # The pill as it rendered before the last-10-weeks number; under 10 weeks of counts it must not change by a byte.
@@ -334,7 +337,7 @@ def test_after_ten_weeks_the_pill_adds_the_recent_visits():
 
 def test_after_ten_weeks_a_quiet_page_keeps_its_total_without_bars(variant):
     from mvis_site.lint import public_problems
-    quiet = dict(NEO, weekly=[], counted_to="2027-03-01")
+    quiet = dict(NEO, weekly=[0] * 10, counted_to="2027-03-01")
     seen = H.visits_html(quiet)
     assert "<span><b>0</b> / <b>49</b> visits (last 10 weeks / since 2026-11-20)</span>" in seen and "<svg" not in seen and "Bars" not in seen
     html = _header(variant, dict(F.pub_entry("photo"), _visits=quiet))
@@ -345,3 +348,23 @@ def test_a_zero_week_is_a_stub_on_the_baseline():
     svg = H.visits_bars([3, 5, 0, 4])
     assert svg.count("class=z") == 1 and '<rect class=z x="9" y="9" width="3" height="1" rx=".75"/>' in svg
     assert 'viewBox="0 0 16.5 10" width="16.5"' in svg
+
+
+CARD = dict(NEO, top=21)
+
+
+def test_card_line_uses_one_square_root_scale():
+    seen = H.visits_card_html(dict(CARD, weekly=[21, 12, 8, 8]))
+    assert seen.startswith("<span class=sg-seen") and "<span class=sg-n><b>49</b> visits</span>" in seen and "since 2026-11-20" in seen
+    assert [f'height="{h}"' in seen for h in ("10", "7.8", "6.6")] == [True] * 3   # 1 + 9 * sqrt(w / 21)
+    small = H.visits_card_html(dict(CARD, visits=2, since="2026-11-13", weekly=[0, 2, 0, 0, 0]))   # 34 days: "Last 4 weeks" shows
+    assert '<rect class=z x="0" y="9" width="3" height="1"' in small and 'height="3.8"' in small and "<b>2</b> visits" in small
+    assert "Last 4 weeks: 2." in small and "same scale on every card" in small
+
+
+def test_card_line_for_zero_new_and_one():
+    zero = H.visits_card_html(dict(CARD, visits=0, weekly=[0, 0]))
+    assert "No visits counted yet" in zero and zero.count("class=z") == 2 and "mainland China" in zero
+    assert "New page" in H.visits_card_html(None) and "<svg" not in H.visits_card_html(None)
+    one = H.visits_card_html(dict(CARD, visits=1, since="2026-12-14", weekly=[1]))
+    assert "<b>1</b> visit</span>" in one and "Last 4 weeks" not in one

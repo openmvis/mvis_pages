@@ -260,23 +260,23 @@ def test_figure_json_cuts_float_noise_and_keeps_the_rest():
 
 def _visits(**devices):
     return {"counted_from": "2026-11-13", "counted_to": "2026-12-16",
-            "devices": devices or {"rig-photo": {"visits": 12, "since": "2026-11-18", "weekly": [3, 5, 0, 4]}}}
+            "devices": devices or {"rig-photo": _row()}}
 
 
-def _row(**kw):
-    return {"visits": 12, "since": "2026-11-18", "weekly": [3, 5, 0, 4], **kw}
+def _row(**kw):   # 2026-11-18 to 2026-12-16 is 29 days: 5 weekly bins
+    return {"visits": 12, "since": "2026-11-18", "weekly": [0, 3, 5, 0, 4], **kw}
 
 
 @pytest.mark.parametrize("doc, match", [
     (_visits(nope=_row()), "nope: not in public_sensors"),
-    (_visits(**{"rig-photo": _row(visits=9, weekly=[9])}), "at least 10"),
-    (_visits(**{"rig-photo": _row(visits=True)}), "at least 10"),
-    (_visits(**{"rig-photo": _row(visits=10)}), "sum to no more"),
-    (_visits(**{"rig-photo": _row(weekly=[0, 5, 4])}), "start with a visit"),
-    (_visits(**{"rig-photo": _row(weekly=[])}), "empty only once the counts span 10 weeks"),
-    (_visits(**{"rig-photo": _row(weekly=[2] * 11)}), "0 to 10"),
-    (_visits(**{"rig-photo": _row(weekly=[2, -1])}), "0 to 10"),
-    (_visits(**{"rig-photo": _row(weekly=None)}), "0 to 10"),
+    (_visits(**{"rig-photo": _row(visits=-1)}), "0 or more"),
+    (_visits(**{"rig-photo": _row(visits=True)}), "0 or more"),
+    (_visits(**{"rig-photo": _row(visits=13)}), "must sum to visits"),
+    (_visits(**{"rig-photo": _row(weekly=[3, 5, 0, 4])}), "weekly needs 5 whole numbers"),
+    (_visits(**{"rig-photo": _row(weekly=[])}), "weekly needs 5"),
+    (_visits(**{"rig-photo": _row(weekly=[2] * 11)}), "weekly needs 5"),
+    (_visits(**{"rig-photo": _row(weekly=[0, 3, 5, 5, -1])}), "none negative"),
+    (_visits(**{"rig-photo": _row(weekly=None)}), "weekly needs 5"),
     (_visits(**{"rig-photo": _row(since="2026-11-12")}), "outside"),
     (_visits(**{"rig-photo": _row(since="2026-12-17")}), "outside"),
     (_visits(**{"rig-photo": _row(since=datetime.date(2026, 11, 18))}), "since must be a quoted"),
@@ -295,7 +295,8 @@ def test_the_committed_visits_file_is_public_safe():
     assert X.check_visits(doc, set(X.public_sensors()["sensors"])) == []
     assert "components" not in doc["devices"] and "raw_sessions" not in text and list(doc["devices"]) == sorted(doc["devices"])
     v = X.device_visits(X.public_sensors())
-    assert v["robobaton-neo"] == {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_from": "2026-11-13", "counted_to": "2026-12-16"}
+    assert v["robobaton-neo"] == {"visits": 50, "since": "2026-11-19", "weekly": [0, 27, 8, 9, 6], "counted_from": "2026-11-13",
+                                  "counted_to": "2026-12-17", "top": 27}
 
 
 def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, monkeypatch):
@@ -306,23 +307,29 @@ def test_device_visits_refuses_a_bad_file_and_is_empty_without_one(tmp_path, mon
         X.device_visits({"sensors": {}})
 
 
-def test_render_shows_the_count_only_on_the_page_with_an_entry(world):
-    v = {"rig-photo": {**_row(), "counted_from": "2026-11-13", "counted_to": "2026-12-16"}}
+def test_render_counts_every_listed_page_and_marks_the_others_new(world):
+    v = {"rig-photo": {**_row(), "counted_from": "2026-11-13", "counted_to": "2026-12-16", "top": 5}}
     plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", v)
-    head = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"])["parts"]["header"] for s in ("rig-photo", "rig-groups", "rig-old")}
+    js = {s: json.loads(plan.texts[f"site/src/data/sensors/{s}.json"]) for s in ("rig-photo", "rig-groups", "rig-old")}
+    head = {s: j["parts"]["header"] for s, j in js.items()}
     assert "sd-seen" in head["rig-photo"] and "sd-seen" not in head["rig-groups"] and "sd-seen" not in head["rig-old"]
     assert "<b>12</b> visits since 2026-11-18" in head["rig-photo"] and plan.problems == []
+    assert "<b>12</b> visits" in js["rig-photo"]["card"]["seen"] and "New page" in js["rig-old"]["card"]["seen"]
 
 
-def test_ten_weekly_bars_pass():
-    doc = _visits(**{"rig-photo": _row(visits=20, weekly=[2] * 10)})
+def test_without_a_visits_file_cards_have_no_line(world):
+    plan = X.render(world["pub"], X.collect(world["pub"], world["cfg"]), world["root"] / "media", world["root"] / "photos", {})
+    assert json.loads(plan.texts["site/src/data/sensors/rig-photo.json"])["card"]["seen"] == ""
+
+
+def test_ten_weekly_bars_pass_once_older_weeks_drop_off():
+    doc = {**_visits(**{"rig-photo": _row(visits=25, weekly=[2] * 10)}), "counted_to": "2027-03-01"}
     assert X.check_visits(doc, {"rig-photo"}) == []
 
 
-def test_empty_weekly_passes_once_the_counts_span_ten_weeks():
-    doc = {**_visits(**{"rig-photo": _row(weekly=[])}), "counted_to": "2027-01-22"}
-    assert X.check_visits(doc, {"rig-photo"}) == []
-    assert X.check_visits({**doc, "counted_to": "2027-01-21"}, {"rig-photo"}) != []
+def test_zero_and_small_counts_pass():
+    assert X.check_visits(_visits(**{"rig-photo": _row(visits=0, weekly=[0] * 5)}), {"rig-photo"}) == []
+    assert X.check_visits(_visits(**{"rig-photo": _row(visits=1, since="2026-12-16", weekly=[1])}), {"rig-photo"}) == []
 
 
 def test_a_date_that_does_not_exist_is_named():
