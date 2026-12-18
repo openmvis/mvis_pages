@@ -77,7 +77,7 @@ A real front-lens frame
 
 Each line is 1 ms of readout: the rows are read top to bottom in 14.6 ms while the camera moves. Below the blue line: the previous frame, not read yet.
 
-Our own Insta360 X6. 193° per lens is the value stored in the camera's video file. The frame is slowed about 200×; everything except the board is blurred. Watch the calibration replay
+Our own Insta360 X6. 193° per lens is the value stored in the camera's video file. The frame is slowed about 200×. Watch the calibration replay
 
 ## What the graph estimates
 
@@ -16954,9 +16954,9 @@ URL: https://openmvis.com/devices/insta360-x6/
 ## Demo and values
 
 Consumer 360° camera from Insta360 with two back-to-back fisheye lenses and a built-in IMU at about 1 kHz. We recorded our own unit by hand in front of an AprilGrid on a monitor and took the board from the image centre out to the image edge, on every side of the image. Each tab is one recording solved as both lenses + IMU in one solve; the recording differs in which lens faces the board.
-The 3D scene MVIS recovered from the front-lens recording. Everything except the board is blurred.
+The 3D scene MVIS recovered from the front-lens recording.
 
-The 3D scene MVIS recovered from the back-lens recording. Everything except the board is blurred.
+The 3D scene MVIS recovered from the back-lens recording.
 
 Reprojection median 0.27 px
 cam0 front lens–cam1 back lens baseline 31.4 mm
