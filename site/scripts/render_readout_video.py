@@ -2,7 +2,7 @@
 
   python site/scripts/render_readout_video.py <scene_dir> [--frame 27]
 
-<scene_dir> is the hero's exported scene of take 028 (blurred 30 Hz bag, s 31-46; openmvis-internal
+<scene_dir> is the hero's exported scene of take 028 (30 Hz bag, s 31-46, as recorded since 2026-12-17, earlier blurred; openmvis-internal
 results/community_sensors/demos/insta360-x6/home/scene_A, private). Frames <frame> and <frame>+1 of cam0 are the
 previous and the new frame; board corners and tags come from the detections of the new frame, the readout
 (14.565 ms) and time offset from the scene's meta.json (the solve), the camera rotation from imu/imu0.csv. Writes site/public/media/home/x6_readout.mp4 (800 px) and
