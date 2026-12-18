@@ -517,6 +517,7 @@ sensors:
     title: Stereolabs ZED 2
     description: Rolling-shutter stereo camera with a 120 mm baseline and a 400 Hz IMU, calibrated with MVIS on the public WHUVID calibration recording.
     lead: Stereo depth camera from Stereolabs with two rolling-shutter cameras 120 mm apart, wide 2.1 mm lenses and a built-in IMU at 400 Hz. This is the camera of the WHUVID driving dataset from Wuhan University; both cameras and the IMU are solved together from the authors' own calibration recording, with the rolling-shutter readout estimated.
+    demo: {from: "zed2_small", note: "The 3D scene MVIS recovered from the WHUVID calibration recording, 12 to 27 s, in real time. Recording by the WHUVID authors."}
     card: {name: "ZED 2", maker: Stereolabs, tags: [Rolling shutter, 2 cameras, 400 Hz IMU]}
     components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
       cameras:
