@@ -13,7 +13,10 @@ const n = devs.reduce((a, d) => a + d.n, 0);
 </p>
 
 <style>
-  .wd { display: flex; gap: 0.7rem; align-items: baseline; margin: 0.75rem 0 1rem; padding: 0.55rem 0.85rem; max-width: 46rem;
+  .wd { display: flex; gap: 0.7rem; align-items: baseline; margin: 0.75rem 0 1rem; padding: 0.55rem 0.85rem; width: 100%;
     border: 1px solid var(--rp-line); border-radius: 0.6rem; font-size: 0.85rem; line-height: 1.45; color: var(--sl-color-gray-2); }
   .wd-k { flex: none; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rp-mut); }
+  @media (max-width: 30rem) {
+    .wd { flex-direction: column; gap: 0.2rem; padding: 0.6rem 0.8rem; }
+  }
 </style>

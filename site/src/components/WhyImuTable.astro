@@ -1,0 +1,48 @@
+---
+// /why/imu/ section 4: online camera-IMU time offset td compared against MVIS across the three headsets.
+// Wrapped in a horizontal scroll box with compact mobile sizing so it fits cleanly on 375px phones without overflow.
+import data from '../data/why/imu.json';
+import M from './M.astro';
+
+const ov: any[] = (data as any).online_values;
+const ms = (v: number) => (Number(v.toFixed(2)) < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+---
+<div class="wtb-wrap not-content">
+  <table class="wtb">
+    <thead>
+      <tr>
+        <th scope="col">Headset</th>
+        <th scope="col" class="wtb-num">MVIS <M tex="t_d" /> <span class="wtb-u">(ms)</span></th>
+        <th scope="col" class="wtb-num">Online <M tex="t_d" />, original <span class="wtb-u">(ms)</span></th>
+        <th scope="col" class="wtb-num">Online <M tex="t_d" />, MVIS-corrected <span class="wtb-u">(ms)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {ov.map((d) => (
+        <tr>
+          <th scope="row">{d.label}</th>
+          <td class="wtb-num">{ms(d.mvis_td_ms)}</td>
+          <td class="wtb-num">{ms(d.ov_td_ms)}</td>
+          <td class="wtb-num">{ms(d.ov_td_corrected_ms)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .wtb-wrap { overflow-x: auto; width: 100%; margin: 1rem 0 1.25rem; -webkit-overflow-scrolling: touch; }
+  .wtb { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.35; color: var(--rp-ink); }
+  .wtb thead th { background: var(--sl-color-gray-6); color: var(--rp-ink); font-weight: 600; text-align: left; vertical-align: bottom;
+    padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rp-line); }
+  .wtb tbody th, .wtb tbody td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rp-line); vertical-align: middle; }
+  .wtb tbody th { font-weight: 500; text-align: left; white-space: nowrap; }
+  .wtb .wtb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wtb thead th.wtb-num { white-space: normal; }
+  .wtb-u { font-weight: 400; color: var(--rp-mut); white-space: nowrap; }
+  @media (max-width: 36rem) {
+    .wtb { font-size: 0.8rem; }
+    .wtb thead th, .wtb tbody th, .wtb tbody td { padding: 0.42rem 0.4rem; }
+    .wtb tbody th { white-space: normal; min-width: 6.2rem; }
+  }
+</style>

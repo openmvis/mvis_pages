@@ -59,9 +59,9 @@ const cards = (data as any).devices.map((d: any) => {
 <p class="wc-cap">{cam === 'mono' ? 'Mono' : 'Stereo'} odometry, no online calibration. Position error (ATE) on a log axis, ticks in mm; one dot per recording; bars: medians.</p>
 
 <style>
-  .wc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0.3rem; max-width: 46rem; }
+  .wc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1.25rem 0 0.3rem; width: 100%; }
   @media (max-width: 40rem) { .wc { grid-template-columns: 1fr; } }
-  .wc-card { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.9rem 1rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
+  .wc-card { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; padding: 0.9rem 1rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
   .wc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
   .wc-name { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rp-mut); }
   .wc-cut { flex: none; white-space: nowrap; font-size: 0.8rem; font-weight: 700; padding: 0.05rem 0.5rem; border-radius: 999px; color: var(--rp-ink);
@@ -75,5 +75,5 @@ const cards = (data as any).devices.map((d: any) => {
   .wc-raw { --wc-c: var(--sl-color-gray-4); }
   .wc-corr { --wc-c: var(--rp-mvis); }
   .wc-med { stroke: var(--rp-ink); stroke-width: 2.5; stroke-linecap: round; }
-  .wc-cap { font-size: 0.75rem; color: var(--rp-mut); margin: 0 0 1.25rem; max-width: 46rem; }
+  .wc-cap { font-size: 0.75rem; color: var(--rp-mut); margin: 0 0 1.25rem; }
 </style>

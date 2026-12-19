@@ -28,13 +28,13 @@
 </figure>
 
 <style>
-  .ws { margin: 1.25rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; max-width: 46rem; font-size: 0.88rem; line-height: 1.4; }
+  .ws { margin: 1.25rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; width: 100%; font-size: 0.88rem; line-height: 1.4; }
   .ws-kicker { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rp-mut); margin-bottom: 0.15rem; }
   .ws-same { padding: 0.7rem 0.9rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; color: var(--sl-color-gray-2); }
   .ws-same { background: var(--sl-color-gray-6); border-color: transparent; }
   .ws-lanes { display: flex; flex-direction: column; gap: 0.5rem; }
-  .ws-lane { display: grid; grid-template-columns: 7rem 13rem 1rem 6.5rem 1rem 1fr; align-items: center; gap: 0.4rem;
-    padding: 0.6rem 0.75rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
+  .ws-lane { display: grid; grid-template-columns: 8rem minmax(13rem, auto) 1.5rem minmax(6.5rem, auto) 1.5rem 1fr; align-items: center; gap: 0.4rem;
+    padding: 0.65rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; }
   .ws-lane > .ws-step { justify-self: start; }
   .ws-corr { border-color: color-mix(in srgb, var(--rp-mvis) 45%, transparent); background: color-mix(in srgb, var(--rp-mvis) 8%, var(--sl-color-bg)); }
   .ws-tag { font-weight: 700; color: var(--rp-ink); }
@@ -43,7 +43,12 @@
   .ws-step small { font-size: 0.72rem; color: var(--rp-mut); }
   .ws-muted { color: var(--rp-mut); border-style: dashed; }
   .ws-mvis { border-color: var(--rp-mvis); }
-  .ws-arrow { color: var(--rp-mut); }
+  .ws-arrow { color: var(--rp-mut); text-align: center; }
   .ws code { font-size: 0.82em; }
-  @media (max-width: 44rem) { .ws-lane { display: flex; flex-wrap: wrap; } .ws-tag { min-width: 100%; } }
+  @media (max-width: 44rem) {
+    .ws-lane { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 0.7rem 0.8rem; }
+    .ws-tag { margin-bottom: 0.15rem; }
+    .ws-step { width: 100%; box-sizing: border-box; padding: 0.35rem 0.65rem; }
+    .ws-arrow { align-self: center; display: inline-block; transform: rotate(90deg); line-height: 1; font-size: 0.9rem; }
+  }
 </style>

@@ -10,8 +10,10 @@ import WhyImuOnline from '../../../components/WhyImuOnline.astro';
 import WhyImuAnswer from '../../../components/WhyImuAnswer.astro';
 import WhyImuSetup from '../../../components/WhyImuSetup.astro';
 import WhyImuErrors from '../../../components/WhyImuErrors.astro';
+import WhyImuModelTerms from '../../../components/WhyImuModelTerms.astro';
 import WhyImuTake from '../../../components/WhyImuTake.astro';
 import WhyImuData from '../../../components/WhyImuData.astro';
+import WhyImuTable from '../../../components/WhyImuTable.astro';
 import M from '../../../components/M.astro';
 import data from '../../../data/why/imu.json';
 
@@ -20,7 +22,6 @@ export const stereo = data.stereo;
 export const mv = Object.fromEntries(data.mvis.map((d) => [d.id, d]));
 export const ov = data.online_values;
 export const mm = (v) => (v >= 100 ? v.toFixed(0) : v.toFixed(1));
-export const ms = (v) => (Number(v.toFixed(2)) < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 export const off = 1000;
 export const bothOff = mono.recordings.filter((r) => r.raw > off && r.corrected > off).map((r) => r.id);
 export const kept = mono.recordings.filter((r) => !bothOff.includes(r.id));
@@ -56,50 +57,39 @@ Accuracy is measured by position error (ATE, in mm) against ground truth. Lower 
 
 ## 1. The IMU gives the odometry its metric scale
 
-- **Metres come from the IMU:** a single camera sees motion only up to scale. The odometry takes metres from the
-  accelerometer, and orientation between frames from the gyro.
-- **Errors grow between camera frames:** between two frames at $t_k$ and $t_{k+1}$, $\Delta t$ apart, the odometry
-  corrects each IMU reading and integrates it, and the next camera frame corrects the result.
+A single camera sees motion only up to scale. Visual-inertial odometry takes metres from the accelerometer and
+orientation between camera frames from the gyroscope.
+
+**What MVIS calibrates on the IMU.**<sup><a href="#note-model">[1]</a></sup> Before integrating raw IMU readings,
+MVIS corrects them with the calibration model (shown here in the default `calyx` form; full forward model and
+conventions in [IMU model](/concepts/imu-model/)):
 
 $$
-{}^{I}\mathbf{a} = \mathbf{D}_a\big(\mathbf{a}_m - \mathbf{b}_a\big),
-\qquad
-{}^{I}\boldsymbol{\omega} = \mathbf{D}_w\big(\boldsymbol{\omega}_m - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}\big)
+\begin{aligned}
+{}^{I}\mathbf{a}(t) &= \mathbf{D}_a\big(\mathbf{a}_m(t + t_{ga}) - \mathbf{b}_a\big) \\
+{}^{I}\boldsymbol{\omega}(t) &= \mathbf{D}_w\big(\boldsymbol{\omega}_m(t) - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}(t)\big)
+\end{aligned}
 $$
 
+Together with the camera–IMU time offset $t_d$, these are the six error terms we calibrate and how each acts directly
+on the raw measurements:
+
+<WhyImuModelTerms />
+
+**How each error grows between camera frames.** Between frames at $t_k$ and $t_{k+1}$ ($\Delta t = t_{k+1} - t_k$),
+the odometry integrates the corrected readings to propagate position in $\{G\}$ (full state propagation and
+preintegration in [Base IMU factor](/concepts/camera-imu-math/base-imu/)):
+
 $$
-{}^{G}\mathbf{p}_{I_{k+1}} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta t + \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2
-+ {}^{G}_{I_k}\mathbf{R}\,\Delta\mathbf{p}_k
+{}^{G}\mathbf{p}_{I_{k+1}} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta t + \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2 + {}^{G}_{I_k}\mathbf{R}\,\Delta\mathbf{p}_k
 $$
 
-$\Delta\mathbf{p}_k$ is ${}^{I}\mathbf{a}$, rotated with the integrated ${}^{I}\boldsymbol{\omega}$ and integrated twice over
-$\Delta t$ ([Base IMU factor](/concepts/camera-imu-math/base-imu/); symbols as in [Notation](/concepts/notation/)). An
-error in one of these terms grows with $\Delta t$ in its own way:
+where $\Delta\mathbf{p}_k$ rotates ${}^{I}\mathbf{a}$ with the integrated ${}^{I}\boldsymbol{\omega}$ and integrates
+it twice over $\Delta t$. Each uncalibrated error term grows between frames in its own way:
 
 <WhyImuErrors />
 
-- **Accel bias, $\Delta t^2$:** a bias error $\delta\mathbf{b}_a$ is a constant error in ${}^{I}\mathbf{a}$, and
-  $\Delta\mathbf{p}_k$ integrates it twice: the velocity error grows as $\lVert\delta\mathbf{b}_a\rVert\,\Delta t$ and the
-  position error as $\tfrac12\,\lVert\delta\mathbf{b}_a\rVert\,\Delta t^2$.
-- **Gyro bias, $\Delta t^3$:** one integration more. A bias error $\delta\mathbf{b}_g$ integrates into an orientation
-  error $\delta\boldsymbol{\theta} = \delta\mathbf{b}_g\,\Delta t$. With ${}^{G}_{I_k}\mathbf{R}$ tilted by
-  $\delta\boldsymbol{\theta}$, the gravity inside ${}^{I}\mathbf{a}$ no longer cancels ${}^{G}\mathbf{g}$: an acceleration
-  error of about $g\,\lVert\delta\boldsymbol{\theta}\rVert$, which itself grows with $\Delta t$. Integrated twice, it
-  gives $\tfrac16\,g\,\lVert\delta\mathbf{b}_g\rVert\,\Delta t^3$.
-- **Scale, with the signal:** a scale error $\delta\mathbf{D}_a$ multiplies the whole specific force, gravity included, so
-  it acts like an accel bias of size $\lVert\delta\mathbf{D}_a\,{}^{I}\mathbf{a}\rVert$ and grows with $\Delta t^2$. A
-  scale error $\delta\mathbf{D}_w$ multiplies the rotation: after a turn $\boldsymbol{\theta}$ the orientation is off by
-  $\delta\mathbf{D}_w\,\boldsymbol{\theta}$, set by how far the headset turned rather than by time, and that tilt then
-  leaks gravity like a gyro bias.
-- **Camera time offset, no growth:** an error $\delta t_d$ in $t_I = t_C + t_d$ pairs each image with the IMU state
-  $\delta t_d$ away. The pose is off by ${}^{G}\mathbf{v}_I\,\delta t_d$ in position and
-  ${}^{I}\boldsymbol{\omega}\,\delta t_d$ in orientation: constant between frames, but proportional to speed, so it is
-  largest in fast turns.
-- **Why the odometry cannot fix a scale error:** the accelerometer always senses gravity. A 1 % scale error shifts
-  that reading by about 0.1 $\mathrm{m/s^2}$, and the shift changes every time the headset turns and gravity moves to
-  another axis. Because the odometry models bias as drifting slowly, it cannot track these jumps, and the residual
-  error enters the trajectory.
-<WhyImuTake>An IMU error grows between camera frames, and the odometry's bias estimate cannot absorb a scale error.</WhyImuTake>
+<WhyImuTake>An IMU error grows between camera frames, and the odometry's slow random-walk bias cannot absorb a scale or timing error.</WhyImuTake>
 
 ## 2. Correcting the IMU makes mono odometry dependable
 
@@ -134,7 +124,8 @@ with the MVIS-corrected data, where nothing runs online.
     solution, recovering only {Math.round(Math.min(...reached) * 100)}–{Math.round(Math.max(...reached) * 100)} % of
     the MVIS accelerometer scale here.
   - **Unmodelled $t_{ga}$:** the odometry does not estimate the gyro–accel time offset $t_{ga}$ at all
-    ([Why calibrate $t_{ga}$](/why/tga/)).
+    ([Why calibrate $t_{ga}$](/why/tga/)), so the $t_{ga}\,\dot{\mathbf{a}}_m$ mismatch from Section 1 remains
+    uncorrected.
 - **On corrected data:** running online calibration on top improves only {onc(mono, 'imu_td').wins} of
   {onc(mono, 'imu_td').n} mono runs (stereo: {onc(stereo, 'imu_td').wins} of {onc(stereo, 'imu_td').n}), bringing no
   further gain.
@@ -146,26 +137,7 @@ with the MVIS-corrected data, where nothing runs online.
 Estimated online from zero, without any prior from MVIS, the camera–IMU time offset $t_d$ converges close to the MVIS
 value on the original data and collapses near zero once corrected:
 
-<table>
-  <thead>
-    <tr>
-      <th>Headset</th>
-      <th>MVIS <M tex="t_d" /> (ms)</th>
-      <th>Online <M tex="t_d" />, original (ms)</th>
-      <th>Online <M tex="t_d" />, MVIS-corrected (ms)</th>
-    </tr>
-  </thead>
-  <tbody>
-    {ov.map((d) => (
-      <tr>
-        <td>{d.label}</td>
-        <td>{ms(d.mvis_td_ms)}</td>
-        <td>{ms(d.ov_td_ms)}</td>
-        <td>{ms(d.ov_td_corrected_ms)}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+<WhyImuTable />
 
 ## Data
 
@@ -180,3 +152,11 @@ value on the original data and collapses near zero once corrected:
 - [Why calibrate $t_{ga}$](/why/tga/)
 - [Monado example](/benchmark/examples/monado/)
 - [Round-trip validation](/guides/roundtrip/)
+
+<p id="note-model" class="fig-note">
+  <sup>[1]</sup> The IMU model and notation follow
+  <a href="/about/contributors/#citing-mvis">MVIS</a> (Yang et al., IJRR 2024) and
+  <a href="/about/contributors/#citing-aci2">ACI2</a> (Yang et al., ICRA 2020); see
+  <a href="/concepts/notation/">Notation</a>, <a href="/concepts/imu-model/">IMU model</a> and
+  <a href="/concepts/camera-imu-math/base-imu/">Base IMU factor</a> for full definitions and the preintegration factor.
+</p>

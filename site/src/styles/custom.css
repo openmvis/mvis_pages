@@ -464,6 +464,11 @@ section[data-rp-section] .sl-heading-wrapper + p { margin-top: 0.3rem; font-size
   max-width: 100%;
   padding-block: 0.25rem;
 }
+@media (max-width: 30rem) {
+  .sl-markdown-content .katex-display {
+    font-size: 0.9em;
+  }
+}
 
 /* Chip labels (python/mvis_site/components.py label_html): one per camera or IMU part, on Device wiki cards, device
  * page headers and the Cameras and IMUs page. Outlined, so a label never reads as a button; the icon carries the kind
