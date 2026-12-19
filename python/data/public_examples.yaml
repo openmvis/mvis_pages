@@ -203,7 +203,7 @@ examples:
     title: "Monado: HP Reverb G2"
     nav: Monado (Reverb G2)
     description: One MVIS camera + IMU run on the Monado SLAM calibration data of an HP Reverb G2, compared with Monado's own calibration.
-    maker: Collabora · Monado SLAM Datasets
+    maker: Collabora / TUM · Monado SLAM Datasets
     image: {file: hp-reverb-g2.webp, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release", url: "https://www.hp.com/us-en/newsroom/press-releases/2020/hp-valve-microsoft-next-gen-virtual-reality-headset.html"}
     clip: mgc
     card:
@@ -222,7 +222,7 @@ examples:
     sensor: {url: /devices/hp-reverb-g2/, label: HP Reverb G2 in the Device wiki}
     eval: {slug: monado-mgc, label: All recordings and tools}
     data:
-      - "Recording MGC imucalib01, round 1, from the Monado SLAM Datasets (Collabora). It shows the board to the front camera pair, cam0 and cam1."
+      - "Recording MGC imucalib01, round 1, from the Monado SLAM Datasets (Collabora / TUM). It shows the board to the front camera pair, cam0 and cam1."
       - "Cameras: 640 × 480 grayscale at 30 Hz, fitted with the equidistant lens model, as in the MVIS regression config for this headset. IMU at about 1 kHz."
       - "Board: AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11. The tag is much smaller than the usual 88 mm, and board size scales every translation."
     config:

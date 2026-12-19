@@ -11,9 +11,9 @@
   "AprilGrid 5×4, 75 mm"
  ],
  "image": {
-  "src": "/media/hero/hero_uzhd_960.jpg",
-  "alt": "MVIS solving a UZH-FPV Davis bag: board, camera path and one camera frame",
-  "credit": "MVIS solve view, from the homepage"
+  "src": "/media/examples/uzh-fpv/uzh-fpv-drone.webp",
+  "alt": "The UZH-FPV racing quadrotor with its Snapdragon Flight board, mDAVIS346 camera and motion-capture prism",
+  "credit": "Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4"
  },
  "links": {
   "example": "/benchmark/examples/uzh-fpv/",
@@ -4326,5 +4326,12 @@
    "imu_model": "kalibr"
   }
  ],
- "full_tables": "study"
+ "full_tables": "study",
+ "source": {
+  "name": "UZH-FPV Drone Racing Dataset",
+  "by": "Robotics and Perception Group, University of Zurich",
+  "data": "https://fpv.ifi.uzh.ch/",
+  "paper": "https://doi.org/10.1109/ICRA.2019.8793887",
+  "cite": "J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza, Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019"
+ }
 }
