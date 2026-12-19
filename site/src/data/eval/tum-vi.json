@@ -12,9 +12,9 @@
   "AprilGrid 6×6, 88 mm"
  ],
  "image": {
-  "src": "/media/hero/hero_tumvi_960.jpg",
-  "alt": "MVIS solving a TUM-VI calibration bag: board, camera path and one fisheye frame",
-  "credit": "MVIS solve view, from the homepage"
+  "src": "/media/examples/tum-vi/tum-vi-rig.webp",
+  "alt": "TUM-VI sensor rig: two fisheye cameras, IMU board and a small PC, with motion-capture markers",
+  "credit": "Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed"
  },
  "links": {
   "example": "/benchmark/examples/tum-vi/",
@@ -6591,5 +6591,12 @@
    "imu_model": "kalibr"
   }
  ],
- "full_tables": "board"
+ "full_tables": "board",
+ "source": {
+  "name": "TUM VI benchmark",
+  "by": "TUM Computer Vision Group",
+  "data": "https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset",
+  "paper": "https://doi.org/10.1109/IROS.2018.8593419",
+  "cite": "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler, D. Cremers, The TUM VI Benchmark for Evaluating Visual-Inertial Odometry, IROS 2018"
+ }
 }

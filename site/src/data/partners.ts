@@ -24,6 +24,8 @@ export type Partner = {
   card?: { front: { src: string }; back: { src: string }; lines: { label: string; text: string; href?: string }[] };
 };
 
+// Anchor of a maker's card on About → Acknowledgements, e.g. partner-looper-robotics; pages link their credit line to it.
+export const partnerId = (name: string) => 'partner-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const partners: Partner[] = [
   {
     name: 'Looper Robotics', site: 'https://looper-robotics.com/', logo: looper,

@@ -1,0 +1,19 @@
+---
+// Datasets page: the makers who recorded their devices and shared the recordings, from partners.ts (one list with the
+// Acknowledgements cards), so each maker is credited with a link to its site, its device pages and its thank-you card.
+import { partners, partnerId } from '../data/partners';
+const devices = (p: (typeof partners)[number]) => p.devices.filter((d) => d.href.startsWith('/devices/'));
+---
+<table>
+  <thead><tr><th>Maker</th><th>Recordings they shared</th><th>Device pages</th><th>Thanks</th></tr></thead>
+  <tbody>
+    {partners.map((p) => (
+      <tr>
+        <td><a href={p.site}>{p.name}</a></td>
+        <td>{p.shared}</td>
+        <td>{devices(p).map((d, i) => <Fragment>{i > 0 && ' · '}<a href={d.href}>{d.label}</a></Fragment>)}</td>
+        <td><a href={`/about/acknowledgements/#${partnerId(p.name)}`}>card</a></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

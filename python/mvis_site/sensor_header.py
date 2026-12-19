@@ -140,6 +140,21 @@ def visits_card_html(v: dict | None) -> str:
 
 KEY_ROWS = [("cameras", "Cameras"), ("shutter", "Shutter"), ("fov", "Field of view"), ("baseline", "Baseline"), ("imu", "IMU"), ("output", "Output")]
 
+def partner_id(name: str) -> str:
+    """Anchor of a maker's card on About → Acknowledgements; the same rule as partnerId in site/src/data/partners.ts."""
+    return "partner-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def supplied_html(s: dict | None) -> str:
+    """Strip under a page's header crediting the collaborating maker that recorded the device and shared the recordings
+    (credit pass, 2026-12-19); nothing for our own recordings. name and site as in partners.ts."""
+    if not s:
+        return ""
+    return (f'<aside class="sd-thanks sd-supplied" aria-label="Recordings supplied by"><p class=sd-thanks-label>Recordings supplied by</p>'
+            f'<p class=sd-thanks-note><a href="{e(s["site"])}">{e(s["name"])}</a> recorded {e(s["what"])} and shared them with us. '
+            f'Please acknowledge {e(s["name"])} when you use them. <a href="/about/acknowledgements/#{partner_id(s["name"])}">Thanks card</a></p></aside>')
+
+
 def thanks_html(t: dict | None) -> str:
     """Strip under a page's header thanking the people named in its data; nothing without an entry."""
     if not t:
@@ -188,7 +203,7 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}{VISITS_PILL}</div>'
             f'<figure class=sd-plate><div class=sd-frame>{art}</div><figcaption>{cap}</figcaption></figure>'
             f'<div class=sd-cta><div class=sd-buttons>{btn}</div>{more}</div>'
-            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{VISITS_FOOT_MARK}</p></div></div>{thanks_html(p.get("thanks"))}</div>')
+            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{VISITS_FOOT_MARK}</p></div></div>{supplied_html(p.get("supplied_by"))}{thanks_html(p.get("thanks"))}</div>')
 
 
 def _decode(a):

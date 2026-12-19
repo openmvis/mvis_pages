@@ -189,7 +189,13 @@ datasets:
     licence: CC BY 4.0
     intro: "The calibration bags of the TUM visual-inertial dataset: a global-shutter fisheye stereo pair and a BMI160 IMU."
     chips: ["2 global-shutter fisheye cameras, 20 Hz", "BMI160 IMU, 200 Hz", "AprilGrid 6×6, 88 mm"]
-    image: {src: /media/hero/hero_tumvi_960.jpg, alt: "MVIS solving a TUM-VI calibration bag: board, camera path and one fisheye frame", credit: "MVIS solve view, from the homepage"}
+    image: {src: /media/examples/tum-vi/tum-vi-rig.webp, alt: "TUM-VI sensor rig: two fisheye cameras, IMU board and a small PC, with motion-capture markers", credit: "Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed"}
+    source:       # original dataset, shown at the top of the page (credit pass, 2026-12-19)
+      name: TUM VI benchmark
+      by: TUM Computer Vision Group
+      data: https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset
+      paper: https://doi.org/10.1109/IROS.2018.8593419
+      cite: "D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler, D. Cremers, The TUM VI Benchmark for Evaluating Visual-Inertial Odometry, IROS 2018"
     links:
       example: /benchmark/examples/tum-vi/
       dataset: /datasets/#third-party-datasets
@@ -216,6 +222,10 @@ datasets:
     intro: "Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics."
     chips: ["2 global-shutter + 1 rolling-shutter camera", "MEMS IMU, 400 Hz", "AprilGrid 6×6, 55 mm"]
     image: {src: /media/sensors/looper-insight9/looper-insight9.webp, alt: "Looper Robotics Insight 9, front view", credit: "Photo: Looper Robotics, Insight 9 product page"}
+    supplied_by:  # collaborating maker that provided the recordings (credit pass, 2026-12-19); name and site as in partners.ts
+      name: Looper Robotics
+      site: https://looper-robotics.com/
+      what: the hand-held and robot-arm recordings
     links:
       example: /benchmark/examples/looper-insight9/
       dataset: /datasets/looper-insight9/
@@ -252,6 +262,13 @@ datasets:
     intro: "The MIC calibration recordings of the Monado SLAM Datasets, made with a Valve Index headset: its front fisheye pair and its IMU, 8 camera-only and 8 camera + IMU recordings."
     chips: ["front fisheye pair", "headset IMU", "8 + 8 recordings", "AprilGrid 6×6, 30 mm"]
     image: {src: /media/sensors/valve-index/valve-index.webp, alt: "Valve Index headset", credit: "Image: Valve, Steam store page"}
+    source:       # original dataset, shown at the top of the page: who made it, its paper and licence (dataset authors asked, 2026-12-18)
+      name: Monado SLAM Datasets
+      by: Collabora / TUM
+      data: https://huggingface.co/datasets/collabora/monado-slam-datasets
+      paper: https://ieeexplore.ieee.org/document/11247240
+      cite: "M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025"
+      bibtex: https://huggingface.co/datasets/collabora/monado-slam-datasets#how-to-cite
     links:
       dataset: /datasets/#third-party-datasets
       sensor: /devices/valve-index/
@@ -267,7 +284,7 @@ datasets:
       MIC: "MVIS solves at the local gravity of Córdoba, 9.7931 $\\mathrm{m/s^2}$ (0.17 % below 9.81). Kalibr uses its fixed 9.80655 $\\mathrm{m/s^2}$. Basalt estimates gravity in these runs."
     reading:
       - "<b>Runs.</b> We ran MVIS 0.4.1 (development version of 2026-11-26) on all 16 recordings, and Kalibr and Basalt on the 8 camera-only recordings, on 2026-11-27. The camera + IMU solves of Kalibr and Basalt are from October 2026. That Kalibr run uses its scale-misalignment IMU model, with a change that starts its spline from both cameras."
-      - "<b>Accelerometer scale.</b> On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) equals the dataset's raw file with the correction of the authors' calibration file applied twice. At rest it reads 9.22 to 9.24 $\\mathrm{m/s^2}$, against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 $\\mathrm{m/s^2}$, so its scale takes only part. We did not re-run a tool on the raw file to confirm this."
+      - "<b>Accelerometer scale.</b> On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) matches the dataset's raw file with the correction of the authors' calibration file applied twice; the dataset authors are checking this. At rest it reads 9.22 to 9.24 $\\mathrm{m/s^2}$, against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 $\\mathrm{m/s^2}$, so its scale takes only part. An MVIS re-run of the 8 recordings on the raw file (imu0/data.raw.csv) gives a median scale of 0.996 to 0.998, against 1.055 to 1.064 for MVIS on imu0/data.csv."
       - "<b>Chart centre.</b> Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and $t_{ga}$, are centred on the MVIS median."
     axis_centre: MVIS          # each chart is centred on the MVIS median, so another tool's poor solves do not move it
     reference:    # chart centre per parameter: the Monado authors' Basalt calibration of this headset (public, CC BY 4.0)
@@ -301,6 +318,13 @@ datasets:
     intro: "The MGC calibration recordings of the Monado SLAM Datasets, made with an HP Reverb G2 headset: its 4 tracking cameras, recorded as three pairs (cam0 + cam1, cam0 + cam2, cam1 + cam3), and its IMU."
     chips: ["4 headset cameras, in 3 pairs", "headset IMU", "4 + 4 recordings per pair", "AprilGrid 6×6, 30 mm"]
     image: {src: /media/sensors/hp-reverb-g2/hp-reverb-g2.webp, alt: "HP Reverb G2 headset, front view", credit: "Photo: HP, Reverb G2 press release"}
+    source:       # original dataset, shown at the top of the page: who made it, its paper and licence (dataset authors asked, 2026-12-18)
+      name: Monado SLAM Datasets
+      by: Collabora / TUM
+      data: https://huggingface.co/datasets/collabora/monado-slam-datasets
+      paper: https://ieeexplore.ieee.org/document/11247240
+      cite: "M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025"
+      bibtex: https://huggingface.co/datasets/collabora/monado-slam-datasets#how-to-cite
     links:
       example: /benchmark/examples/monado/
       dataset: /datasets/#third-party-datasets
@@ -376,6 +400,13 @@ datasets:
     intro: "The MOC calibration recordings of the Monado SLAM Datasets, made with a Samsung Odyssey+ headset: its two tracking cameras and its IMU, 4 camera-only and 4 camera + IMU recordings."
     chips: ["2 tracking cameras", "headset IMU", "4 + 4 recordings", "AprilGrid 6×6, 30 mm"]
     image: {src: /media/sensors/samsung-odyssey-plus/samsung-odyssey-plus.webp, alt: "Samsung HMD Odyssey+ headset", credit: "Photo: Samsung Newsroom Brasil"}
+    source:       # original dataset, shown at the top of the page: who made it, its paper and licence (dataset authors asked, 2026-12-18)
+      name: Monado SLAM Datasets
+      by: Collabora / TUM
+      data: https://huggingface.co/datasets/collabora/monado-slam-datasets
+      paper: https://ieeexplore.ieee.org/document/11247240
+      cite: "M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025"
+      bibtex: https://huggingface.co/datasets/collabora/monado-slam-datasets#how-to-cite
     links:
       dataset: /datasets/#third-party-datasets
       sensor: /devices/samsung-odyssey-plus/
@@ -426,7 +457,13 @@ datasets:
     licence: CC BY-NC-SA 3.0
     intro: "The camera–IMU calibration bags of the UZH-FPV Drone Racing dataset: an mDAVIS346 and a Snapdragon Flight, each recorded indoors and outdoors, at 45° and facing forward. A one-off study, not part of the leaderboard batch or the regression suite."
     chips: ["2 devices, 4 bags each", "AprilGrid 5×4, 75 mm"]
-    image: {src: /media/hero/hero_uzhd_960.jpg, alt: "MVIS solving a UZH-FPV Davis bag: board, camera path and one camera frame", credit: "MVIS solve view, from the homepage"}
+    image: {src: /media/examples/uzh-fpv/uzh-fpv-drone.webp, alt: "The UZH-FPV racing quadrotor with its Snapdragon Flight board, mDAVIS346 camera and motion-capture prism", credit: "Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4"}
+    source:       # original dataset, shown at the top of the page (credit pass, 2026-12-19)
+      name: UZH-FPV Drone Racing Dataset
+      by: Robotics and Perception Group, University of Zurich
+      data: https://fpv.ifi.uzh.ch/
+      paper: https://doi.org/10.1109/ICRA.2019.8793887
+      cite: "J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza, Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019"
     links:
       example: /benchmark/examples/uzh-fpv/
       dataset: /datasets/#third-party-datasets

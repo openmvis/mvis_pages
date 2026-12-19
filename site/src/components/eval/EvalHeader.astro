@@ -1,6 +1,7 @@
 ---
 // Top of a Dataset eval page: image, chips, provenance and links, the read-first box and the family bar.
 import '../../styles/results.css';
+import { partnerId } from '../../data/partners';
 interface Props { page: any }
 const { page } = Astro.props;
 const RESULTS = 'https://huggingface.co/datasets/calibench-vi/results';
@@ -20,6 +21,16 @@ const note = page.batch_note && ` (${page.batch_note})`;
   )}
   <div class="ev-meta">
     <p class="ev-intro">{page.intro}</p>
+    {page.source && (
+      <p class="ev-src"><b>Original data:</b> <a href={page.source.data}>{page.source.name}</a>, by {page.source.by} ·{' '}
+        {page.licence} · <a href={page.source.paper}>paper</a>{page.source.bibtex && <> · <a href={page.source.bibtex}>BibTeX</a></>}.
+        If you use these recordings, please cite {page.source.cite}.</p>
+    )}
+    {page.supplied_by && (
+      <p class="ev-src"><b>Recordings supplied by</b> <a href={page.supplied_by.site}>{page.supplied_by.name}</a>:{' '}
+        {page.supplied_by.what}. Please acknowledge {page.supplied_by.name} when you use them ·{' '}
+        <a href={`/about/acknowledgements/#${partnerId(page.supplied_by.name)}`}>thanks</a>.</p>
+    )}
     <p class="ev-chips">
       {page.ours && <span class="ev-chip ev-ours">our data</span>}
       {page.chips.map((c: string) => <span class="ev-chip">{c}</span>)}

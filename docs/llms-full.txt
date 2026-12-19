@@ -348,9 +348,9 @@ VI-Rig, 4 IMUs + 4 cameras | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 VI-Rig, 5 IMUs + 4 cameras | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 Looper Insight 9, hand-held recordings | CC BY 4.0 | Looper Robotics | 2026-11-25 |
 GiLabs examples | CC BY 4.0 | GiLabs | 2026-11-25 |
-Monado SLAM, MIC (converted) | CC BY 4.0; the owner's licence | Collabora, Monado SLAM Datasets | upstream |
-Monado SLAM, MGC (converted) | CC BY 4.0; the owner's licence | Collabora, Monado SLAM Datasets | upstream |
-Monado SLAM, MOC (converted) | CC BY 4.0; the owner's licence | Collabora, Monado SLAM Datasets | upstream |
+Monado SLAM, MIC (converted) | CC BY 4.0; the owner's licence | Collabora / TUM, Monado SLAM Datasets | upstream |
+Monado SLAM, MGC (converted) | CC BY 4.0; the owner's licence | Collabora / TUM, Monado SLAM Datasets | upstream |
+Monado SLAM, MOC (converted) | CC BY 4.0; the owner's licence | Collabora / TUM, Monado SLAM Datasets | upstream |
 TUM-VIE frame cameras (converted) | CC BY 4.0; the owner's licence | TUM | upstream |
 calibench-vi/community |
 Insta360 X6, our own recordings | CC BY 4.0 | OpenMVIS | 2026-11-29 |
@@ -376,9 +376,9 @@ ALG AVS111C-Y | CC BY 4.0 | ALG Tech | 2026-11-26 |
 Looper Insight 9, robot-arm recordings | CC BY 4.0 | Looper Robotics | 2026-11-26 |
 Looper Insight 9, chessboard recordings | CC BY 4.0 | OpenMVIS | 2026-11-26 |
 Stereolabs ZED 2 | CC BY 4.0; as stated in the WHUVID paper; cite it | WHUVID authors (Wuhan University) | 2026-11-17 |
-Valve Index | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora, Monado SLAM Datasets | upstream |
-HP Reverb G2 | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora, Monado SLAM Datasets | upstream |
-Samsung Odyssey+ | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora, Monado SLAM Datasets | upstream |
+Valve Index | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora / TUM, Monado SLAM Datasets | upstream |
+HP Reverb G2 | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora / TUM, Monado SLAM Datasets | upstream |
+Samsung Odyssey+ | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora / TUM, Monado SLAM Datasets | upstream |
 Insta360 ONE RS 1-Inch 360, configs and results | CC BY 4.0; the recordings are not hosted (see Linked datasets); the reports show their frames and are CC BY-NC-SA 3.0 | OpenMVIS | 2026-11-12 |
 openmvis.com download |
 Calibration-motion replay pack | CC BY 4.0; the reader script in the pack is MIT | OpenMVIS | 2026-11-25 |
@@ -7262,9 +7262,11 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/tum-vi/
 
-MVIS solve view, from the homepage
+Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed
 
 The calibration bags of the TUM visual-inertial dataset: a global-shutter fisheye stereo pair and a BMI160 IMU.
+Original data: TUM VI benchmark, by TUM Computer Vision Group · CC BY 4.0 · paper.
+If you use these recordings, please cite D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler, D. Cremers, The TUM VI Benchmark for Evaluating Visual-Inertial Odometry, IROS 2018.
 2 global-shutter fisheye cameras, 20 Hz BMI160 IMU, 200 Hz AprilGrid 6×6, 88 mm
 Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads
@@ -7758,6 +7760,7 @@ URL: https://openmvis.com/benchmark/results/looper-insight9/
 Photo: Looper Robotics, Insight 9 product page
 
 Two global-shutter cameras, one rolling-shutter camera and a MEMS IMU, from Looper Robotics.
+Recordings supplied by Looper Robotics: the hand-held and robot-arm recordings. Please acknowledge Looper Robotics when you use them · thanks.
 2 global-shutter + 1 rolling-shutter camera MEMS IMU, 400 Hz AprilGrid 6×6, 55 mm
 Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device
@@ -8130,6 +8133,8 @@ URL: https://openmvis.com/benchmark/results/monado-mic/
 Image: Valve, Steam store page
 
 The MIC calibration recordings of the Monado SLAM Datasets, made with a Valve Index headset: its front fisheye pair and its IMU, 8 camera-only and 8 camera + IMU recordings.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
+If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
 front fisheye pair headset IMU 8 + 8 recordings AprilGrid 6×6, 30 mm
 Separate study · batch 2026-11-27 (the camera + IMU solves of Kalibr and Basalt are from October 2026) · not part of the leaderboard batch
 Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -8142,7 +8147,7 @@ MIC-cam · camera only MIC · camera + IMU
 ## Notes
 
 - Runs. We ran MVIS 0.4.1 (development version of 2026-11-26) on all 16 recordings, and Kalibr and Basalt on the 8 camera-only recordings, on 2026-11-27. The camera + IMU solves of Kalibr and Basalt are from October 2026. That Kalibr run uses its scale-misalignment IMU model, with a change that starts its spline from both cameras.
-- Accelerometer scale. On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) equals the dataset's raw file with the correction of the authors' calibration file applied twice. At rest it reads 9.22 to 9.24 $\mathrm{m/s^2}$, against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 $\mathrm{m/s^2}$, so its scale takes only part. We did not re-run a tool on the raw file to confirm this.
+- Accelerometer scale. On the camera + IMU recordings MVIS and Kalibr give a median accelerometer scale of 1.055 to 1.066 on the three axes, and Basalt 1.017 to 1.024. The accelerometer file every tool reads here (imu0/data.csv) matches the dataset's raw file with the correction of the authors' calibration file applied twice; the dataset authors are checking this. At rest it reads 9.22 to 9.24 $\mathrm{m/s^2}$, against a local gravity of 9.79, so a scale near 1.06 is expected. MVIS and Kalibr keep the size of gravity fixed, so their scale takes all of it. Basalt also estimates gravity and finds 9.10 to 9.62 $\mathrm{m/s^2}$, so its scale takes only part. An MVIS re-run of the 8 recordings on the raw file (imu0/data.raw.csv) gives a median scale of 0.996 to 0.998, against 1.055 to 1.064 for MVIS on imu0/data.csv.
 - Chart centre. Each chart is centred on the Monado authors' own Basalt calibration of this headset, made from one recording: extras/calibration.raw.json for the camera–IMU distance, baseline and time offset, and its kb4 version (calibration.json) for the intrinsics. Their IMU terms are not used: the released recordings appear to carry the authors' IMU correction already, so those charts, and $t_{ga}$, are centred on the MVIS median.
 
 ## MIC-cam · camera only
@@ -8437,6 +8442,8 @@ URL: https://openmvis.com/benchmark/results/monado-mgc/
 Photo: HP, Reverb G2 press release
 
 The MGC calibration recordings of the Monado SLAM Datasets, made with an HP Reverb G2 headset: its 4 tracking cameras, recorded as three pairs (cam0 + cam1, cam0 + cam2, cam1 + cam3), and its IMU.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
+If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
 4 headset cameras, in 3 pairs headset IMU 4 + 4 recordings per pair AprilGrid 6×6, 30 mm
 Batch 2026-11-30a (T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27) · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -9335,6 +9342,8 @@ URL: https://openmvis.com/benchmark/results/monado-moc/
 Photo: Samsung Newsroom Brasil
 
 The MOC calibration recordings of the Monado SLAM Datasets, made with a Samsung Odyssey+ headset: its two tracking cameras and its IMU, 4 camera-only and 4 camera + IMU recordings.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
+If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
 2 tracking cameras headset IMU 4 + 4 recordings AprilGrid 6×6, 30 mm
 Separate study · batch 2026-11-27 (the camera + IMU solves of Kalibr and Basalt are from October 2026) · not part of the leaderboard batch
 Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -9639,9 +9648,11 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/uzh-fpv/
 
-MVIS solve view, from the homepage
+Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4
 
 The camera–IMU calibration bags of the UZH-FPV Drone Racing dataset: an mDAVIS346 and a Snapdragon Flight, each recorded indoors and outdoors, at 45° and facing forward. A one-off study, not part of the leaderboard batch or the regression suite.
+Original data: UZH-FPV Drone Racing Dataset, by Robotics and Perception Group, University of Zurich · CC BY-NC-SA 3.0 · paper.
+If you use these recordings, please cite J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza, Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019.
 2 devices, 4 bags each AprilGrid 5×4, 75 mm
 Separate study · batch 2026-11-26 · not part of the leaderboard batch
 Example: how MVIS calibrates it Dataset page: downloads
@@ -10031,7 +10042,7 @@ Shows: One MVIS run vs TUM's published Kalibr calibration
 2 cam · 1 IMU sensors 48.9 s window 0.10 px reproj median +0.17 ms cam0 $t_d$ Global shutter 2 cameras 200 Hz IMU
 
 - Photo: HP, Reverb G2 press release
-Collabora · Monado SLAM Datasets Monado: HP Reverb G2 Rig: HP Reverb G2, tracking-camera pair + IMU @ 1 kHz
+Collabora / TUM · Monado SLAM Datasets Monado: HP Reverb G2 Rig: HP Reverb G2, tracking-camera pair + IMU @ 1 kHz
 Format: EuRoC mav0
 Shows: A consumer headset from public data, vs Monado's own calibration
 2 cam · 1 IMU sensors 41.6 s window 0.13 px reproj median −1.22 ms cam0 $t_d$ 2 cameras 1 kHz IMU
@@ -11038,7 +11049,7 @@ Command: mvis cam-imu -c monado_mgc_imucalib01_cam_imu.yaml
 
 ## Dataset
 
-- Recording MGC imucalib01, round 1, from the Monado SLAM Datasets (Collabora). It shows the board to the front camera pair, cam0 and cam1.
+- Recording MGC imucalib01, round 1, from the Monado SLAM Datasets (Collabora / TUM). It shows the board to the front camera pair, cam0 and cam1.
 - Cameras: 640 × 480 grayscale at 30 Hz, fitted with the equidistant lens model, as in the MVIS regression config for this headset. IMU at about 1 kHz.
 - Board: AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11. The tag is much smaller than the usual 88 mm, and board size scales every translation.
 - Solve window: 41.6 s.
@@ -16210,7 +16221,7 @@ Open | Camera sensor |
 ## Dataset
 
 Recording | Monado MIC, imucalib1 |
-Source | Monado SLAM Datasets, Collabora |
+Source | Monado SLAM Datasets, Collabora / TUM |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
 Hosted copy | Calibench-VI, converted/tum_mic/ |
@@ -16417,7 +16428,7 @@ Calibrated field of view | cam0 118° × 94° · cam1 119° × 95° · cam2 118�
 ## Dataset
 
 Recordings | Monado MGC round 1: imucalib01, 02 and 13, one for each camera pair |
-Source | Monado SLAM Datasets, Collabora |
+Source | Monado SLAM Datasets, Collabora / TUM |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
 Hosted copy | Calibench-VI, converted/monado_mgc/ |
@@ -16606,7 +16617,7 @@ Calibrated field of view | cam0 119° × 95° · cam1 119° × 94° |
 ## Dataset
 
 Recording | Monado MOC, imucalib, round 4 |
-Source | Monado SLAM Datasets, Collabora |
+Source | Monado SLAM Datasets, Collabora / TUM |
 Board | AprilGrid 6×6, tag 30 mm, spacing 0.3, t36h11 |
 Licence | see License |
 Hosted copy | Calibench-VI, converted/monado_moc/ |
@@ -18021,6 +18032,20 @@ per device: recordings people sent us and recordings of our own units, with thei
 page of the Device wiki shows its folder’s recordings in a download table. Some folders hold configs
 and results only.
 
+These makers recorded their devices and shared the recordings with us. Please acknowledge the maker when you use
+them; each device page has the download table.
+
+Maker | Recordings they shared | Device pages | Thanks |
+Looper Robotics | Hand-held and robot-arm recordings | Insight 9 | card |
+General Intelligence Labs | Head-worn camera recordings, and gilabs-examples on the Hub | GI Ego1 · GI EGO1GS | card |
+ALG Tech | GMSL2 stereo module recordings | AVS111C-Y · AVS115D-Y | card |
+Tujian | Four-camera inertial module recording | CyperStereo | card |
+DIBULI | The camera + IMU calibration recordings they publish | Prism-A4L | card |
+Hampo | Two stereo fisheye recordings: the stereo module and the 3436 | Hampo stereo module · Hampo 3436 | card |
+RoboBaton | Calibration recordings of their Neo VIO module and 4P four-camera unit, hosted on the Hub (community) | Neo · 4P | card |
+SENSING TECH | Calibration recording of their Astra S56 stereo camera | Astra S56 | card |
+Feekass | Recordings of two headset units | XQ20 headset | card |
+
 ## Third-party datasets
 
 These sets come from other groups. Each keeps its own licence, listed on
@@ -18038,19 +18063,19 @@ the hosted sets it gets the original archives; mvis datasets convert then turns 
 fisheye and part of PennCOSYVIO have no checksum in the catalog; add --allow-unverified to fetch them
 unchecked.
 
-Dataset | Rig | How to get it | Original source | On this site |
-TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys tum_vi_raw, tum_vi_standard_512 | TUM | results · example |
-Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic (files) · key tum_mic | Collabora | device · results |
-Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc (files) · key monado_mgc | Collabora | device · results · example |
-Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc (files) · key monado_moc | Collabora | device · results |
-TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event (files) · key tum_event | TUM | – |
-UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys uzh_fpv_davis, uzh_fpv_snapdragon | UZH | results · example |
-TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key tum_fisheye | TUM | Why kb4 · MVIS results on the Hub |
-TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key tum_rgbd_bag | TUM | – |
-PennCOSYVIO | GoPro, Tango and VI-Sensor cameras + IMUs | recipe · key penncosyvio | Penn | – |
-Urban fisheye (ImprovedOcamCalib) | fisheye and GoPro stills | recipe · key fisheye_dataset | GitHub | – |
-EuRoC MAV | stereo + IMU | Hub recipe only | ETH Zurich | – |
-TUM RS (rolling shutter) | rolling- and global-shutter cameras + IMU | Hub recipe only | TUM | – |
+Dataset | Rig | How to get it | Original source and paper | On this site |
+TUM-VI | stereo fisheye $1024^2$ (and $512^2$) + BMI160 IMU | recipe · keys tum_vi_raw, tum_vi_standard_512 | TUM · paper | results · example |
+Monado SLAM, MIC (Valve Index) | 2 fisheye + 1 kHz IMU | hosted: converted/tum_mic (files) · key tum_mic | Collabora / TUM · paper | device · results |
+Monado SLAM, MGC (HP Reverb G2) | 4 fisheye + 1 kHz IMU | hosted: converted/monado_mgc (files) · key monado_mgc | Collabora / TUM · paper | device · results · example |
+Monado SLAM, MOC (Samsung Odyssey+) | 2 fisheye + 1 kHz IMU | hosted: converted/monado_moc (files) · key monado_moc | Collabora / TUM · paper | device · results |
+TUM-VIE, frame cameras | stereo $1024^2$ + BMI160 IMU | hosted: converted/tum_event (files) · key tum_event | TUM · paper | – |
+UZH-FPV | DAVIS346 + IMU; Snapdragon stereo + IMU | keys uzh_fpv_davis, uzh_fpv_snapdragon | UZH · paper | results · example |
+TUM-Fisheye (Double Sphere) | 1 camera, 5 fisheye lenses | recipe · key tum_fisheye | TUM · paper | Why kb4 · MVIS results on the Hub |
+TUM RGB-D | Kinect and Xtion RGB + IR cameras | recipe · key tum_rgbd_bag | TUM · paper | – |
+PennCOSYVIO | GoPro, Tango and VI-Sensor cameras + IMUs | recipe · key penncosyvio | Penn · paper | – |
+Urban fisheye (ImprovedOcamCalib) | fisheye and GoPro stills | recipe · key fisheye_dataset | GitHub · paper | – |
+EuRoC MAV | stereo + IMU | Hub recipe only | ETH Zurich · paper | – |
+TUM RS (rolling shutter) | rolling- and global-shutter cameras + IMU | Hub recipe only | TUM · paper | – |
 Hilti 2022 | multi-camera + IMU | Hub recipe only | Hilti | – |
 Hilti 2023 handheld | multi-camera + IMU | Hub recipe only | Hilti | – |
 
@@ -23547,7 +23572,7 @@ Research groups that publish calibration recordings openly:
 
 Provider | Datasets we use | Used for |
 Computer Vision Group, TU Munich | TUM-VI, TUM-VIE, TUM-Fisheye (Double Sphere), TUM RGB-D, TUM RS | results, examples, Why kb4, download recipes |
-Collabora | Monado SLAM datasets MIC, MGC and MOC | results, examples, the Valve Index, HP Reverb G2 and Samsung Odyssey+ pages |
+Collabora / TUM | Monado SLAM datasets MIC, MGC and MOC | results, examples, the Valve Index, HP Reverb G2 and Samsung Odyssey+ pages |
 Robotics and Perception Group, University of Zurich | UZH-FPV | results, examples |
 Hilti, Trimble and the University of Oxford | Hilti-Trimble SLAM Challenge 2026 | the Insta360 ONE RS 1-Inch 360 page |
 Hilti | Hilti 2022, Hilti 2023 handheld | download recipes |

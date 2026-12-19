@@ -1,12 +1,12 @@
 ---
 // Thank-you cards for the makers and partners who shared device recordings (About → Acknowledgements).
 // Logos come from each company's own website; a company without one gets its name on the plate.
-import { partners } from '../data/partners';
+import { partners, partnerId } from '../data/partners';
 ---
 
 <div class="pc-grid not-content">
   {partners.map((p) => (
-    <article class="pc-card">
+    <article class="pc-card" id={partnerId(p.name)}>
       <a class="pc-plate" href={p.site} aria-label={`${p.name} website`}>
         {p.logo ? <img src={p.logo.src} alt={`${p.name} logo`} loading="lazy" /> : <span class="pc-word">{p.name}</span>}
       </a>
