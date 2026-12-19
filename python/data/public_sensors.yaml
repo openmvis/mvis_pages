@@ -1536,7 +1536,7 @@ sensors:
       - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
       - "One picture every 0.8 s, and the two cameras never see the board in the same frame: each camera is tied to the other only through the IMU, and fast turns (up to 14 rad/s) leave gaps the IMU has to bridge."
       - "The time offset falls from one recording to the next (left camera, middle row: 6.9, 4.0 and 2.3 ms). Automatic exposure (8–20 ms) explains only about 1 ms; we have not found the cause. Use the time offset of the recording you calibrate."
-      - "The maker's own numbers put the cameras 59.8 mm apart; we get 85.6–86.4 mm. Their reference point is not documented, so we do not compare lever arms with them."
+      - "We do not have the maker's extrinsics for this unit, so the lever arms and the 85.6–86.4 mm between the cameras are not compared with them."
       - "The board is shown on a TV. Many frames show motion blur, which raises the P95 error."
       - Not affiliated with or endorsed by Geosun.
     discussion:
