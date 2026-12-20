@@ -7269,8 +7269,27 @@ URL: https://openmvis.com/benchmark/results/tum-vi/
 Photo: TUM Computer Vision Group, TUM-VI dataset page, CC BY 4.0, background removed
 
 The calibration bags of the TUM visual-inertial dataset: a global-shutter fisheye stereo pair and a BMI160 IMU.
-Original data: TUM VI benchmark, by TUM Computer Vision Group · CC BY 4.0 · paper.
-If you use these recordings, please cite D. Schubert, T. Goll, N. Demmel, V. Usenko, J. Stückler, D. Cremers, The TUM VI Benchmark for Evaluating Visual-Inertial Odometry, IROS 2018.
+Original data: TUM VI benchmark, by TUM Computer Vision Group · CC BY 4.0 · paper
+How to cite:TUM VI benchmark and OpenMVIS · BibTeX
+The recordings: TUM VI benchmark
+@inproceedings{schubert2018tumvi,
+title = {The {TUM VI} Benchmark for Evaluating Visual-Inertial Odometry},
+author = {Schubert, David and Goll, Thore and Demmel, Nikolaus and Usenko, Vladyslav and St{"u}ckler, J{"o}rg and Cremers, Daniel},
+booktitle = {2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2018},
+pages = {1680--1687},
+doi = {10.1109/IROS.2018.8593419}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 2 global-shutter fisheye cameras, 20 Hz BMI160 IMU, 200 Hz AprilGrid 6×6, 88 mm
 Batch 2026-11-30a · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads
@@ -8137,8 +8156,27 @@ URL: https://openmvis.com/benchmark/results/monado-mic/
 Image: Valve, Steam store page
 
 The MIC calibration recordings of the Monado SLAM Datasets, made with a Valve Index headset: its front fisheye pair and its IMU, 8 camera-only and 8 camera + IMU recordings.
-Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
-If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 front fisheye pair headset IMU 8 + 8 recordings AprilGrid 6×6, 30 mm
 Separate study · batch 2026-11-27 (the camera + IMU solves of Kalibr and Basalt are from October 2026) · not part of the leaderboard batch
 Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -8446,8 +8484,27 @@ URL: https://openmvis.com/benchmark/results/monado-mgc/
 Photo: HP, Reverb G2 press release
 
 The MGC calibration recordings of the Monado SLAM Datasets, made with an HP Reverb G2 headset: its 4 tracking cameras, recorded as three pairs (cam0 + cam1, cam0 + cam2, cam1 + cam3), and its IMU.
-Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
-If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 4 headset cameras, in 3 pairs headset IMU 4 + 4 recordings per pair AprilGrid 6×6, 30 mm
 Batch 2026-11-30a (T5 and T12; the pair 02 and 13 families are separate runs of 2026-11-27) · results commit 925e68d · Leaderboard · Methodology
 Example: how MVIS calibrates it Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -9346,8 +9403,27 @@ URL: https://openmvis.com/benchmark/results/monado-moc/
 Photo: Samsung Newsroom Brasil
 
 The MOC calibration recordings of the Monado SLAM Datasets, made with a Samsung Odyssey+ headset: its two tracking cameras and its IMU, 4 camera-only and 4 camera + IMU recordings.
-Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper · BibTeX.
-If you use these recordings, please cite M. de Mayo, D. Cremers, T. Pire, The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking, IROS 2025.
+Original data: Monado SLAM Datasets, by Collabora / TUM · CC BY 4.0 · paper
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 2 tracking cameras headset IMU 4 + 4 recordings AprilGrid 6×6, 30 mm
 Separate study · batch 2026-11-27 (the camera + IMU solves of Kalibr and Basalt are from October 2026) · not part of the leaderboard batch
 Dataset page: downloads Device wiki: the device Hugging Face: the data
@@ -9655,8 +9731,27 @@ URL: https://openmvis.com/benchmark/results/uzh-fpv/
 Photo: UZH Robotics and Perception Group, Delmerico et al., ICRA 2019, Fig. 4
 
 The camera–IMU calibration bags of the UZH-FPV Drone Racing dataset: an mDAVIS346 and a Snapdragon Flight, each recorded indoors and outdoors, at 45° and facing forward. A one-off study, not part of the leaderboard batch or the regression suite.
-Original data: UZH-FPV Drone Racing Dataset, by Robotics and Perception Group, University of Zurich · CC BY-NC-SA 3.0 · paper.
-If you use these recordings, please cite J. Delmerico, T. Cieslewski, H. Rebecq, M. Faessler, D. Scaramuzza, Are We Ready for Autonomous Drone Racing? The UZH-FPV Drone Racing Dataset, ICRA 2019.
+Original data: UZH-FPV Drone Racing Dataset, by Robotics and Perception Group, University of Zurich · CC BY-NC-SA 3.0 · paper
+How to cite:UZH-FPV Drone Racing Dataset and OpenMVIS · BibTeX
+The recordings: UZH-FPV Drone Racing Dataset
+@inproceedings{delmerico2019uzhfpv,
+title = {Are We Ready for Autonomous Drone Racing? The {UZH-FPV} Drone Racing Dataset},
+author = {Delmerico, Jeffrey and Cieslewski, Titus and Rebecq, Henri and Faessler, Matthias and Scaramuzza, Davide},
+booktitle = {2019 International Conference on Robotics and Automation (ICRA)},
+year = {2019},
+pages = {6713--6719},
+doi = {10.1109/ICRA.2019.8793887}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 2 devices, 4 bags each AprilGrid 5×4, 75 mm
 Separate study · batch 2026-11-26 · not part of the leaderboard batch
 Example: how MVIS calibrates it Dataset page: downloads
@@ -10873,6 +10968,26 @@ Download: TUM-VI dataset page The recordings are listed there, not copied here.
 
 AprilGrid 6 × 6, 660 × 660 mm. Standard pattern, to scale
 
+How to cite:TUM VI benchmark and OpenMVIS · BibTeX
+The recordings: TUM VI benchmark
+@inproceedings{schubert2018tumvi,
+title = {The {TUM VI} Benchmark for Evaluating Visual-Inertial Odometry},
+author = {Schubert, David and Goll, Thore and Demmel, Nikolaus and Usenko, Vladyslav and St{"u}ckler, J{"o}rg and Cremers, Daniel},
+booktitle = {2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2018},
+pages = {1680--1687},
+doi = {10.1109/IROS.2018.8593419}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 ## More on this data
 
 - TUM-VI dataset page
@@ -11060,6 +11175,26 @@ Command: mvis cam-imu -c monado_mgc_imucalib01_cam_imu.yaml
 Download: Monado SLAM Datasets The recordings are listed there, not copied here.
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
+
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
 
 ## More on this data
 
@@ -11410,6 +11545,26 @@ Command: mvis cam-imu -c uzh_fpv_snapdragon_indoor_45_cam_imu.yaml
 Download: UZH-FPV datasets page The recordings are listed there, not copied here.
 
 AprilGrid 4 × 5, 435 × 345 mm. Standard pattern, to scale
+
+How to cite:UZH-FPV Drone Racing Dataset and OpenMVIS · BibTeX
+The recordings: UZH-FPV Drone Racing Dataset
+@inproceedings{delmerico2019uzhfpv,
+title = {Are We Ready for Autonomous Drone Racing? The {UZH-FPV} Drone Racing Dataset},
+author = {Delmerico, Jeffrey and Cieslewski, Titus and Rebecq, Henri and Faessler, Matthias and Scaramuzza, Davide},
+booktitle = {2019 International Conference on Robotics and Automation (ICRA)},
+year = {2019},
+pages = {6713--6719},
+doi = {10.1109/ICRA.2019.8793887}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
 
 ## More on this data
 
@@ -16235,6 +16390,26 @@ Worked example | Monado example, run on the HP Reverb G2 |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
 
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 ## Calibrate it yourself
 
 The recording on this page is free to download. You can run the same calibration on your own computer in about 35 minutes on a desktop. No ROS needed.
@@ -16442,6 +16617,26 @@ Worked example | Monado: HP Reverb G2 |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
 
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
+
 ## Calibrate it yourself
 
 The recording on this page is free to download. You can run the same calibration on your own computer in about 8 minutes on a desktop. No ROS needed.
@@ -16629,6 +16824,26 @@ Configs and results | Calibench-VI community, samsung-odyssey-plus/ |
 Data | Monado SLAM Datasets |
 
 AprilGrid 6 × 6, 225 × 225 mm. Standard pattern, to scale
+
+How to cite:Monado SLAM Datasets and OpenMVIS · BibTeX
+The recordings: Monado SLAM Datasets
+@inproceedings{deMayoCremersPireMSD,
+title = {The Monado SLAM Dataset for Egocentric Visual-Inertial Tracking},
+author = {{de Mayo}, Mateo and Cremers, Daniel and Pire, Taih{\'u}},
+booktitle = {2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+year = {2025},
+pages = {13111--13118},
+doi = {10.1109/IROS60139.2025.11247240}
+}
+
+The calibration results and configs: OpenMVIS
+@misc{openmvis,
+title = {{OpenMVIS}: open-source multi-visual-inertial sensor calibration},
+author = {{OpenMVIS Contributors}},
+year = {2026},
+doi = {10.5281/zenodo.24239182},
+url = {https://openmvis.com}
+}
 
 ## Calibrate it yourself
 
