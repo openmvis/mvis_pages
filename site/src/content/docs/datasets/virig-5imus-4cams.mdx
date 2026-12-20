@@ -8,6 +8,8 @@ pageType: reference
 wide: true
 ---
 
+import { Image } from 'astro:assets';
+import viRig from '../../../assets/vi_rig.jpg';
 import DownloadTable from '../../../components/DownloadTable.astro';
 import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
@@ -21,7 +23,9 @@ a test of time offsets across many sensors.
 - **Results:** the [results page](/benchmark/results/virig-5imus-4cams/) (a separate MVIS-only study, re-run 2026-11-30, on the
   full recordings) and the [worked example](/benchmark/examples/virig-5imus-4cams/)
 
-![MVIS solving a VI-Rig 5-IMU recording: the board corners, the rig path and the four camera frames](/media/hero/hero_virig5_960.jpg)
+<Image src={viRig} alt="The VI-Rig frame with one RealSense T265, the Xsens and the two MicroStrain IMUs" width="420" />
+
+*Photo: OpenMVIS · shown with one T265; this recording carried a second T265 and did not use the Blackfly or the ELP pair.*
 
 ## Download
 

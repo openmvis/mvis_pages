@@ -60,7 +60,7 @@ examples:
     description: One MVIS camera + IMU run on our own rig, with two global-shutter and two rolling-shutter cameras and four IMUs solved together.
     ours: true
     maker: OpenMVIS
-    image: {file: vi-rig.webp, alt: "VI-Rig frame, shown in its 3-camera setup; this recording swaps the Blackfly for an ELP rolling-shutter stereo pair", credit: "Photo: OpenMVIS (3-camera setup)"}
+    image: {file: vi-rig.webp, alt: "VI-Rig: the ELP stereo pair and the RealSense T265 used in this recording, with the Blackfly and the IMUs on the same plate", credit: "Photo: OpenMVIS · the Blackfly on the plate is not used in this recording"}
     clip: virig4
     card:
       rig: T265 fisheye pair (global) + ELP stereo (rolling) + 4 IMUs (100–500 Hz) on one frame
@@ -104,7 +104,7 @@ examples:
     description: One MVIS camera + IMU run on our own rig, with two T265 fisheye pairs and five IMUs solved together.
     ours: true
     maker: OpenMVIS
-    image: {file: vi-rig.webp, alt: "VI-Rig frame, shown in its 3-camera setup; this recording carries two T265 units and five IMUs", credit: "Photo: OpenMVIS (3-camera setup)"}
+    image: {file: vi-rig.webp, alt: "VI-Rig frame with one RealSense T265, the Xsens and the two MicroStrain IMUs", credit: "Photo: OpenMVIS · shown with one T265; this recording carried a second T265 and did not use the Blackfly or the ELP pair"}
     clip: virig5
     card:
       rig: Two T265 fisheye pairs (global) + 5 IMUs (100–500 Hz) on one frame

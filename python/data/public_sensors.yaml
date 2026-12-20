@@ -981,15 +981,15 @@ sensors:
       type: "Head-worn stereo headset: colour rolling-shutter fisheye cameras, 9-DoF IMU"
       maker: {name: General Intelligence Labs, url: "https://www.gilabs.xyz/"}
       links: {product: "https://www.gilabs.xyz/products/ego1"}
-      image: {kind: photo, file: gi-ego1gs.webp, alt: "GI headset camera, three-quarter view", credit: "Photo: General Intelligence Labs, GI EGO1GS product page", url: "https://www.gilabs.xyz/products/ego1gs"}
+      image: {kind: photo, file: gi-ego1.webp, alt: "GI Ego1 stereo camera on its GoPro-style mount, three-quarter view", credit: "Photo: General Intelligence Labs, GI Ego1 product page", url: "https://www.gilabs.xyz/products/ego1"}
       foot: "Maker values checked 2026-11-03 · 1 recording, 30.1 s"
       key_specs:
         cameras: {v: "2× 1080p, 30 fps, colour", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
-        shutter: {v: Rolling, tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}
+        shutter: {v: Rolling, tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}   # the EGO1GS page's EGO1GS vs Ego1 table; the Ego1 page does not name the shutter
         fov: {auto: fov, also: {v: "120° × 72°, fisheye", tag: maker, src: "https://www.gilabs.xyz/blog/ego1"}}
-        baseline: {v: 63 mm, tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}
+        baseline: {v: 63 mm, tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
         imu: {v: "9-DoF, 200 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
-        output: {v: "One .mcap file, H.265", tag: maker, src: "https://www.gilabs.xyz/products/ego1gs"}
+        output: {v: "One .mcap file, H.265", tag: maker, src: "https://www.gilabs.xyz/products/ego1"}
   gi-ego1gs:
     try_it: {"folder": "gi-ego1gs", "config": "config/lite/recording-1/cam_imu.yaml", "data": "data/gi_ego1gs_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`), solved with MVIS 0.4.1. The lite solve with MVIS 0.4.4 differs from them by 1.0 mm, 0.03 ms and 0.3 mrad; against the full recording solved with the same 0.4.4 it differs by 0.02 mm, so the JPEG images are not the cause. Recording 2 runs with `config/lite/recording-2/cam_imu.yaml` after downloading `data/gi_ego1gs_02_lite.bag`.", "size": "about 0.6 GB", "time": "about 5 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: head-worn
