@@ -5947,7 +5947,7 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/virig-4imus-4cams/
 
-MVIS solve view, from the homepage
+Photo: OpenMVIS · the Blackfly on the plate is not used in this recording
 
 Our rig with a RealSense T265 fisheye pair (global shutter) and an ELP stereo pair (rolling shutter). The values below were computed on the full recordings, the camera + IMU runs with an 80 s window; the lite recordings are a smaller download and were not used here.
 our data 2 global-shutter + 2 rolling-shutter cameras
@@ -6591,6 +6591,8 @@ published, not the values. Rotations are not shown: the records do not hold them
 
 URL: https://openmvis.com/benchmark/results/virig-5imus-4cams/
 
+Photo: OpenMVIS · shown with one T265; this recording carried a second T265 and did not use the Blackfly or the ELP pair
+
 Our rig with two RealSense T265 units (two global-shutter fisheye pairs) and five IMUs: an Xsens MTi as base, a GX3-25, a GX3-35 and the two T265 IMUs. A one-off MVIS study of 7 recordings, not part of the leaderboard batch or the regression suite. Kalibr and Basalt were not run on it. The values below were computed on the full recordings.
 our data 4 global-shutter fisheye cameras 5 IMUs, 100–500 Hz 7 recordings MVIS only
 Separate study · batch 2026-11-30 · not part of the leaderboard batch
@@ -7079,6 +7081,8 @@ published, not the values. Rotations are not shown: the records do not hold them
 # Insta360 X6: one fisheye lens + IMU results: MVIS only | OpenMVIS
 
 URL: https://openmvis.com/benchmark/results/insta360-x6/
+
+Photo: Insta360, X6 specs page
 
 Our own Insta360 X6, a consumer 360° camera with two back-to-back rolling-shutter fisheye lenses and a built-in IMU. Twelve hand-held recordings at 3840×3840 in front of an AprilGrid on a monitor, with the board taken from the image centre out to the image edge: six with the board at the front lens, six at the back lens. Each recording is solved as one lens + IMU. A one-off MVIS study, not part of the leaderboard batch or the regression suite.
 our data 2 rolling-shutter fisheye lenses, solved one at a time 1 IMU, about 1 kHz 12 recordings MVIS only
@@ -10021,13 +10025,13 @@ Format: ROS1 bag
 Shows: Every camera and IMU solved together in one run, the multi-IMU case
 3 cam · 4 IMU sensors 80.0 s window 0.25 px reproj median −4.32 ms cam0 $t_d$ Global shutter 3 cameras 4 IMUs
 
-- Our rig Photo: OpenMVIS (3-camera setup)
+- Our rig Photo: OpenMVIS · the Blackfly on the plate is not used in this recording
 OpenMVIS VI-Rig: 4 IMUs + 4 cameras Rig: T265 fisheye pair (global) + ELP stereo (rolling) + 4 IMUs (100–500 Hz) on one frame
 Format: ROS1 bag
 Shows: Global and rolling shutter cameras with four IMUs in one run, readout included
 4 cam · 4 IMU sensors 80.0 s window 0.25 px reproj median −5.41 ms cam0 $t_d$ Global + rolling shutter 4 cameras 4 IMUs
 
-- Our rig Photo: OpenMVIS (3-camera setup)
+- Our rig Photo: OpenMVIS · shown with one T265; this recording carried a second T265 and did not use the Blackfly or the ELP pair
 OpenMVIS VI-Rig: 5 IMUs + 4 cameras Rig: Two T265 fisheye pairs (global) + 5 IMUs (100–500 Hz) on one frame
 Format: ROS1 bag
 Shows: Two T265 units that are not synced to each other, tied through five IMUs in one run
@@ -18796,6 +18800,8 @@ rolling shutter, several cameras and several IMUs.
 - Results: the results page (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
 full recordings) and the worked example
 
+Photo: OpenMVIS · the Blackfly on the plate is not used in this recording.
+
 ## Download
 
 Start with one file:
@@ -19047,6 +19053,8 @@ a test of time offsets across many sensors.
 
 - Results: the results page (a separate MVIS-only study, re-run 2026-11-30, on the
 full recordings) and the worked example
+
+Photo: OpenMVIS · shown with one T265; this recording carried a second T265 and did not use the Blackfly or the ELP pair.
 
 ## Download
 
