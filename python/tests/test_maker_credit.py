@@ -59,3 +59,19 @@ def test_every_third_party_results_page_credits_its_source():
     for p in PAGES:
         if not p.get("ours"):
             assert p.get("source") or p.get("supplied_by"), f"{p['slug']}: add source (original authors) or supplied_by (maker)"
+
+
+def test_every_original_data_page_has_a_cite_box():
+    """A results page with a source (original authors) and its example and device pages are in CITE (citations.ts)."""
+    ts = (SITE / "src/data/citations.ts").read_text(encoding="utf-8")
+    cite = {k: v for k, v in re.findall(r"'?([a-z0-9-]+)'?: (MONADO|\[[^\]]*\])", ts.split("export const CITE")[1])}
+    bibs = set(re.findall(r"^  (\w+): \{", ts, re.M))
+    for p in PAGES:
+        if p.get("source"):
+            assert p["slug"] in cite, f"{p['slug']}: add it to CITE in site/src/data/citations.ts"
+            for link in (p.get("links", {}).get(k, "") for k in ("example", "sensor")):
+                if link.startswith(("/benchmark/examples/", "/devices/")):
+                    assert link.strip("/").split("/")[-1] in cite, f"{link}: add the page to CITE"
+    for keys in cite.values():
+        if keys != "MONADO":
+            assert set(re.findall(r"'(\w+)'", keys)) <= bibs and "openmvis" in keys

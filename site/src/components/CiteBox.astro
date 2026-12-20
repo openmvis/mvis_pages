@@ -1,0 +1,31 @@
+---
+// "How to cite" box for a page that uses someone else's recordings: the dataset's BibTeX first, then OpenMVIS, each
+// labelled with what it covers. Open for a dataset we host, closed otherwise (user, 2026-12-19). Renders nothing for
+// a page not in CITE (data/citations.ts).
+import { BIB, CITE, HOSTED } from '../data/citations';
+interface Props { page: string }
+const keys = CITE[Astro.props.page];
+---
+{keys && (
+  <details class="not-content cite-box" open={keys.some((k) => HOSTED.has(k))}>
+    <summary><b>How to cite:</b> {keys.map((k) => BIB[k].what.split(': ')[1]).join(' and ')} · <span class="cite-bib">BibTeX</span></summary>
+    {keys.map((k) => (
+      <figure>
+        <figcaption>{BIB[k].what}</figcaption>
+        <pre>{BIB[k].text}</pre>
+      </figure>
+    ))}
+  </details>
+)}
+<style>
+  .cite-box { font-size: 0.9rem; margin-block: 0.6rem; }
+  .cite-box summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 0.3rem; list-style: none; }
+  .cite-box summary::-webkit-details-marker { display: none; }
+  .cite-box summary::before { content: '▸'; color: var(--sl-color-accent); transition: transform 0.15s; }
+  .cite-box[open] summary::before { transform: rotate(90deg); }
+  .cite-box .cite-bib { color: var(--sl-color-text-accent); text-decoration: underline; }
+  .cite-box figure { margin: 0.5rem 0 0; }
+  .cite-box figcaption { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; }
+  .cite-box pre { margin: 0; padding: 0.6rem 0.8rem; overflow-x: auto; font-size: 0.78rem; line-height: 1.45;
+    background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); border-radius: 0.3rem; }
+</style>
