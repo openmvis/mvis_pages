@@ -7,7 +7,8 @@ import re
 from mvis_site import SITE
 
 RIGS = json.loads((SITE / "public/media/hero/rigs.json").read_text(encoding="utf-8"))["rigs"]
-HOMEPAGE_ORDER = ["virig4", "virig3", "x6", "looper", "dibuli", "cyperstereo", "alg_rs2", "gilabs", "mic"]
+HOMEPAGE_ORDER = ["virig4", "virig3", "x6", "looper", "dibuli", "cyperstereo", "alg_rs2", "gilabs", "hampo3436", "robobaton4p",
+                  "astra", "mic"]
 READOUTS = ("sensors", "window", "rms", "td", "corners", "xlabel", "xval", "caption", "chip")
 PX = re.compile(r"^\d+\.\d\d <small>px</small>$")
 
@@ -41,8 +42,9 @@ def test_each_credit_names_its_licence_and_links_its_row_on_the_license_page():
 def test_reprojection_median_is_a_px_value_or_a_dash():
     for r in RIGS:
         assert PX.match(r["rms"]) or r["rms"] == "—", (r["key"], r["rms"])
-    # the published solves' medians (2026-11-16 re-render; Valve Index now MIC04)
+    # the published solves' medians (2026-12-20 re-render: GI Labs recording 2, three maker rigs added)
     assert {r["key"]: r["rms"].split()[0] for r in RIGS} == {
         "virig4": "0.25", "virig3": "0.25", "looper": "0.17", "dibuli": "0.18", "cyperstereo": "0.14",
-        "alg_rs2": "0.15", "gilabs": "0.13", "mic": "0.19",
+        "alg_rs2": "0.15", "gilabs": "0.12", "mic": "0.19",
+        "hampo3436": "0.24", "robobaton4p": "0.17", "astra": "0.31",
         "x6": "0.26"}   # x6: the solve of the 30 Hz bag the clip was rendered from (the published 15 Hz solve: 0.27)
