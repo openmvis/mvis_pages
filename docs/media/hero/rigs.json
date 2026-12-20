@@ -168,10 +168,10 @@
    "sensors": "3 cam · 1 IMU",
    "window": "66.4 <small>s</small>",
    "rms": "0.17 <small>px</small>",
-   "td": "+1.23 <small>ms</small>",
+   "td": "+1.24 <small>ms</small>",
    "corners": "59–115",
    "xlabel": "RS readout",
-   "xval": "32.4 <small>ms</small>",
+   "xval": "32.3 <small>ms</small>",
    "credit": {
     "holder": "OpenMVIS, recorded with a Looper Robotics Insight 9",
     "dataset": "Looper Insight 9 hand-held recordings",
@@ -223,7 +223,7 @@
    "sensors": "4 cam · 1 IMU",
    "window": "60.2 <small>s</small>",
    "rms": "0.18 <small>px</small>",
-   "td": "+2.06 <small>ms</small>",
+   "td": "+2.07 <small>ms</small>",
    "corners": "64–197",
    "xlabel": "cam0–cam1 baseline",
    "xval": "85.3 <small>mm</small>",
@@ -279,7 +279,7 @@
    "window": "36.5 <small>s</small>",
    "rms": "0.14 <small>px</small>",
    "td": "+0.01 <small>ms</small>",
-   "corners": "138–143",
+   "corners": "139–143",
    "xlabel": "cam0–cam1 baseline",
    "xval": "66.6 <small>mm</small>",
    "credit": {
@@ -332,7 +332,7 @@
   {
    "key": "gilabs",
    "chip": "GiLabs EGO1GS",
-   "caption": "Recovered by MVIS from a GiLabs EGO1GS head-worn rig (global-shutter 1080p fisheye stereo + 470 Hz IMU), camera and IMU intrinsics estimated; everything but the board blurred.",
+   "caption": "Recovered by MVIS from a GiLabs EGO1GS head-worn rig (global-shutter 1080p fisheye stereo + IMU), recording 2, camera and IMU intrinsics estimated; everything but the board blurred.",
    "duration": 15.0,
    "live_cycle": 5.0,
    "tiles": [
@@ -354,18 +354,143 @@
     ]
    ],
    "sensors": "2 cam · 1 IMU",
-   "window": "24.1 <small>s</small>",
-   "rms": "0.13 <small>px</small>",
-   "td": "−0.44 <small>ms</small>",
-   "corners": "143–144",
+   "window": "24.9 <small>s</small>",
+   "rms": "0.12 <small>px</small>",
+   "td": "−1.16 <small>ms</small>",
+   "corners": "142–143",
    "xlabel": "cam0–cam1 baseline",
-   "xval": "62.1 <small>mm</small>",
+   "xval": "62.2 <small>mm</small>",
    "credit": {
     "holder": "OpenMVIS, recorded with a GI EGO1GS; everything except the board is blurred",
-    "dataset": "Calibench community, gi-ego1gs",
-    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/gi-ego1gs",
+    "dataset": "Calibench community, gi-ego1gs (recording 2)",
     "licence": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/gi-ego1gs",
     "licence_url": "/about/license/#community-gi-ego1gs"
+   }
+  },
+  {
+   "key": "hampo3436",
+   "duration": 15.0,
+   "live_cycle": 5.0,
+   "tiles": [
+    [
+     "cam0",
+     "left cam",
+     "global",
+     "#ffc850",
+     400,
+     250
+    ],
+    [
+     "cam1",
+     "right cam",
+     "global",
+     "#a0ffa0",
+     400,
+     250
+    ]
+   ],
+   "sensors": "2 cam · 1 IMU",
+   "window": "94.9 <small>s</small>",
+   "rms": "0.24 <small>px</small>",
+   "td": "−2.60 <small>ms</small>",
+   "corners": "133–137",
+   "xlabel": "cam0–cam1 baseline",
+   "xval": "65.0 <small>mm</small>",
+   "chip": "Hampo 3436",
+   "caption": "Recovered by MVIS from the Hampo 3436 head-worn global-shutter fisheye stereo module + 6-axis IMU, the maker's recording.",
+   "credit": {
+    "holder": "Hampo (Dongguan Hampo Electronic Technology)",
+    "dataset": "Calibench community, hampo-3436",
+    "licence": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/hampo-3436",
+    "licence_url": "/about/license/#community-hampo-3436"
+   }
+  },
+  {
+   "key": "robobaton4p",
+   "duration": 15.0,
+   "live_cycle": 5.0,
+   "tiles": [
+    [
+     "cam0",
+     "cam0",
+     "global",
+     "#ffc850",
+     400,
+     340
+    ],
+    [
+     "cam1",
+     "cam1",
+     "global",
+     "#a0ffa0",
+     400,
+     340
+    ],
+    [
+     "cam2",
+     "cam2",
+     "global",
+     "#5aaaff",
+     400,
+     340
+    ],
+    [
+     "cam3",
+     "cam3",
+     "global",
+     "#ff8cc8",
+     400,
+     340
+    ]
+   ],
+   "sensors": "4 cam · 1 IMU",
+   "window": "103.8 <small>s</small>",
+   "rms": "0.17 <small>px</small>",
+   "td": "+2.76 <small>ms</small>",
+   "corners": "38–79",
+   "xlabel": "cam0–cam1 baseline",
+   "xval": "83.2 <small>mm</small>",
+   "chip": "RoboBaton 4P",
+   "caption": "Recovered by MVIS from the RoboBaton 4P four-camera fisheye unit + 800 Hz IMU, all four cameras in one solve, the maker's recording.",
+   "credit": {
+    "holder": "RoboBaton",
+    "dataset": "Calibench community, robobaton-4p",
+    "licence": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/robobaton-4p",
+    "licence_url": "/about/license/#community-robobaton-4p"
+   }
+  },
+  {
+   "key": "astra",
+   "duration": 15.0,
+   "live_cycle": 5.0,
+   "tiles": [
+    [
+     "cam0",
+     "Camera",
+     "global",
+     "#ffc850",
+     400,
+     310
+    ]
+   ],
+   "sensors": "1 cam · 1 IMU",
+   "window": "58.4 <small>s</small>",
+   "rms": "0.31 <small>px</small>",
+   "td": "+3.91 <small>ms</small>",
+   "corners": "138",
+   "xlabel": "Camera model",
+   "xval": "kb4",
+   "chip": "Astra S56",
+   "caption": "Recovered by MVIS from the SENSING Astra S56 wide-angle global-shutter camera + 400 Hz IMU, the maker's recording.",
+   "credit": {
+    "holder": "SENSING TECH",
+    "dataset": "Calibench community, astra-s56",
+    "licence": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/calibench-vi/community/tree/main/astra-s56",
+    "licence_url": "/about/license/#community-astra-s56"
    }
   },
   {
@@ -395,7 +520,7 @@
    "sensors": "2 cam · 1 IMU",
    "window": "80.0 <small>s</small>",
    "rms": "0.19 <small>px</small>",
-   "td": "−0.03 <small>ms</small>",
+   "td": "−0.04 <small>ms</small>",
    "corners": "122–124",
    "xlabel": "cam0–cam1 baseline",
    "xval": "133.7 <small>mm</small>",
