@@ -8,6 +8,8 @@ pageType: reference
 wide: true
 ---
 
+import { Image } from 'astro:assets';
+import viRig from '../../../assets/vi_rig.jpg';
 import DownloadTable from '../../../components/DownloadTable.astro';
 import RecordingTable from '../../../components/RecordingTable.astro';
 import DownloadLink from '../../../components/DownloadLink.astro';
@@ -21,7 +23,9 @@ rolling shutter, several cameras and several IMUs.
 - **Results:** the [results page](/benchmark/results/virig-4imus-4cams/) (MVIS, Kalibr and Basalt, batch 2026-11-30a, on the
   full recordings) and the [worked example](/benchmark/examples/virig-4imus-4cams/)
 
-![MVIS solving a VI-Rig 4-camera recording: the board corners, the camera path and the camera frames](/media/hero/hero_virig4_960.jpg)
+<Image src={viRig} alt="The VI-Rig: the ELP stereo pair at bottom left and the T265 at bottom right are the cameras of this recording; the Blackfly and the IMUs sit on the same plate" width="420" />
+
+*Photo: OpenMVIS · the Blackfly on the plate is not used in this recording.*
 
 ## Download
 
