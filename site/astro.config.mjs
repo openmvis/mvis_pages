@@ -174,11 +174,13 @@ export default defineConfig({
         },
         {
           label: 'Benchmark',
-          // Order since 2026-11-11: Leaderboard, Methodology, Results by dataset (was "Datasets eval" until 2026-12-06), Examples.
+          // Order since 2026-11-11: Leaderboard, Methodology, Results by dataset (was "Datasets eval" until 2026-12-06), Examples;
+          // Fisheye models after Results by dataset since 2026-12-20.
           items: [
             { label: 'Leaderboard', link: '/benchmark/results/' },
             { label: 'Methodology', link: '/benchmark/methodology/' },
             { label: 'Results by dataset', collapsed: true, items: resultsItems },
+            { label: 'Fisheye models', link: '/benchmark/fisheye-models/' },
             {
               label: 'Examples',
               collapsed: true,

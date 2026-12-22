@@ -1,0 +1,171 @@
+---
+title: Fisheye camera models compared
+description: kb4, EUCM, double sphere and omni-radtan on 17 public fisheye lenses (130–218°) and 420 simulated cases. On every real lens kb4 solved and stayed within 0.013 px of the best model.
+pageType: example
+wide: true
+---
+
+import FisheyeModels from '../../../components/FisheyeModels.astro';
+
+This page shows which fisheye camera model fits which wide lens: `kb4`, `eucm`, `double_sphere` and `omni_radtan`,
+on 17 public lenses and 420 simulated cases. Use it to pick `distortion_model`. You need nothing to run here; the
+numbers come from our runs.
+
+:::caution[Preview]
+These results use MVIS code that is not released yet. With v0.4.4, double sphere and omni-radtan give different
+numbers, and so does every model with boards near the image edge of a very wide lens. We still have to re-run 12 of
+the 17 real lenses on the new code, so some numbers may change.
+:::
+
+**The answer first:**
+
+- **kb4 is the safe default** at every field of view we tested, 130° to 218°. On all 17 real lenses it solved, and
+  the best model was never more than 9 % (0.013 px) below it.
+- **omni-radtan beats kb4 most often:** by 3–9 % (0.006–0.011 px) on 4 of the 10 lenses past 170°, all with a
+  board reaching 84–101° off axis (TUM-VI, TUM-Fisheye BF2M and BF5M, Urban BF2M15520). It is 9–18 % worse on the
+  T265 and one Urban lens, about 20 % worse on the HP Reverb G2 and 4 % worse on the X6.
+- **EUCM and double sphere tie with kb4 on 12 of the 17 lenses** (within ±2.5 %). Both are 10–12 % worse on the
+  T265 and about 7 % better on one Urban lens with one recording. On the HP Reverb G2, double sphere is 21 % worse
+  and EUCM failed on both cameras.
+- **On the two 360° cameras, do not use double sphere:** its `xi` stays at 0 and it ends 98 % and 214 % worse
+  than kb4 (+0.13 and +0.75 px) on Hilti's Insta360 One-RS and our Insta360 X6. EUCM is 9–23 % worse there. Both
+  tie with kb4 on the other two lenses past 200° (TUM-VI, Urban BF2M15520).
+- **Where the board sits matters more than the model.** In simulation, boards near the camera that fill the image
+  give a median 0.02–0.14 px of lens-curve error (how far the fitted lens curve is from the true one) with any
+  model; boards only at the image edge give 0.3–0.7 px.
+- **These numbers describe the next release.** Two solver changes ([section 3](#3-two-solver-changes-in-the-next-release-move-the-wide-lens-numbers))
+  change double sphere and omni-radtan, and every model on boards near the image edge.
+
+## Which model to use
+
+- **Any lens up to 218°:** start with `kb4`.
+- **Try `omni_radtan`** only if your board reaches past about 85° off axis. Past 170° it won only on such lenses,
+  by 0.006–0.011 px, but not on every one: on the X6 (reach 107°) it was 4 % worse. It lost 9–20 % on three lenses
+  with less reach. Keep it only if it also wins on a recording
+  left out of the fit.
+- **Avoid `double_sphere` and `eucm` on 360° cameras.**
+- **Any lens:** take the board close to the camera and out to the image edge ([Why the image edge](/why/image-edge/)).
+  In simulation that changes the error more than the model does.
+
+More: [Camera model](/concepts/camera-model/) and [Why kb4 for fisheye](/why/kb4/).
+
+## The setup
+
+- **Models:** `kb4` (Kannala–Brandt, 4 + 4 parameters), `eucm` and `double_sphere` (4 + 2), `omni_radtan` (4 + 5,
+  its mirror parameter `xi` free). `equidistant` is the same Kannala–Brandt curve as `kb4`; it was run where the
+  board stays under about 85° and gives the same pixels there, so it is not shown. UCM and FOV were not run on
+  every lens and are left out.
+- **Solver:** MVIS, camera-only, every parameter free. Simulation ran with the code of the next release. On real
+  lenses, double sphere and omni-radtan ran with trial versions of its kb4 start, which matched the final kb4 start
+  on all but one simulated case. kb4 and EUCM ran with the code before it. We re-ran kb4, double sphere and
+  omni-radtan with the final code on 5 lenses (HP Reverb G2, Looper Insight 9 stereo, T265, TUM-Fisheye GoPro,
+  UZH-FPV Snapdragon) and got the same errors; the other 12 lenses and EUCM are not re-run yet.
+- **Real lenses:** 17 public fisheye lenses, 130° to 218° field of view, in four bins. With two or more recordings,
+  we fit the lens on one recording, hold it fixed, refit only the board poses on each other recording, and score
+  those corners. The four lenses with one recording are scored on their own recording. The three "Urban" lenses
+  come from the Urban fisheye images of ImprovedOcamCalib.
+- **Board reach:** the largest angle off the lens axis at which a board corner was seen. The fit is scored only
+  up to it.
+- **The score on real lenses:** the median reprojection error, as a change against kb4 on the same corners. A
+  change within ±2.5 % is counted as a tie. This is our convention, not a significance test: at these errors (kb4
+  0.11–0.52 px), 2.5 % is 0.003–0.013 px, and each lens has a single split.
+- **Simulated lenses:** 420 cases per model (kb4, double sphere, omni-radtan; EUCM was not run in simulation):
+  f-theta, equisolid and stereographic lenses at 120, 150, 180, 200, 220 and 240°, and a double sphere lens at
+  195°, each with four board placements and 5 seeds, plus 40 hand-held cases.
+- **The score in simulation:** the lens-curve error, the RMS distance in pixels between the fitted and the true
+  lens curve over the angles the board covers. A centre-only board is not scored on the edge it never sees.
+  Simulation knows the true lens; real data does not.
+
+## 1. Real lenses: kb4 is never far behind
+
+<FisheyeModels part="plot" />
+
+- **130–149°:** All models tie, except on the HP Reverb G2 (Monado MGC): double sphere and omni-radtan are about 20 % worse and EUCM fails on both cameras; EUCM also fails on one of the three PennCOSYVIO cameras. omni-radtan is 4 % (0.004 px) better on the Looper stereo lens.
+- **150–169°:** Every model within 2.5 % of kb4.
+- **170–199°:** omni-radtan is 5–9 % better on the two TUM-Fisheye Lensagon lenses, where the board reaches 89–101°; it is 9 % worse on the T265 and 18 % worse on one Urban lens (one recording). EUCM and double sphere tie, except on the T265 (10–12 % worse) and one Urban lens (7 % better, one recording).
+- **200°+:** omni-radtan is 7 % better on TUM-VI and 3 % on Urban BF2M15520, ties on the Hilti One-RS and is 4 % worse on the X6. Double sphere and EUCM tie on TUM-VI and Urban BF2M15520; on the two 360° cameras double sphere is 98–214 % worse (its `xi` stays at 0) and EUCM 9–23 %.
+
+<FisheyeModels part="lenses" />
+
+## 2. Simulation: the board placement decides
+
+Placements, as a share of the half field of view: **centre** 0–20 %, **middle** 40–60 %, **edge** 75–95 % (all three
+1.5–2.5 m away), and **near, anywhere** 0–100 % at 0.25–0.7 m.
+
+<FisheyeModels part="sim" />
+
+- **Near boards that fill the image:** median 0.02–0.14 px for every model at every field of view.
+- **Centre and middle:** median 0.12–0.45 px; the models are within 0.16 px of each other, and omni-radtan is the
+  highest at the centre placement.
+- **Edge only:** median 0.31–0.72 px. Double sphere returns no result on 3 of the 5 equisolid 240° cases. kb4 and
+  omni-radtan return a result on all 95, but a few end far off (see Limits).
+- **Hand-held:** the true lenses are measured kb4 curves of four cameras on two real headsets, with a small
+  board close by, as in a hand-held recording. Double sphere and omni-radtan cannot
+  follow it and end 2.7–3.9 px off; kb4 0.14 px. This row favours kb4 by construction; it shows what happens when a
+  model cannot follow the lens. On the real HP Reverb G2 (130°), the gap is about 0.02 px.
+
+## 3. Two solver changes in the next release move the wide-lens numbers
+
+With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
+worse with boards only at the image edge of wide lenses.
+
+- **double sphere and omni-radtan start from a kb4 fit.** kb4 is solved first, its curve is converted to the target
+  model, and one solve with every parameter free follows. Before, double sphere could get stuck in a wrong
+  solution and omni-radtan froze its `xi` after a first rough estimate.
+- **Boards seen past 80° off axis are kept.** On wide lenses, a board near the image edge used to lose most of its
+  corners in the first pose estimate, and the view was dropped. Now its pose is estimated again with the camera
+  turned towards the board. On the 95 simulated edge-only cases per model, failed solves went from 31 to 0 (kb4),
+  17 to 3 (double sphere) and 7 to 0 (omni-radtan). The same change moved 5, 6 and 11 solves more than 0.1 px
+  worse. We checked three of these: two are the best fit to all the views, one is a bad solver start (the
+  omni-radtan case at 3.8 px in Limits). A returned solve can still be far off: see Limits.
+
+## Limits
+
+<div class="not-content rp-honest">
+  <ul>
+    <li><b>No ground truth on real lenses:</b> a lower error on new images is a better fit to those images, not proof
+      of a truer lens.</li>
+    <li><b>Small differences:</b> every omni-radtan win is 0.004–0.011 px, from one split per lens. We did not test
+      whether it repeats.</li>
+    <li><b>Four lenses have one recording:</b> PennCOSYVIO and the three Urban lenses are scored on the fitted
+      images, which favours the model with more parameters.</li>
+    <li><b>Not 17 independent lenses:</b> the Lensagon BF2M2020S23 appears in both TUM-Fisheye and TUM-VI, and all
+      four omni-radtan wins past 170° are Lensagon lenses, three of them from TUM recordings.</li>
+    <li><b>Board reach:</b> on 8 of the 14 lenses where we measured it, the board stays under 80° off axis; on 6
+      lenses past 170° it reaches 84–107°. What each model does past the board is not scored.</li>
+    <li><b>12 of the 17 real lenses are not re-run with the final code yet:</b> see Solver in The setup.</li>
+    <li><b>Simulated lenses are smooth formulas:</b> real lenses can bend in ways none of them has. The hand-held row
+      favours kb4 by construction.</li>
+    <li><b>Camera only:</b> camera–IMU results per model are not on this page yet.</li>
+    <li><b>Open cases (simulation, board only at the edge):</b> double sphere returns no result on 3 equisolid 240°
+      cases and ends 24 px off on a fourth; one kb4 case (equisolid 240°) ends 369 px off and another 2.1 px;
+      two omni-radtan cases (equisolid 200° and 220°) end at 3.5 and 3.8 px. The table shows medians, so these do
+      not appear in it.</li>
+  </ul>
+</div>
+
+## Data
+
+- **Runs:** real lenses 2026-12-17 to 2026-12-18, simulation 2026-12-20 (code: see Solver in The setup).
+- **Our recordings:** [Intel T265 on VI-Rig](/devices/intel-t265/) and the [Insta360 X6](/devices/insta360-x6/),
+  CC BY 4.0. Please cite the VI-Rig dataset and MVIS.
+- **Community recordings on the Hub:** [Looper Insight 9](/datasets/looper-insight9/) and
+  [XGRIDS Lixel L2 Pro](/devices/xgrids-lixel-l2-pro/), CC BY 4.0.
+- **Converted on the Hub:** [HP Reverb G2](/devices/hp-reverb-g2/), from the Monado SLAM datasets (MGC) of Collabora and
+  TUM, CC BY 4.0.
+- **Public datasets:** [TUM-VI](/benchmark/results/tum-vi/), [UZH-FPV](/benchmark/results/uzh-fpv/), the
+  [Hilti-Trimble SLAM Challenge 2026](/devices/insta360-one-rs-1inch-360/) (Insta360 One-RS 1-inch 360, CC BY-NC-SA 3.0),
+  [TUM-Fisheye](https://cvg.cit.tum.de/research/vslam/double-sphere) (Usenko et al., 2018),
+  [PennCOSYVIO](https://daniilidis-group.github.io/penncosyvio/) and the
+  [Urban fisheye images](https://github.com/urbste/ImprovedOcamCalib) of ImprovedOcamCalib. Licences:
+  [Datasets](/datasets/).
+- **Simulation:** the simulated cases are built with MVIS's simulator; the bench scripts are not published yet.
+
+## Related
+
+- [Why kb4 for fisheye](/why/kb4/)
+- [Camera model](/concepts/camera-model/)
+- [Why the image edge](/why/image-edge/)
+- [Methodology](/benchmark/methodology/)
+- [Results](/benchmark/results/)
+- [Camera calibration](/guides/camera-calibration/)
