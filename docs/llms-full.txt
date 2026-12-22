@@ -4516,6 +4516,8 @@ images are from the Double Sphere paper’s data (Usenko et al., 2018); please c
 
 ## Related
 
+- Fisheye models compared: kb4, EUCM, double sphere and omni-radtan on 17 lenses
+
 - Camera model
 
 - Atlas camera input and RICE: rays past 90° on a real lens
@@ -19983,6 +19985,8 @@ It gives the same pixels as kb4 there.
 
 - Catadioptric (lens plus mirror): omni_radtan. It is experimental.
 
+How the fisheye models compare on 17 real lenses and in simulation: Fisheye models compared.
+
 Every model also gives the ray of a pixel. Atlas camera input and RICE shows those rays on
 real cameras.
 
@@ -24806,6 +24810,247 @@ Report security problems privately to contact@openmvis.com, not in an issue.
 
 ---
 
+# Fisheye camera models compared | OpenMVIS
+
+URL: https://openmvis.com/benchmark/fisheye-models/
+
+This page shows which fisheye camera model fits which wide lens: kb4, eucm, double_sphere and omni_radtan,
+on 17 public lenses and 420 simulated cases. Use it to pick distortion_model. You need nothing to run here; the
+numbers come from our runs.
+
+Preview
+These results use MVIS code that is not released yet. With v0.4.4, double sphere and omni-radtan give different
+numbers, and so does every model with boards near the image edge of a very wide lens. We still have to re-run 12 of
+the 17 real lenses on the new code, so some numbers may change.
+
+The answer first:
+
+- kb4 is the safe default at every field of view we tested, 130° to 218°. On all 17 real lenses it solved, and
+the best model was never more than 9 % (0.013 px) below it.
+
+- omni-radtan beats kb4 most often: by 3–9 % (0.006–0.011 px) on 4 of the 10 lenses past 170°, all with a
+board reaching 84–101° off axis (TUM-VI, TUM-Fisheye BF2M and BF5M, Urban BF2M15520). It is 9–18 % worse on the
+T265 and one Urban lens, about 20 % worse on the HP Reverb G2 and 4 % worse on the X6.
+
+- EUCM and double sphere tie with kb4 on 12 of the 17 lenses (within ±2.5 %). Both are 10–12 % worse on the
+T265 and about 7 % better on one Urban lens with one recording. On the HP Reverb G2, double sphere is 21 % worse
+and EUCM failed on both cameras.
+
+- On the two 360° cameras, do not use double sphere: its xi stays at 0 and it ends 98 % and 214 % worse
+than kb4 (+0.13 and +0.75 px) on Hilti’s Insta360 One-RS and our Insta360 X6. EUCM is 9–23 % worse there. Both
+tie with kb4 on the other two lenses past 200° (TUM-VI, Urban BF2M15520).
+
+- Where the board sits matters more than the model. In simulation, boards near the camera that fill the image
+give a median 0.02–0.14 px of lens-curve error (how far the fitted lens curve is from the true one) with any
+model; boards only at the image edge give 0.3–0.7 px.
+
+- These numbers describe the next release. Two solver changes (section 3)
+change double sphere and omni-radtan, and every model on boards near the image edge.
+
+## Which model to use
+
+- Any lens up to 218°: start with kb4.
+
+- Try omni_radtan only if your board reaches past about 85° off axis. Past 170° it won only on such lenses,
+by 0.006–0.011 px, but not on every one: on the X6 (reach 107°) it was 4 % worse. It lost 9–20 % on three lenses
+with less reach. Keep it only if it also wins on a recording
+left out of the fit.
+
+- Avoid double_sphere and eucm on 360° cameras.
+
+- Any lens: take the board close to the camera and out to the image edge (Why the image edge).
+In simulation that changes the error more than the model does.
+
+More: Camera model and Why kb4 for fisheye.
+
+## The setup
+
+- Models: kb4 (Kannala–Brandt, 4 + 4 parameters), eucm and double_sphere (4 + 2), omni_radtan (4 + 5,
+its mirror parameter xi free). equidistant is the same Kannala–Brandt curve as kb4; it was run where the
+board stays under about 85° and gives the same pixels there, so it is not shown. UCM and FOV were not run on
+every lens and are left out.
+
+- Solver: MVIS, camera-only, every parameter free. Simulation ran with the code of the next release. On real
+lenses, double sphere and omni-radtan ran with trial versions of its kb4 start, which matched the final kb4 start
+on all but one simulated case. kb4 and EUCM ran with the code before it. We re-ran kb4, double sphere and
+omni-radtan with the final code on 5 lenses (HP Reverb G2, Looper Insight 9 stereo, T265, TUM-Fisheye GoPro,
+UZH-FPV Snapdragon) and got the same errors; the other 12 lenses and EUCM are not re-run yet.
+
+- Real lenses: 17 public fisheye lenses, 130° to 218° field of view, in four bins. With two or more recordings,
+we fit the lens on one recording, hold it fixed, refit only the board poses on each other recording, and score
+those corners. The four lenses with one recording are scored on their own recording. The three “Urban” lenses
+come from the Urban fisheye images of ImprovedOcamCalib.
+
+- Board reach: the largest angle off the lens axis at which a board corner was seen. The fit is scored only
+up to it.
+
+- The score on real lenses: the median reprojection error, as a change against kb4 on the same corners. A
+change within ±2.5 % is counted as a tie. This is our convention, not a significance test: at these errors (kb4
+0.11–0.52 px), 2.5 % is 0.003–0.013 px, and each lens has a single split.
+
+- Simulated lenses: 420 cases per model (kb4, double sphere, omni-radtan; EUCM was not run in simulation):
+f-theta, equisolid and stereographic lenses at 120, 150, 180, 200, 220 and 240°, and a double sphere lens at
+195°, each with four board placements and 5 seeds, plus 40 hand-held cases.
+
+- The score in simulation: the lens-curve error, the RMS distance in pixels between the fitted and the true
+lens curve over the angles the board covers. A centre-only board is not scored on the edge it never sees.
+Simulation knows the true lens; real data does not.
+
+## 1. Real lenses: kb4 is never far behind
+
+EUCM double sphere omni-radtan tie, within ±2.5 % × model failed on a camera
+Scroll sideways for the whole plot →
+
+Each mark: for one lens, the median over its cameras of each camera's change in median error against
+kb4 on the same corners (images left out of the fit, or the fitted images for one-recording lenses). Cameras where
+a model failed are left out and marked ×. Values past +40 % are shown as an arrow at the edge, with their
+value. Hover a row for the numbers.
+
+- 130–149°: All models tie, except on the HP Reverb G2 (Monado MGC): double sphere and omni-radtan are about 20 % worse and EUCM fails on both cameras; EUCM also fails on one of the three PennCOSYVIO cameras. omni-radtan is 4 % (0.004 px) better on the Looper stereo lens.
+
+- 150–169°: Every model within 2.5 % of kb4.
+
+- 170–199°: omni-radtan is 5–9 % better on the two TUM-Fisheye Lensagon lenses, where the board reaches 89–101°; it is 9 % worse on the T265 and 18 % worse on one Urban lens (one recording). EUCM and double sphere tie, except on the T265 (10–12 % worse) and one Urban lens (7 % better, one recording).
+
+- 200°+: omni-radtan is 7 % better on TUM-VI and 3 % on Urban BF2M15520, ties on the Hilti One-RS and is 4 % worse on the X6. Double sphere and EUCM tie on TUM-VI and Urban BF2M15520; on the two 360° cameras double sphere is 98–214 % worse (its xi stays at 0) and EUCM 9–23 %.
+
+Scroll sideways for all columns →
+Lens | FOV | Board reach | kb4 median (px) | change against kb4 |
+EUCM | double sphere | omni-radtan |
+HP Reverb G2 tracking lensMonado MGC | 130° | 69° | 0.113 | failed | +20.9 %+0.024 px | +20.5 %+0.023 px |
+UZH-FPV DAVISUZH-FPV | 131° | – | 0.340 | −0.3 % | −0.3 % | +0.9 % |
+GoPro Hero 4 Black *PennCOSYVIO | 138° | 49° | 0.262 | +0.9 % † | +0.2 % | −0.2 % |
+Looper Insight 9 stereo lensLooper Insight 9 | 150° | 70° | 0.108 | +2.4 % | +2.1 % | −3.8 %−0.004 px |
+GoPro Hero *Urban fisheye (ImprovedOcamCalib) | 151° | 53° | 0.524 | 0.0 % | +0.2 % | −2.4 % |
+UZH-FPV SnapdragonUZH-FPV | 154° | – | 0.286 | −0.1 % | −0.2 % | −1.0 % |
+GoPro replacement lensTUM-Fisheye | 162° | 72° | 0.119 | −0.2 % | −0.1 % | −1.8 % |
+Looper Insight 9 colour lensLooper Insight 9 | 171° | 68° | 0.462 | −0.3 % | −0.1 % | −1.8 % |
+Lensagon BF2M12520 *Urban fisheye (ImprovedOcamCalib) | 174° | 76° | 0.170 | −7.0 %−0.012 px | −6.8 %−0.012 px | +17.6 %+0.030 px |
+Intel T265 fisheyeVI-Rig (ours) | 176° | 79° | 0.159 | +11.5 %+0.018 px | +10.1 %+0.016 px | +9.3 %+0.015 px |
+Lensagon BF5M13720TUM-Fisheye | 178° | 89° | 0.123 | −0.1 % | −0.4 % | −5.2 %−0.006 px |
+Lensagon BF2M2020S23TUM-Fisheye | 187° | 101° | 0.122 | −0.2 % | +0.4 % | −8.9 %−0.011 px |
+XGRIDS Lixel L2 ProXGRIDS Lixel L2 Pro | 198° | – | 0.458 | +0.4 % | +0.8 % | +0.2 % |
+Lensagon BF2M15520 *Urban fisheye (ImprovedOcamCalib) | 202° | 84° | 0.310 | −0.3 % | −1.6 % | −3.3 %−0.010 px |
+Insta360 One-RS 1-inch 360Hilti-Trimble 2026 | 205° | 97° | 0.128 | +9.1 %+0.012 px | +98.1 %+0.126 px | −1.3 % |
+Lensagon BF2M2020S23TUM-VI | 211° | 101° | 0.113 | −0.2 % | −0.1 % | −7.4 %−0.008 px |
+Insta360 X6Insta360 X6 (ours) | 218° | 107° | 0.349 | +22.6 %+0.079 px | +214.2 %+0.746 px | +3.6 %+0.012 px |
+
+kb4: median reprojection error in px, on images left out of the fit (* one recording: on the
+fitted images). Other columns: change against kb4 on the same corners, with the change in px below it outside the
+tie. Bold: more than 2.5 % lower error than kb4; grey: within ±2.5 %, a tie. † the model failed on one camera
+of this lens; the change is over the others. Board reach: the largest corner angle off axis (– where not
+measured). equidistant gives the same pixels as kb4 where it was run and is not shown.
+
+## 2. Simulation: the board placement decides
+
+Placements, as a share of the half field of view: centre 0–20 %, middle 40–60 %, edge 75–95 % (all three
+1.5–2.5 m away), and near, anywhere 0–100 % at 0.25–0.7 m.
+
+Scroll sideways for all columns →
+FOV | centre | middle | edge | near, anywhere |
+kb4 | DS | omni | kb4 | DS | omni | kb4 | DS | omni | kb4 | DS | omni |
+120° | 0.24 | 0.24 | 0.27 | 0.34 | 0.37 | 0.32 | 0.60 | 0.63 | 0.62 | 0.04 | 0.03 | 0.05 |
+150° | 0.23 | 0.25 | 0.25 | 0.16 | 0.18 | 0.22 | 0.52 | 0.59 | 0.66 | 0.03 | 0.04 | 0.04 |
+180° | 0.20 | 0.23 | 0.24 | 0.24 | 0.18 | 0.31 | 0.54 | 0.52 | 0.49 | 0.03 | 0.02 | 0.04 |
+195° | 0.17 | 0.17 | 0.27 | 0.18 | 0.12 | 0.28 | 0.45 | 0.48 | 0.42 | 0.04 | 0.02 | 0.03 |
+200° | 0.22 | 0.21 | 0.27 | 0.30 | 0.31 | 0.30 | 0.57 | 0.50 | 0.61 | 0.04 | 0.03 | 0.06 |
+220° | 0.14 | 0.18 | 0.28 | 0.36 | 0.42 | 0.41 | 0.52 | 0.31 | 0.60 | 0.03 | 0.03 | 0.07 |
+240° | 0.13 | 0.15 | 0.28 | 0.45 | 0.43 | 0.42 | 0.72 | 0.403 failed | 0.51 | 0.03 | 0.03 | 0.14 |
+143–144°hand-held | 0.14 | 3.92 | 2.73 | lens curves of two real headsets; simulated close-up, hand-held-style board views |
+
+Each cell: median lens-curve error in px over 15 cases (3 lens types × 5 seeds; at 195° the double
+sphere lens only, 5 cases; hand-held 40). DS = double sphere, omni = omni-radtan. Under a cell, solves that returned
+no result. Bold: 1 px or more.
+
+- Near boards that fill the image: median 0.02–0.14 px for every model at every field of view.
+
+- Centre and middle: median 0.12–0.45 px; the models are within 0.16 px of each other, and omni-radtan is the
+highest at the centre placement.
+
+- Edge only: median 0.31–0.72 px. Double sphere returns no result on 3 of the 5 equisolid 240° cases. kb4 and
+omni-radtan return a result on all 95, but a few end far off (see Limits).
+
+- Hand-held: the true lenses are measured kb4 curves of four cameras on two real headsets, with a small
+board close by, as in a hand-held recording. Double sphere and omni-radtan cannot
+follow it and end 2.7–3.9 px off; kb4 0.14 px. This row favours kb4 by construction; it shows what happens when a
+model cannot follow the lens. On the real HP Reverb G2 (130°), the gap is about 0.02 px.
+
+## 3. Two solver changes in the next release move the wide-lens numbers
+
+With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
+worse with boards only at the image edge of wide lenses.
+
+- double sphere and omni-radtan start from a kb4 fit. kb4 is solved first, its curve is converted to the target
+model, and one solve with every parameter free follows. Before, double sphere could get stuck in a wrong
+solution and omni-radtan froze its xi after a first rough estimate.
+
+- Boards seen past 80° off axis are kept. On wide lenses, a board near the image edge used to lose most of its
+corners in the first pose estimate, and the view was dropped. Now its pose is estimated again with the camera
+turned towards the board. On the 95 simulated edge-only cases per model, failed solves went from 31 to 0 (kb4),
+17 to 3 (double sphere) and 7 to 0 (omni-radtan). The same change moved 5, 6 and 11 solves more than 0.1 px
+worse. We checked three of these: two are the best fit to all the views, one is a bad solver start (the
+omni-radtan case at 3.8 px in Limits). A returned solve can still be far off: see Limits.
+
+## Limits
+
+- No ground truth on real lenses: a lower error on new images is a better fit to those images, not proof
+of a truer lens.
+- Small differences: every omni-radtan win is 0.004–0.011 px, from one split per lens. We did not test
+whether it repeats.
+- Four lenses have one recording: PennCOSYVIO and the three Urban lenses are scored on the fitted
+images, which favours the model with more parameters.
+- Not 17 independent lenses: the Lensagon BF2M2020S23 appears in both TUM-Fisheye and TUM-VI, and all
+four omni-radtan wins past 170° are Lensagon lenses, three of them from TUM recordings.
+- Board reach: on 8 of the 14 lenses where we measured it, the board stays under 80° off axis; on 6
+lenses past 170° it reaches 84–107°. What each model does past the board is not scored.
+- 12 of the 17 real lenses are not re-run with the final code yet: see Solver in The setup.
+- Simulated lenses are smooth formulas: real lenses can bend in ways none of them has. The hand-held row
+favours kb4 by construction.
+- Camera only: camera–IMU results per model are not on this page yet.
+- Open cases (simulation, board only at the edge): double sphere returns no result on 3 equisolid 240°
+cases and ends 24 px off on a fourth; one kb4 case (equisolid 240°) ends 369 px off and another 2.1 px;
+two omni-radtan cases (equisolid 200° and 220°) end at 3.5 and 3.8 px. The table shows medians, so these do
+not appear in it.
+
+## Data
+
+- Runs: real lenses 2026-12-17 to 2026-12-18, simulation 2026-12-20 (code: see Solver in The setup).
+
+- Our recordings: Intel T265 on VI-Rig and the Insta360 X6,
+CC BY 4.0. Please cite the VI-Rig dataset and MVIS.
+
+- Community recordings on the Hub: Looper Insight 9 and
+XGRIDS Lixel L2 Pro, CC BY 4.0.
+
+- Converted on the Hub: HP Reverb G2, from the Monado SLAM datasets (MGC) of Collabora and
+TUM, CC BY 4.0.
+
+- Public datasets: TUM-VI, UZH-FPV, the
+Hilti-Trimble SLAM Challenge 2026 (Insta360 One-RS 1-inch 360, CC BY-NC-SA 3.0),
+TUM-Fisheye (Usenko et al., 2018),
+PennCOSYVIO and the
+Urban fisheye images of ImprovedOcamCalib. Licences:
+Datasets.
+
+- Simulation: the simulated cases are built with MVIS’s simulator; the bench scripts are not published yet.
+
+## Related
+
+- Why kb4 for fisheye
+
+- Camera model
+
+- Why the image edge
+
+- Methodology
+
+- Results
+
+- Camera calibration
+
+
+---
+
 # Auxiliary IMU factor | OpenMVIS
 
 URL: https://openmvis.com/concepts/camera-imu-math/aux-imu/
@@ -25161,521 +25406,3 @@ $\dot{\mathbf{a}}_m$; smooth, steady motion leaves it loose.
 while it rotates. Hand-held motion rarely does.
 
 More: Observability and Degeneracy.
-
-
----
-
-# Cameras and IMUs | OpenMVIS
-
-URL: https://openmvis.com/devices/components/
-
-Every camera and IMU we have calibrated, by who made the chip. A label names a part only when the device maker, the dataset authors or a published teardown names it. Otherwise it says “not known”; we don’t guess. A measurement gives the frame rate, not the chip, so it never names a part.
-
-- Maker: the device maker’s datasheet, product page, manual or written statement names the part. A private source has no link.
-
-- Dataset: the dataset authors, or the device’s own calibration file in the dataset, name it.
-
-- Teardown: a published teardown or trade article names it; the maker has not.
-
-- Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
-
-26 devices calibrated
-63 + 26 cameras + IMUs on them
-5 chip makers named
-28 / 89 parts not known
-
-Image sensors 43 of 63 cameras named, on the devices below
-
-OmniVision 19 SmartSens 21 Sony 3 not known 20
-
-IMU chips 18 of 26 IMUs named, on the devices below
-
-Bosch 8 TDK InvenSense 10 not known 8
-
-### OmniVision
-
-Image sensors · 19 cameras on devices · 18 in datasets
-
-- OV9282 T265 ×2 D435i ×2 VI-Rig 4 IMUs + 3 cams ×2 VI-Rig 4 IMUs + 4 cams ×2 VI-Rig 5 IMUs + 4 cams ×4
-- OV9782 D455 ×3 D456 ×3
-- OV2740 D435i
-- OV4689 ZED 2 ×2
-- OV7251 Dataset Reverb G2 ×4 Odyssey+ ×2 Monado MGC ×4 Monado MOC ×2 UZH-FPV ×2
-- OV9750 VI-Rig 4 IMUs + 4 cams ×2
-
-### SmartSens
-
-Image sensors · 21 cameras on devices · 2 in datasets
-
-- SC132GS Neo Insight 9 ×2 Looper Insight 9 ×2
-- SC132 4P ×4
-- SC130GS Prism-A4L ×4
-- SC136HGS CyperStereo ×4
-- SC235HGS Stereo module ×2 3436 ×2
-- SC3336 GI Ego1 ×2
-
-### Sony
-
-Image sensors · 3 cameras on devices · 2 in datasets
-
-- IMX415 Insight 9 Looper Insight 9
-- IMX283 ONE RS 1-Inch 360 ×2
-- IMX273 VI-Rig 4 IMUs + 3 cams
-
-### iniVation
-
-Image sensors · 1 in datasets
-
-- DAVIS346 Dataset UZH-FPV
-
-### e2v
-
-Image sensors · 2 in datasets
-
-- EV76C560ABT TUM-VI ×2
-
-### Bosch
-
-IMU chips · 8 IMUs on devices · 6 in datasets
-
-- BMI055 T265 VI-Rig 4 IMUs + 3 cams VI-Rig 4 IMUs + 4 cams VI-Rig 5 IMUs + 4 cams ×2
-- BMI055 / BMI085 D455 D435i
-- BMI085 D456
-- BMI270 ZED 2
-- BMI088 Insight 9 CyperStereo Looper Insight 9
-- BNO055 GI Ego1
-- BMI160 Dataset TUM-VI
-
-### TDK InvenSense
-
-IMU chips · 10 IMUs on devices · 5 in datasets
-
-- ICM-42670-P Neo
-- ICM-42688-P 4P 3436
-- ICM-45686 Prism-A4L AVS111C-Y stereo AVS115D-Y stereo
-- ICM-20602 Teardown Dataset Index Reverb G2 Odyssey+ Monado MIC Monado MGC Monado MOC
-- ICM-40609 ONE RS 1-Inch 360
-- MPU-6500 UZH-FPV
-- MPU-9250 UZH-FPV
-
-### Not known
-
-Image sensors · 20 cameras on 10 devices
-Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
-
-### Not known
-
-IMU chips · 8 IMUs on 8 devices
-Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro GS-200G
-Tracking modules
-Device | Image sensor | IMU chip |
-Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
-| Bosch BMI055 Intel T265 datasheet 572522-004
-|
-RealSense D455 3 cameras · 1 IMU | OmniVision OV9782 ×3 D400 datasheet, Mar 2026 · IR pair + RGB
-| Bosch BMI055 / BMI085 D400 datasheet · by production revision
-|
-RealSense D456 3 cameras · 1 IMU | OmniVision OV9782 ×3 D400 datasheet, Mar 2026 · IR pair + RGB
-| Bosch BMI085 D400 datasheet
-|
-RealSense D435i 3 cameras · 1 IMU | OmniVision OV2740 D400 datasheet, Mar 2026 · RGB, rolling shutter
-OmniVision OV9282 ×2 D400 datasheet, Mar 2026 · IR pair, global shutter
-| Bosch BMI055 / BMI085 D400 datasheet · by production revision
-|
-Orbbec Gemini 2 3 cameras · 1 IMU | Camera not known ×2
-Camera not known
-| IMU not known
-|
-RoboBaton Neo 1 camera · 1 IMU | SmartSens SC132GS maker's device-config file, no public link
-| TDK InvenSense ICM-42670-P RoboBaton Neo docs
-|
-RoboBaton 4P 4 cameras · 1 IMU | SmartSens SC132 ×4 RoboBaton, by message 2026-12-17, no public link · the maker named SmartSens for certain and the SC132 as likely
-| TDK InvenSense ICM-42688-P RoboBaton 4P docs · not confirmed on this unit: the docs don't list the 800 Hz rate of this recording
-|
-SENSING Astra S56 1 camera · 1 IMU | Camera not known
-| IMU not known
-|
-Stereolabs ZED 2 2 cameras · 1 IMU | OmniVision OV4689 ×2 Stereolabs open-source capture code (chip ID check, ZED 2 and 2i)
-| Bosch BMI270 ZED 2 sensor firmware in the ZED SDK · Bosch's BMI270 start-up file is in every ZED 2 sensor firmware; Stereolabs does not publish the part
-|
-Looper Robotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
-Sony IMX415 Insight 9 product page · colour, rolling shutter
-| Bosch BMI088 Insight 9 product page
-|
-Dibuli Prism-A4L 4 cameras · 1 IMU | SmartSens SC130GS ×4 Prism docs
-| TDK InvenSense ICM-45686 Prism docs · maker default; ICM-42688 by configuration
-|
-ALG AVS111C-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
-| TDK InvenSense ICM-45686 ALG datasheet and message, no public link
-|
-ALG AVS115D-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
-| TDK InvenSense ICM-45686 named by ALG, no public link
-|
-CyperStereo four-camera module 4 cameras · 1 IMU | SmartSens SC136HGS ×4 maker's product manual v2, no public link
-| Bosch BMI088 maker's product manual v2, no public link
-|
-Hampo stereo module 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · the closest published model; our unit is not confirmed to be a 3372
-| IMU not known
-|
-
-Head-worn cameras
-Device | Image sensor | IMU chip |
-Hampo 3436 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · Hampo: the 3436 is the 3372 design; not confirmed on this unit
-| TDK InvenSense ICM-42688-P named by Hampo's EGO project manager, no public link
-|
-GI Ego1 2 cameras · 1 IMU | SmartSens SC3336 ×2 device tree in GI's public firmware ego-v0.1.2 · read from firmware 0.1.2; our recording ran firmware 1.0.x
-| Bosch BNO055 setup file in GI's public firmware ego-v0.1.2 · outputs about 100 Hz; our recordings match
-|
-GI EGO1GS 2 cameras · 1 IMU | Camera not known ×2
-| IMU not known
-|
-XQ20 stereo headset 2 cameras · 1 IMU | Camera not known ×2
-| IMU not known
-|
-
-VR headsets
-Device | Image sensor | IMU chip |
-Valve Index 2 cameras · 1 IMU | Camera not known ×2
-| TDK InvenSense ICM-20602 Teardown iFixit chip ID
-|
-HP Reverb G2 4 cameras · 1 IMU | OmniVision OV7251 ×4 Dataset Monado SLAM datasets paper, Table II
-| TDK InvenSense ICM-20602 Dataset headset calibration file in the dataset
-|
-Samsung Odyssey+ 2 cameras · 1 IMU | OmniVision OV7251 ×2 Dataset Monado dataset authors
-| TDK InvenSense ICM-20602 Dataset headset calibration file in the dataset
-|
-
-360° cameras
-Device | Image sensor | IMU chip |
-Insta360 ONE RS 1-Inch 360 Edition 2 cameras · 1 IMU | Sony IMX283 ×2 ONE RS firmware (IMX283 dual sensor driver) · the firmware names the driver, not the lens; the 1-Inch 360 is the only ONE RS lens with two 1-inch sensors
-| TDK InvenSense ICM-40609 gyro type in the metadata of a 1-Inch 360 sample video (360 Rumors) · the camera writes its gyro type into every video; the ONE RS firmware supports ICM-20948 and ICM-40609
-|
-Insta360 X6 2 cameras · 1 IMU | Camera not known ×2
-| IMU not known
-|
-
-Handheld scanners
-Device | Image sensor | IMU chip |
-XGRIDS Lixel L2 Pro 2 cameras · 1 IMU | Camera not known ×2
-| IMU not known
-|
-Geosun GS-200G 2 cameras · 1 IMU | Camera not known ×2
-| IMU not known
-|
-
-10 evaluations. A part used in several evaluations is counted in each; the tiles above count devices only.
-Our rig: VI-Rig
-
-### VI-Rig 4 IMUs + 3 cams
-
-Results
-3 cameras, 4 IMUs
-cameras
-
-- Sony IMX273 FLIR Blackfly S BFS-U3-16S2M
-- OmniVision OV9282 ×2 RealSense T265
-IMUs
-
-- Xsens MTi-100 chip not known
-- MicroStrain 3DM-GX3-25 chip not known
-- MicroStrain 3DM-GX3-35 chip not known
-- Bosch BMI055 RealSense T265
-
-### VI-Rig 4 IMUs + 4 cams
-
-Results
-4 cameras, 2 IMUs
-cameras
-
-- OmniVision OV9282 ×2 RealSense T265
-- OmniVision OV9750 ×2 ELP stereo, rolling shutter
-IMUs
-
-- Bosch BMI055 RealSense T265
-- Xsens MTi-100 chip not known
-
-### VI-Rig 5 IMUs + 4 cams
-
-Results
-4 cameras, 5 IMUs
-cameras
-
-- OmniVision OV9282 ×4 RealSense T265 A and B
-IMUs
-
-- Xsens MTi-100 chip not known
-- MicroStrain 3DM-GX3-25 chip not known
-- MicroStrain 3DM-GX3-35 chip not known
-- Bosch BMI055 ×2 RealSense T265 A and B
-
-### Insta360 X6
-
-Results
-2 cameras, 1 IMU
-cameras
-
-- Camera not known ×2 Insta360 X6
-IMUs
-
-- IMU not known Insta360 X6
-
-Other datasets
-
-### TUM-VI
-
-Results
-2 cameras, 1 IMU
-cameras
-
-- e2v EV76C560ABT ×2 IDS uEye UI-3241LE-M-GL
-IMUs
-
-- Bosch BMI160 Dataset Genuino 101 board
-
-### Looper Insight 9
-
-Results
-3 cameras, 1 IMU
-cameras
-
-- SmartSens SC132GS ×2 Insight 9
-- Sony IMX415 Insight 9
-IMUs
-
-- Bosch BMI088 Insight 9
-
-### Monado MIC
-
-Results
-2 cameras, 1 IMU
-cameras
-
-- Camera not known ×2 Valve Index
-IMUs
-
-- TDK InvenSense ICM-20602 Teardown Valve Index
-
-### Monado MGC
-
-Results
-4 cameras, 1 IMU
-cameras
-
-- OmniVision OV7251 ×4 Dataset HP Reverb G2
-IMUs
-
-- TDK InvenSense ICM-20602 Dataset HP Reverb G2
-
-### Monado MOC
-
-Results
-2 cameras, 1 IMU
-cameras
-
-- OmniVision OV7251 ×2 Dataset Samsung Odyssey+
-IMUs
-
-- TDK InvenSense ICM-20602 Dataset Samsung Odyssey+
-
-### UZH-FPV
-
-Results
-3 cameras, 2 IMUs
-cameras
-
-- iniVation DAVIS346 Dataset iniVation mDAVIS346
-- OmniVision OV7251 ×2 Dataset Snapdragon Flight
-IMUs
-
-- TDK InvenSense MPU-6500 iniVation mDAVIS346
-- TDK InvenSense MPU-9250 Snapdragon Flight
-
-
----
-
-# What gets calibrated | OpenMVIS
-
-URL: https://openmvis.com/getting-started/parameters/
-
-Use this page to see what each number in a calibration result means.
-Each parameter has a plain name, its symbol, its unit, one sentence, one picture and, where we have one,
-a typical value from our own VI-Rig dataset.
-
-The symbols are the ones on Notation & glossary.
-Typical values are medians over the 15 recordings of VI-Rig 4 IMUs + 4 cams
-(results).
-
-## Camera
-
-### Focal length
-
-Symbol $f_u, f_v$ · Unit px · In result files fx, fy
-
-How strongly the lens magnifies, counted in pixels: a longer focal length makes the same scene bigger in the image.
-
-The same scene through a short and a long focal length. Longer means a bigger image: more zoom, a narrower view.
-
-On VI-Rig: about 428 px for each rolling-shutter stereo camera, about 287 px for each fisheye camera.
-More: Camera model.
-
-### Principal point
-
-Symbol $c_u, c_v$ · Unit px · In result files cx, cy
-
-The pixel where the lens axis meets the image; it sits near the image centre but rarely exactly on it.
-
-The principal point is a few pixels away from the image centre on most cameras.
-
-On VI-Rig: about (351, 266) px on the left rolling-shutter camera.
-More: Camera model.
-
-### Lens distortion
-
-Symbol $\mathbf{d}_i$ · Unit none · In result files distortion
-
-How the lens bends straight lines; the coefficients undo the bend, and the camera model sets how many there are.
-
-A wide lens bends the straight lines of the board. The distortion coefficients describe that bend so it can be undone.
-
-Lens | Usual model | Coefficients |
-Normal lens | radtan | $k_1, k_2, p_1, p_2$ |
-Fisheye | kb4 | $k_1 \dots k_4$ |
-Very wide | double_sphere, eucm, ucm | two or one: $\xi, \alpha$ or $\alpha, \beta$ or $\alpha$ |
-
-On VI-Rig: the fisheye cameras use kb4, with four small coefficients (all below 0.04 in size).
-More: Camera model, choosing one.
-
-## Camera and IMU
-
-### Camera position and rotation
-
-Symbol ${}^{I}_{C_i}\mathbf{T}$: lever arm ${}^{I}\mathbf{p}_{C_i}$ and rotation ${}^{I}_{C_i}\mathbf{R}$ · Unit mm and rad · In result files T_CtoI, p_CinI_mm, rotvec
-
-Where each camera sits on the rig and which way it points, measured from the base IMU.
-
-Top view of a rig. The lever arm is the offset from the IMU to the camera; the rotation is how far the camera is turned against the IMU axes, reported as a rotation vector in rad.
-
-In a camera-only run there is no IMU, so each camera is placed relative to the reference camera instead.
-On VI-Rig: the left rolling-shutter camera sits 143 mm from the base IMU.
-More: Notation, rotations as vectors.
-
-### Extra IMU position and rotation
-
-Symbol ${}^{I}_{I_{s_j}}\mathbf{T}$ · Unit mm and rad · In result files T_IstoI, p_IsinI_mm, rotvec
-
-Where each extra IMU sits and which way it points, measured from the base IMU (the first IMU in the config).
-
-The same idea for a second IMU: an offset and a rotation from the base IMU. Each extra IMU also gets its own clock offset (next section).
-
-On VI-Rig: the extra IMU sits about 124 mm from the base IMU.
-More: Why calibrate: multi-IMU.
-
-## Timing
-
-### Rolling-shutter readout
-
-Symbol $t_{r,i}$ · Unit ms · In result files rolling_shutter_readout (in s)
-
-The time a rolling-shutter camera takes to read its image, from the top row to the bottom row.
-
-The rows are read one after another. A straight pole that moves while the rows are read comes out slanted. Global-shutter cameras read every row at once, so their readout is 0.
-
-It is off by default; turn it on with estimate.camera.tr for rolling-shutter cameras.
-On VI-Rig: about 16.6 ms on each rolling-shutter stereo camera.
-More: Why calibrate: rolling shutter, Camera model, rolling shutter.
-
-### Camera clock offset
-
-Symbol $t_{d,i}$ · Unit ms · In result files td_ms
-
-How early or late a camera’s timestamps are against the base-IMU clock.
-
-$t_I = t_C + t_d$. A positive $t_d$ means the image was taken later than its stamp says. USB cameras often stamp frames late, so their offset is negative.
-
-In a camera-only run, it is the offset between cameras that are not hardware-synced, against the reference camera.
-On VI-Rig: about −116 ms on the rolling-shutter stereo cameras against the base IMU, mostly USB lag.
-More: Notation, time.
-
-The extra IMUs get the same kind of offset, $t_{d,j}$, against the base IMU.
-On VI-Rig the extra IMU’s is about 7.2 ms.
-
-### Gyro-accel time offset
-
-Symbol $t_{ga}$ · Unit ms · In result files t_ga_ms
-
-Inside one IMU, the accelerometer samples are stamped a little off from the gyroscope samples.
-
-The same motion seen by the gyro and the accel of one IMU. The accel bump arrives a few ms late: the accel reading stamped $t$ was sampled at $t - t_{ga}$.
-
-It is on by default for every IMU with an accelerometer.
-On VI-Rig: about −6.7 ms on the T265 IMU.
-More: Why calibrate: $t_{ga}$.
-
-## IMU
-
-### Scale and misalignment
-
-Symbol $\mathbf{D}_w$ (gyro), $\mathbf{D}_a$ (accel) · Unit none (1 = perfect) · In result files Dw, Da
-
-Each axis reads a little too much or too little (scale), and the three axes are not quite at right angles (misalignment).
-
-$\mathbf{D}_w$ and $\mathbf{D}_a$ correct both errors: they turn a raw reading into the true value. They are 1 on the diagonal for a perfect sensor.
-
-On VI-Rig: the T265 accel correction is about 1.02 on each axis, so its readings are scaled up by about 2 %.
-The gyro corrections stay within 0.4 % of 1.
-More: IMU model, Why calibrate: IMU.
-
-MVIS can write this correction in three ways (see IMU model, three conventions); they describe the same sensor.
-
-### Gyro-to-accel rotation
-
-Symbol ${}^{I}_{w}\mathbf{R}$ or ${}^{I}_{a}\mathbf{R}$ · Unit rad
-
-The gyro and the accelerometer are separate parts inside the IMU, and they sit slightly turned against each other.
-
-The two parts of one IMU, drawn as two sets of axes. The accel axes are turned a little against the gyro axes.
-
-Off by default; turn it on with imu.intrinsics: dw_da_r or full. More: IMU model.
-
-### G-sensitivity
-
-Symbol $\mathbf{T}_g$ · Unit $\mathrm{rad/s}$ per $\mathrm{m/s^2}$
-
-Pushing the IMU makes the gyro think it is turning a little.
-
-A push along a straight line shows up in the gyro as a small turn that did not happen.
-
-Off by default; turn it on with imu.intrinsics: full. More: IMU model.
-
-### Biases
-
-Symbol $\mathbf{b}_g$ (gyro), $\mathbf{b}_a$ (accel) · Unit $\mathrm{rad/s}$ and $\mathrm{m/s^2}$
-
-The small reading an IMU gives when it is not moving.
-
-A bias drifts slowly, so MVIS solves it along the whole recording instead of as one number.
-
-More: IMU model.
-
-## Board
-
-### Board shape
-
-Symbol $h_m$ · Unit mm
-
-How far each board corner stands off a flat plane; a bent board that is treated as flat biases the focal length, the gyro scale and the lever arm.
-
-One height per corner: how far it stands off the flat plane.
-
-Off by default; turn it on with estimate.board_points. More: Why calibrate: board shape.
-
-## Inputs, not results
-
-These are not calibrated
-
-- IMU noise ($\mathbf{n}_g, \mathbf{n}_a, \mathbf{n}_{bg}, \mathbf{n}_{ba}$): you give them in the config as sigma_g, sigma_a, sigma_bg, sigma_ba.
-
-- Gravity $g$: comes from gravity: or site: (9.81 $\mathrm{m/s^2}$ by default) and is never solved. Only its direction is found.
-See Local gravity.
-
-- Board poses, trajectory and velocity: solved, but they describe the recording, not the sensors.
