@@ -1,0 +1,222 @@
+---
+// The fisheye model page (/benchmark/fisheye-models/): the real-lens dot plot, the lens table and the simulated-bench
+// grid, all from data/fisheye/models.json (written by the export in the fisheye study). Rendered at build time.
+import data from '../data/fisheye/models.json';
+interface Props { part: 'plot' | 'lenses' | 'sim' }
+const { part } = Astro.props;
+
+const SHOWN = [['eucm', 'EUCM'], ['double_sphere', 'double sphere'], ['omni_radtan', 'omni-radtan']] as const;
+const NAME: Record<string, string> = { kb4: 'kb4', eucm: 'EUCM', double_sphere: 'double sphere', omni_radtan: 'omni-radtan' };
+const lenses = data.lenses as any[];
+const sign = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '');
+const pct = (v: number | null) => v === null ? '–' : `${sign(v)}${Math.abs(v).toFixed(1)} %`;
+const dpx = (v: any) => `${sign(v.vs_kb4_px)}${Math.abs(v.vs_kb4_px).toFixed(3)} px`;   // median over cameras, as vs_kb4_pct
+const TIE = 2.5;
+const dup = new Set(lenses.map((l) => l.name).filter((n, i, a) => a.indexOf(n) !== i));
+
+// plot geometry: one row per lens, x = change against kb4 (%), clipped to [LO, HI]
+const W = 720, L = 252, R = 58, top = 24, rowH = 26, LO = -20, HI = 40;
+const H = top + rowH * lenses.length + 36;
+const x = (v: number) => L + ((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * (W - L - R);
+const ticks = [-20, -10, 0, 10, 20, 30, 40];
+const binStarts = lenses.map((l, i) => i === 0 || l.bin !== lenses[i - 1].bin ? i : -1).filter((i) => i >= 0);
+const off: Record<string, number> = { eucm: -7, double_sphere: 0, omni_radtan: 7 };
+// one shape per model, so models stay apart without colour: circle (EUCM), square (double sphere), triangle (omni)
+const shape = (m: string, cx: number, cy: number) =>
+  m === 'eucm' ? `M${cx - 4} ${cy}a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z` :
+  m === 'double_sphere' ? `M${cx - 3.6} ${cy - 3.6}h7.2v7.2h-7.2Z` :
+  `M${cx} ${cy - 4.8}L${cx + 4.4} ${cy + 3.6}H${cx - 4.4}Z`;
+
+// simulated grid
+const sim = (data.simulated as any).models;
+const SIM_FOV = ['120', '150', '180', '195', '200', '220', '240'];
+const PLACE = [['C', 'centre'], ['M', 'middle'], ['E', 'edge'], ['R', 'near, anywhere']];
+const SIM_M = [['kb4', 'kb4'], ['double_sphere', 'DS'], ['omni_radtan', 'omni']] as const;
+const px = (c: any) => !c ? '–' : c.median === null ? 'fail' : c.median >= 10 ? c.median.toFixed(0) : c.median.toFixed(2);
+---
+{part === 'plot' && (
+<figure class="fm-plot not-content">
+  <div class="fm-legend">
+    {SHOWN.map(([m, n]) => <span><i class={`fm-key fm-key-${m} fm-${m}`} /> {n}</span>)}
+    <span><i class="fm-bandkey" /> tie, within ±{TIE} %</span>
+    <span><b>×</b> model failed on a camera</span>
+  </div>
+  <p class="fm-swipe">Scroll sideways for the whole plot →</p>
+  <div class="fm-scroll"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Error on new images of each model against kb4, per lens, sorted by field of view">
+    <rect class="fm-band" x={x(-TIE)} y={top - 6} width={x(TIE) - x(-TIE)} height={rowH * lenses.length + 6} />
+    {ticks.map((t) => (
+      <g>
+        <line class={t === 0 ? 'fm-zero' : 'fm-grid'} x1={x(t)} x2={x(t)} y1={top - 6} y2={top + rowH * lenses.length} />
+        <text class="fm-tick" x={x(t)} y={top + rowH * lenses.length + 15} text-anchor="middle">{t > 0 ? `+${t}` : t < 0 ? `−${-t}` : t} %</text>
+      </g>
+    ))}
+    <text class="fm-tick" x={x(LO)} y={H - 4}>← lower error than kb4</text>
+    <text class="fm-tick" x={x(HI)} y={H - 4} text-anchor="end">higher error than kb4 →</text>
+    {binStarts.map((i) => (
+      <g>
+        {i > 0 && <line class="fm-bin" x1="0" x2={W} y1={top + rowH * i} y2={top + rowH * i} />}
+        <text class="fm-binlab" x={W - 2} y={top + rowH * i - 3} text-anchor="end">{lenses[i].bin.endsWith('+') ? lenses[i].bin.replace('+', '°+') : `${lenses[i].bin.replace('-', '–')}°`}</text>
+      </g>
+    ))}
+    {lenses.map((l, i) => {
+      const y = top + rowH * i + rowH / 2;
+      return (
+        <g class="fm-row">
+          <title>{`${l.name}, ${l.dataset}: ${l.fov}° · kb4 ${l.models.kb4.median_px} px · ` +
+            SHOWN.map(([m, n]) => { const v = l.models[m];
+              return `${n} ${!v ? 'not run' : v.vs_kb4_pct === null ? 'failed' : `${pct(v.vs_kb4_pct)} (${dpx(v)})`}${v?.failed && v.vs_kb4_pct !== null ? `, failed on ${v.failed} camera` : ''}`; }).join(' · ')}</title>
+          <rect x="0" y={y - rowH / 2} width={W} height={rowH} fill="transparent" />
+          <text class="fm-lab" x={L - 10} y={y + 4} text-anchor="end">{l.name} <tspan class="fm-sub" dx="4">{Math.round(l.fov)}°{dup.has(l.name) ? ` ${l.dataset}` : ''}</tspan></text>
+          {SHOWN.map(([m]) => {
+            const v = l.models[m];
+            if (!v) return null;
+            const cy = y + off[m];
+            if (v.vs_kb4_pct === null) return <text class={`fm-fail fm-${m}`} x={x(LO) + 4} y={cy + 4}>× {NAME[m]} failed</text>;
+            const hi = v.vs_kb4_pct > HI, lo = v.vs_kb4_pct < LO;
+            return (
+              <g>
+                {hi ? <path class={`fm-mk fm-${m}`} d={`M${x(HI) + 8} ${cy}L${x(HI)} ${cy - 4.5}V${cy + 4.5}Z`} /> :
+                 lo ? <path class={`fm-mk fm-${m}`} d={`M${x(LO) - 8} ${cy}L${x(LO)} ${cy - 4.5}V${cy + 4.5}Z`} /> :
+                 <path class={`fm-mk fm-${m}`} d={shape(m, x(v.vs_kb4_pct), cy)} />}
+                {hi && <text class="fm-clip" x={x(HI) + 12} y={cy + 4}>{`${sign(v.vs_kb4_pct)}${Math.abs(Math.round(v.vs_kb4_pct))} %`}</text>}
+                {lo && <text class="fm-clip" x={x(LO) - 12} y={cy + 4} text-anchor="end">{`${sign(v.vs_kb4_pct)}${Math.abs(Math.round(v.vs_kb4_pct))} %`}</text>}
+                {v.failed > 0 && <text class={`fm-fail fm-${m}`} x={x(v.vs_kb4_pct) + 7} y={cy + 4}>×</text>}
+              </g>
+            );
+          })}
+        </g>
+      );
+    })}
+  </svg></div>
+  <figcaption>Each mark: for one lens, the median over its cameras of each camera's change in median error against
+    kb4 on the same corners (images left out of the fit, or the fitted images for one-recording lenses). Cameras where
+    a model failed are left out and marked ×. Values past +{HI} % are shown as an arrow at the edge, with their
+    value. Hover a row for the numbers.</figcaption>
+</figure>
+)}
+
+{part === 'lenses' && (
+<div class="fm-table">
+<p class="fm-swipe">Scroll sideways for all columns →</p>
+<div class="fm-scroll">
+<table class="fm-lens">
+  <thead>
+    <tr><th rowspan="2">Lens</th><th rowspan="2" class="fm-num">FOV</th><th rowspan="2" class="fm-num">Board reach</th>
+      <th rowspan="2" class="fm-num">kb4 median (px)</th><th colspan="3" class="fm-grp">change against kb4</th></tr>
+    <tr>{SHOWN.map(([, n], k) => <th class={`fm-num${k === 0 ? ' fm-gl' : ''}`}>{n}</th>)}</tr>
+  </thead>
+  <tbody>
+    {lenses.map((l) => (
+      <tr>
+        <td>{l.name}{l.scored === 'held_out' ? '' : ' *'}<br /><span class="fm-sub">{l.link.startsWith('/') ? <a href={l.link}>{l.dataset}</a> : <a href={l.link} rel="noopener">{l.dataset}</a>}</span></td>
+        <td class="fm-num">{Math.round(l.fov)}°</td>
+        <td class="fm-num">{l.reach === null ? '–' : `${l.reach}°`}</td>
+        <td class="fm-num">{l.models.kb4.median_px.toFixed(3)}</td>
+        {SHOWN.map(([m], k) => {
+          const v = l.models[m];
+          const p = v?.vs_kb4_pct ?? null;
+          const cls = `fm-num${k === 0 ? ' fm-gl' : ''}${!v || p === null ? ' fm-failc' : p < -TIE ? ' fm-better' : Math.abs(p) <= TIE ? ' fm-tie' : ''}`;
+          return (
+            <td class={cls}>
+              {!v ? 'not run' : p === null ? 'failed' : pct(p)}
+              {v && p !== null && Math.abs(p) > TIE && <span class="fm-sub fm-dpx">{dpx(v)}</span>}
+              {v && v.failed > 0 && p !== null && <span class="fm-sub" title={`failed on ${v.failed} camera${v.failed > 1 ? 's' : ''}`}> †</span>}
+            </td>
+          );
+        })}
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<p class="fm-note">kb4: median reprojection error in px, on images left out of the fit (* one recording: on the
+  fitted images). Other columns: change against kb4 on the same corners, with the change in px below it outside the
+  tie. Bold: more than {TIE} % lower error than kb4; grey: within ±{TIE} %, a tie. † the model failed on one camera
+  of this lens; the change is over the others. Board reach: the largest corner angle off axis (– where not
+  measured). equidistant gives the same pixels as kb4 where it was run and is not shown.</p>
+</div>
+)}
+
+{part === 'sim' && (
+<div class="fm-table">
+<p class="fm-swipe">Scroll sideways for all columns →</p>
+<div class="fm-scroll">
+<table>
+  <thead>
+    <tr><th rowspan="2">FOV</th>{PLACE.map(([, n]) => <th colspan="3" class="fm-grp">{n}</th>)}</tr>
+    <tr>{PLACE.map(() => SIM_M.map(([, s], k) => <th class={`fm-num${k === 0 ? ' fm-gl' : ''}`}>{s}</th>))}</tr>
+  </thead>
+  <tbody>
+    {SIM_FOV.map((f) => (
+      <tr>
+        <td>{f}°</td>
+        {PLACE.map(([p]) => SIM_M.map(([m], k) => {
+          const c = sim[m][`${f}|${p}`];
+          return <td class={`fm-num${k === 0 ? ' fm-gl' : ''}`} title={c?.failed ? `${c.failed} of ${c.n} solves failed` : undefined}>
+            {px(c)}{c?.failed ? <span class="fm-sub fm-dpx">{c.failed} failed</span> : null}</td>;
+        }))}
+      </tr>
+    ))}
+    <tr>
+      <td class="fm-nw">143–144°<br/><span class="fm-sub">hand-held</span></td>
+      {SIM_M.map(([m], k) => { const c = sim[m]['143-144|H'];
+        return <td class={`fm-num${k === 0 ? ' fm-gl' : ''}${c.median >= 1 ? ' fm-hi' : ''}`}>{px(c)}</td>; })}
+      <td colspan="9" class="fm-sub fm-gl">lens curves of two real headsets; simulated close-up, hand-held-style board views</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="fm-note">Each cell: median lens-curve error in px over 15 cases (3 lens types × 5 seeds; at 195° the double
+  sphere lens only, 5 cases; hand-held 40). DS = double sphere, omni = omni-radtan. Under a cell, solves that returned
+  no result. Bold: 1 px or more.</p>
+</div>
+)}
+
+<style>
+  .fm-plot { margin: 1.5rem 0; max-width: 54rem; }
+  .fm-plot svg { width: 100%; min-width: 34rem; height: auto; color: var(--rp-ink); }
+  .fm-scroll { overflow-x: auto; }
+  .fm-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.8rem; color: var(--rp-ink); margin-bottom: 0.4rem; }
+  .fm-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .fm-key { display: inline-block; width: 0.65rem; height: 0.65rem; background: var(--fm-c); }
+  .fm-key-eucm { border-radius: 50%; }
+  .fm-key-omni_radtan { clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 0.75rem; }
+  .fm-bandkey { display: inline-block; width: 0.9rem; height: 0.65rem; background: currentColor; opacity: 0.14; }
+  .fm-eucm { --fm-c: #257de0; } .fm-double_sphere { --fm-c: #f47230; } .fm-omni_radtan { --fm-c: #00b894; }
+  :root[data-theme='dark'] .fm-eucm { --fm-c: #338ced; } :root[data-theme='dark'] .fm-double_sphere { --fm-c: #e76624; }
+  :root[data-theme='dark'] .fm-omni_radtan { --fm-c: #00a888; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .fm-eucm { --fm-c: #338ced; } :root:not([data-theme='light']) .fm-double_sphere { --fm-c: #e76624; } :root:not([data-theme='light']) .fm-omni_radtan { --fm-c: #00a888; } }
+  .fm-mk { fill: var(--fm-c); stroke: var(--sl-color-bg); stroke-width: 1.5; }
+  .fm-fail { font-size: 11px; font-weight: 600; fill: var(--fm-c, var(--rp-ink)); }
+  .fm-clip { font-size: 11px; fill: var(--rp-mut); }
+  .fm-band { fill: currentColor; opacity: 0.08; }
+  .fm-grid { stroke: var(--rp-line); stroke-width: 1; }
+  .fm-zero { stroke: var(--rp-ink); stroke-width: 1.2; opacity: 0.6; }
+  .fm-bin { stroke: var(--rp-line); stroke-dasharray: 3 3; }
+  .fm-binlab { font-size: 11px; fill: var(--rp-mut); }
+  .fm-tick { font-size: 11px; fill: var(--rp-mut); }
+  .fm-lab { font-size: 12px; fill: var(--rp-ink); }
+  .fm-sub { fill: var(--rp-mut); color: var(--rp-mut); font-size: 11px; }
+  .fm-row:hover > rect { fill: var(--rp-line); fill-opacity: 0.25; }
+  .fm-plot figcaption { font-size: 0.75rem; color: var(--rp-mut); }
+  .fm-swipe { display: none; font-size: 0.75rem; color: var(--rp-mut); }
+  @media (max-width: 50rem) { .fm-swipe { display: block; margin: 0 0 0.3rem; } }
+  .fm-table { margin: 1rem 0; }
+  .fm-table table { font-size: 0.8rem; }
+  .fm-table td, .fm-table th { white-space: nowrap; padding: 0.3rem 0.45rem; vertical-align: top; }
+  .fm-table th:first-child, .fm-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--sl-color-bg);
+    white-space: normal; }
+  .fm-table thead th:first-child { background: var(--sl-color-gray-6); }
+  .fm-lens td:first-child { min-width: 9rem; }
+  @media (max-width: 40rem) { .fm-lens td:first-child { min-width: 7.5rem; max-width: 9rem; } }
+  .fm-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .fm-grp { text-align: center; border-left: 1px solid var(--rp-line); }
+  .fm-gl { border-left: 1px solid var(--rp-line); }
+  .fm-table td.fm-nw { white-space: nowrap; }
+  .fm-better { font-weight: 600; }
+  .fm-tie { color: var(--rp-mut); }
+  .fm-failc { color: var(--rp-mut); font-style: italic; }
+  .fm-hi { font-weight: 600; }
+  .fm-dpx { display: block; font-size: 0.7rem; }
+  .fm-note { font-size: 0.8rem; color: var(--rp-mut); }
+</style>
