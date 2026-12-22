@@ -24,6 +24,7 @@ import yaml
 
 from . import DATA, assets
 from .components import catalog, problems as component_problems
+from .fov import FOV_JSON, fov_json
 from .lint import process_strings, public_problems, strip_urls
 from .results import expand_root, load_all_series, load_variant, refuse_frames, solve_config
 from .sensor_header import MAX_WEEKS, header_parts, visits_card_html, visits_foot_html, visits_html
@@ -288,4 +289,6 @@ def main(site: Path, private_config: Path, media: Path, slug: str | None = None,
         plan.texts[f"{DOCS}/index.mdx"] = overview_mdx(pub)
         for shared in (f"{DATA_DIR}/sensor.css", "site/src/scripts/sensor-page.js"):
             del plan.texts[shared]
-    return write(Path(site), plan)
+    done = write(Path(site), plan)
+    (Path(site) / FOV_JSON).write_text(fov_json(pub, Path(site)), encoding="utf-8")   # from every device page, exported now or before
+    return done
