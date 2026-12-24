@@ -59,7 +59,7 @@ as one full ROS 1 bag; there is no lite or ROS 2 form yet.
 **Circle grid, our own unit, firmware 2.1.6**
 
 Three takes on OpenCV's asymmetric circles grid (7 rows of 5 dots) shown on a monitor, and one chessboard take from
-the same session to compare the two boards. Solving the circle-grid takes needs MVIS 0.5.0 or later
+the same session to compare the two boards. The colour camera ran at 10 Hz in these takes. Solving the circle-grid takes needs MVIS 0.5.0 or later
 (`board_type: dotboard`). The board image is
 [on the board-setup page](/guides/board-setup/#5-no-printer-use-a-screen-board).
 
@@ -117,7 +117,7 @@ For the sweep use `--include "looper-insight9/tga-sweep/*"`.
 | Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
 | Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
 | Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
-| Circle grid (firmware 2.1.6) | dotboard 01 to 03, chessboard 10 | 75 to 104 s | normal frames | our own | circle grid 7 rows × 5 dots, spacing 46.46 mm, dots 23.37 mm, on a monitor; chessboard as above |
+| Circle grid (firmware 2.1.6) | dotboard 01 to 03, chessboard 10 | 75 to 104 s, colour camera at 10 Hz | normal frames | our own | circle grid 7 rows × 5 dots, spacing 46.46 mm, dots 23.37 mm, on a monitor; chessboard as above |
 
 ## Limits
 
