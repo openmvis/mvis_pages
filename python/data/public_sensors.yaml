@@ -600,16 +600,18 @@ sensors:
       - [Image sensors, "2 × SmartSens SC132GS (global shutter), 1 × Sony IMX415 (rolling shutter)", Maker]
       - [IMU chip, Bosch BMI088, Maker]
     dataset:
-      - [All recordings, "__PAGE:/datasets/looper-insight9/|Looper Insight 9 dataset page__: all 16 recordings and the time-offset sweep, a table per group with direct links"]
+      - [All recordings, "__PAGE:/datasets/looper-insight9/|Looper Insight 9 dataset page__: all 20 recordings and the time-offset sweep, a table per group with direct links"]
       - [Chessboard, "4 recordings of 36 to 61 s, our own unit: takes 01 to 03 warm (41 to 43 °C), take 04 at 55 °C. This page shows take 04"]
       - [Chessboard data, "__HUB:community/looper-insight9/data/__, takes 01 to 04 (this page shows take 04). Everything except the board is blurred."]
+      - [Circle grid, "3 recordings of 75 to 104 s on a circle grid and 1 chessboard recording of 93 s from the same session, our own unit, a later session (2026-12-20). Its timing differs from the chessboard takes 01 to 04, so compare within the session. Needs MVIS 0.5.0 or later"]
+      - [Circle grid data, "__HUB:community/looper-insight9/data/__, dotboard 01 to 03 and chessboard 10. Normal frames."]
       - [Hand-held, "10 of about 66 s, 15.4 GB in all"]
       - [Hand-held data, "__LINK__"]
       - [Robot arm, "2 of about 58 s, same program in both"]
       - [Robot-arm data, "__HUB:community/looper-insight9/data/__. Normal frames."]
-      - [Board, "Chessboard: 10×7 squares (9×6 inner corners), 43.47 mm, shown on a monitor. Hand-held and robot arm: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11"]
+      - [Board, "Chessboard: 10×7 squares (9×6 inner corners), 43.47 mm, shown on a monitor. Circle grid: 7 rows of 5 dots, spacing 46.46 mm, dots 23.37 mm, shown on a monitor. Hand-held and robot arm: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11"]
       - [Configs and results, "__HUB:community/looper-insight9/__"]
-      - [Licence, "__LICENCE:looper-insight9,community-looper-insight9-arm,community-looper-insight9-chessboard__"]
+      - [Licence, "__LICENCE:looper-insight9,community-looper-insight9-arm,community-looper-insight9-chessboard,community-looper-insight9-dotboard__"]
     folder: looper-insight9/
     method: "Camera + IMU with camera intrinsics free, $t_{ga}$ and the cam2 rolling-shutter readout both estimated. Chessboard recordings of 2026-11-07; hand-held batch of 2026-11-02; robot-arm batch of 2026-11-04."
     limits:
