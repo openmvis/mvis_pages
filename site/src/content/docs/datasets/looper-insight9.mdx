@@ -15,7 +15,7 @@ import DownloadLink from '../../../components/DownloadLink.astro';
 The Insight 9 from Looper Robotics: two 544 × 640 global-shutter mono cameras at 20 Hz, one 1920 × 1088
 rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 20 recordings in four groups: 10 hand-held and 2
 robot-arm recordings that Looper Robotics shared, 4 chessboard recordings of our own unit, and 4 recordings of our own
-unit from a later session, 3 on a circle grid and 1 on the chessboard for comparison. Please acknowledge Looper Robotics
+unit on newer firmware, 3 on a circle grid and 1 on the chessboard for comparison. Please acknowledge Looper Robotics
 when you use their recordings.
 
 - **Hub folders:** [`calibench-vi/datasets` → `looper-insight9`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/looper-insight9)
@@ -56,7 +56,7 @@ as one full ROS 1 bag; there is no lite or ROS 2 form yet.
   full: "the whole recording, 36 to 61 s; everything except the board is blurred.",
 }} />
 
-**Circle grid, our own unit, 2026-12-20**
+**Circle grid, our own unit, firmware 2.1.6**
 
 Three takes on OpenCV's asymmetric circles grid (7 rows of 5 dots) shown on a monitor, and one chessboard take from
 the same session to compare the two boards. Solving the circle-grid takes needs MVIS 0.5.0 or later
@@ -117,15 +117,15 @@ For the sweep use `--include "looper-insight9/tga-sweep/*"`.
 | Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
 | Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics' | AprilGrid 6×6, tag 55 mm |
 | Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
-| Circle grid (2026-12-20) | dotboard 01 to 03, chessboard 10 | 75 to 104 s | normal frames | our own | circle grid 7 rows × 5 dots, spacing 46.46 mm, dots 23.37 mm, on a monitor; chessboard as above |
+| Circle grid (firmware 2.1.6) | dotboard 01 to 03, chessboard 10 | 75 to 104 s | normal frames | our own | circle grid 7 rows × 5 dots, spacing 46.46 mm, dots 23.37 mm, on a monitor; chessboard as above |
 
 ## Limits
 
 - The groups are shown apart and never pooled. They were solved in different batches and may not come from the same
   unit.
-- The circle-grid group comes from a later session than the chessboard group, and its timing differs
-  ($t_{ga}$ about −0.93 ms against about −5.3 ms, stereo $t_d$ about +2.6 ms against +1.6 ms). Compare the two boards
-  within the 2026-12-20 session (circle grid against chessboard 10), not across sessions.
+- The circle-grid group was recorded on firmware 2.1.6, the chessboard group on 2.1.0. The timing differs
+  ($t_{ga}$ about −0.93 ms against about −5.3 ms, stereo $t_d$ about +2.6 ms against +1.6 ms), so compare the two
+  boards within the 2.1.6 session (circle grid against chessboard 10), not across firmware.
 - In the circle-grid group the recorder saved the mono frames as JPEG quality 95; the bags hold the decoded pixels.
 - No reference calibration exists for these recordings, so values can be compared between tools and recordings,
   not checked for accuracy.

@@ -183,4 +183,6 @@ def test_looper_limits_keep_the_two_sets_apart_and_clips_follow_the_tabs(pub):
     assert rows["Chessboard data"].startswith("__HUB:community/looper-insight9/data/__") and "takes 01 to 04" in rows["Chessboard data"]
     assert "Everything except the board is blurred" in rows["Chessboard data"]
     text = strip_urls(yaml.safe_dump(p, allow_unicode=True))
-    assert public_problems(text) == [] and "firmware" not in text.lower()
+    # firmware only in the row of our own unit's 2.1.6 takes, whose versions we know (user, 2026-12-24); none for Looper's units
+    rest = strip_urls(yaml.safe_dump({**p, "dataset": [r for r in p["dataset"] if r[0] != "Circle grid"]}, allow_unicode=True))
+    assert public_problems(text) == [] and "firmware" not in rest.lower() and "firmware 2.1.6" in rows["Circle grid"]
