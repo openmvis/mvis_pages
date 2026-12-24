@@ -141,7 +141,7 @@ def test_only_looper_thanks_anyone_and_it_passes_the_lint(pub):
     assert public_problems(strip_urls(thanks_html(t))) == []  # a profile id in a link is not a device id
 
 
-def test_looper_data_rows_keep_the_three_groups_and_link_one_licence_row(pub):
+def test_looper_data_rows_keep_the_groups_and_link_one_licence_row(pub):
     p = pub["sensors"]["looper-insight9"]
     assert "not hosted" not in p["header"]["foot"] and "blurred except the board" in p["header"]["foot"]
     rows = dict(p["dataset"])
@@ -150,9 +150,9 @@ def test_looper_data_rows_keep_the_three_groups_and_link_one_licence_row(pub):
     assert "Normal frames" in rows["Robot-arm data"] and "blurred" not in rows["Robot-arm data"]
     assert rows["Hand-held data"] == "__LINK__" and p["folder"] == "looper-insight9/"
     html = dataset_rows(p, "https://x")
-    assert "<td>Hosted</td>" not in html and html.count('href="/about/license/#') == 3
+    assert "<td>Hosted</td>" not in html and html.count('href="/about/license/#') == 4
     # the dataset page has every recording; the device page links it (plan download-table, 2026-12-05)
-    assert '<td>All recordings</td><td><a href="/datasets/looper-insight9/">Looper Insight 9 dataset page</a>: all 16' in html
+    assert '<td>All recordings</td><td><a href="/datasets/looper-insight9/">Looper Insight 9 dataset page</a>: all 20' in html
 
 
 def test_device_pages_link_the_licence_and_never_state_it(pub):
