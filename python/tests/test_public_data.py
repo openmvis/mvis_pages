@@ -184,3 +184,21 @@ def test_looper_limits_keep_the_two_sets_apart_and_clips_follow_the_tabs(pub):
     assert "Everything except the board is blurred" in rows["Chessboard data"]
     text = strip_urls(yaml.safe_dump(p, allow_unicode=True))
     assert public_problems(text) == [] and "firmware" not in text.lower()
+
+
+RECORDED_BY = {"realsense-d435i": "Yuantai Zhang", "realsense-d455": "Nerako Lee", "realsense-d456": "Nerako Lee",
+               "gi-ego2pro": "Nerako Lee", "gi-umi-rail": "Nerako Lee"}
+
+
+def test_contributor_recordings_name_their_recorder(pub):
+    """User, 2026-12-25: credit the contributor who recorded a device's takes, without the advisor."""
+    from mvis_site.sensor_header import recorded_html
+    assert {k: p["recorded_by"]["name"] for k, p in pub["sensors"].items() if p.get("recorded_by")} == RECORDED_BY
+    for slug, name in RECORDED_BY.items():
+        p = pub["sensors"][slug]
+        assert not p.get("supplied_by"), f"{slug}: a maker-supplied page has no contributor recorder"
+        data = [r[1] for r in p["dataset"] if r[0] == "Data"]
+        assert len(data) == 1 and data[0].endswith(f"Recorded by {name}."), slug
+        strip = recorded_html(p["recorded_by"])
+        assert name in strip and "advisor" not in strip and public_problems(strip_urls(strip)) == []
+    assert recorded_html(None) == ""

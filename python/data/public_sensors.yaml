@@ -56,6 +56,7 @@ sensors:
         imu: {v: "gyro 200 Hz, accel 62.5 Hz", tag: measured, also: {v: "Bosch BMI055", tag: maker, src: "https://dev.realsenseai.com/download/42170/"}}
         output: {v: USB 3, tag: maker, src: "https://web.archive.org/web/20261030190401/https://www.intel.com/content/www/us/en/products/sku/192742/intel-realsense-tracking-camera-t265/specifications.html"}
   realsense-d455:
+    recorded_by: {name: Nerako Lee, url: "https://github.com/nerakoo", what: the calibration recordings on this page}   # OpenMVIS contributor; the recorder only, no advisor (user, 2026-12-25)
     try_it: {"folder": "realsense-d455", "config": "config/cam_imu.yaml", "data": "data/realsense_d455_01.bag", "size": "about 620 MB", "time": "about 15 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: realsense-d455
@@ -83,7 +84,7 @@ sensors:
       - [Format, ROS1 bag]
       - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
       - [Exposure, "Fixed, about 2 ms on all three cameras; no auto exposure"]
-      - [Data, "__HUB:community/realsense-d455/data/__. Everything except the chessboard is blurred."]
+      - [Data, "__HUB:community/realsense-d455/data/__. Everything except the chessboard is blurred. Recorded by Nerako Lee."]
       - [Configs and results, "__HUB:community/realsense-d455/__"]
       - [Licence, "__LICENCE:community-realsense-d455__"]
     method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
@@ -106,6 +107,7 @@ sensors:
         imu: {v: "gyro 400 Hz, accel 250 Hz", tag: measured, also: {v: "Bosch BMI055 or BMI085, by production revision", tag: maker, src: "https://www.realsenseai.com/wp-content/uploads/2026/03/RealSense-D400-Series-Datasheet-Mar-2026.pdf"}}
         output: {v: "USB-C, ROS bag", tag: maker, src: "https://www.realsenseai.com/products/real-sense-depth-camera-d455f/"}
   realsense-d456:
+    recorded_by: {name: Nerako Lee, url: "https://github.com/nerakoo", what: the calibration recordings on this page}   # OpenMVIS contributor; the recorder only, no advisor (user, 2026-12-25)
     try_it: {"folder": "realsense-d456", "config": "config/cam_imu.yaml", "data": "data/realsense_d456_02.bag", "size": "about 690 MB", "time": "about 10 minutes on a desktop"}   # replayed from a fresh Hub download in a clean venv (pymvis 0.4.1), 2026-11-30
     group: cameras
     key: realsense-d456
@@ -134,7 +136,7 @@ sensors:
       - [Format, ROS1 bag]
       - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
       - [Exposure, "Fixed, about 2 ms on all three cameras; no auto exposure"]
-      - [Data, "__HUB:community/realsense-d456/data/__. Everything except the chessboard is blurred."]
+      - [Data, "__HUB:community/realsense-d456/data/__. Everything except the chessboard is blurred. Recorded by Nerako Lee."]
       - [Configs and results, "__HUB:community/realsense-d456/__"]
       - [Licence, "__LICENCE:community-realsense-d456__"]
     method: "Left infrared, right infrared and RGB cameras with the IMU in one solve, all three treated as global shutter. Pinhole camera with radial-tangential distortion, seeded from three single-camera solves of the same recording and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board is kept rigid. IMU noise is the MVIS default, since no measured values exist for this unit. Solved 2026-11-13."
@@ -157,6 +159,7 @@ sensors:
         imu: {v: "6-axis, gyro 400 Hz, accel 200 Hz", tag: measured}
         output: {v: "USB-C, ROS bag", tag: maker, src: "https://www.realsenseai.com/products/d456-usb/"}
   realsense-d435i:
+    recorded_by: {name: Yuantai Zhang, url: "https://github.com/Yuantai-Z", what: the calibration recordings on this page}   # OpenMVIS contributor; the recorder only, no advisor (user, 2026-12-25)
     try_it: {"folder": "realsense-d435i", "config": "config/lite/cam_imu.yaml", "data": "data/realsense_d435i_01_lite.bag", "others": "This is the lite recording of take 1: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`); the lite solve differs from them by at most 0.21 mm, 0.012 ms and 0.2 mrad. Takes 2 to 4 are under 1 GB and have no lite recording: they run with `config/take-2/cam_imu.yaml` and so on, after downloading their recordings.", "size": "about 0.7 GB", "time": "about 45 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
     key: realsense-d435i
@@ -185,7 +188,7 @@ sensors:
       - [Format, "EuRoC mav0: PNG per camera and IMU CSV"]
       - [Board, "AprilGrid, 6×6 tags of 88 mm, spacing 0.3"]
       - [Exposure, "Fixed: 3 ms on the RGB camera, 1.725 ms on the infrared pair; white balance fixed"]
-      - [Data, "__HUB:community/realsense-d435i/data/__. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs"]
+      - [Data, "__HUB:community/realsense-d435i/data/__. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs. Recorded by Yuantai Zhang."]
       - [Configs and results, "__HUB:community/realsense-d435i/__. The config in config/lite/ reads the lite recording; the others read the full recordings, which this page's results come from"]
       - [Licence, "__LICENCE:community-realsense-d435i__"]
     method: "Each camera first solved on its own, then the RGB and both infrared cameras with the IMU in one solve. The RGB camera is a rolling-shutter camera with the readout time estimated; the infrared pair is global shutter. Pinhole cameras with radial-tangential distortion, seeded from the single-camera solves and left free; the camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. The board shape is estimated per corner. IMU noise is the MVIS default, since no measured values exist for this unit. Gravity is the local value at the recording site, 9.7892 $\\mathrm{m/s^2}$ (UAE). Solved 2026-11-24."
@@ -1056,6 +1059,7 @@ sensors:
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
   gi-ego2pro:
+    recorded_by: {name: Nerako Lee, url: "https://github.com/nerakoo", what: the calibration recordings on this page}   # OpenMVIS contributor; the recorder only, no advisor (user, 2026-12-25)
     try_it: {"folder": "gi-ego2pro", "config": "config/cam_imu.yaml", "size": "about 3.7 GB", "time": "about 50 minutes on a desktop"}
     group: head-worn
     title: GI EGO2Pro
@@ -1079,7 +1083,7 @@ sensors:
       - [Recordings, "3 recordings, 90 s, 100 s and 110 s, hand-held. 2,700 to 3,301 frames per camera, 42,951 to 52,400 IMU samples"]
       - [Format, "ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample"]
       - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
-      - [Data, "__HUB:community/gi-ego2pro/data/__. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
+      - [Data, "__HUB:community/gi-ego2pro/data/__. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view. Recorded by Nerako Lee."]
       - [Configs and results, "__HUB:community/gi-ego2pro/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
       - [Licence, "__LICENCE:community-gi-ego2pro__"]
     method: "All four cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."
@@ -1104,6 +1108,7 @@ sensors:
         imu: {v: "6-axis, 476 Hz", tag: measured, also: {v: "1,000 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego2"}}
         output: {v: "One .mcap file, H.265; converted to ROS1 bags", tag: measured}
   gi-umi-rail:
+    recorded_by: {name: Nerako Lee, url: "https://github.com/nerakoo", what: the calibration recordings on this page}   # OpenMVIS contributor; the recorder only, no advisor (user, 2026-12-25)
     try_it: {"folder": "gi-umi-rail", "config": "config/cam_imu.yaml", "size": "about 1.6 GB", "time": "about 20 minutes on a desktop"}
     group: head-worn
     title: GI UMI Rail gripper
@@ -1127,7 +1132,7 @@ sensors:
       - [Recordings, "5 recordings of the right gripper, 90 to 120 s, hand-held. 2,690 to 3,590 frames per camera, 42,346 to 56,486 IMU samples"]
       - [Format, "ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample"]
       - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
-      - [Data, "__HUB:community/gi-umi-rail/data/__. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
+      - [Data, "__HUB:community/gi-umi-rail/data/__. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view. Recorded by Nerako Lee."]
       - [Configs and results, "__HUB:community/gi-umi-rail/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
       - [Licence, "__LICENCE:community-gi-umi-rail__"]
     method: "Both cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."

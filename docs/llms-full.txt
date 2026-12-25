@@ -527,9 +527,12 @@ MIC and
 MOC results pages with their Kalibr and
 Basalt camera + IMU runs.
 
-- Nerako Lee (nerakoo) and Chuchu Chen (advisor): RealSense D455/D456
-chessboard recordings and calibration runs for the Device wiki and the
-Calibench-VI community datasets.
+- Nerako Lee (nerakoo) and Chuchu Chen (advisor): RealSense
+D455 and D456
+chessboard recordings and calibration runs, and the
+GI EGO2Pro and
+GI UMI Rail gripper recordings, for the Device wiki
+and the Calibench-VI community datasets.
 
 The list follows
 AUTHORS in the MVIS
@@ -12418,7 +12421,7 @@ Recording | 1 recording, 90 s, hand-held. About 2,700 frames per infrared camera
 Format | ROS1 bag |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
 Exposure | Fixed, about 2 ms on all three cameras; no auto exposure |
-Data | Calibench-VI community, realsense-d455/data/. Everything except the chessboard is blurred. |
+Data | Calibench-VI community, realsense-d455/data/. Everything except the chessboard is blurred. Recorded by Nerako Lee. |
 Configs and results | Calibench-VI community, realsense-d455/ |
 Licence | see License |
 
@@ -12624,7 +12627,7 @@ Recording | 1 recording, 90 s, hand-held. 2,700 frames per infrared camera, 2,69
 Format | ROS1 bag |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
 Exposure | Fixed, about 2 ms on all three cameras; no auto exposure |
-Data | Calibench-VI community, realsense-d456/data/. Everything except the chessboard is blurred. |
+Data | Calibench-VI community, realsense-d456/data/. Everything except the chessboard is blurred. Recorded by Nerako Lee. |
 Configs and results | Calibench-VI community, realsense-d456/ |
 Licence | see License |
 
@@ -12834,7 +12837,7 @@ Recordings | 4 recordings, 95, 73, 50 and 65 s, hand-held. RGB, left and right i
 Format | EuRoC mav0: PNG per camera and IMU CSV |
 Board | AprilGrid, 6×6 tags of 88 mm, spacing 0.3 |
 Exposure | Fixed: 3 ms on the RGB camera, 1.725 ms on the infrared pair; white balance fixed |
-Data | Calibench-VI community, realsense-d435i/data/. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs |
+Data | Calibench-VI community, realsense-d435i/data/. The four recordings as ROS1 bags: both infrared cameras, the RGB camera stored grey, and the IMU. Recording 1 is also there as a lite recording, the default download (0.7 GB: every frame as JPEG 95, every IMU sample), with its full bag in data/full/. Earlier RGB-only recordings of this camera (2026-11-13) are replaced here; their results stay on the Hub with the configs. Recorded by Yuantai Zhang. |
 Configs and results | Calibench-VI community, realsense-d435i/. The config in config/lite/ reads the lite recording; the others read the full recordings, which this page's results come from |
 Licence | see License |
 
@@ -16764,7 +16767,7 @@ Open | Sensor part numbers |
 Recordings | 3 recordings, 90 s, 100 s and 110 s, hand-held. 2,700 to 3,301 frames per camera, 42,951 to 52,400 IMU samples |
 Format | ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
-Data | Calibench-VI community, gi-ego2pro/data/. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view |
+Data | Calibench-VI community, gi-ego2pro/data/. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view. Recorded by Nerako Lee. |
 Configs and results | Calibench-VI community, gi-ego2pro/. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others |
 Licence | see License |
 
@@ -17230,7 +17233,7 @@ Open | Sensor part numbers |
 Recordings | 5 recordings of the right gripper, 90 to 120 s, hand-held. 2,690 to 3,590 frames per camera, 42,346 to 56,486 IMU samples |
 Format | ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample |
 Board | Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder |
-Data | Calibench-VI community, gi-umi-rail/data/. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view |
+Data | Calibench-VI community, gi-umi-rail/data/. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view. Recorded by Nerako Lee. |
 Configs and results | Calibench-VI community, gi-umi-rail/. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others |
 Licence | see License |
 
@@ -25477,6 +25480,8 @@ SECURITY.md.
 
 - where we calibrate it, a page for the rig in the Device wiki
 with the results
+
+- on that page, the name of the contributor who recorded it
 
 - Security reports are credited in the changelog unless you ask us not to.
 

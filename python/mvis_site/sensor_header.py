@@ -155,6 +155,16 @@ def supplied_html(s: dict | None) -> str:
             f'Please acknowledge {e(s["name"])} when you use them. <a href="/about/acknowledgements/#{partner_id(s["name"])}">Thanks card</a></p></aside>')
 
 
+def recorded_html(r: dict | None) -> str:
+    """Strip under a page's header naming the OpenMVIS contributor who recorded the takes (credit decision, 2026-12-25);
+    nothing for maker-supplied recordings (supplied_by) or our own."""
+    if not r:
+        return ""
+    return (f'<aside class="sd-thanks sd-recorded" aria-label="Recorded by"><p class=sd-thanks-label>Recorded by</p>'
+            f'<p class=sd-thanks-note><a href="{e(r["url"])}">{e(r["name"])}</a>, OpenMVIS contributor, made {e(r["what"])}. '
+            f'Please credit OpenMVIS Contributors when you use them. <a href="/about/contributors/#contributors">Contributors</a></p></aside>')
+
+
 def thanks_html(t: dict | None) -> str:
     """Strip under a page's header thanking the people named in its data; nothing without an entry."""
     if not t:
@@ -203,7 +213,7 @@ def header_html(slug: str, p: dict, h: dict, v: dict) -> str:
     return (f'<div class=sd><div class=sd-grid><div class=sd-head>{maker}<h1 id="_top">{e(p["title"])}</h1><p class=sd-type>{e(h["type"])}</p>{chips}{VISITS_PILL}</div>'
             f'<figure class=sd-plate><div class=sd-frame>{art}</div><figcaption>{cap}</figcaption></figure>'
             f'<div class=sd-cta><div class=sd-buttons>{btn}</div>{more}</div>'
-            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{VISITS_FOOT_MARK}</p></div></div>{supplied_html(p.get("supplied_by"))}{thanks_html(p.get("thanks"))}</div>')
+            f'<div class=sd-specs><dl class=sd-rows>{rows}</dl><p class=sd-foot>{e(foot)}{VISITS_FOOT_MARK}</p></div></div>{supplied_html(p.get("supplied_by"))}{recorded_html(p.get("recorded_by"))}{thanks_html(p.get("thanks"))}</div>')
 
 
 def _decode(a):
