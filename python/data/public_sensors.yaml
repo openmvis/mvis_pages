@@ -1056,7 +1056,7 @@ sensors:
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
   gi-ego2pro:
-    try_it: {"folder": "gi-ego2pro", "config": "config/cam_imu.yaml", "size": "about 3.7 GB", "time": "about 15 minutes on a desktop"}
+    try_it: {"folder": "gi-ego2pro", "config": "config/cam_imu.yaml", "size": "about 3.7 GB", "time": "about 50 minutes on a desktop"}
     group: head-worn
     title: GI EGO2Pro
     description: Head-worn headset with four global-shutter fisheye cameras, a front stereo pair and two side cameras, and an IMU at 476 Hz in these recordings, calibrated with MVIS on three chessboard recordings.
@@ -1104,7 +1104,7 @@ sensors:
         imu: {v: "6-axis, 476 Hz", tag: measured, also: {v: "1,000 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego2"}}
         output: {v: "One .mcap file, H.265; converted to ROS1 bags", tag: measured}
   gi-umi-rail:
-    try_it: {"folder": "gi-umi-rail", "config": "config/cam_imu.yaml", "size": "about 1.6 GB", "time": "about 5 minutes on a desktop"}
+    try_it: {"folder": "gi-umi-rail", "config": "config/cam_imu.yaml", "size": "about 1.6 GB", "time": "about 20 minutes on a desktop"}
     group: head-worn
     title: GI UMI Rail gripper
     description: Hand-held gripper for robot-learning demonstrations with two global-shutter fisheye cameras at a right angle and an IMU at 470 Hz, calibrated with MVIS on five chessboard recordings.
