@@ -19542,7 +19542,7 @@ URL: https://openmvis.com/devices/xgrids-lixel-k2/
 
 ## Demo and values
 
-Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Three hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
+Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Four hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
 The 3D scene MVIS recovered from set 4, 30 s from 54 s, played at 2×. The live image is the camera with the most of the board in view. Frames are as recorded.
 
 Reprojection median 0.55 px
@@ -19559,6 +19559,11 @@ Reprojection median 0.57 px
 cam0–cam1 baseline 52.2 mm
 cam0 $t_d$, first row −11.16 ms +4.96 ms at mid-frame
 cam0 lever arm 28.6 mm
+
+Reprojection median 0.52 px
+cam0–cam1 baseline 52.2 mm
+cam0 $t_d$, first row −11.28 ms +4.88 ms at mid-frame
+cam0 lever arm 28.9 mm
 
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
@@ -19611,23 +19616,56 @@ cam0 | +1.2, +15.2, −24.3 | 28.6 | [−1.563, −0.016, −0.009] | −11.16 |
 cam1 | +40.2, −19.4, −24.4 | 50.9 | [−1.203, +1.205, −1.206] | −11.28 | 97° × 78° |
 cam2 | +0.9, −53.6, −24.7 | 59.0 | [+0.005, −2.223, +2.217] | −11.20 | past the fit × ~212° |
 
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +1.1, +15.5, −24.4 | 28.9 | [−1.563, −0.017, −0.008] | −11.28 | past the fit × ~212° |
+cam1 | +40.0, −19.3, −24.5 | 50.7 | [−1.203, +1.205, −1.206] | −11.41 | 97° × 78° |
+cam2 | +1.0, −53.4, −24.8 | 58.9 | [+0.005, −2.223, +2.217] | −11.30 | past the fit × ~212° |
+
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
-### The three recordings compared
+### The four recordings compared
 
-All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye.
+All four recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye.
 Camera | Recording | Lever arm (mm) | Focal length (px) | Centre (px) | Time offset (ms) | Corners |
 Left fisheye | Set 4 (605 s) | (0.80, 15.83, -24.62) | 789.26 / 789.03 | (2002.4, 1494.7) | -11.42 | 62,568 |
 Left fisheye | Set 3 (610 s) | (1.53, 15.47, -24.76) | 789.91 / 789.67 | (2002.9, 1494.5) | -11.31 | 56,072 |
 Left fisheye | Set 2 (582 s) | (1.18, 15.19, -24.26) | 790.86 / 790.48 | (2002.9, 1494.5) | -11.16 | 75,420 |
+Left fisheye | Set 1 (679 s) | (1.07, 15.49, -24.41) | 789.94 / 789.63 | (2002.1, 1494.9) | -11.28 | 78,664 |
 Centre | Set 4 (605 s) | (39.95, -19.17, -24.76) | 1907.42 / 1905.66 | (2074.8, 1386.6) | -11.38 | 53,576 |
 Centre | Set 3 (610 s) | (40.58, -19.21, -24.91) | 1907.62 / 1905.97 | (2074.5, 1386.8) | -11.66 | 44,300 |
 Centre | Set 2 (582 s) | (40.23, -19.39, -24.41) | 1907.86 / 1906.16 | (2076.9, 1386.5) | -11.28 | 40,356 |
+Centre | Set 1 (679 s) | (40.04, -19.26, -24.50) | 1905.95 / 1904.03 | (2075.6, 1386.7) | -11.41 | 48,552 |
 Right fisheye | Set 4 (605 s) | (0.66, -54.00, -25.16) | 787.55 / 787.24 | (1994.3, 1505.2) | -11.35 | 62,800 |
 Right fisheye | Set 3 (610 s) | (1.33, -53.49, -25.30) | 787.86 / 787.59 | (1994.0, 1505.0) | -11.27 | 74,300 |
 Right fisheye | Set 2 (582 s) | (0.95, -53.59, -24.73) | 787.58 / 787.25 | (1993.9, 1504.8) | -11.20 | 57,264 |
+Right fisheye | Set 1 (679 s) | (1.03, -53.40, -24.79) | 788.81 / 788.44 | (1994.0, 1504.7) | -11.30 | 94,392 |
 
-Lever arms agree within 0.8 mm per axis, focal lengths within 1.6 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.25° and sit 69.83, 68.96 and 68.78 mm apart; the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.7 ms in every camera and recording. IMU scale and misalignment repeat to about 0.05 %. Set 4 has the lowest error (median 0.55 px against 0.58 px for set 3) and the closest centre-camera fit.
+Lever arms agree within 0.8 mm per axis, focal lengths within 2.2 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.3° and sit 69.83, 68.96, 68.78 and 68.89 mm apart; the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.7 ms in every camera and recording. IMU scale and misalignment repeat to about 0.06 %. Set 1 has the lowest median error (0.52 px) and the most corners; set 4 has the closest centre-camera fit (1.14 px) and is shown first.
+
+### Against the calibration stored in the scanner
+
+The scanner's file carries its own calibration: the Kannala-Brandt model (kb4) for the two fisheyes and a pinhole model with four distortion coefficients for the centre camera, which we read as radial-tangential. We do not know how it was made. The table sets it against the four solves on this page; the gap column is solved minus stored.
+Quantity | Stored in the scanner | Solved here, four sets | Gap |
+Left fisheye focal length (px) | 789.6 / 786.3 | 789.3–790.9 / 789.0–790.5 | -0.3 to 1.3 / 2.7 to 4.2 |
+Right fisheye focal length (px) | 792.0 / 792.4 | 787.5–788.8 / 787.2–788.4 | -4.5 to -3.2 / -5.1 to -3.9 |
+Centre camera focal length (px) | 1904.7 / 1897.3 | 1906.0–1907.9 / 1904.0–1906.2 | 1.3 to 3.2 / 6.8 to 8.9 |
+Distance between the fisheyes (mm) | 74.2 | 68.8–69.8 | -5.4 to -4.3 |
+Rotation between the fisheyes | 179.69° between the lens axes | 0.15–0.18° from the stored rotation | |
+Centre camera to left fisheye (mm) | 52.6 | 52.2–52.5 | -0.4 to -0.1 |
+Rotation, centre camera to left fisheye | 90.45° | 0.35–0.40° from the stored rotation | |
+Centre camera field of view | 98.2° × 78.5° | 97.4° × 78.3° | -0.8° × -0.2° |
+Same ray in the image, left fisheye | | about 2 px apart at 30° from the axis, 4–6 px at 90° | |
+Same ray in the image, right fisheye | | about 3 px apart at 30°, 6–7 px at 90° | |
+Same ray in the image, centre camera | | 6–8 px apart at 30° | |
+Accelerometer scale | 0.9991–0.9994 | 0.9978–0.9988 | |
+
+The two calibrations agree to a few pixels and a few tenths of a degree, except for the distance between the fisheyes. The stored fisheye models turn back at 108.7° (left) and 104.2° (right) from the axis; our fits are measured to about 100°. The same-ray rows project one viewing direction through both models and include any small rotation that the camera poses would absorb. The stored file has no gyro scale, no readout time and no camera-to-IMU time offset to compare.
 
 ## Detailed results
 
@@ -19638,10 +19676,12 @@ Calibrated field of view, horizontal × vertical. cam0: past the fit × ~213°, 
 
 Calibrated field of view, horizontal × vertical. cam0: past the fit × ~213°, corners reach 100° from the axis · cam1: 97° × 78°, corners reach 57° from the axis · cam2: past the fit × ~212°, corners reach 101° from the axis
 
+Calibrated field of view, horizontal × vertical. cam0: past the fit × ~212°, corners reach 101° from the axis · cam1: 97° × 78°, corners reach 57° from the axis · cam2: past the fit × ~212°, corners reach 100° from the axis
+
 cam0 cam1 cam2
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
-IMU Gyro–accel time offset $t_{ga}$ +0.09 ms Gyro–accel time offset $t_{ga}$ +0.23 ms Gyro–accel time offset $t_{ga}$ +0.12 ms
+IMU Gyro–accel time offset $t_{ga}$ +0.09 ms Gyro–accel time offset $t_{ga}$ +0.23 ms Gyro–accel time offset $t_{ga}$ +0.12 ms Gyro–accel time offset $t_{ga}$ +0.12 ms
 Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.09 ± 0.10 ms.
 Gyro scale x+0.10 %
 Gyro scale y+0.07 %
@@ -19669,7 +19709,16 @@ Accel scale y−0.18 %
 Accel scale z−0.22 %
 −8 %0+8 %
 
-Timing cam0 $t_d$, first row −11.42 ms cam0 $t_d$, first row −11.31 ms cam0 $t_d$, first row −11.16 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.12 ± 0.08 ms.
+Gyro scale x+0.10 %
+Gyro scale y+0.11 %
+Gyro scale z+0.23 %
+Accel scale x−0.13 %
+Accel scale y−0.17 %
+Accel scale z−0.21 %
+−8 %0+8 %
+
+Timing cam0 $t_d$, first row −11.42 ms cam0 $t_d$, first row −11.31 ms cam0 $t_d$, first row −11.16 ms cam0 $t_d$, first row −11.28 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
 cam0 $t_d$−11.42 ms
 cam1 $t_d$−11.38 ms
@@ -19686,6 +19735,12 @@ IMU $t_{ga}$+0.23 ms
 cam0 $t_d$−11.16 ms
 cam1 $t_d$−11.28 ms
 cam2 $t_d$−11.20 ms
+IMU $t_{ga}$+0.12 ms
+−20 ms0+20 ms
+
+cam0 $t_d$−11.28 ms
+cam1 $t_d$−11.41 ms
+cam2 $t_d$−11.30 ms
 IMU $t_{ga}$+0.12 ms
 −20 ms0+20 ms
 
@@ -19847,13 +19902,65 @@ Readout ms | +32.17 |
 IMU |
 $t_{ga}$ ms | +0.12 ± 0.08 |
 
+Parameter | MVIS |
+cam0 |
+fx px | 789.94 |
+fy px | 789.63 |
+cx px | 2002.08 |
+cy px | 1494.94 |
+k1 | 0.08035 |
+k2 | −0.00666 |
+k3 | −0.00622 |
+k4 | 0.00058 |
+Lever x mm | +1.07 |
+Lever y mm | +15.49 |
+Lever z mm | −24.41 |
+log(R) rad | [−1.5634, −0.0170, −0.0084] |
+$t_d$ ms | −11.277 |
+Reprojection px | 1.371 |
+Readout ms | +32.31 |
+cam1 |
+fx px | 1905.95 |
+fy px | 1904.03 |
+cx px | 2075.61 |
+cy px | 1386.72 |
+k1 | 0.31655 |
+k2 | 0.05508 |
+k3 | −0.16677 |
+k4 | 0.13778 |
+Lever x mm | +40.04 |
+Lever y mm | −19.26 |
+Lever z mm | −24.50 |
+log(R) rad | [−1.2028, +1.2048, −1.2063] |
+$t_d$ ms | −11.413 |
+Reprojection px | 2.974 |
+Readout ms | +32.59 |
+cam2 |
+fx px | 788.81 |
+fy px | 788.44 |
+cx px | 1993.96 |
+cy px | 1504.68 |
+k1 | 0.07782 |
+k2 | −0.00393 |
+k3 | −0.00751 |
+k4 | 0.00079 |
+Lever x mm | +1.03 |
+Lever y mm | −53.40 |
+Lever z mm | −24.79 |
+log(R) rad | [+0.0048, −2.2231, +2.2173] |
+$t_d$ ms | −11.297 |
+Reprojection px | 1.192 |
+Readout ms | +32.30 |
+IMU |
+$t_{ga}$ ms | +0.12 ± 0.08 |
+
 ## Limits
 
 - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-- Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with sets 3 and 4 (see the table) and are shown for comparison only.
-- The centre camera fits worse than the fisheyes: median 1.1–1.6 px against 0.4–0.5 px. Its focal length is 2.4 times longer, so the same motion blur covers more pixels. We fit it as kb4; with the radial-tangential model the solve over a whole recording did not converge.
-- The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these three. Every distance on this page scales with the tag size.
-- The distance between the two fisheyes comes out at 68.8–69.8 mm, against 74.1 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap.
+- Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with the other three sets (see the table) and are shown for comparison only.
+- The centre camera fits worse than the fisheyes: median 1.1–1.6 px against 0.4–0.5 px. Its focal length is 2.4 times longer, so the same motion blur covers more pixels. We fit it as kb4. Refitting set 4 with the radial-tangential model, started from the values stored in the scanner, fits worse: centre-camera median 1.59 px against 1.14 px, and the solve ends at 2.004 px RMS, over the limit.
+- The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these four. Every distance on this page scales with the tag size.
+- The distance between the two fisheyes comes out at 68.8–69.8 mm, against 74.2 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap.
 - The cameras run at about 3 Hz and many frames show motion blur, which raises the P95 error. The board is shown on a TV.
 - Not affiliated with or endorsed by XGRIDS.
 
@@ -19865,8 +19972,8 @@ Stored in the scanner's calibration files |
 Left fisheye | focal length 789.6 / 786.3 px, centre (2000.7, 1494.8) px (set 4: 789.26 / 789.03 px, (2002.4, 1494.7)) |
 Right fisheye | focal length 792.0 / 792.4 px, centre (1993.1, 1507.2) px (set 4: 787.55 / 787.24 px, (1994.3, 1505.2)) |
 Centre camera | pinhole with radial-tangential distortion, focal length 1904.7 / 1897.3 px, centre (2080.9, 1388.7) px (set 4, as kb4: 1907.42 / 1905.66 px, (2074.8, 1386.6)) |
-Distance between the fisheyes | 74.1 mm (solved here: 69.83, 68.96 and 68.78 mm) |
-Centre camera to left fisheye | 52.5 mm at 90.45° (solved here: 52.2–52.5 mm at 90.1°) |
+Distance between the fisheyes | 74.2 mm (solved here: 69.83, 68.96, 68.78 and 68.89 mm) |
+Centre camera to left fisheye | 52.6 mm at 90.45° (solved here: 52.2–52.5 mm at 90.1°) |
 From the seller's listing |
 Cameras | Two fisheye cameras and one forward-facing camera |
 LiDAR | 200,000 points per second; not used here |
@@ -19879,12 +19986,12 @@ Calibrated field of view | cam0 past the fit × ~212° · cam1 97° × 78° · c
 
 ## How it was run
 
-- All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 on the MVIS main branch from the hosted bags.
+- All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 (set 1: 2026-12-25) on the MVIS main branch from the hosted bags.
 
 ## Dataset
 
-Recordings | 3 recordings, hand-held in front of the board: 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples) |
-Format | ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (7.4, 7.8 and 7.8 GB) |
+Recordings | 4 recordings, hand-held in front of the board: 679 s (2,035 frames per camera, 135,000 IMU samples), 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples) |
+Format | ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (8.6, 7.4, 7.8 and 7.8 GB) |
 Board | AprilGrid 6×6, tag 65 mm, spacing 0.3, family t36h11, shown on a TV |
 Data | Calibench-VI community, xgrids-lixel-k2/data/. Recorded for this project; frames as recorded |
 Configs | Served from this site (see Calibrate it yourself) |
@@ -25484,213 +25591,3 @@ with the results
 - on that page, the name of the contributor who recorded it
 
 - Security reports are credited in the changelog unless you ask us not to.
-
-
----
-
-# Acknowledgements | OpenMVIS
-
-URL: https://openmvis.com/about/acknowledgements/
-
-The benchmark, the Datasets section and the Device wiki
-rest on recordings that other people made and chose to share. Thank you.
-
-Please cite each source you use. Contributors & citation
-explains how, and the
-dataset card lists the
-paper for each set.
-
-## Public datasets
-
-Research groups that publish calibration recordings openly:
-
-Provider | Datasets we use | Used for |
-Computer Vision Group, TU Munich | TUM-VI, TUM-VIE, TUM-Fisheye (Double Sphere), TUM RGB-D, TUM RS | results, examples, Why kb4, download recipes |
-Collabora / TUM | Monado SLAM datasets MIC, MGC and MOC | results, examples, the Valve Index, HP Reverb G2 and Samsung Odyssey+ pages |
-Robotics and Perception Group, University of Zurich | UZH-FPV | results, examples |
-Hilti, Trimble and the University of Oxford | Hilti-Trimble SLAM Challenge 2026 | the Insta360 ONE RS 1-Inch 360 page |
-Hilti | Hilti 2022, Hilti 2023 handheld | download recipes |
-Autonomous Systems Lab, ETH Zurich | EuRoC MAV | download recipes |
-GRASP Laboratory, University of Pennsylvania | PennCOSYVIO | download recipes |
-Steffen Urban | Urban fisheye (ImprovedOcamCalib) | download recipes |
-WHUVID authors, Wuhan University | WHUVID (calibration recording; Chen et al., Remote Sensing 14(9) 2033, 2022) | the ZED 2 page |
-
-The Monado and TUM-VIE frame-camera recordings are CC BY 4.0, which lets us host
-converted copies under
-converted/.
-We link to every other set at its original host.
-
-## Device wiki
-
-Thank you to the makers and partners who shared recordings of their devices. Each
-card links the device pages their recordings made possible.
-
-### Looper Robotics
-
-Hand-held and robot-arm recordings
-
-- Insight 9
-- Looper example
-Thanks to Qinrui Yan and Junjie Tang, who collected the recordings and supported sharing this work openly
-
-### General Intelligence Labs
-
-Head-worn camera recordings, and gilabs-examples on the Hub
-
-- GI Ego1
-- GI EGO1GS
-Thanks to Xie Junyuan (解浚源)
-
-### ALG Tech
-
-Shenzhen Aili-Light Technology
-GMSL2 stereo module recordings
-
-- AVS111C-Y
-- AVS115D-Y
-Thanks to Xie Jiebin (谢捷斌), business development
-jimmy@aili-light.com
-
-### Tujian
-
-Shenzhen Tujian Intelligent Technology
-Four-camera inertial module recording
-
-- CyperStereo
-
-### DIBULI
-
-迪博凌（上海）科技有限公司, Shanghai
-The camera + IMU calibration recordings they publish
-
-- Prism-A4L
-Thanks to Li Xiangfu (李相辅)
-
-Hampo
-
-### Hampo
-
-Dongguan Hampo Electronic Technology
-Two stereo fisheye recordings: the stereo module and the 3436
-
-- Hampo stereo module
-- Hampo 3436
-Thanks to Zhou Yuhua (周宇华), sales manager
-cannychow@dghpdz.cn
-
-RoboBaton
-
-### RoboBaton
-
-Calibration recordings of their Neo VIO module and 4P four-camera unit, hosted on the Hub (community)
-
-- Neo
-- 4P
-
-SENSING TECH
-
-### SENSING TECH
-
-Calibration recording of their Astra S56 stereo camera
-
-- Astra S56
-
-Feekass
-
-### Feekass
-
-Shenzhen Feekass (Feikasi Industrial), brand Borme
-Recordings of two headset units
-
-- XQ20 headset
-Thanks to Peyton Zhao (Zhao Peiyu, 赵培禹), sales representative
-borme02@fkscam.com
-Name card
-Front
-
-Back
-
-WhatsApp / mobile: +86 130 5808 0347
-WeChat: zpyyy0111
-Email: borme02@fkscam.com
-Store: XQ20 on Alibaba
-
-Product photos on the device pages come from the makers’ product pages and are
-credited under each photo.
-
-## Your recordings
-
-Your device could be next. To share a calibration recording, see
-Submit a dataset.
-
-
----
-
-# Roadmap | OpenMVIS
-
-URL: https://openmvis.com/about/roadmap/
-
-Use this page to see what we plan after MVIS 0.4.4, the current release. These
-are intentions, not commitments with dates. What shipped is on the
-Changelog.
-
-## Toolbox
-
-Item | Status |
-pip install pymvis from PyPI | done: pypi.org/p/pymvis, 0.4.4 since 2026-12-03 |
-Public code repository | done: github.com/openmvis/openmvis |
-One camera + one IMU | done: see Single-IMU rigs below |
-ChArUco boards | done in 0.3.0 |
-Local gravity (gravity: or site:) | done in 0.4.0 |
-omni_radtan | experimental |
-Stable config schema | not before 1.0: 0.x releases may change it |
-Windows | tentative: MVIS has run there, but GTSAM has no Windows wheels, so the install steps are not written up yet |
-Python 3.13 | blocked upstream: the NumPy 1.x that GTSAM 4.2 needs has no 3.13 wheel |
-
-## Single-IMU rigs
-
-The most common rig is one camera with one IMU, and MVIS calibrates it, as well
-as several cameras with one IMU. We recommend trying MVIS on a one-camera,
-one-IMU rig, also if you use Kalibr today. Besides the camera–IMU extrinsics and time offset, MVIS estimates:
-
-- Rolling-shutter readout, on one camera or several.
-
-- The gyro–accel offset $t_{ga}$ between the two channels of the IMU.
-
-- The board shape, for a board that is not perfectly flat.
-
-- IMU intrinsics (scale, misalignment) in three conventions.
-
-- The local gravity, set from the recording site since 0.4.0, so the
-accelerometer scale is not biased by a fixed 9.81.
-
-Kalibr stays a good choice, and MVIS reads and writes its camchain files, so you can
-compare the two on your own recording. See
-Comparison and the
-Quickstart.
-
-## Documentation
-
-The CLI, Configuration and
-Python API pages were written against MVIS 0.1.0;
-the keys added since (ChArUco boards, gravity:, site:) are documented for
-the release that added them. When the pages differ from the code,
-mvis <command> --help and mvis check are authoritative.
-
-## Benchmark and datasets
-
-Item | Status |
-One licence list for every dataset | done: License; every recording we host is CC BY 4.0 |
-New results submission process | being set up; see Submit results |
-Verified results (a maintainer re-runs a submission) | planned |
-Contributed datasets | open; see Submit a dataset |
-
-## Not planned
-
-- A single combined score on the leaderboard. How to weigh one parameter
-against another is the reader’s call, not the benchmark’s. See
-Methodology.
-
-Missing something you need? Open an issue on
-the toolbox repository (or on
-the site repository for this site).
