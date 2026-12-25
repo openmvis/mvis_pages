@@ -1082,7 +1082,7 @@ sensors:
       - [Data, "__HUB:community/gi-ego2pro/data/__. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
       - [Configs and results, "__HUB:community/gi-ego2pro/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
       - [Licence, "__LICENCE:community-gi-ego2pro__"]
-    method: "All four cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 m/s²."
+    method: "All four cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."
     limits:
       - No independent reference. These values show what MVIS solved, not how close they are to the truth.
       - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales every baseline and lever arm."
@@ -1130,7 +1130,7 @@ sensors:
       - [Data, "__HUB:community/gi-umi-rail/data/__. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
       - [Configs and results, "__HUB:community/gi-umi-rail/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
       - [Licence, "__LICENCE:community-gi-umi-rail__"]
-    method: "Both cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 m/s²."
+    method: "Both cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."
     limits:
       - No independent reference. These values show what MVIS solved, not how close they are to the truth.
       - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales the baseline and every lever arm."
