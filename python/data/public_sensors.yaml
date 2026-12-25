@@ -634,48 +634,6 @@ sensors:
         baseline: {v: 100 mm, tag: maker, src: "https://looper-robotics.com/home/product/insight-9/"}
         imu: {v: "BMI088, 6-axis, 400 Hz", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-ros-native-bringup-guide/v2-1-4"}
         output: {v: "USB-C 3.1; ROS 2 or UVC", tag: maker, src: "https://looper-robotics.com/home/developers/insight9-uvc-bringup-guide/v2-1-4"}
-  dibuli-prism-a4l:
-    try_it: {"folder": "dibuli-prism-a4l", "config": "config/lite/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with `config/lite/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us_lite.bag`.", "size": "about 0.6 GB", "time": "about 10 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
-    group: cameras
-    title: Dibuli Prism-A4L
-    description: Multi-sensor capture box with four global-shutter fisheye cameras and a 6-axis IMU, calibrated with MVIS from the maker's public example data.
-    lead: Multi-sensor capture box from Dibuli with four global-shutter fisheye cameras and a 6-axis IMU, solved from the maker's public example data at two exposures.
-    card: {name: "Prism-A4L", maker: Dibuli, tags: [Global shutter, 4 cameras, 798 Hz IMU]}
-    demo: {from: "dibuli-prism-a4l-new_small", note: "The 3D scene MVIS recovered from the maker's example data, 1,000 µs exposure."}
-    components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
-      cameras:
-        - {maker: SmartSens, part: SC130GS, count: 4, src: maker, via: Prism docs, url: "https://dibuli.com/content/docs/en/prism.md"}
-      imus:
-        - {maker: TDK InvenSense, part: ICM-45686, src: maker, via: Prism docs, url: "https://dibuli.com/content/docs/en/prism.md", note: "maker default; ICM-42688 by configuration"}
-    hardware:
-      - [Cameras, "Up to 4 global-shutter, 1280×1024 MJPEG, 1 to 30 fps", Maker]
-      - [IMU, "6-axis at 797.7 Hz in these recordings", Measured]
-      - [Sync, PPS, Maker]
-      - [Lens, "Fisheye, EUCM fit", Measured]
-    dataset:
-      - [Recordings, "2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each as downloaded from the maker"]
-      - [Source, "Maker's public download, files.dibuli.com"]
-      - [Board, "AprilGrid 8×8, tag 70 mm, spacing 0.3"]
-      - [Licence, "__LICENCE:community-dibuli-prism-a4l__"]
-      - [Hosted, "__HUB:community/dibuli-prism-a4l/__. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them"]
-    method: "EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0."
-    limits:
-      - No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - $t_d$ changes with exposure. The exact slope is still open.
-    supplied_by: {name: DIBULI, site: "https://dibuli.com", what: the calibration recordings on this page}   # collaborating maker, as in partners.ts (credit pass, 2026-12-19)
-    header:
-      type: "Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU"
-      maker: {name: DIBULI, url: "https://dibuli.com"}
-      links: {product: "https://dibuli.com/index.html", more: [{label: Spec sheet, url: "https://dibuli.com/content/docs/Prism-A4L-product-specification.pdf"}, {label: Example data, url: "https://files.dibuli.com/sharing/public/Prism/datasets/"}, {label: SDK, url: "https://github.com/DIBULI/Prism-SDK"}]}
-      image: {kind: photo, file: dibuli-prism-a4l.webp, alt: "Prism-A4L cameras around an optional LiDAR, beside the capture box", credit: "Photo: DIBULI, product page. LiDAR shown is optional", url: "https://dibuli.com/index.html"}
-      foot: "Maker values checked 2026-11-03 · 2 recordings · Data on Hugging Face"
-      key_specs:
-        cameras: {v: "1–4 × SC130GS, 1280×1024 MJPEG", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
-        shutter: {v: Global, tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
-        fov: {auto: fov}
-        baseline: {auto: baseline}
-        imu: {v: "ICM-45686 by default, 6-axis", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
-        output: {v: "USB 3.x; TF card; ROS bag export", tag: maker, src: "https://dibuli.com/index.html"}
   alg-avs111c:
     try_it: {"folder": "alg-avs111c", "config": "config/lite/cam_imu.yaml", "data": "data/alg_avs111c_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (3.4 GB, in `data/full/`); the lite solve differs from them by at most 0.04 mm, 0.001 ms and 0.01 mrad. The other two takes run with `config/lite/take-083501/cam_imu.yaml` and `config/lite/take-083706/cam_imu.yaml` after downloading their lite recordings.", "size": "about 1.4 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: cameras
@@ -1784,3 +1742,45 @@ sensors:
         baseline: {auto: baseline}
         imu: {v: "6-axis, 200 Hz", tag: measured}
         output: {v: "The scanner's own file; converted to ROS1 bags", tag: measured}
+  dibuli-prism-a4l:
+    try_it: {"folder": "dibuli-prism-a4l", "config": "config/lite/exposure-1000us/cam_imu.yaml", "data": "data/dibuli_prism_a4l_1000us_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in `data/full/`); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with `config/lite/exposure-2000us/cam_imu.yaml` after downloading `data/dibuli_prism_a4l_2000us_lite.bag`.", "size": "about 0.6 GB", "time": "about 10 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
+    group: scanners
+    title: Dibuli Prism-A4L
+    description: Multi-sensor capture box with four global-shutter fisheye cameras and a 6-axis IMU, calibrated with MVIS from the maker's public example data.
+    lead: Multi-sensor capture box from Dibuli with four global-shutter fisheye cameras and a 6-axis IMU, solved from the maker's public example data at two exposures.
+    card: {name: "Prism-A4L", maker: Dibuli, tags: [Global shutter, 4 cameras, 798 Hz IMU]}
+    demo: {from: "dibuli-prism-a4l-new_small", note: "The 3D scene MVIS recovered from the maker's example data, 1,000 µs exposure."}
+    components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
+      cameras:
+        - {maker: SmartSens, part: SC130GS, count: 4, src: maker, via: Prism docs, url: "https://dibuli.com/content/docs/en/prism.md"}
+      imus:
+        - {maker: TDK InvenSense, part: ICM-45686, src: maker, via: Prism docs, url: "https://dibuli.com/content/docs/en/prism.md", note: "maker default; ICM-42688 by configuration"}
+    hardware:
+      - [Cameras, "Up to 4 global-shutter, 1280×1024 MJPEG, 1 to 30 fps", Maker]
+      - [IMU, "6-axis at 797.7 Hz in these recordings", Measured]
+      - [Sync, PPS, Maker]
+      - [Lens, "Fisheye, EUCM fit", Measured]
+    dataset:
+      - [Recordings, "2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each as downloaded from the maker"]
+      - [Source, "Maker's public download, files.dibuli.com"]
+      - [Board, "AprilGrid 8×8, tag 70 mm, spacing 0.3"]
+      - [Licence, "__LICENCE:community-dibuli-prism-a4l__"]
+      - [Hosted, "__HUB:community/dibuli-prism-a4l/__. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them"]
+    method: "EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0."
+    limits:
+      - No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+      - $t_d$ changes with exposure. The exact slope is still open.
+    supplied_by: {name: DIBULI, site: "https://dibuli.com", what: the calibration recordings on this page}   # collaborating maker, as in partners.ts (credit pass, 2026-12-19)
+    header:
+      type: "Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU"
+      maker: {name: DIBULI, url: "https://dibuli.com"}
+      links: {product: "https://dibuli.com/index.html", more: [{label: Spec sheet, url: "https://dibuli.com/content/docs/Prism-A4L-product-specification.pdf"}, {label: Example data, url: "https://files.dibuli.com/sharing/public/Prism/datasets/"}, {label: SDK, url: "https://github.com/DIBULI/Prism-SDK"}]}
+      image: {kind: photo, file: dibuli-prism-a4l.webp, alt: "Prism-A4L cameras around an optional LiDAR, beside the capture box", credit: "Photo: DIBULI, product page. LiDAR shown is optional", url: "https://dibuli.com/index.html"}
+      foot: "Maker values checked 2026-11-03 · 2 recordings · Data on Hugging Face"
+      key_specs:
+        cameras: {v: "1–4 × SC130GS, 1280×1024 MJPEG", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
+        shutter: {v: Global, tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
+        fov: {auto: fov}
+        baseline: {auto: baseline}
+        imu: {v: "ICM-45686 by default, 6-axis", tag: maker, src: "https://dibuli.com/content/docs/en/prism.md"}
+        output: {v: "USB 3.x; TF card; ROS bag export", tag: maker, src: "https://dibuli.com/index.html"}
