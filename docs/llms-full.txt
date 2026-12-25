@@ -11626,8 +11626,6 @@ Under each card: outside visits to its page since the page went live, one per br
 
 - Looper Robotics Insight 9 Spatial AI camera: stereo pair, rolling-shutter colour camera, 6-axis IMU, VIO SmartSens SC132GS ×2 Sony IMX415 Bosch BMI088 Global + rolling shutter 3 cameras 400 Hz IMU 17 visits · since 2026-11-13
 
-- Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU 20 visits · since 2026-11-13
-
 - ALG Tech AVS111C-Y stereo GMSL2 stereo camera module with a 6-axis IMU Camera not known ×2 TDK InvenSense ICM-45686 Global shutter 2 cameras 200 Hz IMU 20 visits · since 2026-11-13
 
 - ALG Tech AVS115D-Y stereo GMSL2 rolling-shutter stereo camera module with a 6-axis IMU Camera not known ×2 TDK InvenSense ICM-45686 Rolling shutter 2 cameras 200 Hz IMU 27 visits · since 2026-11-14
@@ -11672,6 +11670,8 @@ Under each card: outside visits to its page since the page went live, one per br
 
 - XGRIDS Lixel K2 Handheld LiDAR scanner: two rolling-shutter fisheyes, a centre camera, 200 Hz IMU Camera not known ×2 Camera not known IMU not known Rolling shutter 3 cameras 200 Hz IMU New page · counted from the next update
 
+- Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU 20 visits · since 2026-11-13
+
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
 
@@ -11715,10 +11715,10 @@ Image sensors · 21 cameras on devices · 2 in datasets
 
 - SC132GS Neo Insight 9 ×2 Looper Insight 9 ×2
 - SC132 4P ×4
-- SC130GS Prism-A4L ×4
 - SC136HGS CyperStereo ×4
 - SC235HGS Stereo module ×2 3436 ×2
 - SC3336 GI Ego1 ×2
+- SC130GS Prism-A4L ×4
 
 ### Sony
 
@@ -11770,7 +11770,7 @@ IMU chips · 10 IMUs on devices · 5 in datasets
 
 - ICM-42670-P Neo
 - ICM-42688-P 4P 3436
-- ICM-45686 Prism-A4L AVS111C-Y stereo AVS115D-Y stereo
+- ICM-45686 AVS111C-Y stereo AVS115D-Y stereo Prism-A4L
 - ICM-20602 Teardown Dataset Index Reverb G2 Odyssey+ Monado MIC Monado MGC Monado MOC
 - ICM-40609 ONE RS 1-Inch 360
 - MPU-6500 UZH-FPV
@@ -12001,9 +12001,6 @@ Looper Robotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 p
 Sony IMX415 Insight 9 product page · colour, rolling shutter
 | Bosch BMI088 Insight 9 product page
 |
-Dibuli Prism-A4L 4 cameras · 1 IMU | SmartSens SC130GS ×4 Prism docs
-| TDK InvenSense ICM-45686 Prism docs · maker default; ICM-42688 by configuration
-|
 ALG AVS111C-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
 | TDK InvenSense ICM-45686 ALG datasheet and message, no public link
 |
@@ -12070,6 +12067,9 @@ Geosun GS-200G 2 cameras · 1 IMU | Camera not known ×2
 XGRIDS Lixel K2 3 cameras · 1 IMU | Camera not known ×2
 Camera not known
 | IMU not known
+|
+Dibuli Prism-A4L 4 cameras · 1 IMU | SmartSens SC130GS ×4 Prism docs
+| TDK InvenSense ICM-45686 Prism docs · maker default; ICM-42688 by configuration
 |
 
 29 devices calibrated
@@ -14380,325 +14380,6 @@ results/robot-arm-2/cam_imu.json | 6.4 kB |
 results/robot-arm-2/cam_imu_calib.yaml | 6.8 kB |
 results/robot-arm-2/camchain-imucam.yaml | 3.0 kB |
 results/robot-arm-2/report.html | 12.7 MB |
-
-No account needed. File list: JSON · CSV.
-
-
----
-
-# Dibuli Prism-A4L camera–IMU calibration | OpenMVIS
-
-URL: https://openmvis.com/devices/dibuli-prism-a4l/
-
-## Demo and values
-
-Multi-sensor capture box from Dibuli with four global-shutter fisheye cameras and a 6-axis IMU, solved from the maker's public example data at two exposures.
-The 3D scene MVIS recovered from the maker's example data, 1,000 µs exposure.
-
-Reprojection median 0.18 px
-cam0–cam1 baseline 85.3 mm
-cam0 $t_d$ +2.07 ms
-cam0 lever arm 71.7 mm
-
-Reprojection median 0.18 px
-cam0–cam1 baseline 85.3 mm
-cam0 $t_d$ +2.66 ms
-cam0 lever arm 71.8 mm
-
-Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
-No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-
-## Calibration process
-
-The path of the rig around the board, as MVIS solved it. To explore it:
-
-- Press Play or drag the bar to follow the path.
-- Use the view buttons to change the view.
-- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
-Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
-
-## Solved rig
-
-The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
-
-### To scale, from above and the front
-
-From above
-
-From the front
-
-Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | +64.0, −26.1, +18.9 | 71.7 | [−1.217, +1.234, −1.195] | +2.07 | 168° × 131° |
-cam1 | −12.6, −63.6, +20.4 | 68.0 | [−0.004, +2.221, −2.213] | +2.07 | 167° × 131° |
-cam2 | +64.9, +48.7, +19.6 | 83.5 | [−1.216, +1.216, −1.201] | +2.09 | 167° × 130° |
-cam3 | −13.0, +85.6, +20.4 | 88.9 | [−1.564, +0.000, +0.006] | +2.12 | 168° × 130° |
-
-From above
-
-From the front
-
-Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | +63.9, −26.3, +19.4 | 71.8 | [−1.216, +1.233, −1.195] | +2.66 | 168° × 131° |
-cam1 | −12.8, −63.7, +20.9 | 68.3 | [−0.003, +2.220, −2.214] | +2.64 | 167° × 131° |
-cam2 | +64.7, +48.3, +20.2 | 83.2 | [−1.215, +1.216, −1.201] | +2.67 | ~167° × 130° |
-cam3 | −13.1, +85.2, +20.8 | 88.7 | [−1.565, −0.000, +0.005] | +2.71 | 167° × 130° |
-
-Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
-
-## Detailed results
-
-Lens Calibrated field of view
-Calibrated field of view, horizontal × vertical. cam0: 168° × 131°, corners reach 93° from the axis · cam1: 167° × 131°, corners reach 97° from the axis · cam2: 167° × 130°, corners reach 91° from the axis · cam3: 168° × 130°, corners reach 97° from the axis
-
-Calibrated field of view, horizontal × vertical. cam0: 168° × 131°, corners reach 93° from the axis · cam1: 167° × 131°, corners reach 96° from the axis · cam2: ~167° × 130°, corners reach 89° from the axis · cam3: 167° × 130°, corners reach 94° from the axis
-
-cam0 cam1 cam2 cam3
-We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
-
-IMU Gyro–accel time offset $t_{ga}$ −0.09 ms Gyro–accel time offset $t_{ga}$ −0.12 ms
-Each bar shows a scale as its deviation from 1. IMU model: kalibr. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.09 ± 0.02 ms.
-Gyro scale x+0.87 %
-Gyro scale y+0.98 %
-Gyro scale z−0.41 %
-Accel scale x+0.36 %
-Accel scale y+0.32 %
-Accel scale z−0.16 %
-−8 %0+8 %
-
-Each bar shows a scale as its deviation from 1. IMU model: kalibr. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.12 ± 0.03 ms.
-Gyro scale x+0.91 %
-Gyro scale y+0.98 %
-Gyro scale z−0.34 %
-Accel scale x+0.38 %
-Accel scale y+0.18 %
-Accel scale z−0.16 %
-−8 %0+8 %
-
-Timing cam0 $t_d$ +2.07 ms cam0 $t_d$ +2.66 ms
-The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
-cam0 $t_d$+2.07 ms
-cam1 $t_d$+2.07 ms
-cam2 $t_d$+2.09 ms
-cam3 $t_d$+2.12 ms
-IMU $t_{ga}$−0.09 ms
-−10 ms0+10 ms
-
-cam0 $t_d$+2.66 ms
-cam1 $t_d$+2.64 ms
-cam2 $t_d$+2.67 ms
-cam3 $t_d$+2.71 ms
-IMU $t_{ga}$−0.12 ms
-−10 ms0+10 ms
-
-Full results Every solved parameter
-Rotation is log(R) in rad, camera in the IMU frame.
-Parameter | MVIS |
-cam0 |
-fx px | 462.85 |
-fy px | 462.41 |
-cx px | 637.12 |
-cy px | 523.24 |
-alpha | 0.65833 |
-beta | 1.07643 |
-Lever x mm | +64.04 |
-Lever y mm | −26.11 |
-Lever z mm | +18.86 |
-log(R) rad | [−1.2169, +1.2342, −1.1951] |
-$t_d$ ms | +2.066 |
-Reprojection px | 0.282 |
-cam1 |
-fx px | 463.21 |
-fy px | 462.76 |
-cx px | 622.44 |
-cy px | 465.02 |
-alpha | 0.66083 |
-beta | 1.06497 |
-Lever x mm | −12.58 |
-Lever y mm | −63.63 |
-Lever z mm | +20.37 |
-log(R) rad | [−0.0044, +2.2211, −2.2130] |
-$t_d$ ms | +2.068 |
-Reprojection px | 0.313 |
-cam2 |
-fx px | 464.87 |
-fy px | 464.39 |
-cx px | 603.74 |
-cy px | 507.12 |
-alpha | 0.65700 |
-beta | 1.08015 |
-Lever x mm | +64.92 |
-Lever y mm | +48.66 |
-Lever z mm | +19.64 |
-log(R) rad | [−1.2159, +1.2164, −1.2005] |
-$t_d$ ms | +2.089 |
-Reprojection px | 0.245 |
-cam3 |
-fx px | 463.86 |
-fy px | 463.88 |
-cx px | 637.31 |
-cy px | 488.20 |
-alpha | 0.66031 |
-beta | 1.07278 |
-Lever x mm | −12.97 |
-Lever y mm | +85.59 |
-Lever z mm | +20.43 |
-log(R) rad | [−1.5645, +0.0004, +0.0057] |
-$t_d$ ms | +2.123 |
-Reprojection px | 0.226 |
-IMU |
-$t_{ga}$ ms | −0.09 ± 0.02 |
-
-Parameter | MVIS |
-cam0 |
-fx px | 462.87 |
-fy px | 462.43 |
-cx px | 636.98 |
-cy px | 523.17 |
-alpha | 0.65745 |
-beta | 1.07864 |
-Lever x mm | +63.88 |
-Lever y mm | −26.27 |
-Lever z mm | +19.44 |
-log(R) rad | [−1.2164, +1.2334, −1.1955] |
-$t_d$ ms | +2.660 |
-Reprojection px | 0.268 |
-cam1 |
-fx px | 463.13 |
-fy px | 462.68 |
-cx px | 622.46 |
-cy px | 464.96 |
-alpha | 0.65979 |
-beta | 1.06695 |
-Lever x mm | −12.78 |
-Lever y mm | −63.74 |
-Lever z mm | +20.86 |
-log(R) rad | [−0.0033, +2.2204, −2.2136] |
-$t_d$ ms | +2.637 |
-Reprojection px | 0.309 |
-cam2 |
-fx px | 464.98 |
-fy px | 464.51 |
-cx px | 603.86 |
-cy px | 507.13 |
-alpha | 0.65556 |
-beta | 1.08360 |
-Lever x mm | +64.65 |
-Lever y mm | +48.28 |
-Lever z mm | +20.16 |
-log(R) rad | [−1.2153, +1.2159, −1.2013] |
-$t_d$ ms | +2.672 |
-Reprojection px | 0.234 |
-cam3 |
-fx px | 463.99 |
-fy px | 464.00 |
-cx px | 637.31 |
-cy px | 488.13 |
-alpha | 0.65945 |
-beta | 1.07539 |
-Lever x mm | −13.09 |
-Lever y mm | +85.25 |
-Lever z mm | +20.77 |
-log(R) rad | [−1.5645, −0.0004, +0.0048] |
-$t_d$ ms | +2.707 |
-Reprojection px | 0.219 |
-IMU |
-$t_{ga}$ ms | −0.12 ± 0.03 |
-
-## Limits
-
-- No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-- $t_d$ changes with exposure. The exact slope is still open.
-
-## Specifications
-
-Published by the maker |
-Cameras | Up to 4 global-shutter, 1280×1024 MJPEG, 1 to 30 fps |
-Sync | PPS |
-Measured in these recordings |
-IMU | 6-axis at 797.7 Hz in these recordings |
-Lens | Fisheye, EUCM fit |
-Calibrated field of view | cam0 168° × 131° · cam1 167° × 131° · cam2 167° × 130° · cam3 168° × 130° |
-
-## How it was run
-
-- EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0.
-
-## Dataset
-
-Recordings | 2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each as downloaded from the maker |
-Source | Maker's public download, files.dibuli.com |
-Board | AprilGrid 8×8, tag 70 mm, spacing 0.3 |
-Licence | see License |
-Hosted | Calibench-VI community, dibuli-prism-a4l/. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
-
-AprilGrid 8 × 8, 707 × 707 mm. Standard pattern, to scale
-
-## Calibrate it yourself
-
-The recording on this page is free to download. You can run the same calibration on your own computer in about 10 minutes on a desktop. No ROS needed.
-
-- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
-
-- Download (about 0.6 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
---include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us_lite.bag" \
---local-dir calibench-community
-cd calibench-community/dibuli-prism-a4l
-
-- Calibrate:mvis cam-imu -c config/lite/exposure-1000us/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with config/lite/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us_lite.bag.
-Another camera or IMU module
-Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
-
-## Download
-
-Recording | Lite (GB)default | Full (GB) | Result | Config |
-1000us | 0.60 | 1.2 | full lite1 full · yaml lite1 · yaml | full lite |
-2000us | 0.61 | 1.3 | full lite1 full · yaml lite1 · yaml | full lite |
-All 2 | 1.2 | 2.5 | |
-
-Lite (default): the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download. Full: the whole recording as hosted. Results: OpenMVIS 0.3.0. 1 OpenMVIS 0.4.4. What the forms are.
-
-No account needed. File list: JSON · CSV.
-Browse this folder on the Hub.
-
-Configs, results and other files: 36 files, 50.8 MB
-File | Size |
-README.md | 4.9 kB |
-april.yaml | 75 B |
-config/exposure-1000us/cam_imu.yaml | 982 B |
-config/exposure-1000us/camera_input.yaml | 1.5 kB |
-config/exposure-1000us/provenance.json | 1.3 kB |
-config/exposure-2000us/cam_imu.yaml | 982 B |
-config/exposure-2000us/camera_input.yaml | 1.5 kB |
-config/exposure-2000us/provenance.json | 1.3 kB |
-config/lite/exposure-1000us/cam_imu.yaml | 992 B |
-config/lite/exposure-1000us/camera_input.yaml | 1.5 kB |
-config/lite/exposure-1000us/provenance.json | 285 B |
-config/lite/exposure-2000us/cam_imu.yaml | 992 B |
-config/lite/exposure-2000us/camera_input.yaml | 1.5 kB |
-config/lite/exposure-2000us/provenance.json | 285 B |
-data/dibuli_prism_a4l_1000us_lite.bag.shrink.json | 1.1 kB |
-data/dibuli_prism_a4l_1000us_lite.provenance.json | 669 B |
-data/dibuli_prism_a4l_2000us_lite.bag.shrink.json | 1.1 kB |
-data/dibuli_prism_a4l_2000us_lite.provenance.json | 669 B |
-data/full/dibuli_prism_a4l_1000us.provenance.json | 1.1 kB |
-data/full/dibuli_prism_a4l_2000us.provenance.json | 1.1 kB |
-results/exposure-1000us/cam_imu.json | 7.6 kB |
-results/exposure-1000us/cam_imu_calib.yaml | 7.3 kB |
-results/exposure-1000us/camchain-imucam.yaml | 3.9 kB |
-results/exposure-1000us/report.html | 14.4 MB |
-results/exposure-2000us/cam_imu.json | 7.6 kB |
-results/exposure-2000us/cam_imu_calib.yaml | 7.3 kB |
-results/exposure-2000us/camchain-imucam.yaml | 3.9 kB |
-results/exposure-2000us/report.html | 14.3 MB |
-results/lite/exposure-1000us/cam_imu.json | 7.9 kB |
-results/lite/exposure-1000us/cam_imu_calib.yaml | 7.3 kB |
-results/lite/exposure-1000us/camchain-imucam.yaml | 3.9 kB |
-results/lite/exposure-1000us/report.html | 11.0 MB |
-results/lite/exposure-2000us/cam_imu.json | 7.9 kB |
-results/lite/exposure-2000us/cam_imu_calib.yaml | 7.3 kB |
-results/lite/exposure-2000us/camchain-imucam.yaml | 3.9 kB |
-results/lite/exposure-2000us/report.html | 11.0 MB |
 
 No account needed. File list: JSON · CSV.
 
@@ -19998,6 +19679,325 @@ Configs | Served from this site (see Calibrate it yourself) |
 Licence | see License |
 
 AprilGrid 6 × 6, 488 × 488 mm. Standard pattern, to scale
+
+
+---
+
+# Dibuli Prism-A4L camera–IMU calibration | OpenMVIS
+
+URL: https://openmvis.com/devices/dibuli-prism-a4l/
+
+## Demo and values
+
+Multi-sensor capture box from Dibuli with four global-shutter fisheye cameras and a 6-axis IMU, solved from the maker's public example data at two exposures.
+The 3D scene MVIS recovered from the maker's example data, 1,000 µs exposure.
+
+Reprojection median 0.18 px
+cam0–cam1 baseline 85.3 mm
+cam0 $t_d$ +2.07 ms
+cam0 lever arm 71.7 mm
+
+Reprojection median 0.18 px
+cam0–cam1 baseline 85.3 mm
+cam0 $t_d$ +2.66 ms
+cam0 lever arm 71.8 mm
+
+Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
+No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+
+## Calibration process
+
+The path of the rig around the board, as MVIS solved it. To explore it:
+
+- Press Play or drag the bar to follow the path.
+- Use the view buttons to change the view.
+- Pick a camera card to put that camera on the frustum, the pyramid that shows its view.
+Each card draws the board from the solved pose, with the corners MVIS detected. This player shows no camera images.
+
+## Solved rig
+
+The solved rig in 3D, to scale. Tap a sensor to see its values. In full screen you can rotate and zoom. Grid squares are 20 mm.
+
+### To scale, from above and the front
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +64.0, −26.1, +18.9 | 71.7 | [−1.217, +1.234, −1.195] | +2.07 | 168° × 131° |
+cam1 | −12.6, −63.6, +20.4 | 68.0 | [−0.004, +2.221, −2.213] | +2.07 | 167° × 131° |
+cam2 | +64.9, +48.7, +19.6 | 83.5 | [−1.216, +1.216, −1.201] | +2.09 | 167° × 130° |
+cam3 | −13.0, +85.6, +20.4 | 88.9 | [−1.564, +0.000, +0.006] | +2.12 | 168° × 130° |
+
+From above
+
+From the front
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +63.9, −26.3, +19.4 | 71.8 | [−1.216, +1.233, −1.195] | +2.66 | 168° × 131° |
+cam1 | −12.8, −63.7, +20.9 | 68.3 | [−0.003, +2.220, −2.214] | +2.64 | 167° × 131° |
+cam2 | +64.7, +48.3, +20.2 | 83.2 | [−1.215, +1.216, −1.201] | +2.67 | ~167° × 130° |
+cam3 | −13.1, +85.2, +20.8 | 88.7 | [−1.565, −0.000, +0.005] | +2.71 | 167° × 130° |
+
+Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
+
+## Detailed results
+
+Lens Calibrated field of view
+Calibrated field of view, horizontal × vertical. cam0: 168° × 131°, corners reach 93° from the axis · cam1: 167° × 131°, corners reach 97° from the axis · cam2: 167° × 130°, corners reach 91° from the axis · cam3: 168° × 130°, corners reach 97° from the axis
+
+Calibrated field of view, horizontal × vertical. cam0: 168° × 131°, corners reach 93° from the axis · cam1: 167° × 131°, corners reach 96° from the axis · cam2: ~167° × 130°, corners reach 89° from the axis · cam3: 167° × 130°, corners reach 94° from the axis
+
+cam0 cam1 cam2 cam3
+We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
+
+IMU Gyro–accel time offset $t_{ga}$ −0.09 ms Gyro–accel time offset $t_{ga}$ −0.12 ms
+Each bar shows a scale as its deviation from 1. IMU model: kalibr. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.09 ± 0.02 ms.
+Gyro scale x+0.87 %
+Gyro scale y+0.98 %
+Gyro scale z−0.41 %
+Accel scale x+0.36 %
+Accel scale y+0.32 %
+Accel scale z−0.16 %
+−8 %0+8 %
+
+Each bar shows a scale as its deviation from 1. IMU model: kalibr. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.12 ± 0.03 ms.
+Gyro scale x+0.91 %
+Gyro scale y+0.98 %
+Gyro scale z−0.34 %
+Accel scale x+0.38 %
+Accel scale y+0.18 %
+Accel scale z−0.16 %
+−8 %0+8 %
+
+Timing cam0 $t_d$ +2.07 ms cam0 $t_d$ +2.66 ms
+The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
+cam0 $t_d$+2.07 ms
+cam1 $t_d$+2.07 ms
+cam2 $t_d$+2.09 ms
+cam3 $t_d$+2.12 ms
+IMU $t_{ga}$−0.09 ms
+−10 ms0+10 ms
+
+cam0 $t_d$+2.66 ms
+cam1 $t_d$+2.64 ms
+cam2 $t_d$+2.67 ms
+cam3 $t_d$+2.71 ms
+IMU $t_{ga}$−0.12 ms
+−10 ms0+10 ms
+
+Full results Every solved parameter
+Rotation is log(R) in rad, camera in the IMU frame.
+Parameter | MVIS |
+cam0 |
+fx px | 462.85 |
+fy px | 462.41 |
+cx px | 637.12 |
+cy px | 523.24 |
+alpha | 0.65833 |
+beta | 1.07643 |
+Lever x mm | +64.04 |
+Lever y mm | −26.11 |
+Lever z mm | +18.86 |
+log(R) rad | [−1.2169, +1.2342, −1.1951] |
+$t_d$ ms | +2.066 |
+Reprojection px | 0.282 |
+cam1 |
+fx px | 463.21 |
+fy px | 462.76 |
+cx px | 622.44 |
+cy px | 465.02 |
+alpha | 0.66083 |
+beta | 1.06497 |
+Lever x mm | −12.58 |
+Lever y mm | −63.63 |
+Lever z mm | +20.37 |
+log(R) rad | [−0.0044, +2.2211, −2.2130] |
+$t_d$ ms | +2.068 |
+Reprojection px | 0.313 |
+cam2 |
+fx px | 464.87 |
+fy px | 464.39 |
+cx px | 603.74 |
+cy px | 507.12 |
+alpha | 0.65700 |
+beta | 1.08015 |
+Lever x mm | +64.92 |
+Lever y mm | +48.66 |
+Lever z mm | +19.64 |
+log(R) rad | [−1.2159, +1.2164, −1.2005] |
+$t_d$ ms | +2.089 |
+Reprojection px | 0.245 |
+cam3 |
+fx px | 463.86 |
+fy px | 463.88 |
+cx px | 637.31 |
+cy px | 488.20 |
+alpha | 0.66031 |
+beta | 1.07278 |
+Lever x mm | −12.97 |
+Lever y mm | +85.59 |
+Lever z mm | +20.43 |
+log(R) rad | [−1.5645, +0.0004, +0.0057] |
+$t_d$ ms | +2.123 |
+Reprojection px | 0.226 |
+IMU |
+$t_{ga}$ ms | −0.09 ± 0.02 |
+
+Parameter | MVIS |
+cam0 |
+fx px | 462.87 |
+fy px | 462.43 |
+cx px | 636.98 |
+cy px | 523.17 |
+alpha | 0.65745 |
+beta | 1.07864 |
+Lever x mm | +63.88 |
+Lever y mm | −26.27 |
+Lever z mm | +19.44 |
+log(R) rad | [−1.2164, +1.2334, −1.1955] |
+$t_d$ ms | +2.660 |
+Reprojection px | 0.268 |
+cam1 |
+fx px | 463.13 |
+fy px | 462.68 |
+cx px | 622.46 |
+cy px | 464.96 |
+alpha | 0.65979 |
+beta | 1.06695 |
+Lever x mm | −12.78 |
+Lever y mm | −63.74 |
+Lever z mm | +20.86 |
+log(R) rad | [−0.0033, +2.2204, −2.2136] |
+$t_d$ ms | +2.637 |
+Reprojection px | 0.309 |
+cam2 |
+fx px | 464.98 |
+fy px | 464.51 |
+cx px | 603.86 |
+cy px | 507.13 |
+alpha | 0.65556 |
+beta | 1.08360 |
+Lever x mm | +64.65 |
+Lever y mm | +48.28 |
+Lever z mm | +20.16 |
+log(R) rad | [−1.2153, +1.2159, −1.2013] |
+$t_d$ ms | +2.672 |
+Reprojection px | 0.234 |
+cam3 |
+fx px | 463.99 |
+fy px | 464.00 |
+cx px | 637.31 |
+cy px | 488.13 |
+alpha | 0.65945 |
+beta | 1.07539 |
+Lever x mm | −13.09 |
+Lever y mm | +85.25 |
+Lever z mm | +20.77 |
+log(R) rad | [−1.5645, −0.0004, +0.0048] |
+$t_d$ ms | +2.707 |
+Reprojection px | 0.219 |
+IMU |
+$t_{ga}$ ms | −0.12 ± 0.03 |
+
+## Limits
+
+- No independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
+- $t_d$ changes with exposure. The exact slope is still open.
+
+## Specifications
+
+Published by the maker |
+Cameras | Up to 4 global-shutter, 1280×1024 MJPEG, 1 to 30 fps |
+Sync | PPS |
+Measured in these recordings |
+IMU | 6-axis at 797.7 Hz in these recordings |
+Lens | Fisheye, EUCM fit |
+Calibrated field of view | cam0 168° × 131° · cam1 167° × 131° · cam2 167° × 130° · cam3 168° × 130° |
+
+## How it was run
+
+- EUCM camera model, Kalibr IMU model, $t_{ga}$ estimated, camera intrinsics free, seeded from the camera-only fit. Batch of 2026-11-03. This solve uses physical camera 1 as its base, so cam0 and cam1 on this page are physical cam1 and cam0.
+
+## Dataset
+
+Recordings | 2 camera + IMU bags at 1,000 and 2,000 µs exposure, about 450 MB each as downloaded from the maker |
+Source | Maker's public download, files.dibuli.com |
+Board | AprilGrid 8×8, tag 70 mm, spacing 0.3 |
+Licence | see License |
+Hosted | Calibench-VI community, dibuli-prism-a4l/. Lite recordings are the default download (0.6 GB each: every frame as JPEG 95, every IMU sample), read by the configs in config/lite/; the full recordings are in data/full/, and this page's results come from them |
+
+AprilGrid 8 × 8, 707 × 707 mm. Standard pattern, to scale
+
+## Calibrate it yourself
+
+The recording on this page is free to download. You can run the same calibration on your own computer in about 10 minutes on a desktop. No ROS needed.
+
+- Install MVIS and the Hugging Face tool:pip install "pymvis[apriltag,ros1]" huggingface_hub
+
+- Download (about 0.6 GB) from the Prism-A4L folder on Hugging Face. You need no account.hf download calibench-vi/community --repo-type dataset \
+--include "dibuli-prism-a4l/README.md" --include "dibuli-prism-a4l/config/*" --include "dibuli-prism-a4l/data/dibuli_prism_a4l_1000us_lite.bag" \
+--local-dir calibench-community
+cd calibench-community/dibuli-prism-a4l
+
+- Calibrate:mvis cam-imu -c config/lite/exposure-1000us/cam_imu.yaml
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (1.2 GB, in data/full/); the lite solve differs from them by at most 0.02 mm, 0.001 ms and 0.03 mrad. The 2000 µs recording runs with config/lite/exposure-2000us/cam_imu.yaml after downloading data/dibuli_prism_a4l_2000us_lite.bag.
+Another camera or IMU module
+Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
+
+## Download
+
+Recording | Lite (GB)default | Full (GB) | Result | Config |
+1000us | 0.60 | 1.2 | full lite1 full · yaml lite1 · yaml | full lite |
+2000us | 0.61 | 1.3 | full lite1 full · yaml lite1 · yaml | full lite |
+All 2 | 1.2 | 2.5 | |
+
+Lite (default): the same recording with every frame as JPEG quality 95 and every IMU message, the smaller download. Full: the whole recording as hosted. Results: OpenMVIS 0.3.0. 1 OpenMVIS 0.4.4. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Configs, results and other files: 36 files, 50.8 MB
+File | Size |
+README.md | 4.9 kB |
+april.yaml | 75 B |
+config/exposure-1000us/cam_imu.yaml | 982 B |
+config/exposure-1000us/camera_input.yaml | 1.5 kB |
+config/exposure-1000us/provenance.json | 1.3 kB |
+config/exposure-2000us/cam_imu.yaml | 982 B |
+config/exposure-2000us/camera_input.yaml | 1.5 kB |
+config/exposure-2000us/provenance.json | 1.3 kB |
+config/lite/exposure-1000us/cam_imu.yaml | 992 B |
+config/lite/exposure-1000us/camera_input.yaml | 1.5 kB |
+config/lite/exposure-1000us/provenance.json | 285 B |
+config/lite/exposure-2000us/cam_imu.yaml | 992 B |
+config/lite/exposure-2000us/camera_input.yaml | 1.5 kB |
+config/lite/exposure-2000us/provenance.json | 285 B |
+data/dibuli_prism_a4l_1000us_lite.bag.shrink.json | 1.1 kB |
+data/dibuli_prism_a4l_1000us_lite.provenance.json | 669 B |
+data/dibuli_prism_a4l_2000us_lite.bag.shrink.json | 1.1 kB |
+data/dibuli_prism_a4l_2000us_lite.provenance.json | 669 B |
+data/full/dibuli_prism_a4l_1000us.provenance.json | 1.1 kB |
+data/full/dibuli_prism_a4l_2000us.provenance.json | 1.1 kB |
+results/exposure-1000us/cam_imu.json | 7.6 kB |
+results/exposure-1000us/cam_imu_calib.yaml | 7.3 kB |
+results/exposure-1000us/camchain-imucam.yaml | 3.9 kB |
+results/exposure-1000us/report.html | 14.4 MB |
+results/exposure-2000us/cam_imu.json | 7.6 kB |
+results/exposure-2000us/cam_imu_calib.yaml | 7.3 kB |
+results/exposure-2000us/camchain-imucam.yaml | 3.9 kB |
+results/exposure-2000us/report.html | 14.3 MB |
+results/lite/exposure-1000us/cam_imu.json | 7.9 kB |
+results/lite/exposure-1000us/cam_imu_calib.yaml | 7.3 kB |
+results/lite/exposure-1000us/camchain-imucam.yaml | 3.9 kB |
+results/lite/exposure-1000us/report.html | 11.0 MB |
+results/lite/exposure-2000us/cam_imu.json | 7.9 kB |
+results/lite/exposure-2000us/cam_imu_calib.yaml | 7.3 kB |
+results/lite/exposure-2000us/camchain-imucam.yaml | 3.9 kB |
+results/lite/exposure-2000us/report.html | 11.0 MB |
+
+No account needed. File list: JSON · CSV.
 
 
 ---
