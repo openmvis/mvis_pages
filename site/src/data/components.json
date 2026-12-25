@@ -698,6 +698,29 @@
      "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
     }
    ]
+  },
+  {
+   "slug": "xgrids-lixel-k2",
+   "title": "XGRIDS Lixel K2",
+   "name": "Lixel K2",
+   "group": "Handheld scanners",
+   "href": "/devices/xgrids-lixel-k2/",
+   "cameras": [
+    {
+     "count": 2,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known <span class=x>×2</span></span></span>"
+    },
+    {
+     "count": 1,
+     "html": "<span class=\"cl cam unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t>Camera not known</span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "count": 1,
+     "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -1080,8 +1103,8 @@
  ],
  "counts": {
   "cameras": {
-   "total": 63,
-   "not_known": 20,
+   "total": 66,
+   "not_known": 23,
    "by_maker": {
     "OmniVision": 19,
     "SmartSens": 21,
@@ -1089,8 +1112,8 @@
    }
   },
   "imus": {
-   "total": 26,
-   "not_known": 8,
+   "total": 27,
+   "not_known": 9,
    "by_maker": {
     "Bosch": 8,
     "TDK InvenSense": 10
@@ -1756,6 +1779,11 @@
     "name": "GS-200G",
     "href": "/devices/geosun-gs200g/",
     "count": 2
+   },
+   {
+    "name": "Lixel K2",
+    "href": "/devices/xgrids-lixel-k2/",
+    "count": 3
    }
   ],
   "imus": [
@@ -1797,6 +1825,11 @@
    {
     "name": "GS-200G",
     "href": "/devices/geosun-gs200g/",
+    "count": 1
+   },
+   {
+    "name": "Lixel K2",
+    "href": "/devices/xgrids-lixel-k2/",
     "count": 1
    }
   ]
