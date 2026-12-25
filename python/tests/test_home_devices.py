@@ -16,7 +16,7 @@ def test_every_device_page_has_a_home_photo():
 
 
 def test_home_photos_stay_small():
-    assert sum(f.stat().st_size for f in THUMBS.glob("*.webp")) < 150_000
+    assert sum(f.stat().st_size for f in THUMBS.glob("*.webp")) < 170_000   # 28 devices since 2026-12-24
     for f in (SITE / "src/data/sensors").glob("*.json"):
         assert json.loads(f.read_text())["card"]["maker"]
 
