@@ -11580,23 +11580,15 @@ url = {https://openmvis.com}
 
 URL: https://openmvis.com/devices/
 
-Cameras, IMUs and rigs we calibrated with MVIS, one page per device. Each page has the same sections:
+Cameras, IMUs and rigs we calibrated with MVIS, one page per device, all in the same format: demo and values, calibration process, solved rig, detailed results, limits, specifications, how it was run and dataset.
 
-- Demo and values
+Browse 26 devices by
 
-- Calibration process
-
-- Solved rig
-
-- Detailed results
-
-- Limits
-
-- Specifications
-
-- How it was run
-
-- Dataset
+- Device type 5 groups
+- Camera chip 3 makers
+- IMU chip 2 makers
+- Field of view 79° to ~210°
+- Dataset 10 evaluations
 
 Tracking modules · Head-worn cameras · VR headsets · 360° cameras · Handheld scanners
 
@@ -11666,6 +11658,407 @@ Under each card: outside visits to its page since the page went live, one per br
 
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
+
+
+---
+
+# Cameras and IMUs | OpenMVIS
+
+URL: https://openmvis.com/devices/components/
+
+Every camera and IMU we have calibrated, by chip, field of view or dataset.
+
+Browse 26 devices by
+
+- Device type 5 groups
+- Camera chip 3 makers
+- IMU chip 2 makers
+- Field of view 79° to ~210°
+- Dataset 10 evaluations
+
+## By camera chip
+
+Image sensors 43 of 63 cameras named, on the devices below
+
+OmniVision 19 SmartSens 21 Sony 3 not known 20
+
+### OmniVision
+
+Image sensors · 19 cameras on devices · 18 in datasets
+
+- OV9282 T265 ×2 D435i ×2 VI-Rig 4 IMUs + 3 cams ×2 VI-Rig 4 IMUs + 4 cams ×2 VI-Rig 5 IMUs + 4 cams ×4
+- OV9782 D455 ×3 D456 ×3
+- OV2740 D435i
+- OV4689 ZED 2 ×2
+- OV7251 Dataset Reverb G2 ×4 Odyssey+ ×2 Monado MGC ×4 Monado MOC ×2 UZH-FPV ×2
+- OV9750 VI-Rig 4 IMUs + 4 cams ×2
+
+### SmartSens
+
+Image sensors · 21 cameras on devices · 2 in datasets
+
+- SC132GS Neo Insight 9 ×2 Looper Insight 9 ×2
+- SC132 4P ×4
+- SC130GS Prism-A4L ×4
+- SC136HGS CyperStereo ×4
+- SC235HGS Stereo module ×2 3436 ×2
+- SC3336 GI Ego1 ×2
+
+### Sony
+
+Image sensors · 3 cameras on devices · 2 in datasets
+
+- IMX415 Insight 9 Looper Insight 9
+- IMX283 ONE RS 1-Inch 360 ×2
+- IMX273 VI-Rig 4 IMUs + 3 cams
+
+### iniVation
+
+Image sensors · 1 in datasets
+
+- DAVIS346 Dataset UZH-FPV
+
+### e2v
+
+Image sensors · 2 in datasets
+
+- EV76C560ABT TUM-VI ×2
+
+### Not known
+
+Image sensors · 20 cameras on 10 devices
+Gemini 2 ×3 Astra S56 AVS111C-Y stereo ×2 AVS115D-Y stereo ×2 GI EGO1GS ×2 XQ20 stereo headset ×2 Index ×2 X6 ×2 Lixel L2 Pro ×2 GS-200G ×2
+Every device with both chips, as a table
+
+## By IMU chip
+
+IMU chips 18 of 26 IMUs named, on the devices below
+
+Bosch 8 TDK InvenSense 10 not known 8
+
+### Bosch
+
+IMU chips · 8 IMUs on devices · 6 in datasets
+
+- BMI055 T265 VI-Rig 4 IMUs + 3 cams VI-Rig 4 IMUs + 4 cams VI-Rig 5 IMUs + 4 cams ×2
+- BMI055 / BMI085 D455 D435i
+- BMI085 D456
+- BMI270 ZED 2
+- BMI088 Insight 9 CyperStereo Looper Insight 9
+- BNO055 GI Ego1
+- BMI160 Dataset TUM-VI
+
+### TDK InvenSense
+
+IMU chips · 10 IMUs on devices · 5 in datasets
+
+- ICM-42670-P Neo
+- ICM-42688-P 4P 3436
+- ICM-45686 Prism-A4L AVS111C-Y stereo AVS115D-Y stereo
+- ICM-20602 Teardown Dataset Index Reverb G2 Odyssey+ Monado MIC Monado MGC Monado MOC
+- ICM-40609 ONE RS 1-Inch 360
+- MPU-6500 UZH-FPV
+- MPU-9250 UZH-FPV
+
+### Not known
+
+IMU chips · 8 IMUs on 8 devices
+Gemini 2 Astra S56 Stereo module GI EGO1GS XQ20 stereo headset X6 Lixel L2 Pro GS-200G
+Every device with both chips, as a table
+
+## By field of view
+
+Narrowest to widest, by the wider side of each device's widest lens, for the image size we calibrated. A 360° camera is listed by one lens. ~ marks a value read past where the board corners reached. Dashed: the edge of the lens lies past the fit, so there is no calibrated value; we draw twice the angle the corners reached.
+
+### Under 100° 4 devices
+
+0°45°90°135°180°horizontal × vertical
+
+- RealSense D435iIR 79° 79° × 64°
+- RealSense D455 89° 89° × 58°
+- RealSense D456 89° 89° × 58°
+- Orbbec Gemini 2IR 93° 93° × 66°
+
+### 100° to 130° 8 devices
+
+0°45°90°135°180°horizontal × vertical
+
+- Stereolabs ZED 2 ~102° ~102° × 69°
+- HP Reverb G2 118° 118° × 94°
+- ALG AVS115D-Y stereo module ~118° ~118° × 118°
+- Samsung Odyssey+ 119° 119° × 95°
+- ALG AVS111C-Y stereo module ~119° ~119° × 76°
+- Valve Index 120° 120° × 120°
+- XQ20 stereo headset 122° 122° × 91°
+- GI Ego1cam1 ~128° ~128° × 68°
+
+### 130° to 180° 10 devices
+
+0°45°90°135°180°horizontal × vertical
+
+- Intel RealSense T265 past the fit corners reached 70° from the axis
+- Hampo 3436 144° 144° × 99°
+- RoboBaton 4P 147° 147° × 126°
+- RoboBaton Neo ~147° 126° × ~147°
+- Looper Robotics Insight 9colour ~149° ~149° × 82°
+- Hampo stereo module ~154° ~154° × 121°
+- SENSING Astra S56 154° 154° × 116°
+- GI EGO1GScam1; cam0 past the fit ~164° ~164° × 85°
+- Dibuli Prism-A4L 168° 168° × 131°
+- CyperStereo four-camera modulecam2 170° 170° × 137°
+
+### 180° and over 4 devices
+
+0°45°90°135°180°horizontal × vertical
+
+- Insta360 ONE RS 1-Inch 360 Edition 188° 188° × 182°
+- Insta360 X6 199° 199° × 199°
+- XGRIDS Lixel L2 Pro ~210° past the fit × ~210°
+- Geosun GS-200G past the fit corners reached 105° from the axis
+
+## By dataset
+
+10 evaluations. A part used in several evaluations is counted in each; the numbers below count devices only.
+Our rig: VI-Rig
+
+### VI-Rig 4 IMUs + 3 cams
+
+Results
+3 cameras, 4 IMUs
+cameras
+
+- Sony IMX273 FLIR Blackfly S BFS-U3-16S2M
+- OmniVision OV9282 ×2 RealSense T265
+IMUs
+
+- Xsens MTi-100 chip not known
+- MicroStrain 3DM-GX3-25 chip not known
+- MicroStrain 3DM-GX3-35 chip not known
+- Bosch BMI055 RealSense T265
+
+### VI-Rig 4 IMUs + 4 cams
+
+Results
+4 cameras, 2 IMUs
+cameras
+
+- OmniVision OV9282 ×2 RealSense T265
+- OmniVision OV9750 ×2 ELP stereo, rolling shutter
+IMUs
+
+- Bosch BMI055 RealSense T265
+- Xsens MTi-100 chip not known
+
+### VI-Rig 5 IMUs + 4 cams
+
+Results
+4 cameras, 5 IMUs
+cameras
+
+- OmniVision OV9282 ×4 RealSense T265 A and B
+IMUs
+
+- Xsens MTi-100 chip not known
+- MicroStrain 3DM-GX3-25 chip not known
+- MicroStrain 3DM-GX3-35 chip not known
+- Bosch BMI055 ×2 RealSense T265 A and B
+
+### Insta360 X6
+
+Results
+2 cameras, 1 IMU
+cameras
+
+- Camera not known ×2 Insta360 X6
+IMUs
+
+- IMU not known Insta360 X6
+
+Other datasets
+
+### TUM-VI
+
+Results
+2 cameras, 1 IMU
+cameras
+
+- e2v EV76C560ABT ×2 IDS uEye UI-3241LE-M-GL
+IMUs
+
+- Bosch BMI160 Dataset Genuino 101 board
+
+### Looper Insight 9
+
+Results
+3 cameras, 1 IMU
+cameras
+
+- SmartSens SC132GS ×2 Insight 9
+- Sony IMX415 Insight 9
+IMUs
+
+- Bosch BMI088 Insight 9
+
+### Monado MIC
+
+Results
+2 cameras, 1 IMU
+cameras
+
+- Camera not known ×2 Valve Index
+IMUs
+
+- TDK InvenSense ICM-20602 Teardown Valve Index
+
+### Monado MGC
+
+Results
+4 cameras, 1 IMU
+cameras
+
+- OmniVision OV7251 ×4 Dataset HP Reverb G2
+IMUs
+
+- TDK InvenSense ICM-20602 Dataset HP Reverb G2
+
+### Monado MOC
+
+Results
+2 cameras, 1 IMU
+cameras
+
+- OmniVision OV7251 ×2 Dataset Samsung Odyssey+
+IMUs
+
+- TDK InvenSense ICM-20602 Dataset Samsung Odyssey+
+
+### UZH-FPV
+
+Results
+3 cameras, 2 IMUs
+cameras
+
+- iniVation DAVIS346 Dataset iniVation mDAVIS346
+- OmniVision OV7251 ×2 Dataset Snapdragon Flight
+IMUs
+
+- TDK InvenSense MPU-6500 iniVation mDAVIS346
+- TDK InvenSense MPU-9250 Snapdragon Flight
+
+## By device
+
+Tracking modules
+Device | Image sensor | IMU chip |
+Intel RealSense T265 2 cameras · 1 IMU | OmniVision OV9282 ×2 Intel T265 datasheet 572522-004
+| Bosch BMI055 Intel T265 datasheet 572522-004
+|
+RealSense D455 3 cameras · 1 IMU | OmniVision OV9782 ×3 D400 datasheet, Mar 2026 · IR pair + RGB
+| Bosch BMI055 / BMI085 D400 datasheet · by production revision
+|
+RealSense D456 3 cameras · 1 IMU | OmniVision OV9782 ×3 D400 datasheet, Mar 2026 · IR pair + RGB
+| Bosch BMI085 D400 datasheet
+|
+RealSense D435i 3 cameras · 1 IMU | OmniVision OV2740 D400 datasheet, Mar 2026 · RGB, rolling shutter
+OmniVision OV9282 ×2 D400 datasheet, Mar 2026 · IR pair, global shutter
+| Bosch BMI055 / BMI085 D400 datasheet · by production revision
+|
+Orbbec Gemini 2 3 cameras · 1 IMU | Camera not known ×2
+Camera not known
+| IMU not known
+|
+RoboBaton Neo 1 camera · 1 IMU | SmartSens SC132GS maker's device-config file, no public link
+| TDK InvenSense ICM-42670-P RoboBaton Neo docs
+|
+RoboBaton 4P 4 cameras · 1 IMU | SmartSens SC132 ×4 RoboBaton, by message 2026-12-17, no public link · the maker named SmartSens for certain and the SC132 as likely
+| TDK InvenSense ICM-42688-P RoboBaton 4P docs · not confirmed on this unit: the docs don't list the 800 Hz rate of this recording
+|
+SENSING Astra S56 1 camera · 1 IMU | Camera not known
+| IMU not known
+|
+Stereolabs ZED 2 2 cameras · 1 IMU | OmniVision OV4689 ×2 Stereolabs open-source capture code (chip ID check, ZED 2 and 2i)
+| Bosch BMI270 ZED 2 sensor firmware in the ZED SDK · Bosch's BMI270 start-up file is in every ZED 2 sensor firmware; Stereolabs does not publish the part
+|
+Looper Robotics Insight 9 3 cameras · 1 IMU | SmartSens SC132GS ×2 Insight 9 product page · mono, global shutter
+Sony IMX415 Insight 9 product page · colour, rolling shutter
+| Bosch BMI088 Insight 9 product page
+|
+Dibuli Prism-A4L 4 cameras · 1 IMU | SmartSens SC130GS ×4 Prism docs
+| TDK InvenSense ICM-45686 Prism docs · maker default; ICM-42688 by configuration
+|
+ALG AVS111C-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
+| TDK InvenSense ICM-45686 ALG datasheet and message, no public link
+|
+ALG AVS115D-Y stereo module 2 cameras · 1 IMU | Camera not known ×2
+| TDK InvenSense ICM-45686 named by ALG, no public link
+|
+CyperStereo four-camera module 4 cameras · 1 IMU | SmartSens SC136HGS ×4 maker's product manual v2, no public link
+| Bosch BMI088 maker's product manual v2, no public link
+|
+Hampo stereo module 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · the closest published model; our unit is not confirmed to be a 3372
+| IMU not known
+|
+
+Head-worn cameras
+Device | Image sensor | IMU chip |
+Hampo 3436 2 cameras · 1 IMU | SmartSens SC235HGS ×2 Hampo listing for the 3372 · Hampo: the 3436 is the 3372 design; not confirmed on this unit
+| TDK InvenSense ICM-42688-P named by Hampo's EGO project manager, no public link
+|
+GI Ego1 2 cameras · 1 IMU | SmartSens SC3336 ×2 device tree in GI's public firmware ego-v0.1.2 · read from firmware 0.1.2; our recording ran firmware 1.0.x
+| Bosch BNO055 setup file in GI's public firmware ego-v0.1.2 · outputs about 100 Hz; our recordings match
+|
+GI EGO1GS 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+XQ20 stereo headset 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+
+VR headsets
+Device | Image sensor | IMU chip |
+Valve Index 2 cameras · 1 IMU | Camera not known ×2
+| TDK InvenSense ICM-20602 Teardown iFixit chip ID
+|
+HP Reverb G2 4 cameras · 1 IMU | OmniVision OV7251 ×4 Dataset Monado SLAM datasets paper, Table II
+| TDK InvenSense ICM-20602 Dataset headset calibration file in the dataset
+|
+Samsung Odyssey+ 2 cameras · 1 IMU | OmniVision OV7251 ×2 Dataset Monado dataset authors
+| TDK InvenSense ICM-20602 Dataset headset calibration file in the dataset
+|
+
+360° cameras
+Device | Image sensor | IMU chip |
+Insta360 ONE RS 1-Inch 360 Edition 2 cameras · 1 IMU | Sony IMX283 ×2 ONE RS firmware (IMX283 dual sensor driver) · the firmware names the driver, not the lens; the 1-Inch 360 is the only ONE RS lens with two 1-inch sensors
+| TDK InvenSense ICM-40609 gyro type in the metadata of a 1-Inch 360 sample video (360 Rumors) · the camera writes its gyro type into every video; the ONE RS firmware supports ICM-20948 and ICM-40609
+|
+Insta360 X6 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+
+Handheld scanners
+Device | Image sensor | IMU chip |
+XGRIDS Lixel L2 Pro 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+Geosun GS-200G 2 cameras · 1 IMU | Camera not known ×2
+| IMU not known
+|
+
+26 devices calibrated
+63 + 26 cameras + IMUs on them
+5 chip makers named
+28 / 89 parts not known
+
+## Where the chip names come from
+
+A label names a part only when the device maker, the dataset authors or a published teardown names it. Otherwise it says “not known”; we don’t guess. A measurement gives the frame rate, not the chip, so it never names a part.
+
+- Maker: the device maker’s datasheet, product page, manual or written statement names the part. A private source has no link.
+
+- Dataset: the dataset authors, or the device’s own calibration file in the dataset, name it.
+
+- Teardown: a published teardown or trade article names it; the maker has not.
+
+- Module: a packaged IMU module (Xsens, MicroStrain). We name the module; no source names the chip inside.
 
 
 ---
@@ -25047,362 +25440,3 @@ Datasets.
 - Results
 
 - Camera calibration
-
-
----
-
-# Auxiliary IMU factor | OpenMVIS
-
-URL: https://openmvis.com/concepts/camera-imu-math/aux-imu/
-
-Use this page to see how MVIS calibrates every IMU after the first one.
-
-An auxiliary IMU is any IMU after the first in input.imu_topics. It is
-rigidly mounted, so it feels the same motion as the base IMU, seen from another
-place, along other axes and on another clock. MVIS solves, for each one:
-
-- Extrinsic ${}^{I}_{I_{s_j}}\mathbf{T}$: its rotation and position in the
-base-IMU frame. The position part is its lever arm.
-
-- Time offset $t_{d,j}$: an auxiliary sample stamped $t$ is the motion at
-base-IMU time $t + t_{d,j}$.
-
-- Its own intrinsics: $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, in the
-same convention as the base IMU.
-
-- Its own $t_{ga}$ and its own biases.
-
-Below we write $I_s$ for $I_{s_j}$. Symbols follow
-Notation & glossary. The base factor this builds on is
-Base IMU factor.
-
-## Variables
-
-Variable | Size | Where |
-calibration: ${}^{I}_{I_s}\mathbf{T}$, $t_{d,j}$, 24 intrinsics | 6 + 1 + 24 = 31 | one per auxiliary IMU |
-velocity ${}^{G}\mathbf{v}_{I_s}$, biases $\mathbf{b}_{g,s}$, $\mathbf{b}_{a,s}$ | 9 | at the auxiliary knots |
-$t_{ga}$ of this IMU | 1 | one per auxiliary IMU |
-
-The auxiliary IMU has no pose states of its own. Its poses come from the base
-trajectory, so every auxiliary factor pulls on the base states too.
-
-Knots: one auxiliary factor spans 3 base intervals by default
-(solve.aux_imu_stride: 3). Fewer factors make the solve faster. The stride is not
-accuracy-neutral: the lever arms shift with it. When the lever arm matters, solve
-again with solve.aux_imu_stride: 1 (one factor per interval, slower) and compare.
-
-## From the base pose to the auxiliary pose
-
-At each knot $k$ MVIS builds the auxiliary IMU’s pose from the base state, the
-extrinsic and the time offset:
-
-${}^{G}_{I_s}\mathbf{R}_k = {}^{G}_{I_k}\mathbf{R}\;\mathrm{Exp}\!\big({}^{I}_{I_s}\mathbf{R}\;{}^{I_s}\boldsymbol{\omega}_k\;\delta t_{d}\big)\;{}^{I}_{I_s}\mathbf{R}$
-${}^{G}\mathbf{p}_{I_s,k} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\delta t_{d}
-+ {}^{G}_{I_k}\mathbf{R}\;\mathrm{Exp}\!\big({}^{I}_{I_s}\mathbf{R}\;{}^{I_s}\boldsymbol{\omega}_k\;\delta t_{d}\big)\;{}^{I}\mathbf{p}_{I_s}$
-
-- ${}^{I_s}\boldsymbol{\omega}_k$: the auxiliary IMU’s corrected angular
-velocity at the knot.
-
-- $\delta t_d = t_{d,j} - \bar t_{d,j}$: only the part of the time offset not
-yet absorbed. MVIS cuts the auxiliary samples for interval $[t_k, t_{k+1}]$ at
-stamps $[t_k - \bar t_{d,j},\ t_{k+1} - \bar t_{d,j}]$, with $\bar t_{d,j}$ the
-starting value. The pose then needs only a small shift, which keeps the
-first-order propagation accurate even for offsets of tens of ms.
-
-## The residual
-
-The auxiliary IMU’s own readings are preintegrated over the knot interval,
-exactly as for the base IMU: corrected by its own biases, intrinsics and $t_{ga}$.
-The residual is the same 15-row residual as the
-base factor, evaluated on the
-auxiliary poses above and the auxiliary velocity and biases:
-
-$\mathbf{r}_{\text{aux}}^{j,k} =
-\mathbf{r}_{\text{imu}}\Big(
-{}^{G}_{I_s}\mathbf{T}_{k},\ {}^{G}_{I_s}\mathbf{T}_{k'},\
-{}^{G}\mathbf{v}_{I_s,k},\ {}^{G}\mathbf{v}_{I_s,k'},\
-\mathbf{b}_{s,k},\ \mathbf{b}_{s,k'};\
-\mathbf{x}_{in,s},\ t_{ga,s}\Big)$
-with $k'$ the next knot. The Jacobians chain the base-factor Jacobians through
-the pose map above, so they reach the base poses, the base velocities, the
-extrinsic and $t_{d,j}$. All are analytic and checked against finite differences.
-
-### Why the lever arm needs rotation
-
-A point at ${}^{I}\mathbf{p}_{I_s}$ on a rigid body feels the base acceleration
-plus two rotation terms:
-
-${}^{I_s}\mathbf{a} = {}^{I}_{I_s}\mathbf{R}^\top\Big({}^{I}\mathbf{a}
-+ \big({}^{I}\dot{\boldsymbol\omega}\big)^\wedge{}^{I}\mathbf{p}_{I_s}
-+ \big(({}^{I}\boldsymbol\omega)^\wedge\big)^2\,{}^{I}\mathbf{p}_{I_s}\Big)$
-$(\cdot)^\wedge$ is the cross-product (skew-symmetric) matrix of Notation. With no rotation both terms vanish
-and the lever arm leaves no trace. The rotation of the extrinsic and $t_{d,j}$
-come from the gyro alone: two gyros on one body read the same angular velocity,
-rotated and shifted in time.
-
-## Starting values
-
-Before the joint solve, MVIS initialises each auxiliary IMU from its gyro and the
-base gyro alone. Both are direct angular-rate measurements at 100 Hz or more, so
-this is sharper than going through a camera.
-
-- Time offset: scan $t_{d,j}$ and keep the value where the two gyro signals,
-aligned by the best rotation, agree best. A parabola refines the minimum.
-
-- Rotation: the best rotation between the two gyro signals at that offset
-(the Kabsch method, a closed-form least-squares rotation fit).
-
-- Gyro bias from the means of the two signals.
-
-- Lever arm: 0. Only the joint solve can see it.
-
-The start is accepted when the minimum is sharp (the error at
-$\pm$ half the search window is more than 1.5 times the minimum) and the two
-streams overlap by more than 10 s.
-
-## Priors
-
-- First knot: velocity and biases, as for the base IMU (0.5 m/s, 0.01 rad/s,
-0.1 $\mathrm{m/s^2}$ by default).
-
-- Extrinsic and time offset: free. estimate.imu.extrinsics: false or
-estimate.imu.td: false holds them at their start.
-
-- Intrinsics: staged as for the base IMU (estimate.imu.intrinsics).
-
-- $t_{ga}$: the same weak 10 ms prior as the base IMU.
-
-## Gyro-only mode
-
-Some accelerometers are noisy or interpolated by their driver. Mark such an IMU
-gyro_only: true and MVIS calibrates it from its gyro alone:
-
-cam_imu.yaml
-input :
-
-imus :
-
-- {} # base IMU: always full
-
-- { gyro_only : true } # second IMU: gyro only
-
-The factor keeps only the rotation and gyro-bias rows:
-
-$\mathbf{r}_{\text{gyro}} =
-\begin{bmatrix}
-\mathrm{Log}\!\Big(\Delta\mathbf{R}^\top\;{}^{G}_{I_s}\mathbf{R}_k^\top\,{}^{G}_{I_s}\mathbf{R}_{k'}\;\mathrm{Exp}(\delta\boldsymbol\theta)^\top\Big)\\[2pt]
-\mathbf{b}_{g,s,k'} - \mathbf{b}_{g,s,k}
-\end{bmatrix}$
-
-| Gyro-only IMU |
-Solved | extrinsic rotation (unless estimate.imu.extrinsics: false), $t_{d,j}$ (unless estimate.imu.td: false), gyro bias, and $\mathbf{D}_w$ unless estimate.imu.intrinsics: pinned |
-Held | lever arm, $\mathbf{D}_a$, $\mathbf{T}_g$ and the triad rotation (kalibr, rpng), at their start values; no $t_{ga}$ is solved |
-States | the gyro bias at each knot; no velocity or accel bias |
-
-The base IMU cannot be gyro-only: it needs its accelerometer for gravity and
-metric scale.
-
-## What this means for your recording
-
-- Rotate about at least two axes, briskly. The auxiliary rotation and time
-offset come from angular velocity; the lever arm from angular velocity and
-angular acceleration.
-
-- Record long enough for the gyro start: the two IMUs must overlap by more
-than 10 s.
-
-- Mount the IMUs rigidly. The model assumes one rigid body.
-
-How we run multi-IMU rigs: step 6: multi-IMU calibration.
-Why it pays off: Why calibrate IMUs together.
-
-
----
-
-# Base IMU factor | OpenMVIS
-
-URL: https://openmvis.com/concepts/camera-imu-math/base-imu/
-
-Use this page to see how MVIS turns the base IMU’s raw readings into a factor
-between two trajectory states, with the IMU’s own errors solved inside it.
-
-- Base IMU: the first IMU in the config. Its clock is the reference clock and
-its pose is the trajectory.
-
-- State: the IMU pose, velocity and biases at one time $t_k$. States sit at
-solve.state_hz (30 Hz by default) on the first camera’s frames.
-
-- Preintegration: the IMU readings between two states, combined into one
-relative rotation, velocity change and position change.
-
-Symbols follow Notation & glossary. The IMU conventions
-(calyx, kalibr, rpng) are on IMU model.
-
-## Corrected readings
-
-The gyroscope gives $\boldsymbol{\omega}_m$ and the accelerometer
-$\mathbf{a}_m$. MVIS corrects each reading before it integrates it:
-
-${}^{I}\mathbf{a} = {}^{I}_{a}\mathbf{R}\;\mathbf{D}_a\,\big(\mathbf{a}_m - \mathbf{b}_a\big)$
-${}^{I}\boldsymbol{\omega} = {}^{I}_{w}\mathbf{R}\;\mathbf{D}_w\,\big(\boldsymbol{\omega}_m - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}\big)$
-
-- $\mathbf{D}_w$, $\mathbf{D}_a$: correction matrices. Their diagonal fixes
-the scale of each axis; the rest fixes misalignment (axes not quite at right
-angles). They multiply the raw reading, so a diagonal of 0.998 means the raw
-axis read 0.2 % high.
-
-- $\mathbf{T}_g$: g-sensitivity, the part of the gyro reading caused by
-linear acceleration.
-
-- $\mathbf{b}_g$, $\mathbf{b}_a$: the biases, solved at every state.
-
-- ${}^{I}_{w}\mathbf{R}$, ${}^{I}_{a}\mathbf{R}$: the gyro and accelerometer
-triad rotations into the IMU frame. Each convention frees at most one of them:
-
-Convention | $\mathbf{D}_w$ | $\mathbf{D}_a$ | Free rotation | $\{I\}$ is | Intrinsic parameters |
-calyx (default) | full 3×3 (9) | upper-triangular (6) | none; folded into $\mathbf{D}_w$ | the accel triad | 9 + 6 + 9 ($\mathbf{T}_g$) = 24 |
-kalibr | lower-triangular (6) | lower-triangular (6) | ${}^{I}_{w}\mathbf{R}$ (3) | the accel triad | 6 + 6 + 9 + 3 = 24 |
-rpng | upper-triangular (6) | upper-triangular (6) | ${}^{I}_{a}\mathbf{R}$ (3) | the gyro triad | 6 + 6 + 9 + 3 = 24 |
-
-All three give the solver one 24-value intrinsics variable $\mathbf{x}_{in}$.
-It starts at identity (no correction).
-
-An IMU slower than 200 Hz is first upsampled (cubic, the real samples kept)
-before integration (solve.imu_min_rate_hz).
-
-## Preintegration
-
-Between two states at $t_k$ and $t_{k+1}$ ($\Delta t = t_{k+1} - t_k$), the
-corrected readings give the motion in the frame of the first state:
-
-$\Delta\mathbf{R}_{k} = {}^{I_k}_{I_{k+1}}\mathbf{R},
-\qquad
-\Delta\mathbf{v}_{k} = \int_{t_k}^{t_{k+1}} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau,
-\qquad
-\Delta\mathbf{p}_{k} = \int_{t_k}^{t_{k+1}}\!\!\int_{t_k}^{s} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau\,ds$
-MVIS evaluates these with ACI3: analytic combined IMU integration
-(ACI2, Yang et al., ICRA 2020) extended with the
-IMU intrinsics in the MVIS paper. Between two
-samples it takes the midpoint of the two corrected readings as constant and
-integrates the rotation and the rotated acceleration in closed form. The same
-pass gives:
-
-- the Jacobians of $\Delta\mathbf{R}$, $\Delta\mathbf{v}$, $\Delta\mathbf{p}$
-with respect to the biases, the 24 intrinsics and $t_{ga}$;
-
-- the 15×15 covariance $\mathbf{P}_k$, from the noise densities (solve.sigma_g,
-sigma_a) and the bias random-walk densities (sigma_bg, sigma_ba).
-
-The integration runs once, at the biases and intrinsics of the start point.
-Small changes after that are applied through the Jacobians. A detection gap is
-bridged by one factor over the whole gap.
-
-## The gyro-to-accel offset $t_{ga}$t_ga
-
-Many drivers publish gyro and accelerometer on one stamp, though the two were
-sampled at different instants. MVIS takes the stamp as gyro time. The
-accelerometer value that belongs to gyro time $t$ is the one stamped
-$t + t_{ga}$. Over one integration step from sample 0 to sample 1, to first order:
-
-$\bar{\mathbf{a}}_m = \tfrac12\big(\mathbf{a}_{m,0} + \mathbf{a}_{m,1}\big) + t_{ga}\,\dot{\mathbf{a}}_m,
-\qquad
-\dot{\mathbf{a}}_m = \frac{\mathbf{a}_{m,1} - \mathbf{a}_{m,0}}{\delta t}$
-
-- One more Jacobian column: $\partial\bar{\mathbf{a}}_m/\partial t_{ga} = \dot{\mathbf{a}}_m$,
-carried through $\mathbf{D}_a$ and, through $\mathbf{T}_g$, into the gyro.
-
-- Re-integration: after the first two iterations, when $t_{ga}$ has moved more
-than 3 ms from the value the factors were integrated at, MVIS integrates that
-IMU again with its accelerometer resampled at $t + t_{ga}$
-(solve.tga_relin_threshold_s, default 0.003 s). The linear term then covers
-only what is left.
-
-- Prior: a weak zero-mean prior, 10 ms (solve.sigma_t_ga).
-
-estimate_t_ga is on by default in camera–IMU runs. What the offset is and when
-it matters: Why calibrate $t_{ga}$.
-
-## The residual
-
-The factor links state $k$ (pose ${}^{G}_{I_k}\mathbf{T}$, velocity
-${}^{G}\mathbf{v}_{I_k}$, biases) to state $k+1$. It predicts the measured
-preintegration from the two states and compares.
-
-Write $\delta\boldsymbol{\beta}$ for the change since integration:
-$\delta\mathbf{b}_g$, $\delta\mathbf{b}_a$, $\delta\mathbf{x}_{in}$ and
-$\delta t_{ga}$. First-order corrections, built from the Jacobians above:
-
-$\delta\boldsymbol\theta = \mathbf{J}_{R}\,\delta\boldsymbol\beta,
-\qquad
-\delta\mathbf{v} = \mathbf{J}_{v}\,\delta\boldsymbol\beta,
-\qquad
-\delta\mathbf{p} = \mathbf{J}_{p}\,\delta\boldsymbol\beta$
-The 15 residual rows are:
-
-$\mathbf{r}_\theta = \mathrm{Log}\!\Big(\Delta\mathbf{R}_k^\top\;{}^{G}_{I_k}\mathbf{R}^\top\,{}^{G}_{I_{k+1}}\mathbf{R}\;\mathrm{Exp}(\delta\boldsymbol\theta)^\top\Big)$
-$\mathbf{r}_p = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{p}_{I_{k+1}} - {}^{G}\mathbf{p}_{I_k} - {}^{G}\mathbf{v}_{I_k}\,\Delta t - \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2\Big) - \delta\mathbf{p} - \Delta\mathbf{p}_k$
-$\mathbf{r}_v = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{v}_{I_{k+1}} - {}^{G}\mathbf{v}_{I_k} - {}^{G}\mathbf{g}\,\Delta t\Big) - \delta\mathbf{v} - \Delta\mathbf{v}_k$
-$\mathbf{r}_{b} = \begin{bmatrix}\mathbf{b}_{g,k+1} - \mathbf{b}_{g,k}\\ \mathbf{b}_{a,k+1} - \mathbf{b}_{a,k}\end{bmatrix}$
-The cost is $\|\mathbf{r}\|^2_{\mathbf{P}_k}$ with
-$\mathbf{r} = [\mathbf{r}_\theta;\ \mathbf{r}_p;\ \mathbf{r}_v;\ \mathbf{r}_b]$.
-
-- Bias random walk: $\mathbf{r}_b$ is the random-walk term. Biases may drift
-between states, by as much as the random-walk densities allow. There is no
-separate bias factor.
-
-- No robust loss: the IMU residual is plain least squares. Only the
-reprojection factor uses Huber.
-
-- The covariance follows the correction: $\mathbf{P}_k$ is rotated by the
-current $\delta\boldsymbol\theta$ before it weights the residual.
-
-## Jacobians
-
-Every block is analytic and checked against finite differences in the test
-suite.
-
-Variable | Rows it touches | Comes from |
-pose $k$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the predicted relative motion, rotated into frame $k$ |
-pose $k+1$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$ | the same, at the end point |
-velocity $k$, $k+1$ | $\mathbf{r}_p$, $\mathbf{r}_v$ | ${}^{G}_{I_k}\mathbf{R}^\top$, times $\Delta t$ in $\mathbf{r}_p$ |
-biases $k$ | all | the bias Jacobians of the integration; identity in $\mathbf{r}_b$ |
-biases $k+1$ | $\mathbf{r}_b$ | identity |
-intrinsics $\mathbf{x}_{in}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the intrinsic Jacobians of the integration |
-$t_{ga}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the $t_{ga}$ column of the integration |
-
-## Which intrinsics are solved
-
-estimate.imu.intrinsics frees blocks of $\mathbf{x}_{in}$. A pinned block gets a
-very tight prior at its start value; a freed block gets a weak one, so a direction
-the motion does not excite stays near its start instead of drifting.
-
-Setting | Free | Weak prior on the free terms |
-pinned (or false) | nothing | — |
-dw_da (default) | $\mathbf{D}_w$, $\mathbf{D}_a$ | 0.1 (solve.sigma_dw_da) |
-dw_da_r | as dw_da, plus the free rotation (kalibr, rpng; same as dw_da under calyx, which has no separate rotation) | 0.1 (solve.sigma_imu_R) |
-full (or true) | as dw_da_r, plus $\mathbf{T}_g$ | 0.05 (solve.sigma_tg) |
-
-## The same model inside the reprojection factor
-
-The reprojection factor integrates the same corrected readings from an anchor
-state to each corner’s capture time
-(Camera–IMU calibration math).
-So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and $t_{ga}$ are fitted by both
-factors, with one consistent model.
-
-## What this means for your recording
-
-- Rotate about all three axes. Each column of $\mathbf{D}_w$ needs rotation
-about its axis.
-
-- Point every axis at gravity at some time. Gravity is the largest specific
-force you have. Tilting the rig through many orientations separates
-$\mathbf{D}_a$ from $\mathbf{b}_a$.
-
-- Change the acceleration briskly. $t_{ga}$ appears only through
-$\dot{\mathbf{a}}_m$; smooth, steady motion leaves it loose.
-
-- Leave $\mathbf{T}_g$ pinned unless the motion has strong linear acceleration
-while it rotates. Hand-held motion rarely does.
-
-More: Observability and Degeneracy.
