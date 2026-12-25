@@ -1,0 +1,71 @@
+---
+// Devices by field of view (Cameras and IMUs page): one row per device with a bar for comparing and a small fan drawn
+// at the true angle. Order, bands and words come from src/data/fov.json (python/mvis_site/fov.py).
+import fov from '../data/fov.json';
+
+const FULL = 220;   // degrees at the right end of the bars
+const TICKS = [0, 45, 90, 135, 180];
+/** A fan of `deg` degrees opening upwards from (42, 43); past 180 its sides point down. */
+const fan = (deg: number) => {
+  const a = (deg * Math.PI) / 360, r = 40, x = r * Math.sin(a), y = r * Math.cos(a), n = (v: number) => v.toFixed(1);
+  return `M42 43L${n(42 - x)} ${n(43 - y)}A${r} ${r} 0 ${deg > 180 ? 1 : 0} 1 ${n(42 + x)} ${n(43 - y)}Z`;
+};
+---
+
+<p class="fv-note">Narrowest to widest, by the wider side of each device's widest lens, for the image size we calibrated. A 360° camera is listed by one lens. <b>~</b> marks a value read past where the board corners reached. Dashed: the edge of the lens lies past the fit, so there is no calibrated value; we draw twice the angle the corners reached.</p>
+{fov.bands.map((b) => (
+  <>
+    <h3 class="fv-band">{b.title} <span>{b.devices.length} {b.devices.length === 1 ? 'device' : 'devices'}</span></h3>
+    <div class="fv-axis" aria-hidden="true"><i>{TICKS.map((t) => <em style={`left:${(t / FULL) * 100}%`}>{t}°</em>)}</i><span>horizontal × vertical</span></div>
+    <ul class="fv" role="list">
+      {b.devices.map((d) => (
+        <li><a href={d.href} class:list={{ past: d.past_fit }}>
+          <img src={d.image} alt="" width="800" height="533" loading="lazy" decoding="async" />
+          <span class="fv-name">{d.title}{d.camera && <small>{d.camera}</small>}</span>
+          <span class="fv-track"><i style={`width:${(d.value / FULL) * 100}%`} /></span>
+          <svg viewBox="0 0 84 56" aria-hidden="true"><path d={fan(d.value)} /><circle cx="42" cy="43" r="3.4" /></svg>
+          <span class="fv-val"><b>{d.text}</b><small>{d.detail}</small></span>
+        </a></li>
+      ))}
+    </ul>
+  </>
+))}
+
+<style>
+  .fv-note { margin: 0 0 0.5rem; font-size: 0.88rem; line-height: 1.55; color: var(--sl-color-gray-3); }
+  .fv-note b { color: var(--sl-color-white); }
+  .fv-band { margin: 1.75rem 0 0.4rem; font-size: 1.15rem; line-height: 1.3; color: var(--sl-color-white); }
+  .fv-band span { margin-left: 0.4rem; font-size: 0.82rem; font-weight: 400; color: var(--sl-color-gray-3); }
+  .fv { margin: 0; padding: 0; list-style: none; }
+  .fv li { margin: 0; border-top: 1px solid var(--sl-color-hairline); }
+  .fv a, .fv-axis { display: grid; grid-template-columns: 4rem 9.8rem minmax(0, 1fr) 3.4rem 7.4rem; column-gap: 0.8rem; align-items: center; }
+  .fv a { padding: 0.45rem 0; color: var(--sl-color-text); text-decoration: none; }
+  .fv a:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+  .fv-axis { font-size: 0.76rem; line-height: 1.3; color: var(--sl-color-gray-3); }
+  .fv-axis i { grid-column: 3; position: relative; height: 1.2rem; font-style: normal; }
+  .fv-axis em { position: absolute; transform: translateX(-50%); font-style: normal; }
+  .fv-axis em:first-child { transform: none; }
+  .fv-axis span { grid-column: 5; }
+  .fv img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.3rem; background: var(--photo-bg); }
+  .fv-name { min-width: 0; font-size: 0.93rem; font-weight: 650; line-height: 1.25; color: var(--sl-color-white); overflow-wrap: break-word; }
+  .fv small { display: block; font-size: 0.78rem; font-weight: 400; line-height: 1.3; color: var(--sl-color-gray-3); }
+  .fv-track { display: flex; align-items: center; height: 2.4rem; background: repeating-linear-gradient(90deg, var(--sl-color-hairline) 0 1px, transparent 1px calc(100% * 45 / 220)); }
+  .fv-track i { display: block; height: 0.85rem; border-radius: 0 4px 4px 0; background: var(--sl-color-accent); }
+  .past .fv-track i { border: 1.5px dashed var(--sl-color-accent); border-left: 0; background: none; }
+  .fv svg { display: block; width: 100%; height: auto; }
+  .fv path { fill: var(--sl-color-accent); fill-opacity: 0.22; stroke: var(--sl-color-accent); stroke-width: 2; stroke-linejoin: round; }
+  .past path { fill-opacity: 0; stroke-dasharray: 5 4; }
+  .fv circle { fill: var(--sl-color-accent); }
+  .fv-val { line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .fv-val b { font-size: 1.05rem; color: var(--sl-color-white); }
+  .past .fv-val b { font-size: 0.88rem; }
+  @media (hover: hover) { .fv a:hover { background: var(--sl-color-bg-nav); } .fv a:hover .fv-name { color: var(--sl-color-text-accent); } }
+  @media (max-width: 40rem) {
+    .fv-axis { display: none; }
+    .fv a { grid-template-columns: 3.2rem minmax(0, 1fr) 2.6rem 5.7rem; column-gap: 0.55rem; row-gap: 0.25rem; }
+    .fv img { grid-row: 1 / 3; }
+    .fv-track { grid-column: 2 / 5; grid-row: 2; height: 0.9rem; }
+    .fv-val { text-align: right; }
+  }
+  @media (forced-colors: active) { .fv-track i { background: CanvasText; } .past .fv-track i { background: none; } }
+</style>

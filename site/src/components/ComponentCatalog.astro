@@ -1,10 +1,13 @@
 ---
-// Cameras and IMUs (/devices/components/): every calibrated camera and IMU by who made the chip. All data and
-// groupings come from src/data/components.json (python/mvis_site/components.py, written by export_sensors.py);
-// this file only lays them out. Label html (.cl) is styled in custom.css. Without JS all three views show.
+// Cameras and IMUs (/devices/components/): every calibrated camera and IMU by chip, field of view, dataset or device.
+// All data and groupings come from src/data/components.json (python/mvis_site/components.py, written by
+// export_sensors.py) and fov.json; this file only lays them out. Label html (.cl) is styled in custom.css. Each view has
+// its own #link. Without JS all views show, one under the other, and the links jump to them.
 import data from '../data/components.json';
+import DeviceBrowse from './DeviceBrowse.astro';
+import FovList from './FovList.astro';
 
-const KIND = { cameras: { one: 'camera', many: 'cameras', title: 'Image sensors' }, imus: { one: 'IMU', many: 'IMUs', title: 'IMU chips' } } as const;
+const KIND = { cameras: { one: 'camera', many: 'cameras', title: 'Image sensors', view: 'camera' }, imus: { one: 'IMU', many: 'IMUs', title: 'IMU chips', view: 'imu' } } as const;
 type Kind = keyof typeof KIND;
 const kinds: Kind[] = ['cameras', 'imus'];
 const c = data.counts;
@@ -22,15 +25,11 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
 ---
 
 <div class="not-content cc">
-  <div class="cc-tiles">
-    <div><b>{data.devices.length}</b><span>devices calibrated</span></div>
-    <div><b>{c.cameras.total}<small> + {c.imus.total}</small></b><span>cameras + IMUs on them</span></div>
-    <div><b>{makersNamed}</b><span>chip makers named</span></div>
-    <div><b>{unknown}<small> / {parts}</small></b><span>parts not known</span></div>
-  </div>
+  <DeviceBrowse />
 
-  <div class="cc-bars">
-    {kinds.map((k) => (
+  {kinds.map((k) => (
+    <section class="cc-view" id={KIND[k].view} aria-labelledby={`cc-${KIND[k].view}`}>
+      <h2 id={`cc-${KIND[k].view}`}>By {KIND[k].one} chip</h2>
       <div class="cc-bar">
         <p class="cc-bar-hd"><b>{KIND[k].title}</b> <span>{c[k].total - c[k].not_known} of {plural(c[k].total, k)} named, on the devices below</span></p>
         <div class="cc-track" role="img" aria-label={`${KIND[k].title}: ${c[k].total - c[k].not_known} of ${c[k].total} named`}>
@@ -42,70 +41,41 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
           <span><i class="unk" />not known <b>{c[k].not_known}</b></span>
         </p>
       </div>
-    ))}
-  </div>
-
-  <div class="cc-switch" role="group" aria-label="View" hidden>
-    <button type="button" data-v="maker" aria-pressed="true">By chip maker</button>
-    <button type="button" data-v="device" aria-pressed="false">By device</button>
-    <button type="button" data-v="dataset" aria-pressed="false">By dataset</button>
-  </div>
-
-  <section class="cc-view" data-view="maker" aria-label="By chip maker">
-    <div class="cc-grid">
-      {data.makers.map((m) => (
-        <article class={`cc-card ${m.kind}`} style={`--kc:var(--mk-${m.key})`}>
-          <h3>{m.maker}</h3>
-          <p class="cc-kind">{KIND[m.kind as Kind].title}{m.on_devices ? ` · ${plural(m.on_devices, m.kind as Kind)} on devices` : ''}{m.in_datasets ? ` · ${m.in_datasets} in datasets` : ''}</p>
-          <ul>
-            {m.parts.map((p) => (
-              <li>
-                <span class="cc-part">{p.part}</span>{p.tags.map((t) => <span class="cl-src cc-tag">{t}</span>)}
-                <span class="cc-uses">
-                  {p.uses.map((u) => <a class={u.dataset ? 'cc-use set' : 'cc-use'} href={u.href}>{u.name}{u.count > 1 && <em> ×{u.count}</em>}</a>)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
-      {kinds.map((k) => (
+      <div class="cc-grid">
+        {data.makers.filter((m) => m.kind === k).map((m) => (
+          <article class={`cc-card ${m.kind}`} style={`--kc:var(--mk-${m.key})`}>
+            <h3>{m.maker}</h3>
+            <p class="cc-kind">{KIND[k].title}{m.on_devices ? ` · ${plural(m.on_devices, k)} on devices` : ''}{m.in_datasets ? ` · ${m.in_datasets} in datasets` : ''}</p>
+            <ul>
+              {m.parts.map((p) => (
+                <li>
+                  <span class="cc-part">{p.part}</span>{p.tags.map((t) => <span class="cl-src cc-tag">{t}</span>)}
+                  <span class="cc-uses">
+                    {p.uses.map((u) => <a class={u.dataset ? 'cc-use set' : 'cc-use'} href={u.href}>{u.name}{u.count > 1 && <em> ×{u.count}</em>}</a>)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
         <article class="cc-card unk">
           <h3>Not known</h3>
           <p class="cc-kind">{KIND[k].title} · {plural(total(data.not_known[k]), k)} on {data.not_known[k].length} devices</p>
           <span class="cc-uses">{data.not_known[k].map((u) => <a class="cc-use" href={u.href}>{u.name}{u.count > 1 && <em> ×{u.count}</em>}</a>)}</span>
         </article>
-      ))}
-    </div>
+      </div>
+      <p class="cc-more"><a href="#device" data-way="device">Every device with both chips, as a table</a></p>
+    </section>
+  ))}
+
+  <section class="cc-view" id="fov" aria-labelledby="cc-fov">
+    <h2 id="cc-fov">By field of view</h2>
+    <FovList />
   </section>
 
-  <section class="cc-view" data-view="device" aria-label="By device">
-    {groups.map((g) => (
-      <>
-        <p class="cc-group">{g}</p>
-        <table class="cc-table">
-          <thead><tr><th>Device</th><th>Image sensor</th><th>IMU chip</th></tr></thead>
-          <tbody>
-            {data.devices.filter((d) => d.group === g).map((d) => (
-              <tr>
-                <td><a href={d.href}>{d.title}</a><span class="cc-n">{plural(total(d.cameras), 'cameras')} · {plural(total(d.imus), 'imus')}</span></td>
-                <td data-k="Image sensor">
-                  {d.cameras.map((x) => <div class="cc-cell"><span set:html={x.html} />{x.src && x.src !== 'Maker' && <span class="cl-src cc-tag">{x.src}</span>}{x.via && <span class="cc-note">{x.via}{x.note && ` · ${x.note}`}</span>}</div>)}
-                  {(d.uncalibrated ?? []).map((x) => <span class="cc-note">On board, not yet calibrated: {x.maker} {x.part} ×{x.count}</span>)}
-                </td>
-                <td data-k="IMU chip">
-                  {d.imus.map((x) => <div class="cc-cell"><span set:html={x.html} />{x.src && x.src !== 'Maker' && <span class="cl-src cc-tag">{x.src}</span>}{x.via && <span class="cc-note">{x.via}{x.note && ` · ${x.note}`}</span>}</div>)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    ))}
-  </section>
-
-  <section class="cc-view" data-view="dataset" aria-label="By dataset">
-    <p class="cc-sum">{data.datasets.length} evaluations. A part used in several evaluations is counted in each; the tiles above count devices only.</p>
+  <section class="cc-view" id="dataset" aria-labelledby="cc-dataset">
+    <h2 id="cc-dataset">By dataset</h2>
+    <p class="cc-sum">{data.datasets.length} evaluations. A part used in several evaluations is counted in each; the numbers below count devices only.</p>
     {sets.map((s) => (
       <>
         <p class="cc-group">{s.title}</p>
@@ -130,35 +100,78 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
       </>
     ))}
   </section>
+
+  <section class="cc-view" id="device" aria-labelledby="cc-device">
+    <h2 id="cc-device">By device</h2>
+    {groups.map((g) => (
+      <>
+        <p class="cc-group">{g}</p>
+        <table class="cc-table">
+          <thead><tr><th>Device</th><th>Image sensor</th><th>IMU chip</th></tr></thead>
+          <tbody>
+            {data.devices.filter((d) => d.group === g).map((d) => (
+              <tr>
+                <td><a href={d.href}>{d.title}</a><span class="cc-n">{plural(total(d.cameras), 'cameras')} · {plural(total(d.imus), 'imus')}</span></td>
+                <td data-k="Image sensor">
+                  {d.cameras.map((x) => <div class="cc-cell"><span set:html={x.html} />{x.src && x.src !== 'Maker' && <span class="cl-src cc-tag">{x.src}</span>}{x.via && <span class="cc-note">{x.via}{x.note && ` · ${x.note}`}</span>}</div>)}
+                  {(d.uncalibrated ?? []).map((x) => <span class="cc-note">On board, not yet calibrated: {x.maker} {x.part} ×{x.count}</span>)}
+                </td>
+                <td data-k="IMU chip">
+                  {d.imus.map((x) => <div class="cc-cell"><span set:html={x.html} />{x.src && x.src !== 'Maker' && <span class="cl-src cc-tag">{x.src}</span>}{x.via && <span class="cc-note">{x.via}{x.note && ` · ${x.note}`}</span>}</div>)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ))}
+  </section>
+
+  <div class="cc-tiles">
+    <div><b>{data.devices.length}</b><span>devices calibrated</span></div>
+    <div><b>{c.cameras.total}<small> + {c.imus.total}</small></b><span>cameras + IMUs on them</span></div>
+    <div><b>{makersNamed}</b><span>chip makers named</span></div>
+    <div><b>{unknown}<small> / {parts}</small></b><span>parts not known</span></div>
+  </div>
 </div>
 
 <script>
-  // One view at a time once JS runs; the buttons show only then.
-  for (const root of document.querySelectorAll<HTMLElement>('.cc')) {
-    const sw = root.querySelector<HTMLElement>('.cc-switch')!;
-    const views = root.querySelectorAll<HTMLElement>('.cc-view');
-    const show = (v: string) => {
-      views.forEach((s) => (s.hidden = s.dataset.view !== v));
-      sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
-    };
-    sw.hidden = false;
-    sw.addEventListener('click', (ev) => {
-      const b = (ev.target as HTMLElement).closest('button');
-      if (b?.dataset.v) show(b.dataset.v);
-    });
-    show('maker');
-  }
+  // One view at a time once JS runs, named by the page's #link; without one, the camera chips.
+  const root = document.querySelector<HTMLElement>('.cc')!;
+  const views = [...root.querySelectorAll<HTMLElement>('.cc-view')];
+  const named = () => views.find((v) => `#${v.id}` === location.hash);
+  const show = (view: HTMLElement) => {
+    for (const v of views) v.hidden = v !== view;
+    for (const a of root.querySelectorAll<HTMLElement>('.db a')) {
+      if (a.dataset.way === view.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  // Another in-page link (On this page) leaves the view as it is; going back to the bare page shows the first one.
+  const follow = () => { const v = named() ?? (location.hash ? undefined : views[0]); if (v) show(v); };
+  show(named() ?? views[0]);
+  named()?.scrollIntoView();   // hiding the other views moved it
+  window.addEventListener('popstate', follow);
+  root.addEventListener('click', (ev) => {
+    const a = (ev.target as HTMLElement).closest<HTMLAnchorElement>('a[data-way]');
+    const view = a && views.find((v) => v.id === a.dataset.way);
+    if (!view || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();   // swap the view in place; the bar stays where it is
+    if (location.hash !== `#${view.id}`) history.pushState(null, '', `#${view.id}`);
+    show(view);
+    if (a.closest('.cc-more')) view.scrollIntoView();
+  });
 </script>
 
 <style>
   .cc { margin-top: 1.5rem; }
-  .cc-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  .cc-tiles { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
   .cc-tiles div { border: 1px solid var(--sl-color-hairline); border-radius: 0.6rem; padding: 0.85rem 1rem; }
   .cc-tiles b { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--sl-color-white); }
   .cc-tiles small { font-size: 1rem; font-weight: 600; color: var(--sl-color-gray-3); }
   .cc-tiles span { display: block; margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.35; color: var(--sl-color-gray-3); }
 
-  .cc-bars { display: grid; gap: 1.1rem; margin-top: 2rem; }
+  .cc-bar { margin-bottom: 1.25rem; }
   .cc-bar-hd { margin: 0 0 0.4rem; font-size: 0.9rem; }
   .cc-bar-hd b { color: var(--sl-color-white); }
   .cc-bar-hd span { font-size: 0.82rem; color: var(--sl-color-gray-3); }
@@ -170,12 +183,9 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
   .cc-legend i { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 2px; }
   .cc-legend b { color: var(--sl-color-white); font-weight: 600; }
 
-  .cc-switch { display: inline-flex; flex-wrap: wrap; margin: 1.75rem 0 1rem; padding: 3px; border: 1px solid var(--sl-color-hairline); border-radius: 0.5rem; background: var(--sl-color-bg-nav); }
-  .cc-switch[hidden] { display: none; }
-  .cc-switch button { font: inherit; font-size: 0.85rem; font-weight: 600; min-height: 2.5rem; padding: 0.45rem 0.95rem; border: 0; border-radius: 0.35rem; background: none; color: var(--sl-color-gray-3); cursor: pointer; }
-  .cc-switch button[aria-pressed='true'] { background: var(--sl-color-bg); color: var(--sl-color-white); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
-  .cc-switch button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 1px; }
-  .cc-view { margin-top: 1rem; }
+  .cc-view { margin-top: 1rem; scroll-margin-top: 11rem; }   /* a #link keeps the Browse by bar in sight */
+  .cc-view > h2 { margin: 0 0 0.6rem; font-size: 1.4rem; line-height: 1.25; color: var(--sl-color-white); }
+  .cc-more { margin: 1rem 0 0; font-size: 0.9rem; }
   .cc-view[hidden] { display: none; }
 
   .cc-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
@@ -214,6 +224,7 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
   .cc-note { display: block; margin-top: 0.15rem; font-size: 0.76rem; color: var(--sl-color-gray-3); }
 
   @media (max-width: 48rem) {
+    .cc-view { scroll-margin-top: 17rem; }
     .cc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cc-table thead { display: none; }
     .cc-table, .cc-table tbody, .cc-table tr, .cc-table td { display: block; width: 100%; }

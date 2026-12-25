@@ -81,6 +81,7 @@ def test_overview_has_a_heading_per_group_and_every_sensor_once():
     pub = F.pub_doc()
     text = S.overview_mdx(pub)
     assert "[Group One](#group-one) · [Group Two](#group-two)" in text and "Empty" not in text
+    assert text.index('<DeviceBrowse current="type" />') < text.index("[Group One]")
     for slug in pub["sensors"]:
         assert text.count(f'"{slug}"') == 1, slug
 
