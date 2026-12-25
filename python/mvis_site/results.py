@@ -216,8 +216,9 @@ def load_variant(v: dict, roots: dict) -> dict:
     for c, name in zip((views or {}).get("cams", []), v.get("cam_names") or []):
         c["name"] = name
     fov = [fov_deg(c["intr"], s, u, c.get("model")) for c, s, u in zip(run["cams"], sizes, uvs)]
-    if v.get("fov_past_fit"):  # the rules let this value through, but it conflicts with a published figure
-        fov = [{**f, "h": None, "v": None, "h_ext": True, "v_ext": True} for f in fov]
+    past = v.get("fov_past_fit")  # the rules let this value through, but it conflicts with a published figure; True, or the camera indices
+    if past:
+        fov = [{**f, "h": None, "v": None, "h_ext": True, "v_ext": True} if past is True or i in past else f for i, f in enumerate(fov)]
     return {"label": v["label"], "run": run, "ref": ref, "sizes": sizes, "readout_ms": readout, "process": proc,
             "views": views, "fov": fov, "board_shape": shape}
 
