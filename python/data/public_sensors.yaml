@@ -1684,16 +1684,16 @@ sensors:
         imu: {v: "gSpin 210 POS, 200 Hz", tag: supplier}
         output: {v: "The scanner's own files; converted to ROS1 bags", tag: measured}
   xgrids-lixel-k2:
-    try_it: {"folder": "xgrids-lixel-k2", "config": "config/set4/cam_imu.yaml", "data": "data/xgrids_k2_set4.bag", "site_files": ["config/set4/cam_imu.yaml", "config/set4/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Set 3 runs with `config/set3/cam_imu.yaml` (data/xgrids_k2_set3.bag, about 7.8 GB) and set 2 with `config/set2/cam_imu.yaml` (data/xgrids_k2_set2.bag, about 7.4 GB); each reads the `camera_input.yaml` in its own folder; fetch both files from openmvis.com/try/xgrids-lixel-k2/ the same way. Set 2 ends just over the 2 px RMS limit of its config, so MVIS marks that solve failed (see Limits).", "size": "about 7.8 GB", "time": "about an hour and a half on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only); pending until replayed from a fresh download with a pymvis release that matches MVIS main of 2026-12-24
+    try_it: {"folder": "xgrids-lixel-k2", "config": "config/set4/cam_imu.yaml", "data": "data/xgrids_k2_set4.bag", "site_files": ["config/set4/cam_imu.yaml", "config/set4/camera_input.yaml"], "replay": "pending", "others": "The Hugging Face folder holds only the recordings; the configs come from this site. Set 3 runs with `config/set3/cam_imu.yaml` (data/xgrids_k2_set3.bag, about 7.8 GB), set 2 with `config/set2/cam_imu.yaml` (data/xgrids_k2_set2.bag, about 7.4 GB) and set 1 with `config/set1/cam_imu.yaml` (data/xgrids_k2_set1.bag, about 8.6 GB); each reads the `camera_input.yaml` in its own folder; fetch both files from openmvis.com/try/xgrids-lixel-k2/ the same way. Set 2 ends just over the 2 px RMS limit of its config, so MVIS marks that solve failed (see Limits).", "size": "about 7.8 GB", "time": "about an hour and a half on a desktop"}   # configs served from site/public/try/ (the Hub folder is bags only); pending until replayed from a fresh download with a pymvis release that matches MVIS main of 2026-12-24
     group: scanners
     key: xgrids-lixel-k2
     title: XGRIDS Lixel K2
-    description: Handheld LiDAR scanner with two back-to-back 4000×3000 rolling-shutter fisheye cameras, a third 4000×3000 camera at 90° to both and a 200 Hz IMU, calibrated with MVIS as three cameras + IMU on three recordings.
-    lead: Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Three hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
+    description: Handheld LiDAR scanner with two back-to-back 4000×3000 rolling-shutter fisheye cameras, a third 4000×3000 camera at 90° to both and a 200 Hz IMU, calibrated with MVIS as three cameras + IMU on four recordings.
+    lead: Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Four hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
     demo:
       from: xgrids-lixel-k2_small
       note: The 3D scene MVIS recovered from set 4, 30 s from 54 s, played at 2×. The live image is the camera with the most of the board in view. Frames are as recorded.
-    run_labels: ["Set 4 (605 s)", "Set 3 (610 s)", "Set 2 (582 s)"]
+    run_labels: ["Set 4 (605 s)", "Set 3 (610 s)", "Set 2 (582 s)", "Set 1 (679 s)"]
     card: {name: "Lixel K2", maker: XGRIDS, tags: [Rolling shutter, 3 cameras, 200 Hz IMU]}
     components:   # the maker does not name the image sensors or the IMU chip
       cameras:
@@ -1712,48 +1712,71 @@ sensors:
       - [Left fisheye, "focal length 789.6 / 786.3 px, centre (2000.7, 1494.8) px (set 4: 789.26 / 789.03 px, (2002.4, 1494.7))", Scanner]
       - [Right fisheye, "focal length 792.0 / 792.4 px, centre (1993.1, 1507.2) px (set 4: 787.55 / 787.24 px, (1994.3, 1505.2))", Scanner]
       - [Centre camera, "pinhole with radial-tangential distortion, focal length 1904.7 / 1897.3 px, centre (2080.9, 1388.7) px (set 4, as kb4: 1907.42 / 1905.66 px, (2074.8, 1386.6))", Scanner]
-      - [Distance between the fisheyes, "74.1 mm (solved here: 69.83, 68.96 and 68.78 mm)", Scanner]
-      - [Centre camera to left fisheye, "52.5 mm at 90.45° (solved here: 52.2–52.5 mm at 90.1°)", Scanner]
+      - [Distance between the fisheyes, "74.2 mm (solved here: 69.83, 68.96, 68.78 and 68.89 mm)", Scanner]
+      - [Centre camera to left fisheye, "52.6 mm at 90.45° (solved here: 52.2–52.5 mm at 90.1°)", Scanner]
     dataset:
-      - [Recordings, "3 recordings, hand-held in front of the board: 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples)"]
-      - [Format, "ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (7.4, 7.8 and 7.8 GB)"]
+      - [Recordings, "4 recordings, hand-held in front of the board: 679 s (2,035 frames per camera, 135,000 IMU samples), 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples)"]
+      - [Format, "ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (8.6, 7.4, 7.8 and 7.8 GB)"]
       - [Board, "AprilGrid 6×6, tag 65 mm, spacing 0.3, family t36h11, shown on a TV"]
       - [Data, "__HUB:community/xgrids-lixel-k2/data/__. Recorded for this project; frames as recorded"]
       - [Configs, "Served from this site (see Calibrate it yourself)"]
       - [Licence, "__LICENCE:community-xgrids-lixel-k2__"]
-    method: "All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 on the MVIS main branch from the hosted bags."
+    method: "All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 (set 1: 2026-12-25) on the MVIS main branch from the hosted bags."
     limits:
       - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-      - "Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with sets 3 and 4 (see the table) and are shown for comparison only."
-      - "The centre camera fits worse than the fisheyes: median 1.1–1.6 px against 0.4–0.5 px. Its focal length is 2.4 times longer, so the same motion blur covers more pixels. We fit it as kb4; with the radial-tangential model the solve over a whole recording did not converge."
-      - "The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these three. Every distance on this page scales with the tag size."
-      - "The distance between the two fisheyes comes out at 68.8–69.8 mm, against 74.1 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap."
+      - "Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with the other three sets (see the table) and are shown for comparison only."
+      - "The centre camera fits worse than the fisheyes: median 1.1–1.6 px against 0.4–0.5 px. Its focal length is 2.4 times longer, so the same motion blur covers more pixels. We fit it as kb4. Refitting set 4 with the radial-tangential model, started from the values stored in the scanner, fits worse: centre-camera median 1.59 px against 1.14 px, and the solve ends at 2.004 px RMS, over the limit."
+      - "The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these four. Every distance on this page scales with the tag size."
+      - "The distance between the two fisheyes comes out at 68.8–69.8 mm, against 74.2 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap."
       - "The cameras run at about 3 Hz and many frames show motion blur, which raises the P95 error. The board is shown on a TV."
       - Not affiliated with or endorsed by XGRIDS.
     discussion:
-      - title: The three recordings compared
+      - title: The four recordings compared
         text:
-          - "All three recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye."
+          - "All four recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye."
         table:
           head: ["Camera", "Recording", "Lever arm (mm)", "Focal length (px)", "Centre (px)", "Time offset (ms)", "Corners"]
           rows:
             - ["Left fisheye", "Set 4 (605 s)", "(0.80, 15.83, -24.62)", "789.26 / 789.03", "(2002.4, 1494.7)", "-11.42", "62,568"]
             - ["Left fisheye", "Set 3 (610 s)", "(1.53, 15.47, -24.76)", "789.91 / 789.67", "(2002.9, 1494.5)", "-11.31", "56,072"]
             - ["Left fisheye", "Set 2 (582 s)", "(1.18, 15.19, -24.26)", "790.86 / 790.48", "(2002.9, 1494.5)", "-11.16", "75,420"]
+            - ["Left fisheye", "Set 1 (679 s)", "(1.07, 15.49, -24.41)", "789.94 / 789.63", "(2002.1, 1494.9)", "-11.28", "78,664"]
             - ["Centre", "Set 4 (605 s)", "(39.95, -19.17, -24.76)", "1907.42 / 1905.66", "(2074.8, 1386.6)", "-11.38", "53,576"]
             - ["Centre", "Set 3 (610 s)", "(40.58, -19.21, -24.91)", "1907.62 / 1905.97", "(2074.5, 1386.8)", "-11.66", "44,300"]
             - ["Centre", "Set 2 (582 s)", "(40.23, -19.39, -24.41)", "1907.86 / 1906.16", "(2076.9, 1386.5)", "-11.28", "40,356"]
+            - ["Centre", "Set 1 (679 s)", "(40.04, -19.26, -24.50)", "1905.95 / 1904.03", "(2075.6, 1386.7)", "-11.41", "48,552"]
             - ["Right fisheye", "Set 4 (605 s)", "(0.66, -54.00, -25.16)", "787.55 / 787.24", "(1994.3, 1505.2)", "-11.35", "62,800"]
             - ["Right fisheye", "Set 3 (610 s)", "(1.33, -53.49, -25.30)", "787.86 / 787.59", "(1994.0, 1505.0)", "-11.27", "74,300"]
             - ["Right fisheye", "Set 2 (582 s)", "(0.95, -53.59, -24.73)", "787.58 / 787.25", "(1993.9, 1504.8)", "-11.20", "57,264"]
+            - ["Right fisheye", "Set 1 (679 s)", "(1.03, -53.40, -24.79)", "788.81 / 788.44", "(1994.0, 1504.7)", "-11.30", "94,392"]
         after:
-          - "Lever arms agree within 0.8 mm per axis, focal lengths within 1.6 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.25° and sit 69.83, 68.96 and 68.78 mm apart; the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.7 ms in every camera and recording. IMU scale and misalignment repeat to about 0.05 %. Set 4 has the lowest error (median 0.55 px against 0.58 px for set 3) and the closest centre-camera fit."
+          - "Lever arms agree within 0.8 mm per axis, focal lengths within 2.2 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.3° and sit 69.83, 68.96, 68.78 and 68.89 mm apart; the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.7 ms in every camera and recording. IMU scale and misalignment repeat to about 0.06 %. Set 1 has the lowest median error (0.52 px) and the most corners; set 4 has the closest centre-camera fit (1.14 px) and is shown first."
+      - title: Against the calibration stored in the scanner
+        text:
+          - "The scanner's file carries its own calibration: the Kannala-Brandt model (kb4) for the two fisheyes and a pinhole model with four distortion coefficients for the centre camera, which we read as radial-tangential. We do not know how it was made. The table sets it against the four solves on this page; the gap column is solved minus stored."
+        table:
+          head: ["Quantity", "Stored in the scanner", "Solved here, four sets", "Gap"]
+          rows:
+            - ["Left fisheye focal length (px)", "789.6 / 786.3", "789.3–790.9 / 789.0–790.5", "-0.3 to 1.3 / 2.7 to 4.2"]
+            - ["Right fisheye focal length (px)", "792.0 / 792.4", "787.5–788.8 / 787.2–788.4", "-4.5 to -3.2 / -5.1 to -3.9"]
+            - ["Centre camera focal length (px)", "1904.7 / 1897.3", "1906.0–1907.9 / 1904.0–1906.2", "1.3 to 3.2 / 6.8 to 8.9"]
+            - ["Distance between the fisheyes (mm)", "74.2", "68.8–69.8", "-5.4 to -4.3"]
+            - ["Rotation between the fisheyes", "179.69° between the lens axes", "0.15–0.18° from the stored rotation", ""]
+            - ["Centre camera to left fisheye (mm)", "52.6", "52.2–52.5", "-0.4 to -0.1"]
+            - ["Rotation, centre camera to left fisheye", "90.45°", "0.35–0.40° from the stored rotation", ""]
+            - ["Centre camera field of view", "98.2° × 78.5°", "97.4° × 78.3°", "-0.8° × -0.2°"]
+            - ["Same ray in the image, left fisheye", "", "about 2 px apart at 30° from the axis, 4–6 px at 90°", ""]
+            - ["Same ray in the image, right fisheye", "", "about 3 px apart at 30°, 6–7 px at 90°", ""]
+            - ["Same ray in the image, centre camera", "", "6–8 px apart at 30°", ""]
+            - ["Accelerometer scale", "0.9991–0.9994", "0.9978–0.9988", ""]
+        after:
+          - "The two calibrations agree to a few pixels and a few tenths of a degree, except for the distance between the fisheyes. The stored fisheye models turn back at 108.7° (left) and 104.2° (right) from the axis; our fits are measured to about 100°. The same-ray rows project one viewing direction through both models and include any small rotation that the camera poses would absorb. The stored file has no gyro scale, no readout time and no camera-to-IMU time offset to compare."
     header:
       type: "Handheld LiDAR scanner: two rolling-shutter fisheyes, a centre camera, 200 Hz IMU"
       maker: {name: XGRIDS, url: "https://www.xgrids.com/"}
       links: {product: "https://www.xgrids.com/lixelk2", product_label: "XGRIDS Lixel K2"}
       image: {kind: photo, file: xgrids-lixel-k2.webp, alt: "XGRIDS Lixel K2 scanner: LiDAR dome and antenna on top, a fisheye lens and the centre camera on the body, and the handle", credit: "Photo: XGRIDS, Lixel K2 product page", url: "https://www.xgrids.com/lixelk2"}
-      foot: "Values measured in our own recordings · 3 recordings, three cameras + IMU"
+      foot: "Values measured in our own recordings · 4 recordings, three cameras + IMU"
       key_specs:
         cameras: {v: "3 × 4000×3000 at about 3 Hz here", tag: measured}
         shutter: {v: "Rolling, readout 32.1–32.7 ms", tag: measured}
