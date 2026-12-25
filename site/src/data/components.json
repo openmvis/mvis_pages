@@ -304,36 +304,6 @@
    ]
   },
   {
-   "slug": "dibuli-prism-a4l",
-   "title": "Dibuli Prism-A4L",
-   "name": "Prism-A4L",
-   "group": "Tracking modules",
-   "href": "/devices/dibuli-prism-a4l/",
-   "cameras": [
-    {
-     "maker": "SmartSens",
-     "part": "SC130GS",
-     "via": "Prism docs",
-     "url": "https://dibuli.com/content/docs/en/prism.md",
-     "count": 4,
-     "src": "Maker",
-     "html": "<span class=\"cl cam\" title=\"Prism docs\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t><b>SmartSens</b> <span class=p>SC130GS</span> <span class=x>×4</span></span></span>"
-    }
-   ],
-   "imus": [
-    {
-     "maker": "TDK InvenSense",
-     "part": "ICM-45686",
-     "note": "maker default; ICM-42688 by configuration",
-     "via": "Prism docs",
-     "url": "https://dibuli.com/content/docs/en/prism.md",
-     "count": 1,
-     "src": "Maker",
-     "html": "<span class=\"cl imu\" title=\"Prism docs · maker default; ICM-42688 by configuration\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>TDK InvenSense</b> <span class=p>ICM-45686</span></span></span>"
-    }
-   ]
-  },
-  {
    "slug": "alg-avs111c",
    "title": "ALG AVS111C-Y stereo module",
    "name": "AVS111C-Y stereo",
@@ -757,6 +727,36 @@
     {
      "count": 1,
      "html": "<span class=\"cl imu unk\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t>IMU not known</span></span>"
+    }
+   ]
+  },
+  {
+   "slug": "dibuli-prism-a4l",
+   "title": "Dibuli Prism-A4L",
+   "name": "Prism-A4L",
+   "group": "Handheld scanners",
+   "href": "/devices/dibuli-prism-a4l/",
+   "cameras": [
+    {
+     "maker": "SmartSens",
+     "part": "SC130GS",
+     "via": "Prism docs",
+     "url": "https://dibuli.com/content/docs/en/prism.md",
+     "count": 4,
+     "src": "Maker",
+     "html": "<span class=\"cl cam\" title=\"Prism docs\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"4\" width=\"13\" height=\"9\" rx=\"2\"/><circle cx=\"8\" cy=\"8.5\" r=\"2.6\"/><path d=\"M5.5 4l1-1.6h3l1 1.6\"/></svg><span class=t><b>SmartSens</b> <span class=p>SC130GS</span> <span class=x>×4</span></span></span>"
+    }
+   ],
+   "imus": [
+    {
+     "maker": "TDK InvenSense",
+     "part": "ICM-45686",
+     "note": "maker default; ICM-42688 by configuration",
+     "via": "Prism docs",
+     "url": "https://dibuli.com/content/docs/en/prism.md",
+     "count": 1,
+     "src": "Maker",
+     "html": "<span class=\"cl imu\" title=\"Prism docs · maker default; ICM-42688 by configuration\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"8\" height=\"8\" rx=\"1.2\"/><path d=\"M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2\"/></svg><span class=t><b>TDK InvenSense</b> <span class=p>ICM-45686</span></span></span>"
     }
    ]
   }
@@ -1340,18 +1340,6 @@
      ]
     },
     {
-     "part": "SC130GS",
-     "tags": [],
-     "uses": [
-      {
-       "name": "Prism-A4L",
-       "href": "/devices/dibuli-prism-a4l/",
-       "count": 4,
-       "dataset": false
-      }
-     ]
-    },
-    {
      "part": "SC136HGS",
      "tags": [],
      "uses": [
@@ -1389,6 +1377,18 @@
        "name": "GI Ego1",
        "href": "/devices/gi-ego1/",
        "count": 2,
+       "dataset": false
+      }
+     ]
+    },
+    {
+     "part": "SC130GS",
+     "tags": [],
+     "uses": [
+      {
+       "name": "Prism-A4L",
+       "href": "/devices/dibuli-prism-a4l/",
+       "count": 4,
        "dataset": false
       }
      ]
@@ -1663,12 +1663,6 @@
      "tags": [],
      "uses": [
       {
-       "name": "Prism-A4L",
-       "href": "/devices/dibuli-prism-a4l/",
-       "count": 1,
-       "dataset": false
-      },
-      {
        "name": "AVS111C-Y stereo",
        "href": "/devices/alg-avs111c/",
        "count": 1,
@@ -1677,6 +1671,12 @@
       {
        "name": "AVS115D-Y stereo",
        "href": "/devices/alg-avs115d/",
+       "count": 1,
+       "dataset": false
+      },
+      {
+       "name": "Prism-A4L",
+       "href": "/devices/dibuli-prism-a4l/",
        "count": 1,
        "dataset": false
       }

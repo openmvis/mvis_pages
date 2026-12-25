@@ -27,11 +27,11 @@ def test_t265_is_first_and_labels_keep_full_names(pub):
 
 def test_groups_follow_the_chosen_order(pub):
     assert [(g["title"], g["slugs"]) for g in sensor_groups(pub)] == [
-        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "orbbec-gemini2", "robobaton-neo", "robobaton-4p", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
+        ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "orbbec-gemini2", "robobaton-neo", "robobaton-4p", "astra-s56", "zed2", "looper-insight9", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
         ("Head-worn cameras", ["hampo-3436", "gi-ego1", "gi-ego1gs", "gi-ego2pro", "gi-umi-rail", "xq20"]),
         ("VR headsets", ["valve-index", "hp-reverb-g2", "samsung-odyssey-plus"]),
         ("360° cameras", ["insta360-one-rs-1inch-360", "insta360-x6"]),
-        ("Handheld scanners", ["xgrids-lixel-l2-pro", "geosun-gs200g", "xgrids-lixel-k2"]),
+        ("Handheld scanners", ["xgrids-lixel-l2-pro", "geosun-gs200g", "xgrids-lixel-k2", "dibuli-prism-a4l"]),
     ]
 
 
