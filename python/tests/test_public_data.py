@@ -28,7 +28,7 @@ def test_t265_is_first_and_labels_keep_full_names(pub):
 def test_groups_follow_the_chosen_order(pub):
     assert [(g["title"], g["slugs"]) for g in sensor_groups(pub)] == [
         ("Tracking modules", ["intel-t265", "realsense-d455", "realsense-d456", "realsense-d435i", "orbbec-gemini2", "robobaton-neo", "robobaton-4p", "astra-s56", "zed2", "looper-insight9", "dibuli-prism-a4l", "alg-avs111c", "alg-avs115d", "cyperstereo", "hampo"]),
-        ("Head-worn cameras", ["hampo-3436", "gi-ego1", "gi-ego1gs", "xq20"]),
+        ("Head-worn cameras", ["hampo-3436", "gi-ego1", "gi-ego1gs", "gi-ego2pro", "gi-umi-rail", "xq20"]),
         ("VR headsets", ["valve-index", "hp-reverb-g2", "samsung-odyssey-plus"]),
         ("360° cameras", ["insta360-one-rs-1inch-360", "insta360-x6"]),
         ("Handheld scanners", ["xgrids-lixel-l2-pro", "geosun-gs200g"]),
@@ -73,7 +73,7 @@ DATASETS_REPO_ONLY = ()   # the X6 moved to the community repo and got demo clip
 # xgrids-lixel-l2-pro (2026-12-04): the owner's recordings, hosted in community (CC BY 4.0); demo clip not made yet.
 NO_DEMO = NO_DEMO_NOT_HOSTED + ("zed2",) + DATASETS_REPO_ONLY   # astra-s56 has a demo since 2026-11-27, xgrids-lixel-l2-pro since 2026-12-06
 # realsense-d435i (2026-11-24): three-camera recordings to be hosted after the frame review; not hosted yet.
-NOT_HOSTED = NO_DEMO_NOT_HOSTED   # robobaton-neo hosted since 2026-11-20, realsense-d435i since 2026-11-24
+NOT_HOSTED = NO_DEMO_NOT_HOSTED   # gi-ego2pro, gi-umi-rail hosted since 2026-12-24; robobaton-neo hosted since 2026-11-20, realsense-d435i since 2026-11-24
 # cyperstereo: results-only 2026-11-15; the maker's bag hosted unchanged since 2026-11-15 (CC BY-NC 4.0, 2026-11-17; CC BY 4.0 since 2026-11-25).
 RESULTS_ONLY = ()
 
@@ -116,7 +116,7 @@ def test_every_sensor_page_links_to_its_hosted_data(pub):
             continue
         if slug not in ("dibuli-prism-a4l", "hampo", "xq20", "realsense-d455", "realsense-d456", "alg-avs111c", "alg-avs115d", "zed2",
                         "robobaton-neo", "cyperstereo", "realsense-d435i", "astra-s56", "orbbec-gemini2", "insta360-x6",
-                        "xgrids-lixel-l2-pro", "geosun-gs200g", "hampo-3436", "robobaton-4p"):
+                        "xgrids-lixel-l2-pro", "geosun-gs200g", "hampo-3436", "robobaton-4p", "gi-ego2pro", "gi-umi-rail"):
             assert "calibench-vi/datasets/tree/main/" in html, slug
 
 
