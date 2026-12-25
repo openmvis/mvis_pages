@@ -1055,6 +1055,103 @@ sensors:
         - title: Not published
           rows:
             - {item: Parts, v: "Sensor part numbers, lens model"}
+  gi-ego2pro:
+    try_it: {"folder": "gi-ego2pro", "config": "config/cam_imu.yaml", "size": "about 3.7 GB", "time": "about 50 minutes on a desktop"}
+    group: head-worn
+    title: GI EGO2Pro
+    description: Head-worn headset with four global-shutter fisheye cameras, a front stereo pair and two side cameras, and an IMU at 476 Hz in these recordings, calibrated with MVIS on three chessboard recordings.
+    lead: "Head-worn headset from General Intelligence Labs with four fisheye cameras: a front pair 64 mm apart and one side camera on each side, turned about 67° outward. Three hand-held recordings in front of a chessboard on a screen, each solved as four cameras + IMU."
+    demo: {from: "gi-ego2pro_small", note: "The 3D scene MVIS recovered from recording 2."}
+    card: {tags: [Global shutter, 4 cameras, 476 Hz IMU]}
+    run_labels: [Recording 1, Recording 2, Recording 3]
+    components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
+      cameras:
+        - {count: 4}
+      imus:
+        - {}
+    hardware:
+      - [Shutter, "Global or rolling by variant; these recordings fit a global shutter", Measured]
+      - [Cameras, "4 × 1920×1200 at 30 fps", Measured]
+      - [Field of view, "178.4° horizontal per camera", Maker]
+      - [IMU rate, "1,000 Hz published; 476.4 Hz in these recordings", Measured]
+      - [Sensor part numbers, Not published, Unknown]
+    dataset:
+      - [Recordings, "3 recordings, 90 s, 100 s and 110 s, hand-held. 2,700 to 3,301 frames per camera, 42,951 to 52,400 IMU samples"]
+      - [Format, "ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample"]
+      - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
+      - [Data, "__HUB:community/gi-ego2pro/data/__. The three recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
+      - [Configs and results, "__HUB:community/gi-ego2pro/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
+      - [Licence, "__LICENCE:community-gi-ego2pro__"]
+    method: "All four cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."
+    limits:
+      - No independent reference. These values show what MVIS solved, not how close they are to the truth.
+      - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales every baseline and lever arm."
+      - "Camera time offsets are known to about 0.1 to 0.2 ms only: they move by that much between the two halves of one recording, and between recordings."
+      - "Focal lengths move by about 2 px between the two halves of one recording. The side cameras see the board at steep angles; their positions agree with separate camera-pair solves to about 2 mm, the front pair to 0.5 mm."
+      - "The accelerometer scale differs by up to 0.7 % between recordings, so it is not a stable property of the device here."
+      - "The frames are JPEG copies of a compressed video, which can shift corners slightly."
+    header:
+      type: "Head-worn headset: four global-shutter fisheye cameras and a 6-axis IMU"
+      maker: {name: General Intelligence Labs, url: "https://www.gilabs.xyz/"}
+      links: {product: "https://www.gilabs.xyz/products/ego2"}
+      image: {kind: photo, file: gi-ego2pro.webp, alt: "GI EGO2 Series headset on a head form, three-quarter view", credit: "Photo: General Intelligence Labs, GI EGO2 Series page", url: "https://www.gilabs.xyz/products/ego2"}
+      foot: "Maker values checked 2026-12-24 · 3 recordings, 90 to 110 s"
+      key_specs:
+        cameras: {v: "4 × 1920×1200, 30 fps", tag: measured}
+        shutter: {v: Global, tag: measured, also: {v: "Rolling or global by variant", tag: maker, src: "https://www.gilabs.xyz/products/ego2"}}
+        fov: {auto: fov, also: {v: "178.4° horizontal per camera", tag: maker, src: "https://www.gilabs.xyz/products/ego2"}}
+        baseline: {auto: baseline}
+        imu: {v: "6-axis, 476 Hz", tag: measured, also: {v: "1,000 Hz", tag: maker, src: "https://www.gilabs.xyz/products/ego2"}}
+        output: {v: "One .mcap file, H.265; converted to ROS1 bags", tag: measured}
+  gi-umi-rail:
+    try_it: {"folder": "gi-umi-rail", "config": "config/cam_imu.yaml", "size": "about 1.6 GB", "time": "about 20 minutes on a desktop"}
+    group: head-worn
+    title: GI UMI Rail gripper
+    description: Hand-held gripper for robot-learning demonstrations with two global-shutter fisheye cameras at a right angle and an IMU at 470 Hz, calibrated with MVIS on five chessboard recordings.
+    lead: "Hand-held parallel gripper from General Intelligence Labs, an add-on to its EGO2 headsets, with two fisheye cameras 43 mm apart and turned 90° from each other. Five hand-held recordings of the right gripper in front of a chessboard on a screen, each solved as two cameras + IMU."
+    demo: {from: "gi-umi-rail_small", note: "The 3D scene MVIS recovered from recording 1."}
+    card: {tags: [Global shutter, 2 cameras, 470 Hz IMU]}
+    run_labels: [Recording 1, Recording 2, Recording 3, Recording 4, Recording 5]
+    components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
+      cameras:
+        - {count: 2}
+      imus:
+        - {}
+    hardware:
+      - [Shutter, "Not published; these recordings fit a global shutter", Measured]
+      - [Cameras, "2 × 1920×1080 at 30 fps", Measured]
+      - [IMU rate, "470.3 Hz in these recordings", Measured]
+      - [Jaw encoder, "Recorded at about 30 Hz; not used on this page", Measured]
+      - [Sensor part numbers, Not published, Unknown]
+    dataset:
+      - [Recordings, "5 recordings of the right gripper, 90 to 120 s, hand-held. 2,690 to 3,590 frames per camera, 42,346 to 56,486 IMU samples"]
+      - [Format, "ROS1 bag: every frame at full size as grey JPEG 95, every IMU sample"]
+      - [Board, "Chessboard shown on a screen, 10×7 squares (9×6 inner corners), 75 mm squares as measured by the recorder"]
+      - [Data, "__HUB:community/gi-umi-rail/data/__. The five recordings as ROS1 bags, as the recorder wrote them: grey JPEG 95 frames decoded from the device's H.265 video, and every IMU sample. Normal frames, with the room in view"]
+      - [Configs and results, "__HUB:community/gi-umi-rail/__. config/cam_imu.yaml reads recording 1; config/take-02/ and so on read the others"]
+      - [Licence, "__LICENCE:community-gi-umi-rail__"]
+    method: "Both cameras with the IMU in one solve, treated as global shutter. Kannala-Brandt fisheye model, seeded from a single-camera solve per camera and left free; camera time offsets, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity is the local value at the recording site, 9.801 $\\mathrm{m/s^2}$."
+    limits:
+      - No independent reference. These values show what MVIS solved, not how close they are to the truth.
+      - "The square size, 75 mm, is the recorder's measurement of the board shown on a screen, and it scales the baseline and every lever arm."
+      - "Camera time offsets are known to about 0.6 ms only: they range from 0.27 to 0.85 ms across the five recordings and move as much between the two halves of one recording."
+      - "The two cameras look 90° apart and seldom see the board together, so a camera-pair solve without the IMU did not converge. The camera-to-camera values come from the camera + IMU solve, which repeats to 0.5 mm across the recordings."
+      - "Focal lengths move by about 2 px between the two halves of one recording, and the principal point of one camera by up to 5 px between recordings."
+      - "The accelerometer scale differs by up to 0.7 % between recordings, so it is not a stable property of the device here."
+      - "The frames are JPEG copies of a compressed video, which can shift corners slightly."
+    header:
+      type: "Hand-held data-collection gripper: two global-shutter fisheye cameras and a 6-axis IMU"
+      maker: {name: General Intelligence Labs, url: "https://www.gilabs.xyz/"}
+      links: {product: "https://www.gilabs.xyz/products/ego2"}
+      image: {kind: photo, file: gi-umi-rail.webp, alt: "Two GI UMI Rail grippers, each with a camera module on top", credit: "Photo: General Intelligence Labs, GI EGO2 Series page", url: "https://www.gilabs.xyz/products/ego2"}
+      foot: "Maker values checked 2026-12-24 · 5 recordings, 90 to 120 s"
+      key_specs:
+        cameras: {v: "2 × 1920×1080, 30 fps", tag: measured}
+        shutter: {v: Global, tag: measured}
+        fov: {auto: fov}
+        baseline: {auto: baseline}
+        imu: {v: "6-axis, 470 Hz", tag: measured}
+        output: {v: "One .mcap file, H.265; converted to ROS1 bags", tag: measured}
   xq20:
     try_it: {"folder": "xq20", "config": "config/lite/unit-a/cam_imu.yaml", "data": "data/xq20_unit_a_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (4.5 GB, in `data/full/`); the lite solve differs from them by at most 0.23 mm, 0.001 ms and 0.01 mrad. Unit B runs with `config/lite/unit-b/cam_imu.yaml` after downloading `data/xq20_unit_b_lite.bag`.", "size": "about 2.2 GB", "time": "about 35 minutes on a desktop"}   # lite default 2026-12-03; replayed 2026-12-03 from a fresh Hub download with pymvis 0.4.4: exact match with the published lite solve
     group: head-worn

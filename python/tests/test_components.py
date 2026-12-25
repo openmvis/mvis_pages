@@ -154,4 +154,4 @@ def test_committed_catalog_matches_the_plan_totals():
     cameras named SmartSens SC132 by RoboBaton)."""
     pub = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))
     c = C.catalog(pub, DATASETS, "/devices/", "/r/")["counts"]
-    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (66, 23, 27, 9)
+    assert (c["cameras"]["total"], c["cameras"]["not_known"], c["imus"]["total"], c["imus"]["not_known"]) == (72, 29, 29, 11)

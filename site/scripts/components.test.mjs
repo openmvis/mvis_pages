@@ -38,6 +38,21 @@ test('the page exists and the sidebar links it after Overview', () => {
   assert.match(read('../astro.config.mjs'), /\{ label: 'Overview', link: '\/devices\/' \}, \{ label: 'Cameras and IMUs', link: '\/devices\/components\/' \}/);
 });
 
+test('every Browse by link opens a view that exists', () => {
+  const bar = read('../src/components/DeviceBrowse.astro');
+  const cat = read('../src/components/ComponentCatalog.astro');
+  const ids = [...cat.matchAll(/view: '(\w+)'/g), ...cat.matchAll(/<section class="cc-view" id="(\w+)"/g)].map((m) => m[1]);
+  const links = [...bar.matchAll(/id: '(\w+)', href: `\$\{page\}#(\w+)`/g)];
+  assert.equal(links.length, 4);
+  for (const [, id, hash] of links) { assert.equal(id, hash); assert.ok(ids.includes(hash), `no view #${hash}`); }
+  assert.match(read('../src/content/docs/devices/index.mdx'), /<DeviceBrowse current="type" \/>/);
+});
+
+test('the field-of-view list holds the sidebar devices once each', () => {
+  const fov = JSON.parse(read('../src/data/fov.json'));
+  assert.deepEqual(fov.bands.flatMap((b) => b.devices.map((d) => d.href)).sort(), NAV.map((n) => n.link).sort());
+});
+
 test('every chip maker on the page has a bar colour in both themes', () => {
   const css = read('../src/styles/custom.css');
   for (const m of C.makers) assert.equal(css.split(`--mk-${m.key}:`).length - 1, 3, `--mk-${m.key} needs light, dark and auto-dark values`);

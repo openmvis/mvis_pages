@@ -154,6 +154,8 @@ def test_fov_past_fit_flag_clears_the_values(tmp_path):
     F.write_run(tmp_path / "r")
     v = R.load_variant({"label": "a", "run": str(tmp_path / "r"), "report": True, "fov_past_fit": True}, {})
     assert all(f["h"] is None and f["v"] is None and f["h_ext"] and f["v_ext"] for f in v["fov"])
+    one = R.load_variant({"label": "a", "run": str(tmp_path / "r"), "report": True, "fov_past_fit": [1]}, {})["fov"]   # one camera only
+    assert one[1]["h"] is None and one[0]["h"] is not None
 
 
 def _series_cfg(tmp_path):
