@@ -53,6 +53,9 @@ const cards = (data as any).devices.map((d: any) => {
           </g>
         ))}
       </svg>
+      {c.failed.length > 0 && (
+        <span class="wc-failed">{c.failed.join(', ')} failed on both data sets (over {fail / 1000} m) and {c.failed.length === 1 ? 'is' : 'are'} left out.</span>
+      )}
     </div>
   ))}
 </div>
@@ -69,6 +72,7 @@ const cards = (data as any).devices.map((d: any) => {
   .wc-big { font-size: 1.6rem; font-weight: 700; line-height: 1.2; color: var(--rp-ink); margin-top: auto; padding-top: 0.2rem; }
   .wc-big small { font-size: 0.9rem; font-weight: 600; color: var(--rp-mut); }
   .wc-line { font-size: 0.78rem; color: var(--rp-mut); }
+  .wc-failed { font-size: 0.78rem; color: var(--rp-mut); }
   .wc-card svg { display: block; width: 100%; height: auto; margin: 0.4rem 0 0.1rem; color: var(--rp-ink); }
   .wc-rl { font-size: 9.5px; fill: var(--sl-color-gray-2); }
   .wc-dot { fill: var(--wc-c); fill-opacity: 0.8; stroke: var(--sl-color-bg); stroke-width: 1.5; }

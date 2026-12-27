@@ -55,40 +55,44 @@ const pct = (v: number) => `${(v / W) * 100}%`;
 const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'}, ${c.top}: median ${c.med} mm`).join('; ');
 ---
 <figure class="wi-fig wi-online">
-  <svg class="wi-plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Odometry error per recording, ${cam}. ${aria}.`}>
-    <rect class="wi-band" x={cx(nRaw) - cw / 2 + 4} y={T - 8} width={cw - 8} height={H - T - B + 16} rx="8" />
-    {ticks.map((t) => (
-      <g>
-        <line class="rp-grid" x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
-        <text class="rp-tick wi-num" x={L - 6} y={y(t) + 3.5} text-anchor="end">{t}</text>
-      </g>
-    ))}
-    <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>ATE [mm] (log axis)</text>
-    {cols.map((c, i) => (
-      <g class={c.corr ? 'wi-corr' : 'wi-raw'}>
-        {placed[i].map((p) => {
-          const xx = cx(i) + p.dx;
-          return p.v > hi
-            ? <path class="wi-mark" d={`M${xx - 5},${T + 2} L${xx + 5},${T + 2} L${xx},${T - 6} Z`}><title>{`${p.id}: ${mm(p.v)} mm`}</title></path>
-            : <circle class="wi-mark" cx={xx} cy={p.y} r="4"><title>{`${p.id}: ${mm(p.v)} mm`}</title></circle>;
-        })}
-        <g class="wi-med">
-          <line x1={cx(i) - cw * 0.36} x2={cx(i) + cw * 0.36} y1={y(c.med)} y2={y(c.med)} />
-          <text class="wi-num" x={cx(i) + cw * 0.36} y={y(c.med) - 7} text-anchor="end">{mm(c.med)}</text>
+  <div class="wi-scroll">
+  <div class="wi-inner">
+    <svg class="wi-plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Odometry error per recording, ${cam}. ${aria}.`}>
+      <rect class="wi-band" x={cx(nRaw) - cw / 2 + 4} y={T - 8} width={cw - 8} height={H - T - B + 16} rx="8" />
+      {ticks.map((t) => (
+        <g>
+          <line class="rp-grid" x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
+          <text class="rp-tick wi-num" x={L - 6} y={y(t) + 3.5} text-anchor="end">{t}</text>
         </g>
-      </g>
-    ))}
-  </svg>
-  <div class="wi-cols" style={`padding: 0 ${pct(R)} 0 ${pct(L)}; grid-template-columns: repeat(${nRaw}, ${cw}fr) ${gap}fr ${cw}fr;`}>
-    {cols.map((c, i) => (
-      <>
-        {i === nRaw && <span />}
-        <span class={c.corr ? 'wi-col wi-colb' : 'wi-col'} set:html={label(c.top)} />
-      </>
-    ))}
-    <span class="wi-grp" style={`grid-column: 1 / span ${nRaw}`}>original data · what the odometry calibrates online</span>
-    <span />
-    <span class="wi-grp wi-colb">MVIS-corrected</span>
+      ))}
+      <text class="rp-tick" x="10" y={(T + H - B) / 2} text-anchor="middle" transform={`rotate(-90 10 ${(T + H - B) / 2})`}>ATE [mm] (log axis)</text>
+      {cols.map((c, i) => (
+        <g class={c.corr ? 'wi-corr' : 'wi-raw'}>
+          {placed[i].map((p) => {
+            const xx = cx(i) + p.dx;
+            return p.v > hi
+              ? <path class="wi-mark" d={`M${xx - 5},${T + 2} L${xx + 5},${T + 2} L${xx},${T - 6} Z`}><title>{`${p.id}: ${mm(p.v)} mm`}</title></path>
+              : <circle class="wi-mark" cx={xx} cy={p.y} r="4"><title>{`${p.id}: ${mm(p.v)} mm`}</title></circle>;
+          })}
+          <g class="wi-med">
+            <line x1={cx(i) - cw * 0.36} x2={cx(i) + cw * 0.36} y1={y(c.med)} y2={y(c.med)} />
+            <text class="wi-num" x={cx(i) + cw * 0.36} y={y(c.med) - 7} text-anchor="end">{mm(c.med)}</text>
+          </g>
+        </g>
+      ))}
+    </svg>
+    <div class="wi-cols" style={`padding: 0 ${pct(R)} 0 ${pct(L)}; grid-template-columns: repeat(${nRaw}, ${cw}fr) ${gap}fr ${cw}fr;`}>
+      {cols.map((c, i) => (
+        <>
+          {i === nRaw && <span />}
+          <span class={c.corr ? 'wi-col wi-colb' : 'wi-col'} set:html={label(c.top)} />
+        </>
+      ))}
+      <span class="wi-grp" style={`grid-column: 1 / span ${nRaw}`}>original data · what the odometry calibrates online</span>
+      <span />
+      <span class="wi-grp wi-colb">MVIS-corrected</span>
+    </div>
+  </div>
   </div>
   <div class="wi-legend" aria-hidden="true">
     <span><svg width="12" height="12"><circle class="wi-key-raw" cx="6" cy="6" r="4" /></svg>original data</span>
@@ -101,6 +105,8 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
 
 <style>
   .wi-fig { margin: 1.25rem 0; width: 100%; }
+  /* On a phone the plot keeps a readable width and scrolls sideways; plot and column labels scroll together. */
+  .wi-scroll { overflow-x: auto; }
   .wi-plot { display: block; width: 100%; height: auto; color: var(--rp-ink); }
   .wi-plot .rp-tick { font-size: 11px; }
   .wi-legend svg { flex: none; }
@@ -124,6 +130,9 @@ const aria = cols.map((c) => `${c.corr ? 'MVIS-corrected data' : 'original data'
   .wi-medkey { stroke: var(--rp-ink); stroke-width: 3.5; stroke-linecap: round; }
   .wi-tri { fill: var(--sl-color-gray-4); }
   .wi-fig figcaption { font-size: 0.75rem; color: var(--rp-mut); margin-top: 0.3rem; }
+  @media (max-width: 40rem) {
+    .wi-inner { min-width: 34rem; }
+  }
   @media (max-width: 36rem) {
     .wi-cols { font-size: 0.66rem; line-height: 1.25; }
     .wi-col { padding-inline: 0.1rem; }

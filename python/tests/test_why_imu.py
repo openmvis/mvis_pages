@@ -63,9 +63,8 @@ def test_export_on_synthetic_inputs(tmp_path):
                    capture_output=True, text=True)
     d = json.loads(out.read_text())
     m = d["mono"]
-    assert m["main"]["ate"] == {"n": 6, "baseline": 20.0, "treatment": 10.0, "wins": 5, "losses": 1, "p": 0.031}
+    assert m["main"] == {"ate": {"n": 6, "baseline": 20.0, "treatment": 10.0, "wins": 5}}
     assert [o["key"] for o in m["online_raw"]] == ["td", "imu", "imu_td"]
-    assert m["beats_every_online"] == {"k": 6, "n": 6}
     assert len(m["recordings"]) == 6 and m["recordings"][0]["raw"] > m["recordings"][0]["corrected"]
     v = {x["id"]: x for x in d["online_values"]}["reverb_g2"]
     assert v["mvis_td_ms"] == -1.3 and v["ov_td_ms"] == -1.2 and v["ov_reached"] == 0.6

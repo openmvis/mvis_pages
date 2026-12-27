@@ -3,19 +3,16 @@
   {
    "id": "valve_index",
    "label": "Valve Index",
-   "link": "/devices/valve-index/",
    "n": 8
   },
   {
    "id": "reverb_g2",
    "label": "HP Reverb G2",
-   "link": "/devices/hp-reverb-g2/",
    "n": 12
   },
   {
    "id": "odyssey_plus",
    "label": "Samsung Odyssey+",
-   "link": "/devices/samsung-odyssey-plus/",
    "n": 4
   }
  ],
@@ -26,8 +23,7 @@
     5.6,
     5.9,
     6.5
-   ],
-   "da_spread_pct": 0.16
+   ]
   },
   {
    "id": "reverb_g2",
@@ -35,8 +31,7 @@
     0.7,
     1.1,
     1.0
-   ],
-   "da_spread_pct": 0.05
+   ]
   },
   {
    "id": "odyssey_plus",
@@ -44,8 +39,7 @@
     1.0,
     0.8,
     1.4
-   ],
-   "da_spread_pct": 0.03
+   ]
   }
  ],
  "mono": {
@@ -54,240 +48,147 @@
     "n": 23,
     "baseline": 27.58,
     "treatment": 11.13,
-    "wins": 22,
-    "losses": 1,
-    "p": 0.00015
-   },
-   "rpe": {
-    "n": 23,
-    "baseline": 9.71,
-    "treatment": 6.29,
-    "wins": 22,
-    "losses": 1,
-    "p": 0.00015
-   },
-   "scale": {
-    "n": 23,
-    "baseline": 4.12,
-    "treatment": 1.21,
-    "wins": 16,
-    "losses": 7,
-    "p": 0.00048
+    "wins": 22
    }
   },
-  "by_device": [
-   {
-    "id": "valve_index",
-    "n": 7,
-    "baseline": 8.39,
-    "treatment": 5.55,
-    "wins": 6,
-    "losses": 1,
-    "p": 0.3
-   },
-   {
-    "id": "reverb_g2",
-    "n": 12,
-    "baseline": 28.37,
-    "treatment": 10.5,
-    "wins": 12,
-    "losses": 0,
-    "p": 0.00049
-   },
-   {
-    "id": "odyssey_plus",
-    "n": 4,
-    "baseline": 44.45,
-    "treatment": 13.21,
-    "wins": 4,
-    "losses": 0,
-    "p": 0.12
-   }
-  ],
   "recordings": [
    {
     "id": "MGC04",
     "device": "reverb_g2",
     "raw": 10.05,
-    "corrected": 9.87,
-    "raw_s": 0.988,
-    "corrected_s": 0.981
+    "corrected": 9.87
    },
    {
     "id": "MGC05",
     "device": "reverb_g2",
     "raw": 47.22,
-    "corrected": 7.04,
-    "raw_s": 0.857,
-    "corrected_s": 1.0
+    "corrected": 7.04
    },
    {
     "id": "MGC06",
     "device": "reverb_g2",
     "raw": 34.5,
-    "corrected": 11.21,
-    "raw_s": 0.942,
-    "corrected_s": 0.978
+    "corrected": 11.21
    },
    {
     "id": "MGC11",
     "device": "reverb_g2",
     "raw": 15.21,
-    "corrected": 7.28,
-    "raw_s": 0.989,
-    "corrected_s": 0.978
+    "corrected": 7.28
    },
    {
     "id": "MGC12",
     "device": "reverb_g2",
     "raw": 53.59,
-    "corrected": 9.06,
-    "raw_s": 0.868,
-    "corrected_s": 0.989
+    "corrected": 9.06
    },
    {
     "id": "MGC13",
     "device": "reverb_g2",
     "raw": 27.58,
-    "corrected": 13.34,
-    "raw_s": 0.991,
-    "corrected_s": 0.991
+    "corrected": 13.34
    },
    {
     "id": "MGC18",
     "device": "reverb_g2",
     "raw": 17.45,
-    "corrected": 7.19,
-    "raw_s": 0.971,
-    "corrected_s": 0.999
+    "corrected": 7.19
    },
    {
     "id": "MGC19",
     "device": "reverb_g2",
     "raw": 29.15,
-    "corrected": 11.13,
-    "raw_s": 0.954,
-    "corrected_s": 0.985
+    "corrected": 11.13
    },
    {
     "id": "MGC20",
     "device": "reverb_g2",
     "raw": 13.93,
-    "corrected": 7.49,
-    "raw_s": 0.975,
-    "corrected_s": 0.989
+    "corrected": 7.49
    },
    {
     "id": "MGC25",
     "device": "reverb_g2",
     "raw": 22.09,
-    "corrected": 12.06,
-    "raw_s": 0.959,
-    "corrected_s": 0.987
+    "corrected": 12.06
    },
    {
     "id": "MGC26",
     "device": "reverb_g2",
     "raw": 97.35,
-    "corrected": 18.97,
-    "raw_s": 0.71,
-    "corrected_s": 0.976
+    "corrected": 18.97
    },
    {
     "id": "MGC27",
     "device": "reverb_g2",
     "raw": 53.31,
-    "corrected": 12.75,
-    "raw_s": 0.852,
-    "corrected_s": 1.001
+    "corrected": 12.75
    },
    {
     "id": "MIC04",
     "device": "valve_index",
     "raw": 12.39,
-    "corrected": 9.18,
-    "raw_s": 1.063,
-    "corrected_s": 1.034
+    "corrected": 9.18
    },
    {
     "id": "MIC05",
     "device": "valve_index",
     "raw": 8.39,
-    "corrected": 4.33,
-    "raw_s": 0.996,
-    "corrected_s": 1.008
+    "corrected": 4.33
    },
    {
     "id": "MIC09",
     "device": "valve_index",
     "raw": 33.22,
-    "corrected": 12.32,
-    "raw_s": 0.885,
-    "corrected_s": 0.996
+    "corrected": 12.32
    },
    {
     "id": "MIC10",
     "device": "valve_index",
     "raw": 285790.56,
-    "corrected": 332820.3,
-    "raw_s": 0.0,
-    "corrected_s": 0.0
+    "corrected": 332820.3
    },
    {
     "id": "MIC12",
     "device": "valve_index",
     "raw": 6.52,
-    "corrected": 5.55,
-    "raw_s": 1.041,
-    "corrected_s": 1.025
+    "corrected": 5.55
    },
    {
     "id": "MIC15",
     "device": "valve_index",
     "raw": 7.27,
-    "corrected": 3.0,
-    "raw_s": 0.981,
-    "corrected_s": 1.012
+    "corrected": 3.0
    },
    {
     "id": "MIC16",
     "device": "valve_index",
     "raw": 5.76,
-    "corrected": 4.91,
-    "raw_s": 1.003,
-    "corrected_s": 1.005
+    "corrected": 4.91
    },
    {
     "id": "MOC02",
     "device": "odyssey_plus",
     "raw": 39.8,
-    "corrected": 28.31,
-    "raw_s": 0.985,
-    "corrected_s": 0.996
+    "corrected": 28.31
    },
    {
     "id": "MOC05",
     "device": "odyssey_plus",
     "raw": 137.17,
-    "corrected": 12.28,
-    "raw_s": 0.678,
-    "corrected_s": 0.988
+    "corrected": 12.28
    },
    {
     "id": "MOC08",
     "device": "odyssey_plus",
     "raw": 49.11,
-    "corrected": 12.29,
-    "raw_s": 0.937,
-    "corrected_s": 0.988
+    "corrected": 12.29
    },
    {
     "id": "MOC11",
     "device": "odyssey_plus",
     "raw": 20.98,
-    "corrected": 14.12,
-    "raw_s": 0.975,
-    "corrected_s": 0.973
+    "corrected": 14.12
    }
   ],
   "online_raw": [
@@ -298,8 +199,6 @@
     "baseline": 15.12,
     "treatment": 11.13,
     "wins": 18,
-    "losses": 5,
-    "p": 0.00074,
     "values": {
      "MGC04": 9.37,
      "MGC05": 15.12,
@@ -358,8 +257,6 @@
     "baseline": 26.17,
     "treatment": 11.13,
     "wins": 22,
-    "losses": 1,
-    "p": 0.00015,
     "values": {
      "MGC04": 14.82,
      "MGC05": 19.59,
@@ -418,8 +315,6 @@
     "baseline": 11.79,
     "treatment": 11.13,
     "wins": 19,
-    "losses": 4,
-    "p": 0.00074,
     "values": {
      "MGC04": 13.77,
      "MGC05": 10.87,
@@ -472,10 +367,6 @@
     }
    }
   ],
-  "beats_every_online": {
-   "k": 16,
-   "n": 23
-  },
   "online_corrected": [
    {
     "key": "td",
@@ -483,9 +374,7 @@
     "n": 23,
     "baseline": 11.13,
     "treatment": 11.15,
-    "wins": 12,
-    "losses": 11,
-    "p": 0.8
+    "wins": 12
    },
    {
     "key": "imu",
@@ -493,9 +382,7 @@
     "n": 23,
     "baseline": 11.15,
     "treatment": 11.36,
-    "wins": 10,
-    "losses": 13,
-    "p": 0.21
+    "wins": 10
    },
    {
     "key": "imu_td",
@@ -503,9 +390,7 @@
     "n": 23,
     "baseline": 11.13,
     "treatment": 11.07,
-    "wins": 7,
-    "losses": 16,
-    "p": 0.098
+    "wins": 7
    }
   ]
  },
@@ -515,248 +400,153 @@
     "n": 24,
     "baseline": 11.08,
     "treatment": 6.42,
-    "wins": 24,
-    "losses": 0,
-    "p": 1.2e-07
-   },
-   "rpe": {
-    "n": 24,
-    "baseline": 5.5,
-    "treatment": 4.51,
-    "wins": 19,
-    "losses": 5,
-    "p": 3e-05
-   },
-   "scale": {
-    "n": 24,
-    "baseline": 1.21,
-    "treatment": 1.12,
-    "wins": 12,
-    "losses": 12,
-    "p": 0.21
+    "wins": 24
    }
   },
-  "by_device": [
-   {
-    "id": "valve_index",
-    "n": 8,
-    "baseline": 3.68,
-    "treatment": 2.76,
-    "wins": 8,
-    "losses": 0,
-    "p": 0.0078
-   },
-   {
-    "id": "reverb_g2",
-    "n": 12,
-    "baseline": 12.73,
-    "treatment": 6.99,
-    "wins": 12,
-    "losses": 0,
-    "p": 0.00049
-   },
-   {
-    "id": "odyssey_plus",
-    "n": 4,
-    "baseline": 24.58,
-    "treatment": 9.93,
-    "wins": 4,
-    "losses": 0,
-    "p": 0.12
-   }
-  ],
   "recordings": [
    {
     "id": "MGC04",
     "device": "reverb_g2",
     "raw": 7.21,
-    "corrected": 6.45,
-    "raw_s": 0.995,
-    "corrected_s": 0.993
+    "corrected": 6.45
    },
    {
     "id": "MGC05",
     "device": "reverb_g2",
     "raw": 10.91,
-    "corrected": 5.8,
-    "raw_s": 0.98,
-    "corrected_s": 0.994
+    "corrected": 5.8
    },
    {
     "id": "MGC06",
     "device": "reverb_g2",
     "raw": 21.33,
-    "corrected": 10.15,
-    "raw_s": 0.962,
-    "corrected_s": 0.979
+    "corrected": 10.15
    },
    {
     "id": "MGC11",
     "device": "reverb_g2",
     "raw": 7.98,
-    "corrected": 7.7,
-    "raw_s": 0.982,
-    "corrected_s": 0.979
+    "corrected": 7.7
    },
    {
     "id": "MGC12",
     "device": "reverb_g2",
     "raw": 15.56,
-    "corrected": 7.33,
-    "raw_s": 0.995,
-    "corrected_s": 0.993
+    "corrected": 7.33
    },
    {
     "id": "MGC13",
     "device": "reverb_g2",
     "raw": 13.89,
-    "corrected": 4.98,
-    "raw_s": 0.986,
-    "corrected_s": 0.987
+    "corrected": 4.98
    },
    {
     "id": "MGC18",
     "device": "reverb_g2",
     "raw": 12.18,
-    "corrected": 6.39,
-    "raw_s": 0.962,
-    "corrected_s": 0.983
+    "corrected": 6.39
    },
    {
     "id": "MGC19",
     "device": "reverb_g2",
     "raw": 7.17,
-    "corrected": 5.28,
-    "raw_s": 0.999,
-    "corrected_s": 0.989
+    "corrected": 5.28
    },
    {
     "id": "MGC20",
     "device": "reverb_g2",
     "raw": 11.25,
-    "corrected": 7.37,
-    "raw_s": 0.976,
-    "corrected_s": 0.979
+    "corrected": 7.37
    },
    {
     "id": "MGC25",
     "device": "reverb_g2",
     "raw": 19.58,
-    "corrected": 6.65,
-    "raw_s": 0.953,
-    "corrected_s": 0.987
+    "corrected": 6.65
    },
    {
     "id": "MGC26",
     "device": "reverb_g2",
     "raw": 22.26,
-    "corrected": 7.94,
-    "raw_s": 0.972,
-    "corrected_s": 0.986
+    "corrected": 7.94
    },
    {
     "id": "MGC27",
     "device": "reverb_g2",
     "raw": 13.28,
-    "corrected": 10.49,
-    "raw_s": 0.984,
-    "corrected_s": 0.981
+    "corrected": 10.49
    },
    {
     "id": "MIC04",
     "device": "valve_index",
     "raw": 2.94,
-    "corrected": 2.62,
-    "raw_s": 1.01,
-    "corrected_s": 1.006
+    "corrected": 2.62
    },
    {
     "id": "MIC05",
     "device": "valve_index",
     "raw": 4.07,
-    "corrected": 2.89,
-    "raw_s": 1.009,
-    "corrected_s": 1.005
+    "corrected": 2.89
    },
    {
     "id": "MIC06",
     "device": "valve_index",
     "raw": 3.84,
-    "corrected": 2.31,
-    "raw_s": 1.0,
-    "corrected_s": 1.006
+    "corrected": 2.31
    },
    {
     "id": "MIC09",
     "device": "valve_index",
     "raw": 7.9,
-    "corrected": 5.17,
-    "raw_s": 1.006,
-    "corrected_s": 1.007
+    "corrected": 5.17
    },
    {
     "id": "MIC10",
     "device": "valve_index",
     "raw": 3.51,
-    "corrected": 2.52,
-    "raw_s": 1.008,
-    "corrected_s": 1.011
+    "corrected": 2.52
    },
    {
     "id": "MIC12",
     "device": "valve_index",
     "raw": 3.33,
-    "corrected": 2.93,
-    "raw_s": 1.007,
-    "corrected_s": 1.009
+    "corrected": 2.93
    },
    {
     "id": "MIC15",
     "device": "valve_index",
     "raw": 4.09,
-    "corrected": 3.26,
-    "raw_s": 1.005,
-    "corrected_s": 1.007
+    "corrected": 3.26
    },
    {
     "id": "MIC16",
     "device": "valve_index",
     "raw": 2.79,
-    "corrected": 2.1,
-    "raw_s": 0.999,
-    "corrected_s": 1.005
+    "corrected": 2.1
    },
    {
     "id": "MOC02",
     "device": "odyssey_plus",
     "raw": 13.21,
-    "corrected": 9.21,
-    "raw_s": 0.995,
-    "corrected_s": 0.985
+    "corrected": 9.21
    },
    {
     "id": "MOC05",
     "device": "odyssey_plus",
     "raw": 64.41,
-    "corrected": 21.77,
-    "raw_s": 0.929,
-    "corrected_s": 0.976
+    "corrected": 21.77
    },
    {
     "id": "MOC08",
     "device": "odyssey_plus",
     "raw": 35.74,
-    "corrected": 9.94,
-    "raw_s": 0.958,
-    "corrected_s": 1.006
+    "corrected": 9.94
    },
    {
     "id": "MOC11",
     "device": "odyssey_plus",
     "raw": 13.42,
-    "corrected": 9.91,
-    "raw_s": 0.977,
-    "corrected_s": 0.983
+    "corrected": 9.91
    }
   ],
   "online_raw": [
@@ -767,8 +557,6 @@
     "baseline": 7.23,
     "treatment": 6.47,
     "wins": 20,
-    "losses": 4,
-    "p": 0.00057,
     "values": {
      "MGC04": 3.44,
      "MGC05": 9.26,
@@ -829,8 +617,6 @@
     "baseline": 10.9,
     "treatment": 6.42,
     "wins": 23,
-    "losses": 1,
-    "p": 2.4e-07,
     "values": {
      "MGC04": 6.05,
      "MGC05": 9.92,
@@ -891,8 +677,6 @@
     "baseline": 7.53,
     "treatment": 6.47,
     "wins": 21,
-    "losses": 3,
-    "p": 3.9e-06,
     "values": {
      "MGC04": 6.23,
      "MGC05": 6.18,
@@ -947,10 +731,6 @@
     }
    }
   ],
-  "beats_every_online": {
-   "k": 20,
-   "n": 24
-  },
   "online_corrected": [
    {
     "key": "td",
@@ -958,9 +738,7 @@
     "n": 24,
     "baseline": 6.47,
     "treatment": 6.45,
-    "wins": 7,
-    "losses": 17,
-    "p": 0.011
+    "wins": 7
    },
    {
     "key": "imu",
@@ -968,9 +746,7 @@
     "n": 24,
     "baseline": 6.52,
     "treatment": 6.19,
-    "wins": 3,
-    "losses": 21,
-    "p": 0.0025
+    "wins": 3
    },
    {
     "key": "imu_td",
@@ -978,9 +754,7 @@
     "n": 24,
     "baseline": 6.47,
     "treatment": 6.49,
-    "wins": 4,
-    "losses": 20,
-    "p": 0.0035
+    "wins": 4
    }
   ]
  },
@@ -991,16 +765,6 @@
    "mvis_td_ms": -0.1,
    "ov_td_ms": -0.17,
    "ov_td_corrected_ms": -0.03,
-   "mvis_da_pct": [
-    5.55,
-    5.88,
-    6.51
-   ],
-   "ov_da_pct": [
-    3.46,
-    5.63,
-    5.68
-   ],
    "ov_reached": 0.76,
    "n": 8
   },
@@ -1010,16 +774,6 @@
    "mvis_td_ms": -1.32,
    "ov_td_ms": -1.13,
    "ov_td_corrected_ms": 0.05,
-   "mvis_da_pct": [
-    0.75,
-    1.13,
-    1.04
-   ],
-   "ov_da_pct": [
-    0.4,
-    0.61,
-    0.73
-   ],
    "ov_reached": 0.54,
    "n": 12
   },
@@ -1029,16 +783,6 @@
    "mvis_td_ms": -1.48,
    "ov_td_ms": -1.22,
    "ov_td_corrected_ms": 0.03,
-   "mvis_da_pct": [
-    0.95,
-    0.77,
-    1.39
-   ],
-   "ov_da_pct": [
-    0.86,
-    0.73,
-    1.28
-   ],
    "ov_reached": 0.74,
    "n": 4
   }
