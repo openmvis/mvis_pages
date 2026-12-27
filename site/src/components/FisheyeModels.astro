@@ -1,8 +1,8 @@
 ---
-// The fisheye model page (/benchmark/fisheye-models/): the real-lens dot plot, the lens table and the simulated-bench
+// The fisheye model page (/benchmark/fisheye-models/): the real-lens dot plot, the lens table, the rim table and the simulated-bench
 // grid, all from data/fisheye/models.json (written by the export in the fisheye study). Rendered at build time.
 import data from '../data/fisheye/models.json';
-interface Props { part: 'plot' | 'lenses' | 'sim' }
+interface Props { part: 'plot' | 'lenses' | 'rim' | 'sim' }
 const { part } = Astro.props;
 
 const SHOWN = [['eucm', 'EUCM'], ['double_sphere', 'double sphere'], ['omni_radtan', 'omni-radtan']] as const;
@@ -134,6 +134,35 @@ const px = (c: any) => !c ? '–' : c.median === null ? 'fail' : c.median >= 10 
   tie. Bold: more than {TIE} % lower error than kb4; grey: within ±{TIE} %, a tie. † the model failed on one camera
   of this lens; the change is over the others. Board reach: the largest corner angle off axis (– where not
   measured). equidistant gives the same pixels as kb4 where it was run and is not shown.</p>
+</div>
+)}
+
+{part === 'rim' && (
+<div class="fm-table">
+<p class="fm-swipe">Scroll sideways for all columns →</p>
+<div class="fm-scroll">
+<table class="fm-lens">
+  <thead>
+    <tr><th rowspan="2">Lens</th><th rowspan="2" class="fm-num">kb4 median past 70° (px)</th><th colspan="3" class="fm-grp">change against kb4</th></tr>
+    <tr>{SHOWN.map(([, n], k) => <th class={`fm-num${k === 0 ? ' fm-gl' : ''}`}>{n}</th>)}</tr>
+  </thead>
+  <tbody>
+    {lenses.filter((l) => l.rim).map((l) => (
+      <tr>
+        <td>{l.name}<br /><span class="fm-sub">{l.dataset}</span></td>
+        <td class="fm-num">{l.rim.models.kb4.median_px.toFixed(3)}</td>
+        {SHOWN.map(([m], k) => {
+          const v = l.rim.models[m], p = v.vs_kb4_pct;
+          return <td class={`fm-num${k === 0 ? ' fm-gl' : ''}${p < -TIE ? ' fm-better' : Math.abs(p) <= TIE ? ' fm-tie' : ''}`}>
+            {pct(p)}{Math.abs(p) > TIE && <span class="fm-sub fm-dpx">{dpx(v)}</span>}</td>;
+        })}
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<p class="fm-note">Corners past 70° off axis, found by edge views in both the kb4 and the omni-radtan run within 0.5 px, on
+  recordings left out of the fit. Lenses with at least 1,000 such corners. Bold and grey as in the table above.</p>
 </div>
 )}
 
