@@ -1,0 +1,101 @@
+---
+// Camera-model figure 1, pinhole + radtan (conventions: geometry.ts header). (a) Side view: a ray at 40° goes through the centre O
+// and meets the image plane z = 1 at tan θ; radtan moves that point inward to the pixel. A ray at 100° (and the 90°
+// direction) never meets the plane. (b) Image radius r / f against θ: tan θ and the radtan curve, the field to the image
+// corner shaded, both curves leaving the plot before 90°. All coordinates come from geometry.ts at build time.
+import ModelFigure from './ModelFigure.astro';
+import RadiusPlot from './RadiusPlot.astro';
+import {
+  DEG, RADTAN, arc, fmt, pinholeConstruction, plotFrame, rayAt, svgId,
+} from './geometry.ts';
+
+// ---- facts for this lens (published radtan calibration, 752 × 480 image, fx 458.654, cx 367.215, cy 248.375) ----
+// Farthest image corner: (752 − 367.2, 248.4) / 458.654 → distorted radius ≈ 0.999 (fy = 457.3) → θ ≈ 53.9°.
+// radtan factor 1 + k1 r² + k2 r⁴ > 1 once r² > −k1 / k2 = 3.83, so the curve crosses tan θ at θ = atan(1.957) ≈ 62.9°.
+const FIELD_DEG = 54;
+const CROSS_DEG = Math.atan(Math.sqrt(-RADTAN.k1 / RADTAN.k2)) / DEG;
+
+// ---- panel (a): side view, x right = off axis, z up = optical axis ----
+const U = 100;                                   // SVG px per normalised unit
+const O = { x: 130, y: 205 };                    // projection centre
+const X = (x: number) => O.x + x * U;
+const Z = (z: number) => O.y - z * U;
+const THETA = 40 * DEG;
+const c = pinholeConstruction(THETA)!;           // hit = tan θ (pinhole), m = radtan radius
+const ideal = { x: X(c.hit), y: Z(c.planeZ) };
+const pixel = { x: X(c.m!), y: Z(c.planeZ) };
+const [px, , pz] = rayAt(THETA);
+const P = { x: X(2 * px), y: Z(2 * pz) };        // 3D point on the ray, 2 units from O
+const mid = { x: (P.x + ideal.x) / 2, y: (P.y + ideal.y) / 2 };
+const WIDE = 100 * DEG;
+const [qx, , qz] = rayAt(WIDE);
+const Q = { x: X(1.6 * qx), y: Z(1.6 * qz) };    // 3D point at 100°: behind the camera (z < 0)
+const qmid = { x: (Q.x + O.x) / 2, y: (Q.y + O.y) / 2 };
+const arcTheta = arc(O.x, O.y, 32, 0, THETA);
+const thetaLabel = { x: O.x + 44 * Math.sin(THETA / 2), y: O.y - 44 * Math.cos(THETA / 2) + 4 };
+const arcWide = arc(O.x, O.y, 20, 0, WIDE);
+const arrow = svgId('pinhole_radtan', 'arrow');
+const arrowA = svgId('pinhole_radtan', 'arrow-a');
+
+// ---- panel (b): r / f against θ (RadiusPlot); the crossing with tan θ ----
+const F = plotFrame();
+const cross = { x: F.sx(CROSS_DEG), y: F.sy(Math.tan(CROSS_DEG * DEG)) };
+
+const caption =
+  'A pinhole sends every ray through one centre onto a flat image, so a ray at angle $\\theta$ lands at radius ' +
+  '$f\\tan\\theta$ and straight lines stay straight. That radius runs off to infinity at 90°, so a ray at or past ' +
+  '90° gets no pixel (a). The radtan part scales the pinhole point by $1 + k_1 r^2 + k_2 r^4$ for a lens that bends ' +
+  'lines a little, and $p_1, p_2$ shift it for lens elements slightly off centre. It holds only inside the field it ' +
+  `was fitted on, here to the image corner at ${FIELD_DEG}°; past it the curve runs away and crosses $\\tan\\theta$ ` +
+  `at ${fmt(CROSS_DEG, 0)}°.`;
+---
+
+<ModelFigure title="pinhole + radtan" caption={caption}>
+  <svg slot="geometry" viewBox="0 0 320 260" role="img"
+    aria-label={`Side view of a pinhole camera. A ray from a 3D point at 40 degrees off the optical axis passes through the centre O and meets the image plane at tan theta; radtan moves the pixel a little towards the axis. A ray at 100 degrees, past the 90 degree line, never meets the image plane, so it has no pixel.`}>
+    <defs>
+      <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="hd" d="M0,0 L10,5 L0,10 z" />
+      </marker>
+      <marker id={arrowA} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path class="hda" d="M0,0 L10,5 L0,10 z" />
+      </marker>
+    </defs>
+    {/* optical axis and the 90° direction */}
+    <line class="gd" x1={O.x} y1="240" x2={O.x} y2="18" />
+    <text class="ts te" x={O.x - 6} y="14">optical axis</text>
+    <line class="mk" x1={O.x} y1={O.y} x2="306" y2={O.y} />
+    <text class="ts te" x="306" y={O.y - 6}>90°</text>
+    {/* image plane z = 1 */}
+    <line class="ln" x1="14" y1={fmt(Z(1))} x2="306" y2={fmt(Z(1))} />
+    <text class="ts" x="14" y={fmt(Z(1) - 6)}>image plane</text>
+    {/* ray at 40°: 3D point → O, crossing the plane at tan θ */}
+    <line class="ln" x1={fmt(P.x)} y1={fmt(P.y)} x2={O.x} y2={O.y} />
+    <path class="ln" d={`M${fmt(P.x)},${fmt(P.y)} L${fmt(mid.x)},${fmt(mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(P.x)} cy={fmt(P.y)} r="3.5" />
+    <text class="ts te" x={fmt(P.x - 8)} y={fmt(P.y - 2)}>3D point</text>
+    <path class="ln thin" d={arcTheta} />
+    <text class="t ti tm" x={fmt(thetaLabel.x)} y={fmt(thetaLabel.y)}>θ</text>
+    {/* pinhole hit (open ring) and the radtan pixel (accent dot), with radtan's inward shift */}
+    <path class="ac" d={`M${fmt(ideal.x)},${fmt(ideal.y + 9)} L${fmt(pixel.x + 3)},${fmt(pixel.y + 9)}`} marker-end={`url(#${arrowA})`} />
+    <circle class="ln fb" cx={fmt(ideal.x)} cy={fmt(ideal.y)} r="4" />
+    <circle class="fa" cx={fmt(pixel.x)} cy={fmt(pixel.y)} r="4" />
+    <text class="ta te" x={fmt(pixel.x - 6)} y={fmt(pixel.y - 7)}>radtan</text>
+    <text class="ts" x={fmt(ideal.x + 10)} y={fmt(ideal.y + 22)}>tan θ</text>
+    {/* ray at 100°: from a point behind the camera, never meets the plane */}
+    <line class="gd dash" x1={fmt(Q.x)} y1={fmt(Q.y)} x2={O.x} y2={O.y} />
+    <path class="gd" d={`M${fmt(Q.x)},${fmt(Q.y)} L${fmt(qmid.x)},${fmt(qmid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(Q.x)} cy={fmt(Q.y)} r="3.5" />
+    <path class="gd thin" d={arcWide} />
+    <circle class="dot" cx={O.x} cy={O.y} r="2.6" />
+    <text class="t te" x={O.x - 7} y={O.y + 16}>O</text>
+    <text class="ts te" x="308" y="252">100°: never meets the plane</text>
+  </svg>
+
+  <RadiusPlot slot="plot" model="pinhole_radtan" label="radtan" bandTo={FIELD_DEG}
+    bandLabel={`image corner (${FIELD_DEG}°)`} noPixel bandLabelTop labelXY={{ x: F.sx(48) + 2, y: 170 }}
+    aria={`Image radius over focal length against incidence angle, 0 to 110 degrees. The dashed tan theta reference and the solid radtan curve start together; radtan stays below tan theta up to the image corner at ${FIELD_DEG} degrees, crosses it at ${fmt(CROSS_DEG, 0)} degrees and leaves the plot before 70 degrees. From 90 degrees on there is no pixel.`}>
+    <circle class="dot" cx={fmt(cross.x)} cy={fmt(cross.y)} r="3" />
+    <text class="ts te hl" x={fmt(cross.x - 7)} y={fmt(cross.y + 4)}>{`${fmt(CROSS_DEG, 0)}°`}</text>
+  </RadiusPlot>
+</ModelFigure>
