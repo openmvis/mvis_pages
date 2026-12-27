@@ -12,7 +12,7 @@
  * frontmatter; see src/components/Head.astro.
  * Sidebar bumped slightly to fit the longest menu labels. */
 :root {
-  --sl-content-width: 60rem;        /* default 45rem; `wide: true` → 72rem */
+  --sl-content-width: 60rem;        /* default 45rem; `wide: true` pages grow, see --wide below */
   --sl-sidebar-width: 19.5rem;      /* default 18.75rem */
   --sl-color-accent: #1f5fae;
   --sl-color-accent-low: #e3ecf8;
@@ -23,6 +23,21 @@
  * narrows. Pages without a TOC (Leaderboard, homepage) keep their width. */
 @media (min-width: 72rem) and (max-width: 100rem) {
   :root[data-has-toc] { --sl-content-width: 48rem; }
+}
+
+/* `wide: true` pages (Head.astro sets --wide: 1) above 100rem: up to 12rem more column, taken from the TOC's spare room,
+ * which keeps at least 15rem. Starlight splits the free space around the column, so widening it would also move its left
+ * edge; the two widths below are Starlight's own (TwoColumnContent) with the extra on the right only, so titles stay
+ * put from page to page. Prose keeps the 60rem measure. */
+@media (min-width: 100.0625rem) {
+  :root[data-has-toc] {
+    --wide-extra: calc(var(--wide, 0) * clamp(0rem, 50vw - 45rem, 12rem));
+    --toc-width: calc(var(--sl-sidebar-width) + (100% - 60rem - var(--sl-sidebar-width)) / 2 - var(--wide-extra));
+  }
+  /* set here, not on :root: the header's search box lines up with the title through the same variable */
+  :root[data-has-toc] .main-pane { width: calc(100% - var(--toc-width)); --sl-content-width: calc(60rem + var(--wide-extra)); }
+  :root[data-has-toc] .right-sidebar-container { width: var(--toc-width); }
+  :root[data-has-toc] .sl-markdown-content > :is(p, ul, ol, dl) { max-width: 60rem; }
 }
 
 /* Leaderboard (the one page without a TOC): Starlight centres a TOC-less column in all the space right of the sidebar,

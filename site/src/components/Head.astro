@@ -4,7 +4,7 @@
 // The site defaults to a ~60rem prose measure so Concepts/Guides/Tutorial pages
 // read at a comfortable line length (COLMAP's narrow measure, uv's calm body).
 // Pages that carry wide tables, gallery grids, or the leaderboard embed set
-// `wide: true` in frontmatter and get the original 72rem column back.
+// `wide: true` in frontmatter and get up to 72rem; custom.css reads the --wide flag set here.
 //
 // Also: the share image (og:image, a crop of our own VI-Rig photo, public/og/) on every page, and JSON-LD
 // for search engines and LLMs on the homepage and the VI-Rig dataset pages. Every JSON-LD value is a fact
@@ -15,7 +15,6 @@ import Default from '@astrojs/starlight/components/Head.astro';
 const route = Astro.locals.starlightRoute;
 const data = route.entry.data as any;
 const wide = data.wide === true;
-const sensor = Boolean(data.sensor || data.example);
 
 const SITE = 'https://openmvis.com';
 const ogImage = `${SITE}/og/openmvis.jpg`;
@@ -101,5 +100,4 @@ const ld = jsonLd && JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 <meta name="twitter:image" content={ogImage} />
 {ld && <script type="application/ld+json" set:html={ld} />}
 <script is:inline data-goatcounter="https://openmvis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-{wide && <style is:inline>{':root{--sl-content-width:72rem}'}</style>}
-{sensor && <style is:inline>{'@media (max-width:44rem){.sl-markdown-content h2{font-size:1.5rem}}'}</style>}
+{wide && <style is:inline>:root{--wide:1}</style>}
