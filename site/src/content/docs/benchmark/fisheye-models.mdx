@@ -6,11 +6,6 @@ wide: true
 ---
 
 import FisheyeModels from '../../../components/FisheyeModels.astro';
-import Pinhole from '../../../components/model-figs/Pinhole.astro';
-import Kb4 from '../../../components/model-figs/Kb4.astro';
-import Eucm from '../../../components/model-figs/Eucm.astro';
-import DoubleSphere from '../../../components/model-figs/DoubleSphere.astro';
-import OmniRadtan from '../../../components/model-figs/OmniRadtan.astro';
 
 This page shows which fisheye camera model fits which wide lens: `kb4`, `eucm`, `double_sphere` and `omni_radtan`,
 on 17 public lenses and 420 simulated cases. Use it to pick `distortion_model`. You need nothing to run here; the
@@ -50,21 +45,8 @@ More: [Camera model](/concepts/camera-model/) and [Why kb4 for fisheye](/why/kb4
 
 ## What each model does
 
-A pinhole's image radius $f\tan\theta$ runs off to infinity as $\theta$ nears 90°, so a ray at or past 90° gets no pixel. The
-kb4 model makes the radius a polynomial in the angle. Omni-radtan, EUCM and double sphere put the ray on a sphere and
-project it from a centre moved back along the axis.
-
-In each figure, (a) follows two rays, 45° and 100° off the axis, to the image and (b) shows the image radius, over the
-focal length at the axis, against the angle off the axis. The thin $\theta$ line in (b) is the equidistant ideal
-$r = f\theta$. We draw pinhole + radtan with a normal lens and the four fisheye models with their fits to one 195° lens. On
-this lens the four fisheye fits give nearly the same curve in (b) up to the lens edge: they differ in how they get
-there (a) and past the data.
-
-<Pinhole />
-<Kb4 />
-<OmniRadtan />
-<Eucm />
-<DoubleSphere />
+How each model takes a ray to a pixel, with one figure per model:
+[Camera model, projection equations](/concepts/camera-model/#projection-equations).
 
 ## The setup
 
