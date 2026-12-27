@@ -21764,10 +21764,10 @@ Pinhole + radial-tangential | radtan | Brown–Conrady | k1 k2 p1 p2 | Normal le
 Kannala–Brandt KB4 | kb4 (also fisheye, kannala_brandt) | Kannala–Brandt, $\theta$ from atan2 | k1 k2 k3 k4 | Fisheye, including corners past 90° |
 Equidistant | equidistant | Kannala–Brandt on $X/Z, Y/Z$ | k1 k2 k3 k4 | Fisheye with every corner under 90° |
 FOV | fov | Devernay–Faugeras | omega | Wide-angle, one parameter |
-Double Sphere | double_sphere | Usenko et al. (Basalt) | xi alpha | Very wide field of view |
-EUCM | eucm | Khomutenko et al. | alpha beta | Very wide field of view |
 UCM | ucm | Unified model (Mei), $\alpha$ form | alpha | Very wide field of view; Kalibr omni / none |
 Omni + radtan | omni_radtan | Mei, experimental | xi k1 k2 p1 p2 | Catadioptric, ultra-wide |
+EUCM | eucm | Khomutenko et al. | alpha beta | Very wide field of view |
+Double Sphere | double_sphere | Usenko et al. (Basalt) | xi alpha | Very wide field of view |
 
 Every model shares the four intrinsics $f_u, f_v, c_u, c_v$ (fx fy cx cy).
 The distortion coefficients follow them.
@@ -21780,6 +21780,16 @@ cameras :
 distortion_model : kb4
 
 ## Projection equations
+
+A pinhole’s image radius $f\tan\theta$ runs off to infinity as $\theta$ nears 90°, so a ray at or past 90° gets no
+pixel. kb4 makes the radius a polynomial in the angle. omni_radtan, eucm and double_sphere put the ray on a sphere
+and project it from a centre moved back along the axis.
+
+In each model’s figure, (a) follows two rays, 45° and 100° off the axis, to the image and (b) shows the image
+radius, over the focal length at the axis, against the angle off the axis. The thin $\theta$ line in (b) is the
+equidistant ideal $r = f\theta$. We draw radtan with a normal lens and the fisheye models with their fits to one
+195° lens. Up to the lens edge their (b) curves nearly overlap: they differ in how they get there (a) and past the
+data.
 
 Each model ends with the same affine step from a normalised point
 $[m_x\ m_y]^\top$ to pixels:
@@ -21797,6 +21807,12 @@ corners:
 
 ### radtan
 
+(a) How two rays reach the image
+
+(b) Image radius against incidence angle
+
+pinhole + radtan. A pinhole sends every ray through one centre onto a flat image, so a ray at angle $\theta$ lands at radius $f\tan\theta$ and straight lines stay straight. That radius runs off to infinity at 90°, so a ray at or past 90° gets no pixel (a). The radtan part scales the pinhole point by $1 + k_1 r^2 + k_2 r^4$ for a lens that bends lines a little, and $p_1, p_2$ shift it for lens elements slightly off centre. It holds only inside the field it was fitted on, here to the image corner at 54°; past it the curve runs away and crosses $\tan\theta$ at 63°.
+
 Source: src/mvis/camera/pinhole_radtan.py (GTSAM Cal3DS2).
 
 $x = \frac{X}{Z},\quad y = \frac{Y}{Z},\quad r^2 = x^2 + y^2$
@@ -21807,6 +21823,12 @@ m_y &= y\,(1 + k_1 r^2 + k_2 r^4) + p_1\,(r^2 + 2y^2) + 2 p_2 x y
 Valid: $Z > 0$.
 
 ### kb4 and equidistant
+
+(a) The angle becomes the radius
+
+(b) Image radius against incidence angle
+
+kb4. A fisheye lens is built so that the image radius grows about in step with the angle, $r \approx f\theta$. The kb4 model uses the angle itself: the arc (length $\theta$) is laid flat, then the polynomial $\theta_d = \theta(1 + k_1\theta^2 + k_2\theta^4 + k_3\theta^6 + k_4\theta^8)$ moves it to $\theta_d$, and the pixel sits at radius $f\theta_d$. So a ray at or past 90° still gets a pixel, and the four coefficients bend the straight line $r = f\theta$ to the real lens. The equidistant model uses the same polynomial but goes through the flat image first, so it stops at 90°.
 
 Both use the Kannala–Brandt odd polynomial in the incidence angle $\theta$
 (the angle of the ray off the optical axis):
@@ -21847,26 +21869,11 @@ On the optical axis the scale $r_d / r_u$ is its limit $2\tan(\omega/2)/\omega$.
 As $\omega \to 0$ the model becomes a plain pinhole.
 Valid: $Z > 0$.
 
-### double_sphere
-
-Source: src/mvis/camera/double_sphere.py.
-
-$d_1 = \lVert \mathbf{P} \rVert, \qquad
-d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}$
-$w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
-Valid: $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
-
-### eucm
-
-Source: src/mvis/camera/eucm.py.
-
-$d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
-w = \alpha\, d + (1 - \alpha) Z, \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
-Valid: $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
-
 ### ucm
+
+The unified sphere model was made for cameras that look into a curved mirror. The ray goes onto a unit sphere
+and is projected from a centre moved back along the axis, which stands in for the mirror’s shape. Moving the
+centre back lets a ray past 90° reach the image. UCM has no figure of its own; see the EUCM figure.
 
 Source: src/mvis/camera/ucm.py.
 UCM is EUCM with $\beta = 1$:
@@ -21885,6 +21892,12 @@ $\xi = \frac{\alpha}{1 - \alpha}, \qquad \gamma = \frac{f}{1 - \alpha}$
 
 ### omni_radtan (experimental)
 
+(a) A unit sphere seen from a centre $\xi$ behind it
+
+(b) Image radius against incidence angle
+
+omni-radtan. Omni-radtan is UCM in $\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is projected from a centre $C$ moved back along the axis by $\xi$, so a ray past 90° reaches the image (a); $\xi = 1.8$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° pixel by 2.8 px), but going back from a pixel to a ray needs a numerical search. Past 124° the radius shrinks again and two rays share a pixel.
+
 Source: src/mvis/camera/omni_radtan.py.
 A projection onto the unit sphere with mirror parameter $\xi$, then radtan
 distortion on the normalised plane:
@@ -21894,6 +21907,39 @@ x = \frac{X}{Z + \xi d}, \quad y = \frac{Y}{Z + \xi d}$
 then $m_x, m_y$ from $x, y$ exactly as in radtan.
 Valid: $Z + \xi d > 0$. Expected range: $\xi \in [0, 5]$.
 This is Kalibr’s omni / radtan.
+
+### eucm
+
+(a) Ellipsoid, then a centre moved back
+
+(b) Image radius against incidence angle
+
+EUCM. EUCM keeps the sphere and the moved-back centre but drops radtan: its two shape parameters, $\alpha$ and $\beta$, are its whole distortion model, so going from a pixel back to a ray is a direct formula, not a numerical search. $\beta$ stretches the sphere into an ellipsoid $\beta x^2 + z^2 = 1$, a second shape knob next to how far the centre moves back. Here $\alpha = 0.63$ moves $C$ back by $\alpha/(1-\alpha) = 1.69$, and $\beta = 1.05$ barely changes the sphere on this lens. Past 127° the radius shrinks again and two rays share a pixel.
+
+Source: src/mvis/camera/eucm.py.
+
+$d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
+w = \alpha\, d + (1 - \alpha) Z, \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
+Valid: $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
+
+### double_sphere
+
+(a) Two spheres, then a centre moved back
+
+(b) Image radius against incidence angle
+
+double sphere. Going from a pixel back to a ray is slow with kb4: it needs trigonometry and a numerical search for $\theta$, and tracking and SLAM do that for every point in every frame. Double sphere was made for that: two shape parameters, $\xi$ and $\alpha$, are its whole distortion model, and both directions are direct formulas with only square roots, while it fits most fisheye lenses about as well as kb4 (in our fisheye comparison it ties kb4 on 12 of 17 lenses). The ray meets sphere 1 at $S_1$, moves onto a second unit sphere at $S_2$, and is projected from $C$, $\alpha/(1-\alpha) = 1.45$ behind the centre of sphere 2; the second sphere is a second shape knob, like EUCM's $\beta$, and here $\xi = −0.18$ puts its centre 0.18 towards the scene, so $S_1 \approx S_2$. Past 126° the radius shrinks again and two rays share a pixel.
+
+Source: src/mvis/camera/double_sphere.py.
+
+$d_1 = \lVert \mathbf{P} \rVert, \qquad
+d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}$
+$w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
+Valid: $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
+
+How it compares with kb4 on 17 real lenses: Fisheye models compared.
 
 All projection kernels outside GTSAM are in
 src/mvis/calibration/factors/custom_projections.py,
@@ -25455,146 +25501,6 @@ defines the metrics.
 pull-request rules and the licence header for new files
 
 - Governance
-
-
----
-
-# Submit a dataset | OpenMVIS
-
-URL: https://openmvis.com/contribute/submit-dataset/
-
-Use this page to give us a calibration recording of your rig. A rig we have not
-seen is worth more than another run on one we have. We credit every dataset we
-host.
-
-The steps:
-
-- Check that it is usable.
-
-- Package it in a format MVIS reads.
-
-- Write a dataset card.
-
-- Choose the licence.
-
-- Send it.
-
-## 1. Check that it is usable
-
-We can only calibrate from a recording that has:
-
-- Raw sensor streams: no rectified (pre-undistorted) images and no
-vendor-corrected IMU output. The IMU (inertial measurement unit) is the
-gyroscope and accelerometer. A correction we cannot undo hides the intrinsics,
-the sensor’s own parameters, so they cannot be calibrated.
-
-- A calibration board in view for most of the recording. MVIS reads
-AprilGrid, chessboard, ArUco and ChArUco boards. See Set up the board.
-
-- Motion on every axis: rotation about all three axes and translation along
-them, not just one kind. See Record the dataset
-and Degeneracy.
-
-- Timestamps from one clock for all streams, or a stated offset between
-clocks.
-
-Run mvis inspect <path> on your recording before you send it. It reports
-which MVIS modes can read it, each camera stream (rate, resolution, encoding),
-each IMU stream (rate, units, timestamp order) and how long the camera and IMU
-streams overlap.
-
-## 2. Package it
-
-MVIS reads these inputs. Pick one that fits what you recorded:
-
-- ROS1 bag: Image messages, or PNG or JPEG CompressedImage. Reading it
-needs no ROS install.
-
-- ROS2 bag.
-
-- EuRoC / ASL folder: the mav0 layout used by EuRoC and TUM-VI.
-
-- Image folder, or timestamped images: camera only. These carry no IMU
-data, so use one of the formats above for a camera–IMU recording.
-
-mvis inspect lists the modes (cam, cam-imu) that can read your
-recording.
-
-Configuration lists the input fields for each.
-
-MVIS does not read video files. Convert video to images first.
-
-Send these details with the data:
-
-Item | What to give |
-Board | type, rows and columns, tag or square size in metres, tag spacing, tag family |
-Sensors | model, rate, resolution and topic of each camera and IMU |
-Shutter | global or rolling for each camera; for rolling shutter, the readout direction if you know it |
-Timing | hardware-synchronised or not, and how timestamps are taken |
-Reference | any existing calibration, and the tool that produced it |
-
-Send a reference calibration even if it is rough, and say how you got it. Then a
-method can be checked against your recording, not only run on it.
-
-## 3. Write a dataset card
-
-Add one short page (a README.md) next to the data:
-
-- Rig: what it is and what makes it different.
-
-- Recording: how and where you recorded it.
-
-- Known problems: dropped frames, clock jumps, saturated IMU segments,
-streams synchronised in software.
-
-- Licence: the licence, and how to cite the data.
-
-- Contact: who answers questions about it.
-
-Say what is wrong with it
-The known-problems section matters most. A documented flaw leaves a usable
-dataset. An undocumented one gives results nobody can explain, and every later
-user repeats the same debugging.
-
-## 4. Licence
-
-The licence must let us publish results computed on the data. For us to host a
-copy, it must also allow redistribution.
-
-- Hosted by us: recordings we host in the Hugging Face dataset
-calibench-vi/community
-use the same licence as every recording listed on
-License. Downloads need no account.
-
-- Hosted by you: if your data must stay under another licence, keep it where
-it is. We add a download recipe that points to your copy.
-
-- People and private spaces: blur faces, screens, documents and anything
-else private before you send the data. We do not publish recordings that
-still show them.
-
-- Your rights: you must own the data or have the right to grant the licence.
-
-## 5. Send it
-
-Open an issue on openmvis/mvis_pages.
-In it:
-
-- describe the rig in one or two sentences
-
-- link the data (any download link works)
-
-- attach or link the dataset card
-
-We reply on the issue and arrange hosting from there. Data we host ends up in
-calibench-vi/community;
-open the request on the issue tracker, not there.
-
-## Credit
-
-We credit every dataset we host. What that includes is listed in
-Governance › Credit. To send results on an
-existing dataset instead, see Submit results.
 
 
 ---
