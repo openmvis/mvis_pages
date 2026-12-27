@@ -380,6 +380,7 @@ ALG AVS115D-Y | CC BY 4.0 | ALG Tech | 2026-11-26 |
 ALG AVS111C-Y | CC BY 4.0 | ALG Tech | 2026-11-26 |
 Looper Insight 9, robot-arm recordings | CC BY 4.0 | Looper Robotics | 2026-11-26 |
 Looper Insight 9, chessboard recordings | CC BY 4.0 | OpenMVIS | 2026-11-26 |
+Looper Insight 9, circle-grid and chessboard recordings of 2026-12-20 | CC BY 4.0 | OpenMVIS | 2026-12-26 |
 Stereolabs ZED 2 | CC BY 4.0; as stated in the WHUVID paper; cite it | WHUVID authors (Wuhan University) | 2026-11-17 |
 Valve Index | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora / TUM, Monado SLAM Datasets | upstream |
 HP Reverb G2 | CC BY 4.0; recording in calibench-vi/datasets, converted/ | Collabora / TUM, Monado SLAM Datasets | upstream |
@@ -942,6 +943,7 @@ AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (ratio), tag_family
 Chessboard | chessboard | rows, cols (inner corners), square_size (m) | — |
 ArUco | aruco | rows, cols, marker_size, marker_separation, aruco_dict | aruco |
 ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict | aruco |
+Circle grid | dotboard | rows (odd), cols, square_size (m), dot_diameter (m) | — (MVIS 0.5.0 or later) |
 
 A Kalibr AprilGrid target YAML loads in Python with
 mvis.detection.apriltag_board.AprilTagBoard.from_kalibr_yaml; in a config,
@@ -1320,19 +1322,25 @@ Chessboard 10 × 7 squares
 
 ChArUco 14 × 9 squares
 
+Circle grid 5 × 7
+
 We recorded the calibration motion with the first two boards. The third is
-a ChArUco board (see below). You can download all three as images with configs in
+a ChArUco board (see below). The fourth is a circle grid, OpenCV’s asymmetric
+circles grid (MVIS 0.5.0 or later). You can download all four as images with configs in
 section 5. Each board type needs these fields:
 
 Board | board_type | Required fields |
 AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (gap ÷ tag size), tag_family |
 Chessboard | chessboard | rows, cols (inner corners), square_size (m) |
 ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict |
+Circle grid | dotboard | rows (rows of dots, odd), cols (dots per row), square_size (m, OpenCV’s spacing: dots in a row are 2 × this apart), dot_diameter (m) |
 
 - Which to pick: an AprilGrid still gives corners when part of it is out of view. A chessboard has to be
 fully in view. A ChArUco board, a chessboard with a marker in each white square, gives chessboard corners
 and still works when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if
-you want to compare with them.
+you want to compare with them. A circle grid gives each point from a whole dot’s edge, so its points are very
+precise, and it shows well on a screen. Like the chessboard it has to be fully in view, and its rows must be
+odd so the dots keep their order when the board is upside down.
 
 - AprilGrid tags: tag_family: t36h11 is the Kalibr AprilGrid, which has a 2-bit black border round each
 tag. Use t36h11b1 for standard AprilTag 3 tags, which have a 1-bit border.
@@ -1457,13 +1465,14 @@ camera–IMU runs you can change it with solve.board_height_sigma (in m). Camera
 
 ## 5. No printer? Use a screen board
 
-You can show the board on a monitor. We made three full-screen images for a 2560 × 1440 monitor, with configs
+You can show the board on a monitor. We made four full-screen images for a 2560 × 1440 monitor, with configs
 for MVIS and, for the first two, Kalibr:
 
 Board | Size | Downloads |
 AprilGrid 6 × 6 | tag36h11, tag 43.47 mm, spacing 0.3 | image (PNG, 75 KB) · MVIS config · Kalibr config |
 Chessboard 10 × 7 squares | 9 × 6 inner corners, square 43.47 mm | image (PNG, 30 KB) · MVIS config · Kalibr config |
 ChArUco 14 × 9 squares | DICT_5X5_250, square 39.12 mm (144 px), marker 29.34 mm (108 px) | image (PNG, 8 KB) · MVIS config |
+Circle grid 5 × 7 dots | spacing 46.46 mm (171 px), dots 23.37 mm (86 px), white ruler marks in three far dots | image (PNG, 43 KB) · MVIS config |
 
 How to show them:
 
@@ -1472,11 +1481,13 @@ How to show them:
 - Turn off display scaling and zoom, so one image pixel is one screen pixel.
 
 - Measure one tag or square with a ruler. On our monitor, 160 px (one tag or one square) is 43.47 mm, the
-size in the configs. The ChArUco squares are 144 px (39.12 mm), so the whole board fits on the screen.
+size in the configs. The ChArUco squares are 144 px (39.12 mm), so the whole board fits on the screen. On
+the circle grid, measure between the white marks: 371.7 mm across a row, 278.8 mm down a column.
 
 - If yours differs, put your size in the config:
 
-- MVIS: tag_size or square_size (for the ChArUco board also marker_size, 0.75 of the square).
+- MVIS: tag_size or square_size (for the ChArUco board also marker_size, 0.75 of the square; for
+the circle grid also dot_diameter, with the same scale).
 
 - Kalibr: tagSize, or rowSpacingMeters and colSpacingMeters.
 
@@ -13000,7 +13011,7 @@ Browse this folder on the Hub.
 
 Configs, results and other files: 65 files, 79.1 MB
 File | Size |
-README.md | 6.3 kB |
+README.md | 6.4 kB |
 april.yaml | 76 B |
 config/cam_imu.yaml | 916 B |
 config/cam_only_cam0.yaml | 633 B |
@@ -14387,16 +14398,18 @@ Calibrated field of view | cam0 96° × 113° · cam1 96° × 113° · cam2 ~149
 
 ## Dataset
 
-All recordings | Looper Insight 9 dataset page: all 16 recordings and the time-offset sweep, a table per group with direct links |
+All recordings | Looper Insight 9 dataset page: all 20 recordings and the time-offset sweep, a table per group with direct links |
 Chessboard | 4 recordings of 36 to 61 s, our own unit: takes 01 to 03 warm (41 to 43 °C), take 04 at 55 °C. This page shows take 04 |
 Chessboard data | Calibench-VI community, looper-insight9/data/, takes 01 to 04 (this page shows take 04). Everything except the board is blurred. |
+Circle grid | 3 recordings of 75 to 104 s on a circle grid and 1 chessboard recording of 93 s from the same session, our own unit on firmware 2.1.6 (2026-12-20). Its timing differs from chessboard takes 01 to 04 (firmware 2.1.0), so compare within the session. Needs MVIS 0.5.0 or later |
+Circle grid data | Calibench-VI community, looper-insight9/data/, dotboard 01 to 03 and chessboard 10. Normal frames. |
 Hand-held | 10 of about 66 s, 15.4 GB in all |
 Hand-held data | Calibench-VI, looper-insight9/ |
 Robot arm | 2 of about 58 s, same program in both |
 Robot-arm data | Calibench-VI community, looper-insight9/data/. Normal frames. |
-Board | Chessboard: 10×7 squares (9×6 inner corners), 43.47 mm, shown on a monitor. Hand-held and robot arm: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11 |
+Board | Chessboard: 10×7 squares (9×6 inner corners), 43.47 mm, shown on a monitor. Circle grid: 7 rows of 5 dots, spacing 46.46 mm, dots 23.37 mm, shown on a monitor. Hand-held and robot arm: AprilGrid 6×6, tag 55 mm, spacing 0.3, t36h11 |
 Configs and results | Calibench-VI community, looper-insight9/ |
-Licence | see License: hand-held recordings · robot-arm recordings · chessboard recordings |
+Licence | see License: hand-held recordings · robot-arm recordings · chessboard recordings · circle-grid and chessboard recordings of 2026-12-20 |
 Worked example | Looper Insight 9 |
 
 AprilGrid 6 × 6, 412 × 412 mm. Standard pattern, to scale
@@ -14424,18 +14437,22 @@ chessboard_01 | 0.72 | open open · yaml | yaml |
 chessboard_02 | 0.47 | open open · yaml | yaml |
 chessboard_03 | 0.41 | open open · yaml | yaml |
 chessboard_04 | 0.50 | open open · yaml | yaml |
-robot_arm_1 | 0.61 | open1 open1 · yaml | yaml |
-robot_arm_2 | 0.61 | open1 open1 · yaml | yaml |
-All 6 | 3.3 | |
+chessboard_10 | 1.0 | open1 open1 · yaml | yaml |
+dotboard_01 | 0.74 | open1 open1 · yaml | yaml |
+dotboard_02 | 1.0 | open1 open1 · yaml | yaml |
+dotboard_03 | 0.87 | open1 open1 · yaml | yaml |
+robot_arm_1 | 0.61 | open2 open2 · yaml | yaml |
+robot_arm_2 | 0.61 | open2 open2 · yaml | yaml |
+All 10 | 7.0 | |
 
-Full: the whole recording as hosted. Results: OpenMVIS 0.1.0. 1 OpenMVIS 0.3.0. What the forms are.
+Full: the whole recording as hosted. Results: OpenMVIS 0.1.0. 1 OpenMVIS 0.5.2. 2 OpenMVIS 0.4.1. What the forms are.
 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
 
-Configs, results and other files: 70 files, 56.0 MB
+Configs, results and other files: 116 files, 95.7 MB
 File | Size |
-README.md | 6.6 kB |
+README.md | 10.9 kB |
 april.yaml | 76 B |
 checkerboard.yaml | 106 B |
 config/cam_imu.yaml | 1.0 kB |
@@ -14445,39 +14462,69 @@ config/chessboard-01/cam_only_cam0.yaml | 592 B |
 config/chessboard-01/cam_only_cam1.yaml | 592 B |
 config/chessboard-01/cam_only_cam2.yaml | 616 B |
 config/chessboard-01/camera_input.yaml | 1.3 kB |
-config/chessboard-01/provenance.json | 1.4 kB |
+config/chessboard-01/provenance.json | 1.9 kB |
 config/chessboard-02/cam_imu.yaml | 873 B |
 config/chessboard-02/cam_only_cam0.yaml | 592 B |
 config/chessboard-02/cam_only_cam1.yaml | 592 B |
 config/chessboard-02/cam_only_cam2.yaml | 616 B |
 config/chessboard-02/camera_input.yaml | 1.3 kB |
-config/chessboard-02/provenance.json | 1.4 kB |
+config/chessboard-02/provenance.json | 1.9 kB |
 config/chessboard-03/cam_imu.yaml | 873 B |
 config/chessboard-03/cam_only_cam0.yaml | 592 B |
 config/chessboard-03/cam_only_cam1.yaml | 592 B |
 config/chessboard-03/cam_only_cam2.yaml | 616 B |
 config/chessboard-03/camera_input.yaml | 1.3 kB |
-config/chessboard-03/provenance.json | 1.4 kB |
+config/chessboard-03/provenance.json | 1.9 kB |
 config/chessboard-04/cam_imu.yaml | 873 B |
 config/chessboard-04/cam_only_cam0.yaml | 592 B |
 config/chessboard-04/cam_only_cam1.yaml | 592 B |
 config/chessboard-04/cam_only_cam2.yaml | 616 B |
 config/chessboard-04/camera_input.yaml | 1.3 kB |
-config/chessboard-04/provenance.json | 1.4 kB |
-config/provenance.json | 1.1 kB |
+config/chessboard-04/provenance.json | 1.9 kB |
+config/chessboard-10/cam_imu.yaml | 873 B |
+config/chessboard-10/cam_only_cam0.yaml | 592 B |
+config/chessboard-10/cam_only_cam1.yaml | 592 B |
+config/chessboard-10/cam_only_cam2.yaml | 616 B |
+config/chessboard-10/camera_input.yaml | 1.3 kB |
+config/chessboard-10/provenance.json | 1.9 kB |
+config/dotboard-01/cam_imu.yaml | 893 B |
+config/dotboard-01/cam_only_cam0.yaml | 614 B |
+config/dotboard-01/cam_only_cam1.yaml | 614 B |
+config/dotboard-01/cam_only_cam2.yaml | 638 B |
+config/dotboard-01/camera_input.yaml | 1.3 kB |
+config/dotboard-01/provenance.json | 2.0 kB |
+config/dotboard-02/cam_imu.yaml | 893 B |
+config/dotboard-02/cam_only_cam0.yaml | 614 B |
+config/dotboard-02/cam_only_cam1.yaml | 614 B |
+config/dotboard-02/cam_only_cam2.yaml | 638 B |
+config/dotboard-02/camera_input.yaml | 1.3 kB |
+config/dotboard-02/provenance.json | 2.0 kB |
+config/dotboard-03/cam_imu.yaml | 893 B |
+config/dotboard-03/cam_only_cam0.yaml | 614 B |
+config/dotboard-03/cam_only_cam1.yaml | 614 B |
+config/dotboard-03/cam_only_cam2.yaml | 638 B |
+config/dotboard-03/camera_input.yaml | 1.3 kB |
+config/dotboard-03/provenance.json | 2.0 kB |
+config/provenance.json | 1.6 kB |
 config/robot-arm-1/cam_imu.yaml | 996 B |
 config/robot-arm-1/camera_input.yaml | 1.2 kB |
-config/robot-arm-1/provenance.json | 1.1 kB |
+config/robot-arm-1/provenance.json | 1.6 kB |
 config/robot-arm-2/cam_imu.yaml | 996 B |
 config/robot-arm-2/camera_input.yaml | 1.2 kB |
-config/robot-arm-2/provenance.json | 1.1 kB |
+config/robot-arm-2/provenance.json | 1.6 kB |
 data/looper_chessboard_01.provenance.json | 995 B |
 data/looper_chessboard_02.provenance.json | 989 B |
 data/looper_chessboard_03.provenance.json | 988 B |
 data/looper_chessboard_04.provenance.json | 989 B |
+data/looper_chessboard_10.provenance.json | 1.2 kB |
+data/looper_dotboard_01.provenance.json | 1.2 kB |
+data/looper_dotboard_02.provenance.json | 1.2 kB |
+data/looper_dotboard_03.provenance.json | 1.2 kB |
 data/looper_robot_arm_1.provenance.json | 988 B |
 data/looper_robot_arm_2.provenance.json | 988 B |
-results/cam_imu.json | 6.4 kB |
+dotboard.yaml | 428 B |
+dotboard_5x7_2560x1440.png | 42.9 kB |
+results/cam_imu.json | 6.7 kB |
 results/cam_imu_calib.yaml | 6.8 kB |
 results/camchain-imucam.yaml | 3.0 kB |
 results/chessboard-01/cam_imu.json | 4.7 kB |
@@ -14496,12 +14543,28 @@ results/chessboard-04/cam_imu.json | 4.7 kB |
 results/chessboard-04/cam_imu_calib.yaml | 6.3 kB |
 results/chessboard-04/camchain-imucam.yaml | 3.0 kB |
 results/chessboard-04/report.html | 4.6 MB |
+results/chessboard-10/cam_imu.json | 6.7 kB |
+results/chessboard-10/cam_imu_calib.yaml | 6.8 kB |
+results/chessboard-10/camchain-imucam.yaml | 3.0 kB |
+results/chessboard-10/report.html | 10.5 MB |
+results/dotboard-01/cam_imu.json | 6.7 kB |
+results/dotboard-01/cam_imu_calib.yaml | 6.8 kB |
+results/dotboard-01/camchain-imucam.yaml | 3.0 kB |
+results/dotboard-01/report.html | 9.5 MB |
+results/dotboard-02/cam_imu.json | 6.7 kB |
+results/dotboard-02/cam_imu_calib.yaml | 6.8 kB |
+results/dotboard-02/camchain-imucam.yaml | 3.0 kB |
+results/dotboard-02/report.html | 10.2 MB |
+results/dotboard-03/cam_imu.json | 6.7 kB |
+results/dotboard-03/cam_imu_calib.yaml | 6.8 kB |
+results/dotboard-03/camchain-imucam.yaml | 3.0 kB |
+results/dotboard-03/report.html | 9.5 MB |
 results/report.html | 12.2 MB |
-results/robot-arm-1/cam_imu.json | 6.4 kB |
+results/robot-arm-1/cam_imu.json | 6.7 kB |
 results/robot-arm-1/cam_imu_calib.yaml | 6.8 kB |
 results/robot-arm-1/camchain-imucam.yaml | 3.0 kB |
 results/robot-arm-1/report.html | 12.7 MB |
-results/robot-arm-2/cam_imu.json | 6.4 kB |
+results/robot-arm-2/cam_imu.json | 6.7 kB |
 results/robot-arm-2/cam_imu_calib.yaml | 6.8 kB |
 results/robot-arm-2/camchain-imucam.yaml | 3.0 kB |
 results/robot-arm-2/report.html | 12.7 MB |
@@ -21368,17 +21431,19 @@ This set has no paper yet. Please cite Calibench-VI; the BibTeX is on the overvi
 URL: https://openmvis.com/datasets/looper-insight9/
 
 The Insight 9 from Looper Robotics: two 544 × 640 global-shutter mono cameras at 20 Hz, one 1920 × 1088
-rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 16 recordings in three groups: 10 hand-held and 2
-robot-arm recordings that Looper Robotics shared, and 4 chessboard recordings of our own unit. Please acknowledge
-Looper Robotics when you use their recordings.
+rolling-shutter colour camera at about 4.3 Hz and a 400 Hz IMU. 20 recordings in four groups: 10 hand-held and 2
+robot-arm recordings that Looper Robotics shared, 4 chessboard recordings of our own unit, and 4 recordings of our own
+unit on newer firmware, 3 on a circle grid and 1 on the chessboard for comparison. Please acknowledge Looper Robotics
+when you use their recordings.
 
 - Hub folders: calibench-vi/datasets → looper-insight9
 (hand-held, sweep) · calibench-vi/community → looper-insight9
-(robot arm, chessboard, configs, results)
+(robot arm, chessboard, circle grid, configs, results)
 
 - Licence: see License: hand-held ·
 robot arm ·
-chessboard.
+chessboard ·
+circle grid.
 
 - Results: device page · results page ·
 worked example
@@ -21408,7 +21473,7 @@ Recording | Full (GB) | Result | Config |
 10 | 1.6 | open open T11 T4 | T11 T4 |
 All 10 | 15 | results page |
 
-Full: the whole recording, about 66 s, raw images. Results: OpenMVIS main 02e58594, batch 2026-11-30a. 1 OpenMVIS 0.3.0. What the forms are.
+Full: the whole recording, about 66 s, raw images. Results: OpenMVIS main 02e58594, batch 2026-11-30a. 1 OpenMVIS 0.4.1. What the forms are.
 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
@@ -21420,7 +21485,7 @@ Recording | Full (GB) | Result | Config |
 2 | 0.61 | open open · yaml | yaml |
 All 2 | 1.2 | |
 
-Full: the whole recording, about 58 s, the same arm program in both. Results: OpenMVIS 0.3.0. What the forms are.
+Full: the whole recording, about 58 s, the same arm program in both. Results: OpenMVIS 0.4.1. What the forms are.
 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
@@ -21435,6 +21500,35 @@ Recording | Full (GB) | Result | Config |
 All 4 | 2.1 | |
 
 Full: the whole recording, 36 to 61 s; everything except the board is blurred. Results: OpenMVIS 0.1.0. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Circle grid, our own unit, firmware 2.1.6
+
+Three takes on OpenCV’s asymmetric circles grid (7 rows of 5 dots) shown on a monitor, and one chessboard take from
+the same session to compare the two boards. The colour camera ran at 10 Hz in these takes. Solving the circle-grid takes needs MVIS 0.5.0 or later
+(board_type: dotboard). The board image is
+on the board-setup page. The configs that solve take 1 are
+in examples/configs/looper_dotboard/
+(MVIS 0.5.2 or later).
+
+Recording | Full (GB) | Result | Config |
+01 | 0.74 | open open · yaml | yaml |
+02 | 1.0 | open open · yaml | yaml |
+03 | 0.87 | open open · yaml | yaml |
+All 3 | 2.6 | |
+
+Full: the whole recording, 75 to 104 s, normal frames. Results: OpenMVIS 0.5.2. What the forms are.
+
+No account needed. File list: JSON · CSV.
+Browse this folder on the Hub.
+
+Recording | Full (GB) | Result | Config |
+looper_chessboard_10 | 1.0 | open open · yaml | yaml |
+All 1 | 1.0 | |
+
+Full: chessboard take 10, 93 s, the same session as the circle-grid takes, normal frames. Results: OpenMVIS 0.5.2. What the forms are.
 
 No account needed. File list: JSON · CSV.
 Browse this folder on the Hub.
@@ -21475,7 +21569,7 @@ tga-sweep/provenance.json | 6.3 kB |
 
 No account needed. File list: JSON · CSV.
 
-The chessboard board file, the per-recording configs and the MVIS results are in the
+The chessboard and circle-grid board files, the per-recording configs and the MVIS results are in the
 community folder; the
 device page lists them.
 
@@ -21505,17 +21599,24 @@ hf download calibench-vi/community --repo-type dataset \
 
 For the sweep use --include "looper-insight9/tga-sweep/*".
 
-## The three groups
+## The four groups
 
 Group | Recordings | Length | Frames | Unit | Board |
 Hand-held | 1 to 10 | about 66 s | raw images, not blurred | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
 Robot arm (UR5e) | 1, 2 | about 58 s | normal frames | Looper Robotics’ | AprilGrid 6×6, tag 55 mm |
 Chessboard | 01 to 04 | 36 to 61 s | everything except the board blurred | our own | chessboard 10×7 squares, 43.47 mm, on a monitor |
+Circle grid (firmware 2.1.6) | dotboard 01 to 03, chessboard 10 | 75 to 104 s, colour camera at 10 Hz | normal frames | our own | circle grid 7 rows × 5 dots, spacing 46.46 mm, dots 23.37 mm, on a monitor; chessboard as above |
 
 ## Limits
 
 - The groups are shown apart and never pooled. They were solved in different batches and may not come from the same
 unit.
+
+- The circle-grid group was recorded on firmware 2.1.6, the chessboard group on 2.1.0. The timing differs
+($t_{ga}$ about −0.93 ms against about −5.3 ms, stereo $t_d$ about +2.6 ms against +1.6 ms), so compare the two
+boards within the 2.1.6 session (circle grid against chessboard 10), not across firmware.
+
+- In the circle-grid group the recorder saved the mono frames as JPEG quality 95; the bags hold the decoded pixels.
 
 - No reference calibration exists for these recordings, so values can be compared between tools and recordings,
 not checked for accuracy.
@@ -25353,272 +25454,71 @@ README of openmvis/calibench-submissions describe it.
 
 ---
 
-# Regression testing | OpenMVIS
+# Roadmap | OpenMVIS
 
-URL: https://openmvis.com/contribute/regression-testing/
+URL: https://openmvis.com/about/roadmap/
 
-Use this page before you change MVIS code. It lists the test tiers you can run
-from a clone of github.com/openmvis/openmvis
-and tells you which one to run when.
+Use this page to see what we plan after MVIS 0.4.4, the current release. These
+are intentions, not commitments with dates. What shipped is on the
+Changelog.
 
-## Set up
+## Toolbox
 
-git clone https://github.com/openmvis/openmvis
+Item | Status |
+pip install pymvis from PyPI | done: pypi.org/p/pymvis, 0.4.4 since 2026-12-03 |
+Public code repository | done: github.com/openmvis/openmvis |
+One camera + one IMU | done: see Single-IMU rigs below |
+ChArUco boards | done in 0.3.0 |
+Local gravity (gravity: or site:) | done in 0.4.0 |
+omni_radtan | experimental |
+Stable config schema | not before 1.0: 0.x releases may change it |
+Windows | tentative: MVIS has run there, but GTSAM has no Windows wheels, so the install steps are not written up yet |
+Python 3.13 | blocked upstream: the NumPy 1.x that GTSAM 4.2 needs has no 3.13 wheel |
 
-cd openmvis
+## Single-IMU rigs
 
-python -m venv .venv && source .venv/bin/activate # Python 3.11 or 3.12, Linux or macOS
+The most common rig is one camera with one IMU, and MVIS calibrates it, as well
+as several cameras with one IMU. We recommend trying MVIS on a one-camera,
+one-IMU rig, also if you use Kalibr today. Besides the camera–IMU extrinsics and time offset, MVIS estimates:
 
-pip install -e " .[apriltag,aruco,ros1,dev] "
+- Rolling-shutter readout, on one camera or several.
 
-The dev extra installs pytest. See Installation
-for the other extras.
+- The gyro–accel offset $t_{ga}$ between the two channels of the IMU.
 
-## The four tiers
+- The board shape, for a board that is not perfectly flat.
 
-Run the smallest tier that covers your change. Each one is a single command
-from the repository root.
+- IMU intrinsics (scale, misalignment) in three conventions.
 
-Tier | Command | What it runs | Time | When |
-Unit | scripts/test.sh unit | every test except the slow and integration ones | about 4 min | while coding |
-Solver | scripts/test.sh solver | five real solves: a simulated camera–IMU solve, the $t_{ga}$ term end to end, two checks on one digital twin, and a check that the fast linearised IMU factor matches the exact one | about 1 min | with unit; CI runs it |
-Integration | scripts/test.sh integration | digital twins, and a simulated camera whose frames are stamped by polling the sensor clock, through the full solver | about 3 min | before you commit a solver change |
-Full | scripts/test.sh full | everything in tests/ | about 20 min | before a merge |
+- The local gravity, set from the recording site since 0.4.0, so the
+accelerometer scale is not biased by a fixed 9.81.
 
-- $t_{ga}$: the time offset between the gyroscope and the accelerometer of one
-IMU. See Why $t_{ga}$.
+Kalibr stays a good choice, and MVIS reads and writes its camchain files, so you can
+compare the two on your own recording. See
+Comparison and the
+Quickstart.
 
-- Times are approximate and depend on your machine.
+## Documentation
 
-- What scripts/test.sh does: it pins the linear-algebra library (BLAS) to
-one thread, so results repeat. It tests the src/ of this checkout, not an
-installed copy.
+The CLI, Configuration and
+Python API pages were written against MVIS 0.1.0;
+the keys added since (ChArUco boards, gravity:, site:) are documented for
+the release that added them. When the pages differ from the code,
+mvis <command> --help and mvis check are authoritative.
 
-- Extra arguments go to pytest: scripts/test.sh unit -k imu.
+## Benchmark and datasets
 
-- Interpreter: set PYTHON to choose it.
+Item | Status |
+One licence list for every dataset | done: License; every recording we host is CC BY 4.0 |
+New results submission process | being set up; see Submit results |
+Verified results (a maintainer re-runs a submission) | planned |
+Contributed datasets | open; see Submit a dataset |
 
-## What CI runs
+## Not planned
 
-- When: on every pull request and every push to main.
+- A single combined score on the leaderboard. How to weigh one parameter
+against another is the reader’s call, not the benchmark’s. See
+Methodology.
 
-- What: the unit and solver tiers only.
-
-- What it skips: the slow and integration tests. Run
-scripts/test.sh full yourself before you ask for a merge.
-
-## Tests that need recordings
-
-Some tests read real recordings. They skip when the data is missing, so a
-clean clone passes without any download.
-
-To run them:
-
-- Pick a folder for the data and set MVIS_DATASETS to it. Without it, MVIS
-uses ~/Datasets.
-
-- Download what you need with mvis datasets download. Use mvis datasets list
-to see the catalogue, and --dataset <key> to fetch one dataset.
-
-export MVIS_DATASETS = / path / to / datasets
-
-mvis datasets list
-
-mvis datasets download --dataset <key>
-
-scripts/test.sh full
-
-See Datasets for what each set contains and its licence.
-
-## Digital-twin tests
-
-A digital twin is a simulated copy of a real recording. The integration tier
-solves twins of two real stereo camera–IMU recordings, without images:
-
-Twin | Covers |
-twin_gs | global-shutter cameras, 470 Hz IMU, $t_{ga}$ +5.3 ms |
-twin_rs | rolling-shutter cameras with negative readout (rows read bottom to top), 200 Hz IMU, $t_{ga}$ −7.4 ms |
-
-How a twin works:
-
-- The truth: a real solve, moved by a fixed random step so that no real
-device calibration ships in the test files. Focal length moves by up to 1 %,
-the principal point by 4 px, other intrinsics by 5 %, the extrinsic rotation by
-10 mrad and the lever arm by 5 mm per axis, $t_d$ (the time offset between the
-camera and IMU clocks) by 1 ms and $t_{ga}$ by 0.5 ms.
-
-- What it keeps: the real frame times, corner ids, IMU timestamps and solve
-settings.
-
-- The precise check: the solve without noise. Any error left there is bias
-in the estimator.
-
-- The limits: set just above the measured errors, so a failure means
-something changed.
-
-- Iteration check: each test also checks that the optimiser iterated. A
-result flagged ok alone does not show that it solved.
-
-The noise is Gaussian, and a twin has no lens or timing model errors. So the
-twin tests check the estimator, not a real recording. The fixtures are in
-tests/data/twins/. Making a new fixture needs the recording; running the tests
-needs only the fixture.
-
-To simulate your own rig, see Digital-twin check.
-
-## Where new tests go
-
-- Place: tests/<area>/test_<topic>.py, one folder per area: camera,
-detection, calibration, cam_imu, simulation, config, io, mvisdb,
-datasets, cli, recalib and integration.
-
-- Helpers: shared helpers go in tests/helpers/. A test module does not
-import from another test module.
-
-- Library code belongs in src/mvis. Tests import from scripts/ only to
-test a script’s own command line.
-
-- Do not refactor tests/_reference/. It is a frozen copy of earlier code
-that the speed-up tests compare against bit for bit.
-
-- Slow tests: tests/slow_tests.txt lists the tests that take over 5 s, and
-tests/conftest.py marks them slow. Add a new slow test to that list by
-hand; no marker is needed in the test file.
-
-## Beyond the test tiers
-
-We also run two larger suites: real benchmark recordings, and digital twins of
-them, each compared parameter by parameter with earlier approved results. They
-need the full dataset collection and many hours of compute, so they are not
-part of the tiers above. The same recordings, solved with MVIS, Kalibr and
-Basalt, make the Leaderboard; Methodology
-explains how we run them and Evaluation & metrics
-defines the metrics.
-
-## Related pages
-
-- CONTRIBUTING.md:
-pull-request rules and the licence header for new files
-
-- Governance
-
-
----
-
-# Governance | OpenMVIS
-
-URL: https://openmvis.com/contribute/governance/
-
-Use this page to know what to expect before you put effort into a contribution.
-
-## Repositories
-
-Repository | Holds | Where to contribute |
-openmvis/openmvis | the MVIS toolbox (code, tests, docs) | issues and pull requests |
-openmvis/mvis_pages | this site | issues and pull requests; dataset offers |
-openmvis/calibench-submissions | leaderboard submissions | issues while submissions are paused; see Submit results |
-calibench-vi/datasets and calibench-vi/community on Hugging Face | the recordings | see Submit a dataset |
-calibench-vi/results on Hugging Face | the leaderboard records | written by us only |
-
-## Maintainers
-
-- Who: the maintainers are listed on Contributors.
-
-- What they do: review and merge pull requests, run the benchmark, host the
-datasets and make releases.
-
-- Releases: only maintainers can create release tags. A tag builds the
-package and publishes it to PyPI after a maintainer approves it.
-
-- Support: MVIS is research code, maintained on a best-effort basis.
-
-## How contributions are reviewed
-
-Contribution | What we check |
-Code | correct behaviour, a test that fails before and passes after, the CI tiers pass, no unintended change in benchmark results |
-Documentation | the facts are right and the page stays its type (see below) |
-Dataset | format, dataset card, licence, no private content (see Submit a dataset) |
-Results | the configs, outputs and provenance needed to reproduce them (see Submit results) |
-
-CI (the checks that run automatically on GitHub) tests what it can. A maintainer
-reviews the rest.
-
-For code, read CONTRIBUTING.md
-first. In short:
-
-- One topic per pull request, with a test that fails before the change and
-passes after it.
-
-- Keep CI green: scripts/test.sh unit and scripts/test.sh solver. Run
-scripts/test.sh full before you ask for a merge. See
-Regression testing.
-
-- Licence header: new source files start with the same licence header as the
-files in src/. A test checks it.
-
-- Bug reports: include the config YAML, the full log, mvis --version, your
-operating system and Python version, and a link to the data if you can share it.
-
-## Page types on this site
-
-Each page declares a pageType in its frontmatter and keeps to it:
-
-Type | Contains | Does not contain |
-tutorial | one ordered path from start to result | alternatives, options, theory |
-guide | the steps for one task | derivations (link to a concept page) |
-concept | explanation, maths, figures | commands (link to a guide) |
-reference | complete lists, one anchor per entry | narrative |
-example | a real run, with its checks | concepts introduced for the first time |
-
-When a page drifts, split it instead of mixing the two types:
-
-- A guide that starts explaining means a concept page is missing.
-
-- A concept page that starts giving commands means a guide is missing.
-
-We review documentation pull requests against this table.
-
-## Licence of contributions
-
-A pull request to openmvis/openmvis comes with the contributor terms in
-CONTRIBUTING.md:
-you keep the copyright, and grant the copyright holder the right to offer your
-contribution under the commercial licence too. How the code, datasets and
-results are licensed: License.
-
-## Conduct
-
-Be civil and assume good faith. We do not accept:
-
-- harassment
-
-- personal attacks
-
-- submissions made in bad faith
-
-Maintainers may close issues, reject contributions and restrict participation
-when these rules are broken. Report a problem to contact@openmvis.com.
-
-## Security problems
-
-Do not open a public issue for a security problem. Email contact@openmvis.com
-with the affected version (mvis --version), the steps to reproduce and, if you
-have one, a fix. We acknowledge reports within a week. The full policy is in
-SECURITY.md.
-
-## Credit
-
-- Code contributors are listed in the AUTHORS file of openmvis/openmvis.
-
-- Datasets we host get:
-
-- a citation entry in the dataset card
-
-- a named entry on Contributors
-
-- where we calibrate it, a page for the rig in the Device wiki
-with the results
-
-- on that page, the name of the contributor who recorded it
-
-- Security reports are credited in the changelog unless you ask us not to.
+Missing something you need? Open an issue on
+the toolbox repository (or on
+the site repository for this site).
