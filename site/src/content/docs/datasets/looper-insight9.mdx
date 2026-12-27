@@ -61,9 +61,10 @@ as one full ROS 1 bag; there is no lite or ROS 2 form yet.
 Three takes on OpenCV's asymmetric circles grid (7 rows of 5 dots) shown on a monitor, and one chessboard take from
 the same session to compare the two boards. The colour camera ran at 10 Hz in these takes. Solving the circle-grid takes needs MVIS 0.5.0 or later
 (`board_type: dotboard`). The board image is
-[on the board-setup page](/guides/board-setup/#5-no-printer-use-a-screen-board).
+[on the board-setup page](/guides/board-setup/#5-no-printer-use-a-screen-board). The configs that solve take 1 are
+in [`examples/configs/looper_dotboard/`](https://github.com/openmvis/openmvis/tree/v0.5.2/examples/configs/looper_dotboard)
+(MVIS 0.5.2 or later).
 
-{/* HUB-UPLOAD: uncomment after the Hub upload and export_downloads.py; RecordingTable fails on a prefix with no files.
 <RecordingTable repo="community" set="looper-insight9/data" prefix="looper_dotboard_" note={{
   full: "the whole recording, 75 to 104 s, normal frames.",
 }} />
@@ -71,7 +72,6 @@ the same session to compare the two boards. The colour camera ran at 10 Hz in th
 <RecordingTable repo="community" set="looper-insight9/data" prefix="looper_chessboard_1" note={{
   full: "chessboard take 10, 93 s, the same session as the circle-grid takes, normal frames.",
 }} />
-*/}
 
 **Time-offset sweep**
 
