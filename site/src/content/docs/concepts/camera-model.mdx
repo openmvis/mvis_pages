@@ -183,7 +183,7 @@ $$
 <OmniRadtan />
 
 Source: [`src/mvis/camera/omni_radtan.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/omni_radtan.py).
-A projection onto the unit sphere with mirror parameter $\xi$, then radtan
+A projection onto the unit sphere with the [UCM](#ucm) shape parameter in $\xi$ form, then radtan
 distortion on the normalised plane:
 
 $$
@@ -249,7 +249,7 @@ counts any corners past the model's valid domain.
   stays valid past 90° up to its first fold ([why](/why/kb4/)).
 - **Every corner under 90°, and you want equidistant by name:** `equidistant`.
   It gives the same pixels as `kb4` there.
-- **Very wide field of view, a different shape:** `eucm`, `ucm` or `double_sphere`.
+- **Very wide field of view, a different shape:** `ucm`, `eucm` or `double_sphere`.
 - **Catadioptric** (lens plus mirror): `omni_radtan`. It is experimental.
 
 How the fisheye models compare on 17 real lenses and in simulation: [Fisheye models compared](/benchmark/fisheye-models/).
@@ -295,13 +295,13 @@ The camchain written for Kalibr uses these names:
 | MVIS | Kalibr `camera_model` / `distortion_model` |
 |---|---|
 | `radtan` | `pinhole` / `radtan` |
-| `equidistant` | `pinhole` / `equidistant` |
 | `kb4` | `pinhole` / `equidistant`: exact for $Z > 0$; MVIS warns when the fit used corners at or past 90°, which Kalibr cannot project |
+| `equidistant` | `pinhole` / `equidistant` |
 | `fov` | `pinhole` / `fov` |
-| `double_sphere` | `ds` / `none` |
-| `eucm` | `eucm` / `none` |
 | `ucm` | `omni` / `none`, converted to $\xi$ form |
 | `omni_radtan` | `omni` / `radtan` |
+| `eucm` | `eucm` / `none` |
+| `double_sphere` | `ds` / `none` |
 
 ## Rolling shutter
 
