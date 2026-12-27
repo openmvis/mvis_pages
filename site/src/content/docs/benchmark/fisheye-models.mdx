@@ -12,9 +12,9 @@ on 17 public lenses and 420 simulated cases. Use it to pick `distortion_model`. 
 numbers come from our runs.
 
 :::caution[Preview]
-These results use MVIS code that is not released yet. With v0.4.4, double sphere and omni-radtan give different
-numbers, and so does every model with boards near the image edge of a very wide lens. We still have to re-run 12 of
-the 17 real lenses on the new code, so some numbers may change.
+These numbers were made before MVIS 0.5.0. Since 0.5.0, camera-only runs also read more corners at the rim of lenses
+over 140°, so 0.5.1 can give different results on those lenses. We are running the real lenses again with the new
+defaults and will update this page.
 :::
 
 **The answer first:**
@@ -33,7 +33,7 @@ the 17 real lenses on the new code, so some numbers may change.
 - **Where the board sits matters more than the model.** In simulation, boards near the camera that fill the image
   give a median 0.02–0.14 px of lens-curve error (how far the fitted lens curve is from the true one) with any
   model; boards only at the image edge give 0.3–0.7 px.
-- **These numbers describe the next release.** Two solver changes ([section 3](#3-two-solver-changes-in-the-next-release-move-the-wide-lens-numbers))
+- **These numbers are not for 0.4.4 or older.** Two solver changes released in 0.5.0 ([section 3](#3-two-solver-changes-in-050-move-the-wide-lens-numbers))
   change double sphere and omni-radtan, and every model on boards near the image edge.
 
 ## Which model to use
@@ -55,7 +55,7 @@ More: [Camera model](/concepts/camera-model/) and [Why kb4 for fisheye](/why/kb4
   its mirror parameter `xi` free). `equidistant` is the same Kannala–Brandt curve as `kb4`; it was run where the
   board stays under about 85° and gives the same pixels there, so it is not shown. UCM and FOV were not run on
   every lens and are left out.
-- **Solver:** MVIS, camera-only, every parameter free. Simulation ran with the code of the next release. On real
+- **Solver:** MVIS, camera-only, every parameter free. Simulation ran with both solver changes of 0.5.0 (section 3), before its release. On real
   lenses, double sphere and omni-radtan ran with trial versions of its kb4 start, which matched the final kb4 start
   on all but one simulated case. kb4 and EUCM ran with the code before it. We re-ran kb4, double sphere and
   omni-radtan with the final code on 5 lenses (HP Reverb G2, Looper Insight 9 stereo, T265, TUM-Fisheye GoPro,
@@ -104,7 +104,7 @@ Placements, as a share of the half field of view: **centre** 0–20 %, **middle*
   follow it and end 2.7–3.9 px off; kb4 0.14 px. This row favours kb4 by construction; it shows what happens when a
   model cannot follow the lens. On the real HP Reverb G2 (130°), the gap is about 0.02 px.
 
-## 3. Two solver changes in the next release move the wide-lens numbers
+## 3. Two solver changes in 0.5.0 move the wide-lens numbers
 
 With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
 worse with boards only at the image edge of wide lenses.
