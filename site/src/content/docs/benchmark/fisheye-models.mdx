@@ -27,8 +27,8 @@ numbers come from our runs.
 - **Where the board sits matters more than the model.** In simulation, boards near the camera that fill the image
   give a median 0.02–0.14 px of lens-curve error (how far the fitted lens curve is from the true one) with any
   model; boards only at the image edge give 0.3–0.7 px.
-- **These numbers are for MVIS 0.5.1.** Older versions give different results on wide lenses
-  ([section 3](#3-what-changed-in-050-and-051)).
+- **These numbers are for MVIS 0.5.** Older versions give different results on wide lenses
+  ([section 3](#3-what-changed-in-mvis-05)).
 
 ## Which model to use
 
@@ -54,9 +54,7 @@ How each model takes a ray to a pixel, with one figure per model:
   its mirror parameter `xi` free). `equidistant` is the same Kannala–Brandt curve as `kb4`; it was run where the
   board stays under about 85° and gives the same pixels there, so it is not shown. UCM and FOV were not run on
   every lens and are left out.
-- **Solver:** MVIS 0.5.1, `mvis cam` with its defaults, every parameter free. kb4 and EUCM fits that use edge views
-  ran with 0.5.1. The other fits ran with 0.5.0: without edge views the two versions solve the same way, and for double
-  sphere and omni-radtan 0.5.1 only adds a check that none of these fits would fail.
+- **Solver:** MVIS 0.5, `mvis cam` with its defaults, every parameter free.
 - **Edge views:** when the first fit of an AprilGrid camera comes out over 140°, MVIS looks for the board again in
   views turned towards the image edge, and solves again. This ran on 13 of the 17 lenses. It is not run on
   chessboards (the three Urban lenses). On the HP Reverb G2 only kb4 and omni-radtan got it: their first fit was just
@@ -115,26 +113,26 @@ Placements, as a share of the half field of view: **centre** 0–20 %, **middle*
   follow it and end 2.7–3.9 px off; kb4 0.14 px. This row favours kb4 by construction; it shows what happens when a
   model cannot follow the lens. On the real HP Reverb G2 (130°), the gap is about 0.02 px.
 
-## 3. What changed in 0.5.0 and 0.5.1
+## 3. What changed in MVIS 0.5
 
 With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
 worse with boards only at the image edge of wide lenses.
 
-- **double sphere and omni-radtan start from a kb4 fit** (0.5.0). kb4 is solved first, its curve is converted to the
+- **double sphere and omni-radtan start from a kb4 fit.** kb4 is solved first, its curve is converted to the
   target model, and one solve with every parameter free follows. Before, double sphere could get stuck in a wrong
   solution and omni-radtan froze its `xi` after a first rough estimate.
-- **Boards seen past 80° off axis are kept** (0.5.0). On wide lenses, a board near the image edge used to lose most of
+- **Boards seen past 80° off axis are kept.** On wide lenses, a board near the image edge used to lose most of
   its corners in the first pose estimate, and the view was dropped. Now its pose is estimated again with the camera
   turned towards the board. On the 95 simulated edge-only cases per model, failed solves went from 31 to 0 (kb4),
   17 to 3 (double sphere) and 7 to 0 (omni-radtan). With both changes, 5, 6 and 10 of these cases got more than
   0.1 px worse, against 49, 24 and 35 that got better.
-- **Edge views are on by default over 140°** (0.5.0; camera-only, AprilGrid). They change which corners are used:
+- **Edge views are on by default over 140°** (camera-only, AprilGrid). They change which corners are used:
   with kb4, +83 % on the XGRIDS L2 Pro and +39 % on BF5M, but 43 % fewer on the low-resolution UZH-FPV DAVIS, where the
   error still went down 2 %. Past 70°, kb4's error fell on every lens in the rim table, from under 1 % (XGRIDS) to 29 %
   (UZH-FPV Snapdragon); double sphere on the X6 got worse there, 2.8 to 3.9 px. On the main test corners most lenses moved by less than 2.5 %. The main exception is the Hilti
   One-RS: kb4, EUCM and omni-radtan got 3–6 % worse (0.004–0.008 px).
-- **EUCM no longer gets stuck with edge views** (0.5.1). In 0.5.0 this happened on two of our seven X6 fits. The
-  second solve now starts from the first one's lens.
+- **EUCM no longer gets stuck with edge views.** The second solve, after the edge views are added, starts from the
+  first one's lens.
 
 ## Limits
 
