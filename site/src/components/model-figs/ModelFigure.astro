@@ -7,7 +7,7 @@
 //           ax = axis, grid = faint grid, sph = sphere / ellipsoid outline, mk = 90° marker (gray dash-dot),
 //           dash = dashed modifier, thin = thinner modifier
 //   fills   fa = accent, fal = light accent area, fg = light gray area, fb = page background, dot = text-colour dot,
-//           hd = arrow head in the text colour, hda = arrow head in the accent
+//           hd = arrow head in the text colour, hdg = arrow head in gray, hda = arrow head in the accent
 //   text    t = 13 px text colour, ts = 12 px gray, ta = 13 px accent bold, tm = middle-anchored, te = end-anchored,
 //           ti = italic (symbols such as θ, ξ), hl = page-colour halo so a line under the text stays readable
 import { renderPlain } from '../../scripts/math.js';
@@ -21,7 +21,7 @@ interface Props {
   labelA?: string;
   labelB?: string;
 }
-const { title, caption, labelA = 'How a ray reaches the image', labelB = 'Image radius against incidence angle' } = Astro.props;
+const { title, caption, labelA = 'How two rays reach the image', labelB = 'Image radius against incidence angle' } = Astro.props;
 ---
 
 <figure class="not-content mfig">
@@ -65,6 +65,7 @@ const { title, caption, labelA = 'How a ray reaches the image', labelB = 'Image 
   .mfig :global(.fb) { fill: var(--sl-color-bg); }
   .mfig :global(.dot) { fill: currentColor; stroke: none; }
   .mfig :global(.hd) { fill: currentColor; stroke: none; }
+  .mfig :global(.hdg) { fill: var(--sl-color-gray-3); stroke: none; }
   .mfig :global(.hda) { fill: var(--sl-color-accent); stroke: none; }
   .mfig :global(.t) { fill: currentColor; font-size: 13px; }
   .mfig :global(.ts) { fill: var(--sl-color-gray-2); font-size: 12px; }

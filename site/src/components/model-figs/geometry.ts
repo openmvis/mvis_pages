@@ -16,9 +16,13 @@
 //       per unit of the unit sphere, with the centre O at x = SIDE_OX; the image plane is drawn at z = 1 (double
 //       sphere: its own plane z = 1 - xi, tangent to sphere 2) and the pixel placed with hitOnPlane(). Shared marks:
 //       '90°' at the right end of the 90° line above it, 'optical axis' top left of the axis, 'image plane' at the
-//       left end above the plane, upright 'O' left below the centre, '3D point' right of its dot, the moved-back
-//       centre C as an accent dot with an italic 'C' to its right, the shift as a gray dimension line left of the
-//       axis with its label below the sphere.
+//       left end above the plane, upright 'O' left below the centre, the moved-back centre C as an accent dot with an
+//       italic 'C' to its right, the shift as a gray dimension line left of the axis with its label below the sphere.
+//       Every panel (a) follows two example rays, RAY_NEAR_DEG = 45° and RAY_WIDE_DEG = 100° off the axis, one style per
+//       ray in all five: the scene part (3D point to O, with a gray arrowhead) in gray, the model's own steps in the
+//       accent, 45° solid and 100° dashed. Each 3D point is labelled '3D point, 45°' / '3D point, 100°' and each pixel
+//       an accent dot tagged '45°' / '100°' just above the plane. The 45° point sits beyond the image plane (a scene
+//       point beyond the virtual plane is normal); its gray ray crosses the plane line, the accent dot is the pixel.
 //   (b) RadiusPlot.astro: unitRadius() (radius over the focal length at the axis, so every curve starts with slope
 //       1), the dashed tan θ reference, the thin θ line (equidistant ideal r = fθ), the 90° marker, 'r / f' and '90°'
 //       above the frame, and a full-height light band: the nominal field of view of the 195° lens (to LENS_EDGE_DEG)
@@ -64,6 +68,9 @@ export const OMNI_FX = 1068.588556410237;
 /** TUM-VI cam1: a 195° lens, so its nominal field of view reaches 97.5° off the axis. */
 export const LENS_FOV_DEG = 195;
 export const LENS_EDGE_DEG = LENS_FOV_DEG / 2;
+/** The two example rays every panel (a) follows, in degrees off the optical axis. */
+export const RAY_NEAR_DEG = 45;
+export const RAY_WIDE_DEG = 100;
 /** Panel (a) of the four fisheye figures: SVG px per unit of the unit sphere, and x of the centre O. */
 export const SIDE_U = 70;
 export const SIDE_OX = 100;

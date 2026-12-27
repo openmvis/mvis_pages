@@ -1,12 +1,13 @@
 ---
 // omni-radtan (Mei's unified sphere model + radtan) figure for /benchmark/fisheye-models/ (conventions: geometry.ts
 // header). This figure carries the unified-sphere motivation; EUCM and double sphere say only what they add.
-// (a) side view: the ray at 100° meets the unit sphere at S; S seen from C = (0, −ξ) lands on the image plane.
+// (a) side view: the rays at 45° and 100° meet the unit sphere; each sphere point seen from C = (0, −ξ) lands on the
+// image plane.
 // (b) image radius against incidence angle, scaled to slope 1 at the axis, with tan θ and θ for reference.
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, LENS_EDGE_DEG, LENS_FOV_DEG, OMNI, OMNI_FX, SIDE_OX, SIDE_U, arc, fmt, hitOnPlane, omniConstruction,
+  DEG, LENS_EDGE_DEG, LENS_FOV_DEG, OMNI, OMNI_FX, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, fmt, hitOnPlane, omniConstruction,
   radiusPeak, svgId, unitRadius,
 } from './geometry.ts';
 
@@ -14,19 +15,25 @@ import {
 const U = SIDE_U, OX = SIDE_OX, OY = 110;
 const X = (x: number) => OX + x * U;
 const Z = (z: number) => OY - z * U;
-const TH = 100 * DEG;
-const con = omniConstruction(TH);
-const [sx0, sz0] = con.surface[0];
-const S = { x: X(sx0), y: Z(sz0) };
-const C = { x: X(con.centre[0]), y: Z(con.centre[1]) };
 const planeY = Z(1);
-const pix = { x: X(hitOnPlane(con, 1)), y: planeY };
-const P = { x: X(1.6 * Math.sin(TH)), y: Z(1.6 * Math.cos(TH)) };   // the 3D point, 1.6 units out along the ray
-const mid = { x: P.x + 0.25 * (OX - P.x), y: P.y + 0.25 * (OY - P.y) };   // arrowhead between the 3D point and the sphere
-// radtan moves the pixel by (m − hit) in normalised units; times fx that is pixels in the real image
-const radtanPx = ((con.m ?? con.hit) - con.hit) * OMNI_FX;
+// one ray at angle deg: its 3D point `dist` units out, the arrowhead `at` of the way to O, the sphere point S and the
+// pixel where the line from C through S meets the plane z = 1
+const ray = (deg: number, dist: number, at: number) => {
+  const th = deg * DEG, con = omniConstruction(th), [sx0, sz0] = con.surface[0];
+  const P = { x: X(dist * Math.sin(th)), y: Z(dist * Math.cos(th)) };
+  return {
+    th, con, P, S: { x: X(sx0), y: Z(sz0) }, pix: { x: X(hitOnPlane(con, 1)), y: planeY },
+    mid: { x: P.x + at * (OX - P.x), y: P.y + at * (OY - P.y) },
+  };
+};
+const near = ray(RAY_NEAR_DEG, 1.9, 0.2);     // beyond the image plane
+const wide = ray(RAY_WIDE_DEG, 1.6, 0.25);
+const C = { x: X(wide.con.centre[0]), y: Z(wide.con.centre[1]) };
+// radtan moves the 100° pixel by (m − hit) in normalised units; times fx that is pixels in the real image
+const radtanPx = ((wide.con.m ?? wide.con.hit) - wide.con.hit) * OMNI_FX;
 const xiLabel = fmt(OMNI.xi, 2);
-const dimX = OX - 20, dimY = planeY - 14;
+const dimX = OX - 20;
+const thLbl = { x: OX + 33 * Math.sin(72 * DEG), y: OY - 33 * Math.cos(72 * DEG) + 4 };
 const arrow = svgId('omni_radtan', 'arrow');
 
 // ---- panel (b)
@@ -44,10 +51,10 @@ const caption =
 
 <ModelFigure title="omni-radtan" caption={caption} labelA={"A unit sphere seen from a centre $\\xi$ behind it"}>
   <svg slot="geometry" viewBox="0 0 320 260" role="img"
-    aria-label={`Side view of the omni-radtan model. A ray from a 3D point at 100 degrees off the optical axis, past 90 degrees, meets the unit sphere at S below its equator. Seen from the centre O, as a pinhole would, it never reaches the image plane. Seen from the centre C, ${xiLabel} units behind O on the axis, the line through S does reach the plane and gives the pixel; radtan then moves it by ${fmt(radtanPx, 1)} pixels.`}>
+    aria-label={`Side view of the omni-radtan model with two 3D points, at 45 and 100 degrees off the optical axis. Each ray meets the unit sphere; the 100 degree ray, past 90 degrees, meets it below its equator. Seen from the centre O, as a pinhole would, the 100 degree point never reaches the image plane. Seen from the centre C, ${xiLabel} units behind O on the axis, the lines through both sphere points reach the plane and give the pixels, at ${fmt(hitOnPlane(near.con, 1), 2)} and ${fmt(hitOnPlane(wide.con, 1), 2)} from the axis; radtan then moves the 100 degree pixel by ${fmt(radtanPx, 1)} pixels.`}>
     <defs>
       <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path class="hd" d="M0,0L10,5L0,10z" />
+        <path class="hdg" d="M0,0L10,5L0,10z" />
       </marker>
     </defs>
     <!-- unit sphere, optical axis, 90° direction -->
@@ -56,35 +63,43 @@ const caption =
     <text class="ts te" x={OX - 6} y="14">optical axis</text>
     <line class="mk" x1={OX} y1={OY} x2="306" y2={OY} />
     <text class="ts te" x="306" y={OY - 6}>90°</text>
-    <!-- image plane z = 1 and the radius of the pixel -->
+    <!-- image plane z = 1 -->
     <line class="ln" x1="14" y1={fmt(planeY)} x2="306" y2={fmt(planeY)} />
     <text class="ts" x="14" y={fmt(planeY - 6)}>image plane</text>
-    <path class="gd thin" d={`M${OX},${fmt(dimY)}H${fmt(pix.x)}M${OX},${fmt(dimY - 4)}V${fmt(dimY + 4)}M${fmt(pix.x)},${fmt(dimY - 4)}V${fmt(dimY + 4)}`} />
-    <text class="t ti tm" x={fmt((OX + pix.x) / 2)} y={fmt(dimY - 5)}>r</text>
-    <!-- θ arc at O -->
-    <path class="ln thin" d={arc(OX, OY, 22, 0, TH)} />
-    <text class="t ti tm" x={fmt(OX + 33 * Math.sin(50 * DEG))} y={fmt(OY - 33 * Math.cos(50 * DEG) + 4)}>θ</text>
-    <!-- the ray from the 3D point to O, through S on the sphere -->
-    <line class="ln" x1={fmt(P.x)} y1={fmt(P.y)} x2={OX} y2={OY} />
-    <path class="ln" d={`M${fmt(P.x)},${fmt(P.y)}L${fmt(mid.x)},${fmt(mid.y)}`} marker-end={`url(#${arrow})`} />
-    <circle class="dot" cx={fmt(P.x)} cy={fmt(P.y)} r="3.5" />
-    <text class="ts" x={fmt(P.x + 6)} y={fmt(P.y + 4)}>3D point</text>
+    <!-- θ arc at O (the 100° ray) -->
+    <path class="ln thin" d={arc(OX, OY, 22, 0, wide.th)} />
+    <text class="t ti tm" x={fmt(thLbl.x)} y={fmt(thLbl.y)}>θ</text>
+    <!-- the rays from the 3D points to O, through the sphere: 45° gray solid, 100° gray dashed -->
+    <line class="gd" x1={fmt(near.P.x)} y1={fmt(near.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(near.P.x)},${fmt(near.P.y)}L${fmt(near.mid.x)},${fmt(near.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(near.P.x)} cy={fmt(near.P.y)} r="3.5" />
+    <text class="ts te" x={fmt(near.P.x - 8)} y={fmt(near.P.y - 2)}>3D point, 45°</text>
+    <line class="gd dash" x1={fmt(wide.P.x)} y1={fmt(wide.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(wide.P.x)},${fmt(wide.P.y)}L${fmt(wide.mid.x)},${fmt(wide.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(wide.P.x)} cy={fmt(wide.P.y)} r="3.5" />
+    <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
     <text class="ts te" x="306" y="160">pinhole from O:</text>
     <text class="ts te" x="306" y="174">no pixel at 100°</text>
     <!-- ξ: from O back to C, a dimension line left of the axis -->
     <path class="gd thin" d={`M${dimX},${OY}V${fmt(C.y)}M${dimX - 4},${OY}H${dimX + 4}M${dimX - 4},${fmt(C.y)}H${dimX + 4}`} />
     <text class="t te" x={dimX - 6} y={fmt(C.y - 10)}><tspan class="ti">ξ</tspan> = {xiLabel}</text>
     <text class="ts" x="14" y={fmt(OY + U + 20)}>unit sphere</text>
-    <!-- the model: C through S onto the plane -->
-    <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(pix.x)} y2={fmt(pix.y)} />
-    <circle class="dot" cx={fmt(S.x)} cy={fmt(S.y)} r="3" />
-    <text class="t ti" x={fmt(S.x + 4)} y={fmt(S.y + 17)}>S</text>
+    <!-- the model: C through each sphere point onto the plane, 45° solid, 100° dashed -->
+    <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(near.pix.x)} y2={fmt(near.pix.y)} />
+    <line class="ac dash" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(wide.pix.x)} y2={fmt(wide.pix.y)} />
+    <circle class="dot" cx={fmt(near.S.x)} cy={fmt(near.S.y)} r="3" />
+    <circle class="dot" cx={fmt(wide.S.x)} cy={fmt(wide.S.y)} r="3" />
+    <text class="t ti" x={fmt(wide.S.x + 4)} y={fmt(wide.S.y + 17)}>S</text>
     <circle class="dot" cx={OX} cy={OY} r="2.6" />
     <text class="t te" x={OX - 7} y={OY + 16}>O</text>
     <circle class="fa" cx={fmt(C.x)} cy={fmt(C.y)} r="3.5" />
     <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + 5)}>C</text>
-    <circle class="fa" cx={fmt(pix.x)} cy={fmt(pix.y)} r="4" />
+    <circle class="fa" cx={fmt(near.pix.x)} cy={fmt(near.pix.y)} r="4" />
+    <circle class="fa" cx={fmt(wide.pix.x)} cy={fmt(wide.pix.y)} r="4" />
+    <text class="ta tm" x={fmt(near.pix.x)} y={fmt(planeY - 8)}>45°</text>
+    <text class="ta tm" x={fmt(wide.pix.x)} y={fmt(planeY - 8)}>100°</text>
     <text class="ts te" x="306" y={fmt(planeY + 30)}>radtan: +{fmt(radtanPx, 1)} px</text>
+    <text class="ts te" x="306" y={fmt(planeY + 44)}>on the 100° pixel</text>
   </svg>
 
   <RadiusPlot slot="plot" model="omni_radtan" label="omni-radtan" theta bandTo={LENS_EDGE_DEG}

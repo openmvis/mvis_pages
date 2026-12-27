@@ -1,11 +1,12 @@
 ---
 // kb4 (and equidistant) figure for /benchmark/fisheye-models/ (conventions: geometry.ts header). (a) Side view: the
-// ray at 100° meets the unit sphere; the arc from the axis (length θ) is laid flat along the image plane, then the
-// polynomial moves it to θ_d, the pixel's radius. (b) r / f against θ for tan θ, the equidistant ideal r = θ and kb4.
+// rays at 45° and 100° meet the unit sphere; the arc from the axis (length θ) is laid flat along the image plane and
+// the polynomial moves it to θ_d, the pixel's radius (drawn for the 100° ray; at 45° θ_d ≈ θ and the pixel sits just
+// above the sphere point). (b) r / f against θ for tan θ, the equidistant ideal r = θ and kb4.
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, KB4, LENS_EDGE_DEG, LENS_FOV_DEG, SIDE_OX, SIDE_U, arc, fmt, hitOnPlane, kbConstruction, kbFold, svgId,
+  DEG, KB4, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, fmt, hitOnPlane, kbConstruction, kbFold, svgId,
   unitRadius,
 } from './geometry.ts';
 
@@ -13,22 +14,25 @@ import {
 const U = SIDE_U, OX = SIDE_OX, OY = 110;
 const X = (x: number) => OX + x * U;
 const Y = (z: number) => OY - z * U;
-const THETA = 100 * DEG;
-const c = kbConstruction(THETA);
-const [sx0, sz0] = c.surface[0];
-const S = { x: X(sx0), y: Y(sz0) };
-const px = X(hitOnPlane(c, 1));               // pixel on the plane z = 1 (radius θ_d, normalised)
 const planeY = Y(1);
-const P = { x: X(1.6 * Math.sin(THETA)), y: Y(1.6 * Math.cos(THETA)) };   // the 3D point on the 100° ray
-const mid = { x: P.x + 0.25 * (OX - P.x), y: P.y + 0.25 * (OY - P.y) };   // arrowhead between the 3D point and the sphere
-const arcTheta = arc(OX, OY, U, 0, THETA);
-const thetaLbl = { x: X(1.14 * Math.sin(45 * DEG)), y: Y(1.14 * Math.cos(45 * DEG)) + 4 };
-// laying the arc flat: from the arc's end S to just under the pixel
-const unroll = `M${fmt(S.x + 4)},${fmt(S.y - 4)}Q${fmt(px + 22)},${fmt(OY - 10)} ${fmt(px)},${fmt(planeY + 9)}`;
-const dimY = planeY - 14;
+// one ray at angle deg: its 3D point at `dist` units from O, the arrowhead `at` of the way to O, the sphere point and
+// the pixel on the plane z = 1 (radius θ_d, normalised)
+const ray = (deg: number, dist: number, at: number) => {
+  const th = deg * DEG, c = kbConstruction(th), [sx0, sz0] = c.surface[0];
+  const P = { x: X(dist * Math.sin(th)), y: Y(dist * Math.cos(th)) };
+  return {
+    th, td: hitOnPlane(c, 1), P, S: { x: X(sx0), y: Y(sz0) }, px: X(hitOnPlane(c, 1)),
+    mid: { x: P.x + at * (OX - P.x), y: P.y + at * (OY - P.y) },
+  };
+};
+const near = ray(RAY_NEAR_DEG, 1.9, 0.2);     // beyond the image plane
+const wide = ray(RAY_WIDE_DEG, 1.6, 0.25);
+const arcTheta = arc(OX, OY, U, 0, wide.th);
+const thetaLbl = { x: X(1.14 * Math.sin(72 * DEG)), y: Y(1.14 * Math.cos(72 * DEG)) + 4 };
+// laying the 100° arc flat: from the arc's end S to just under the pixel
+const unroll = `M${fmt(wide.S.x + 4)},${fmt(wide.S.y - 4)}Q${fmt(wide.px + 22)},${fmt(OY - 10)} ${fmt(wide.px)},${fmt(planeY + 9)}`;
 const arrow = svgId('kb4', 'arrow');
 const arrowA = svgId('kb4', 'arrow-a');
-const td = hitOnPlane(c, 1);
 
 // ---- panel (b) ----
 const foldDeg = kbFold(KB4) / DEG;             // 121.3° on this fit, past the plot
@@ -49,10 +53,10 @@ const caption =
   labelA="The angle becomes the radius"
 >
   <svg slot="geometry" viewBox="0 0 320 260" role="img"
-    aria-label={`Side view of kb4. A ray from a 3D point at 100 degrees off the optical axis meets the unit sphere. The arc from the axis to that point, of length theta, is laid flat along the image plane, which touches the sphere at the axis; then the polynomial moves it to theta d, about ${fmt(td, 2)}, where the pixel sits. A pinhole and the equidistant model give no pixel for this ray.`}>
+    aria-label={`Side view of kb4 with two 3D points, at 45 and 100 degrees off the optical axis. Each ray meets the unit sphere. The arc from the axis to that point, of length theta, is laid flat along the image plane, which touches the sphere at the axis; then the polynomial moves it to theta d, where the pixel sits: about ${fmt(near.td, 2)} for the 45 degree ray, right above its sphere point, and ${fmt(wide.td, 2)} for the 100 degree ray. A pinhole and the equidistant model give no pixel for the 100 degree ray.`}>
     <defs>
       <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path class="hd" d="M0,0L10,5L0,10z" />
+        <path class="hdg" d="M0,0L10,5L0,10z" />
       </marker>
       <marker id={arrowA} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path class="hda" d="M0,0L10,5L0,10z" />
@@ -68,29 +72,33 @@ const caption =
     <!-- image plane z = 1, tangent to the sphere at the axis -->
     <line class="ln" x1="14" y1={planeY} x2="306" y2={planeY} />
     <text class="ts" x="14" y={planeY - 6}>image plane</text>
-    <!-- the ray from the 3D point to O -->
-    <line class="ln" x1={fmt(P.x)} y1={fmt(P.y)} x2={OX} y2={OY} />
-    <path class="ln" d={`M${fmt(P.x)},${fmt(P.y)}L${fmt(mid.x)},${fmt(mid.y)}`} marker-end={`url(#${arrow})`} />
-    <circle class="dot" cx={fmt(P.x)} cy={fmt(P.y)} r="3.5" />
-    <text class="ts" x={fmt(P.x + 6)} y={fmt(P.y + 4)}>3D point</text>
+    <!-- the rays from the 3D points to O: 45° gray solid, 100° gray dashed -->
+    <line class="gd" x1={fmt(near.P.x)} y1={fmt(near.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(near.P.x)},${fmt(near.P.y)}L${fmt(near.mid.x)},${fmt(near.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(near.P.x)} cy={fmt(near.P.y)} r="3.5" />
+    <text class="ts te" x={fmt(near.P.x - 8)} y={fmt(near.P.y - 2)}>3D point, 45°</text>
+    <line class="gd dash" x1={fmt(wide.P.x)} y1={fmt(wide.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(wide.P.x)},${fmt(wide.P.y)}L${fmt(wide.mid.x)},${fmt(wide.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(wide.P.x)} cy={fmt(wide.P.y)} r="3.5" />
+    <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
     <circle class="dot" cx={OX} cy={OY} r="2.6" />
     <text class="t te" x={OX - 7} y={OY + 16}>O</text>
-    <!-- arc of length θ on the sphere, laid flat along the plane -->
+    <!-- arc of length θ on the sphere (to the 100° point; the 45° point is on it), laid flat along the plane -->
     <path class="ac" d={arcTheta} />
-    <circle class="dot" cx={fmt(S.x)} cy={fmt(S.y)} r="3" />
+    <circle class="dot" cx={fmt(near.S.x)} cy={fmt(near.S.y)} r="3" />
+    <circle class="dot" cx={fmt(wide.S.x)} cy={fmt(wide.S.y)} r="3" />
     <text class="ta ti tm" x={fmt(thetaLbl.x)} y={fmt(thetaLbl.y)}>θ</text>
     <path class="ac dash thin" d={unroll} marker-end={`url(#${arrowA})`} />
-    <circle class="fa" cx={fmt(px)} cy={planeY} r="4" />
-    <!-- radius on the plane -->
-    <line class="ln thin" x1={OX} y1={dimY} x2={fmt(px)} y2={dimY} />
-    <line class="ln thin" x1={OX} y1={dimY - 4} x2={OX} y2={dimY + 4} />
-    <line class="ln thin" x1={fmt(px)} y1={dimY - 4} x2={fmt(px)} y2={dimY + 4} />
-    <text class="ta tm" x={fmt((OX + px) / 2)} y={dimY - 6}>r / f = <tspan class="ti">θ</tspan><tspan font-size="10" dy="3">d</tspan></text>
+    <line class="ac thin" x1={fmt(near.S.x + 1)} y1={fmt(near.S.y - 4)} x2={fmt(near.px)} y2={planeY + 5} />
+    <circle class="fa" cx={fmt(near.px)} cy={planeY} r="4" />
+    <circle class="fa" cx={fmt(wide.px)} cy={planeY} r="4" />
+    <text class="ta tm" x={fmt(near.px)} y={planeY - 8}>45°</text>
+    <text class="ta tm" x={fmt(wide.px)} y={planeY - 8}>100°</text>
     <!-- what the drawing shows -->
-    <text class="ts te" x="314" y={fmt(OY + U + 16)}>the arc (length <tspan class="ti">θ</tspan>) is laid flat,</text>
-    <text class="ts te" x="314" y={fmt(OY + U + 30)}>then the polynomial moves it to <tspan class="ti">θ</tspan><tspan font-size="9" dy="3">d</tspan></text>
-    <text class="ts te" x="314" y={fmt(OY + U + 52)}>kb4 images this 100° ray;</text>
-    <text class="ts te" x="314" y={fmt(OY + U + 66)}>pinhole and equidistant cannot</text>
+    <text class="ts te" x="314" y={fmt(OY + U + 16)}>the arc (length <tspan class="ti">θ</tspan>) is laid flat, then the</text>
+    <text class="ts te" x="314" y={fmt(OY + U + 30)}>polynomial moves it to <tspan class="ti">θ</tspan><tspan font-size="9" dy="3">d</tspan><tspan dy="-3"> = r / f</tspan></text>
+    <text class="ts te" x="314" y={fmt(OY + U + 52)}>kb4 images both rays; pinhole and</text>
+    <text class="ts te" x="314" y={fmt(OY + U + 66)}>equidistant miss the 100° one</text>
   </svg>
 
   <RadiusPlot slot="plot" model="kb4" label="kb4" theta bandTo={LENS_EDGE_DEG}

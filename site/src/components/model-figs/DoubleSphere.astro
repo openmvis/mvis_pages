@@ -1,14 +1,15 @@
 ---
 // Double sphere figure for /benchmark/fisheye-models/ (conventions: geometry.ts header). The unified-sphere
 // motivation is in the omni-radtan figure; this one says what double sphere adds. (a) Side view drawn from
-// dsConstruction() with the TUM-VI cam1 fit: the ray at 100° meets sphere 1 at S1, S1 seen from sphere 2's centre
-// lands on sphere 2 at S2 (on this lens S1 ≈ S2: ξ = −0.18 puts sphere 2's centre only 0.18 towards the scene), and
-// C, α/(1 − α) behind sphere 2's centre, projects S2 onto the plane z = 1 − ξ, tangent to sphere 2.
+// dsConstruction() with the TUM-VI cam1 fit, for the rays at 45° and 100°: each ray meets sphere 1 at S1, S1 seen
+// from sphere 2's centre lands on sphere 2 at S2 (on this lens S1 ≈ S2: ξ = −0.18 puts sphere 2's centre only 0.18
+// towards the scene), and C, α/(1 − α) behind sphere 2's centre, projects S2 onto the plane z = 1 − ξ, tangent to
+// sphere 2.
 // (b) Image radius against angle, scaled to slope 1 at the axis (unitRadius), with tan θ and θ.
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, DS, LENS_EDGE_DEG, LENS_FOV_DEG, SIDE_OX, SIDE_U, arc, dsConstruction, fmt, hitOnPlane, radiusPeak, svgId,
+  DEG, DS, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, dsConstruction, fmt, hitOnPlane, radiusPeak, svgId,
   unitRadius,
 } from './geometry.ts';
 
@@ -16,21 +17,28 @@ import {
 const U = SIDE_U, OX = SIDE_OX, OY = 125;
 const X = (x: number) => OX + U * x;
 const Y = (z: number) => OY - U * z;
-const TH = 100 * DEG;
 const c2z = -DS.xi;                               // sphere 2 centre, z = −ξ (+0.178: towards the scene)
-const big = dsConstruction(TH);
-const planeZ = big.planeZ;                        // 1 − ξ, tangent to sphere 2
-const planeY = Y(planeZ);
-const pixX = X(hitOnPlane(big, planeZ));
-const C = { x: X(big.centre[0]), y: Y(big.centre[1]) };
 const C2y = Y(c2z);
-const S1 = { x: X(big.surface[0][0]), y: Y(big.surface[0][1]) };
-const S2 = { x: X(big.surface[1][0]), y: Y(big.surface[1][1]) };
-const P = { x: X(1.75 * Math.sin(TH)), y: Y(1.75 * Math.cos(TH)) };   // the 3D point on the 100° ray
-const mid = { x: P.x + 0.25 * (OX - P.x), y: P.y + 0.25 * (OY - P.y) };   // arrowhead between the 3D point and the sphere
+// one ray at angle deg: its 3D point `dist` units out, the arrowhead `at` of the way to O, S1, S2 and the pixel where
+// the line from C through S2 meets the plane z = 1 − ξ
+const ray = (deg: number, dist: number, at: number) => {
+  const th = deg * DEG, c = dsConstruction(th);
+  const P = { x: X(dist * Math.sin(th)), y: Y(dist * Math.cos(th)) };
+  return {
+    th, c, P, pixX: X(hitOnPlane(c, c.planeZ)),
+    S1: { x: X(c.surface[0][0]), y: Y(c.surface[0][1]) }, S2: { x: X(c.surface[1][0]), y: Y(c.surface[1][1]) },
+    mid: { x: P.x + at * (OX - P.x), y: P.y + at * (OY - P.y) },
+  };
+};
+const near = ray(RAY_NEAR_DEG, 2.1, 0.2);     // beyond the image plane
+const wide = ray(RAY_WIDE_DEG, 1.75, 0.25);
+const planeZ = wide.c.planeZ;                     // 1 − ξ, tangent to sphere 2
+const planeY = Y(planeZ);
+const C = { x: X(wide.c.centre[0]), y: Y(wide.c.centre[1]) };
+const thLbl = { x: OX + 33 * Math.sin(72 * DEG), y: OY - 33 * Math.cos(72 * DEG) + 4 };
 const shift = fmt(DS.alpha / (1 - DS.alpha), 2);  // 1.45
 const xiLabel = DS.xi.toFixed(2).replace('-', '−');
-const xiDimX = OX - 14, aDimX = OX - 28, dimY = planeY - 14;
+const xiDimX = OX - 14, aDimX = OX - 28;
 const on1 = (deg: number) => ({ x: OX + U * Math.cos(deg * DEG), y: OY + U * Math.sin(deg * DEG) });
 const on2 = (deg: number) => ({ x: OX + U * Math.cos(deg * DEG), y: C2y + U * Math.sin(deg * DEG) });
 const lead1 = on1(48), lead2 = on2(30);
@@ -41,18 +49,21 @@ const peakDeg = Math.round(radiusPeak('double_sphere')! / DEG);   // 126°
 const r90 = unitRadius('double_sphere', 90 * DEG) ?? 0;
 
 const caption =
-  'Double sphere was made to fit fisheye lenses about as well as kb4 with two shape parameters, $\\xi$ and $\\alpha$, ' +
-  'and no separate distortion part, so both directions, ray to pixel and pixel back to ray, are direct formulas and cheap. ' +
+  'Going from a pixel back to a ray is slow with kb4: it needs trigonometry and a numerical search for $\\theta$, ' +
+  'and tracking and SLAM do that for every point in every frame. Double sphere was made for that: two shape parameters, ' +
+  '$\\xi$ and $\\alpha$, are its whole distortion model, and both directions are direct formulas with only square roots, ' +
+  'while it fits most fisheye lenses about as well as kb4 (on this page it ties kb4 on 12 of 17 lenses). ' +
   'The ray meets sphere 1 at $S_1$, moves onto a second unit sphere at $S_2$, and is projected from $C$, ' +
-  `$\\alpha/(1-\\alpha) = ${shift}$ behind the centre of sphere 2. The second sphere is a second shape knob, like EUCM's ` +
-  `$\\beta$; here $\\xi = ${xiLabel}$ puts its centre 0.18 towards the scene, so $S_1 \\approx S_2$. ` +
+  `$\\alpha/(1-\\alpha) = ${shift}$ behind the centre of sphere 2; the second sphere is a second shape knob, like EUCM's ` +
+  `$\\beta$, and here $\\xi = ${xiLabel}$ puts its centre 0.18 towards the scene, so $S_1 \\approx S_2$. ` +
   `Past ${peakDeg}° the radius shrinks again and two rays share a pixel.`;
 
 const ariaA =
-  'Side view of the double sphere model. Two unit spheres, the second, dashed, shifted 0.18 up the optical axis ' +
-  'towards the scene. A ray from a 3D point at 100 degrees from the axis meets sphere 1, is moved onto sphere 2 ' +
-  'almost at the same place, and a line from the centre C below both spheres through that point reaches the image ' +
-  'plane far from the axis. A pinhole could not image the 100 degree ray.';
+  'Side view of the double sphere model with two 3D points, at 45 and 100 degrees from the optical axis. Two unit ' +
+  'spheres, the second, dashed, shifted 0.18 up the optical axis towards the scene. Each ray meets sphere 1 and is ' +
+  'moved onto sphere 2 nearby, and a line from the centre C below both spheres through that point reaches the image ' +
+  'plane: the 45 degree pixel nearer the axis, the 100 degree pixel far from it. A pinhole could not image the 100 ' +
+  'degree ray.';
 const ariaB =
   `Image radius over focal length against incidence angle, 0 to 110 degrees. The dashed tan theta line leaves the ` +
   `plot near 68 degrees. The double sphere curve stays close to the thin r equals theta line and ends a little ` +
@@ -64,7 +75,7 @@ const ariaB =
   <svg slot="geometry" viewBox="0 0 320 260" role="img" aria-label={ariaA}>
     <defs>
       <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path class="hd" d="M0,0L10,5L0,10z" />
+        <path class="hdg" d="M0,0L10,5L0,10z" />
       </marker>
     </defs>
     {/* the two spheres, optical axis, 90° direction */}
@@ -78,14 +89,12 @@ const ariaB =
     <text class="ts" x="202" y="186">sphere 2 (dashed)</text>
     <line class="gd thin" x1={fmt(lead1.x + 2)} y1={fmt(lead1.y + 2)} x2="200" y2="196" />
     <text class="ts" x="202" y="204">sphere 1</text>
-    {/* image plane z = 1 − ξ, tangent to sphere 2, and the radius of the pixel */}
+    {/* image plane z = 1 − ξ, tangent to sphere 2 */}
     <line class="ln" x1="14" y1={fmt(planeY)} x2="306" y2={fmt(planeY)} />
     <text class="ts" x="14" y={fmt(planeY - 6)}>image plane</text>
-    <path class="gd thin" d={`M${OX},${fmt(dimY)}H${fmt(pixX)}M${OX},${fmt(dimY - 4)}V${fmt(dimY + 4)}M${fmt(pixX)},${fmt(dimY - 4)}V${fmt(dimY + 4)}`} />
-    <text class="t ti tm" x={fmt((OX + pixX) / 2)} y={fmt(dimY - 5)}>r</text>
-    {/* θ arc at O */}
-    <path class="ln thin" d={arc(OX, OY, 22, 0, TH)} />
-    <text class="t ti tm" x={fmt(OX + 33 * Math.sin(50 * DEG))} y={fmt(OY - 33 * Math.cos(50 * DEG) + 4)}>θ</text>
+    {/* θ arc at O (the 100° ray) */}
+    <path class="ln thin" d={arc(OX, OY, 22, 0, wide.th)} />
+    <text class="t ti tm" x={fmt(thLbl.x)} y={fmt(thLbl.y)}>θ</text>
     {/* ξ: sphere 1's centre O to sphere 2's centre; α/(1 − α): sphere 2's centre to C */}
     <path class="gd thin" d={`M${xiDimX},${OY}V${fmt(C2y)}M${xiDimX - 4},${OY}H${xiDimX + 4}M${xiDimX - 4},${fmt(C2y)}H${xiDimX + 4}`} />
     <path class="gd thin" d={`M${aDimX},${fmt(C2y)}V${fmt(C.y)}M${aDimX - 4},${fmt(C2y)}H${aDimX + 4}M${aDimX - 4},${fmt(C.y)}H${aDimX + 4}`} />
@@ -94,21 +103,31 @@ const ariaB =
     <text class="t te" x={aDimX - 6} y={fmt(C.y - 20)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
     <text class="t te" x={aDimX - 6} y={fmt(C.y - 4)}>= {shift}</text>
     <circle class="dot" cx={OX} cy={fmt(C2y)} r="2" />
-    {/* the 100° ray: 3D point to O through S1; S1 seen from sphere 2's centre gives S2; C through S2 to the pixel */}
-    <line class="ln" x1={fmt(P.x)} y1={fmt(P.y)} x2={OX} y2={OY} />
-    <path class="ln" d={`M${fmt(P.x)},${fmt(P.y)}L${fmt(mid.x)},${fmt(mid.y)}`} marker-end={`url(#${arrow})`} />
-    <circle class="dot" cx={fmt(P.x)} cy={fmt(P.y)} r="3.5" />
-    <text class="ts" x={fmt(P.x + 6)} y={fmt(P.y + 4)}>3D point</text>
-    <line class="gd thin" x1={OX} y1={fmt(C2y)} x2={fmt(S1.x)} y2={fmt(S1.y)} />
-    <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(pixX)} y2={fmt(planeY)} />
-    <circle class="dot" cx={fmt(S1.x)} cy={fmt(S1.y)} r="2.6" />
-    <circle class="fa" cx={fmt(S2.x)} cy={fmt(S2.y)} r="2.6" />
-    <text class="ts" x={fmt(S1.x + 4)} y={fmt(S1.y + 22)}>S₁ ≈ S₂</text>
+    {/* the rays from the 3D points to O through S1: 45° gray solid, 100° gray dashed */}
+    <line class="gd" x1={fmt(near.P.x)} y1={fmt(near.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(near.P.x)},${fmt(near.P.y)}L${fmt(near.mid.x)},${fmt(near.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(near.P.x)} cy={fmt(near.P.y)} r="3.5" />
+    <text class="ts te" x={fmt(near.P.x - 8)} y={fmt(near.P.y - 2)}>3D point, 45°</text>
+    <line class="gd dash" x1={fmt(wide.P.x)} y1={fmt(wide.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(wide.P.x)},${fmt(wide.P.y)}L${fmt(wide.mid.x)},${fmt(wide.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(wide.P.x)} cy={fmt(wide.P.y)} r="3.5" />
+    <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
+    {/* C through S2 to the pixel, 45° solid, 100° dashed */}
+    <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(near.pixX)} y2={fmt(planeY)} />
+    <line class="ac dash" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(wide.pixX)} y2={fmt(planeY)} />
+    <circle class="dot" cx={fmt(near.S1.x)} cy={fmt(near.S1.y)} r="2.6" />
+    <circle class="fa" cx={fmt(near.S2.x)} cy={fmt(near.S2.y)} r="2.6" />
+    <circle class="dot" cx={fmt(wide.S1.x)} cy={fmt(wide.S1.y)} r="2.6" />
+    <circle class="fa" cx={fmt(wide.S2.x)} cy={fmt(wide.S2.y)} r="2.6" />
+    <text class="ts" x={fmt(wide.S1.x + 4)} y={fmt(wide.S1.y + 22)}>S₁ ≈ S₂</text>
     <circle class="dot" cx={OX} cy={OY} r="2.6" />
     <text class="t te" x={OX - 7} y={OY + 16}>O</text>
     <circle class="fa" cx={fmt(C.x)} cy={fmt(C.y)} r="3.5" />
     <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + 5)}>C</text>
-    <circle class="fa" cx={fmt(pixX)} cy={fmt(planeY)} r="4" />
+    <circle class="fa" cx={fmt(near.pixX)} cy={fmt(planeY)} r="4" />
+    <circle class="fa" cx={fmt(wide.pixX)} cy={fmt(planeY)} r="4" />
+    <text class="ta tm" x={fmt(near.pixX)} y={fmt(planeY - 8)}>45°</text>
+    <text class="ta tm" x={fmt(wide.pixX)} y={fmt(planeY - 8)}>100°</text>
   </svg>
 
   <RadiusPlot slot="plot" model="double_sphere" label="double sphere" theta bandTo={LENS_EDGE_DEG}
