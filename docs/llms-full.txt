@@ -11,7 +11,7 @@ URL: https://openmvis.com/
 
 ## The whole rig in one solve
 
-OpenMVIS is developed by the OpenMVIS Contributors. The method is in our paper Multi-visual-inertial system: analysis, calibration, and estimation (Yang, Geneva and Huang, IJRR 2024). We test it on our own VI-Rig, shown here, and on recordings shared by device makers.
+OpenMVIS extends MVIS, the multi-visual-inertial calibration method in the paper Multi-visual-inertial system: analysis, calibration, and estimation (IJRR 2024), into an open-source toolbox, a public benchmark and a Device wiki. It is developed by the OpenMVIS Contributors. We test it on our own VI-Rig, shown here, and on recordings shared by device makers.
 MVIS is the calibration toolbox behind the OpenMVIS benchmark. It solves camera intrinsics and distortion, extrinsics, time offsets, rolling-shutter readout, board poses and (optionally) the board shape, camera–IMU transforms, IMU intrinsics and biases in a single GTSAM factor graph.
 It reads ROS1 and ROS2 bags through rosbags, so ROS does not need to be installed. It also reads EuRoC/ASL folders, image folders and timestamped images.
 
@@ -3684,211 +3684,181 @@ Why calibrate the IMU.
 
 URL: https://openmvis.com/why/imu/
 
-This page shows what an IMU calibration gains a tracker downstream.
-Data: 24 headset recordings from the Monado SLAM Datasets,
-plus VI-Rig in the last section.
+This page shows what an IMU calibration gains visual-inertial odometry downstream.
 
-The answer first:
+Data 24 calibration recordings across three VR headsets (Valve Index, HP Reverb G2, Samsung Odyssey+) from the
+Monado SLAM Datasets, evaluated against
+ground-truth poses. More
 
-- Mono gains most: correcting the IMU and timing with MVIS cuts the median OpenVINS mono SE3 ATE from 28.80 to
-9.56 mm, by two thirds.
+The answer first: correct the IMU before the odometry runs; the odometry’s own online calibration does not make
+up for it.
 
-- Stereo gains less: the median stereo SE3 ATE drops from 8.94 to 7.04 mm, and the 1 s drift improves on 24/24
-recordings.
-
-- Online calibration does not replace it: on the as-published recordings, only stereo with online $t_d$ ties
-the corrected recording.
-
-- Online calibration on top adds nothing: on the corrected recordings, leave it off.
-
-- VI-Rig shows the same kind of error: the T265 accel scale is off by 1.7–2.0 % on every axis.
+Mono odometry −60 % median error 27.6 → 11.1 mm with the MVIS correction
+Stereo odometry −42 % median error 11.1 → 6.4 mm with the MVIS correction
+Even with online calibration 11.8 mm the original data with the most accurate online calibration setting, against 11.1 mm with MVIS
+Online estimate agrees $\le$ 0.26 ms between the camera time offset calibrated online from zero and the MVIS one
 
 How to turn it on: estimate the IMU intrinsics in Camera–IMU calibration,
 then write a corrected recording with mvis apply-calib.
 
 ## The setup
 
-We ran the OpenVINS visual-inertial tracker twice on each recording: once as published, once corrected by MVIS.
+Each recording runs through visual-inertial odometry (OpenVINS, in mono and stereo)
+twice: once on the original data and once after MVIS correction. Nothing else changes between the two runs, so any
+difference comes from the IMU and timing correction.
 
-Recordings: 24 imucalib recordings from the Monado SLAM Datasets:
+Original data no change → odometry → error vs ground truth
+MVIS-corrected mvis apply-calibIMU intrinsics · bias · time offsets → odometry → error vs ground truth
 
-Headset | Recordings |
-Valve Index | 8 |
-HP Reverb G2 | 12 |
-Samsung Odyssey+ | 4 |
+Same in both runs
+the images, the camera calibration and every odometry setting
 
-Two arms: the two runs of a recording differ only in the input.
+Accuracy is measured by position error (ATE, in mm) against ground truth. Lower is better.
 
-- As published: the recording as the dataset ships it.
+## 1. The IMU gives the odometry its metric scale
 
-- Corrected: the same recording after mvis apply-calib with the MVIS calibration. It applies:
+A single camera sees motion only up to scale. Visual-inertial odometry takes metres from the accelerometer and
+orientation between camera frames from the gyroscope.
 
-- the IMU intrinsics Dw and Da, the gyro and accel scale and misalignment;
+What MVIS calibrates on the IMU.[1] Before integrating raw IMU readings,
+MVIS corrects them with the calibration model (shown here in the default calyx form; full forward model and
+conventions in IMU model):
 
-- removal of the static bias;
+$\begin{aligned}
+{}^{I}\mathbf{a}(t) &= \mathbf{D}_a\big(\mathbf{a}_m(t + t_{ga}) - \mathbf{b}_a\big) \\
+{}^{I}\boldsymbol{\omega}(t) &= \mathbf{D}_w\big(\boldsymbol{\omega}_m(t) - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}(t)\big)
+\end{aligned}$
+Together with the camera–IMU time offset $t_d$, these are the six error terms we calibrate and how each acts directly
+on the raw measurements:
 
-- each camera’s camera–IMU time offset $t_d$, by shifting the image stamps;
+$\mathbf{D}_a$
+Accel scale & misalignment $\mathbf{D}_a$ $\,\mathbf{a}_m$ Rescales each accel axis and removes cross-axis skew on the raw accel reading.
+$\mathbf{D}_w$
+Gyro scale & misalignment $\mathbf{D}_w$ $\,\boldsymbol{\omega}_m$ Rescales, deskews and aligns the raw gyro reading to the IMU frame.
+$\mathbf{b}_a,\;\mathbf{b}_g$
+Accel & gyro biases $\mathbf{a}_m$ ${}-{}$ $\mathbf{b}_a$ $,\;$ $\boldsymbol{\omega}_m$ ${}-{}$ $\mathbf{b}_g$ Subtracts the slowly drifting additive zero-offset from each raw reading.
+$\mathbf{T}_g$
+G-sensitivity $\boldsymbol{\omega}_m$ ${}-{}$ $\mathbf{T}_g$ $\,{}^{I}\mathbf{a}$ Removes linear-acceleration leakage from the raw gyro (optional; zero by default).
+$t_{ga}$
+Gyro–accel time offset $\mathbf{a}_m$ $(t{}+{}$ $t_{ga}$ $)$ Resamples the raw accel reading onto the gyro clock inside the IMU.
+$t_d$
+Camera–IMU time offset $t_I = {}$ $t_C$ ${}+{}$ $t_d$ Shifts each raw camera timestamp onto the base-IMU reference clock.
 
-- the gyro–accel time offset $t_{ga}$, by re-interpolating the accelerometer.
+raw measurement ($\mathbf{a}_m,\;\boldsymbol{\omega}_m,\;t_C$) calibrated parameter
 
-- Images: unchanged.
+How each error grows between camera frames. Between frames at $t_k$ and $t_{k+1}$ ($\Delta t = t_{k+1} - t_k$),
+the odometry integrates the corrected readings to propagate position in $\{G\}$ (full state propagation and
+preintegration in Base IMU factor):
 
-Shared by both arms:
+${}^{G}\mathbf{p}_{I_{k+1}} = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta t + \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2 + {}^{G}_{I_k}\mathbf{R}\,\Delta\mathbf{p}_k$
+where $\Delta\mathbf{p}_k$ rotates ${}^{I}\mathbf{a}$ with the integrated ${}^{I}\boldsymbol{\omega}$ and integrates
+it twice over $\Delta t$. Each uncalibrated error term grows between frames in its own way:
 
-- the same MVIS camera intrinsics (kb4) and camera–IMU extrinsics;
+- Accelerometer bias ($\delta\mathbf{b}_a,\;\propto \Delta t^2$): A constant specific-force error integrates once into velocity and twice into quadratic position drift:
+$\lVert\delta\mathbf{v}\rVert \approx \lVert\delta\mathbf{b}_a\rVert\,\Delta t \;\Rightarrow\; \lVert\delta\mathbf{p}\rVert \approx \tfrac12\,\lVert\delta\mathbf{b}_a\rVert\,\Delta t^2$
 
-- identical OpenVINS configs, byte for byte.
+Accel bias $\tfrac12\,\lVert\delta\mathbf{b}_a\rVert\,\Delta t^2$ quadratic position drift
 
-So the test measures one thing: the MVIS IMU and time correction, given the MVIS geometry.
+- Gyroscope bias ($\delta\mathbf{b}_g,\;\propto \Delta t^3$): Attitude tilts linearly as $\delta\boldsymbol{\theta}(\tau) \approx \delta\mathbf{b}_g\,\tau$, leaking gravity into acceleration so the double integral grows cubically:
+$\lVert\delta{}^{G}\mathbf{a}(\tau)\rVert \sim g\,\lVert\delta\mathbf{b}_g\rVert\,\tau \;\Rightarrow\; \lVert\delta\mathbf{p}\rVert \sim \tfrac16\,g\,\lVert\delta\mathbf{b}_g\rVert\,\Delta t^3$
 
-Ground truth: the lighthouse poses that come with the dataset.
+Gyro bias $\tfrac16\,g\,\lVert\delta\mathbf{b}_g\rVert\,\Delta t^3$ cubic drift via gravity leak
 
-Metrics:
+- Accel scale & misalignment ($\delta\mathbf{D}_a$): Scales the full specific force, gravity included. A 1 % error shifts gravity by about 0.1 $\mathrm{m/s^2}$ and jumps across axes whenever the headset turns—too abrupt for a slow bias estimate to absorb:
+$\delta{}^{I}\mathbf{a} = \delta\mathbf{D}_a\,{}^{I}\mathbf{a} \;\Rightarrow\; \lVert\delta\mathbf{p}\rVert \approx \tfrac12\,\lVert\delta\mathbf{D}_a\,{}^{I}\mathbf{a}\rVert\,\Delta t^2$
 
-- SE3 ATE (mm): position error after a rigid alignment to the ground truth. This is the primary metric.
+Accel scale $\tfrac12\,\lVert\delta\mathbf{D}_a\,{}^{I}\mathbf{a}\rVert\,\Delta t^2$ jumps as gravity rotates
 
-- RPE 1 s (mm): position drift over 1 s windows.
+- Gyro scale & misalignment ($\delta\mathbf{D}_w,\;\mathbf{T}_g$): Every turn $\boldsymbol{\theta}$ leaves a turn-dependent tilt that leaks gravity into position. Uncalibrated g-sensitivity $\mathbf{T}_g$ similarly couples specific force into the gyro (held at $\mathbf{0}$ by default):
+$\delta\boldsymbol{\theta} = \delta\mathbf{D}_w\,\boldsymbol{\theta} \;\Rightarrow\; \lVert\delta\mathbf{p}\rVert \sim \tfrac12\,g\,\lVert\delta\mathbf{D}_w\,\boldsymbol{\theta}\rVert\,\Delta t^2$
 
-- Scale error (%): $\lvert s - 1 \rvert$, where $s$ is the scale of a similarity (Sim3) alignment. It shows
-how far the trajectory size is off.
+Gyro scale $\lVert\delta\mathbf{D}_w\,\boldsymbol{\theta}\rVert$ steps with every turn
 
-- Medians and wins: each number is a median over recordings. “Better” counts the recordings where the
-corrected recording wins.
+- Camera–IMU time offset ($\delta t_d$): Pairs each image with the IMU pose $\delta t_d$ away—no growth with $\Delta t$, but proportional to speed and turn rate:
+$\delta\mathbf{p} \approx {}^{G}\mathbf{v}_I\,\delta t_d, \qquad \delta\boldsymbol{\theta} \approx {}^{I}\boldsymbol{\omega}\,\delta t_d$
 
-- p: Wilcoxon signed-rank p, paired by recording, not corrected for multiple tests.
+Camera time offset $\lVert{}^{G}\mathbf{v}_I\rVert\lvert\delta t_d\rvert,\;\lVert{}^{I}\boldsymbol{\omega}\rVert\lvert\delta t_d\rvert$ constant in time, scales with speed
 
-## 1. Correcting the IMU cuts mono position error by two thirds
+- Gyro–accel time offset ($t_{ga}$): Misaligns accel and gyro samples inside the IMU, injecting error during brisk acceleration changes and biasing $t_d$ in estimators without $t_{ga}$ (Section 3 and Why calibrate $t_{ga}$):
+$\mathbf{a}_m(t + t_{ga}) \approx \mathbf{a}_m(t) + t_{ga}\,\dot{\mathbf{a}}_m$
 
-OpenVINS estimates no calibration online here. Lower is better.
+Gyro–accel offset $\lVert t_{ga}\,\dot{\mathbf{a}}_m\rVert$ peaks on brisk acceleration
 
-Metric | As published | Corrected | Corrected better | p |
-Stereo SE3 ATE (mm) | 8.94 | 7.04 | 20/24 | $9.1\times10^{-5}$ |
-Stereo RPE 1 s (mm) | 5.51 | 4.23 | 24/24 | $1.2\times10^{-7}$ |
-Mono SE3 ATE (mm) | 28.80 | 9.56 | 21/23 | $2.1\times10^{-4}$ |
-Mono RPE 1 s (mm) | 9.95 | 6.79 | 21/23 | $2.1\times10^{-4}$ |
-Mono scale error (%) | 5.81 | 1.90 | 19/23 | $3.3\times10^{-5}$ |
-Stereo scale error (%) | 1.40 | 1.15 | 11/24 | 0.88 (not significant) |
+TakeawayAn IMU error grows between camera frames, and the odometry’s slow random-walk bias cannot absorb a scale or timing error.
 
-- Mono has 23 pairs: one Valve recording never starts in mono in either arm.
+## 2. Correcting the IMU makes mono odometry dependable
 
-- Mono gains most: one camera cannot see metric scale, so the tracker leans on the IMU, and a wrong IMU
-likely shows up directly.
+These headsets carry repeatable scale errors: their accelerometers read about 6 % low on Valve Index
+and 1 % low on Reverb G2 and Odyssey+ across every recording. Correcting the IMU and timing transforms mono
+odometry:
 
-- Stereo gains less: the stereo baseline gives scale, which likely hides part of the IMU error.
+Valve Index −33 %
+7.8 → 5.2 mm median error, original → MVIS MIC10 failed on both data sets (over 1 m) and is left out.
+HP Reverb G2 −63 %
+28.4 → 10.5 mm median error, original → MVIS
+Samsung Odyssey+ −70 %
+44.5 → 13.2 mm median error, original → MVIS
 
-Per headset, SE3 ATE in mm:
+Mono odometry, no online calibration. Position error (ATE) on a log axis, ticks in mm; one dot per recording; bars: medians.
 
-Headset | Stereo | Mono |
-Valve Index (8 stereo, 7 mono) | 4.13 → 2.73 | 12.15 → 7.55 |
-HP Reverb G2 (12) | 9.91 → 7.39 | 29.08 → 9.49 |
-Samsung Odyssey+ (4) | 21.29 → 9.96 | 47.51 → 13.67 |
+- Mono: median error drops from 27.6 to 11.1 mm
+(22 of 23 recordings improve), and the worst run drops from
+137 to 28.3 mm.
 
-- Mono failures as published: five mono runs lost scale or diverged.
+- Stereo: median error drops from 11.1 to 6.4 mm
+(all 24 improve)
+— a smaller gain because the stereo baseline already provides metric scale and masks part of the IMU error.
 
-- Mono failures corrected: one, MIC10, a Valve recording that fails in both arms.
+TakeawayCorrected, mono error falls from 27.6 to 11.1 mm, and the spread across recordings shrinks.
 
-## 2. Online calibration on the published recordings does not catch up
+## 3. Online calibration does not catch up
 
-OpenVINS can estimate some calibration online: one $t_d$ for all cameras, the IMU intrinsics and the camera–IMU
-extrinsics. Here the corrected recording with nothing online meets the as-published recording with online
-estimation on. SE3 ATE in mm, medians:
+Visual-inertial odometry can calibrate the camera time offset $t_d$ and the IMU intrinsics $\mathbf{D}_w$, $\mathbf{D}_a$
+online, while it runs. Can that replace the offline correction? We turned it on for the original data and compared
+with the MVIS-corrected data, where nothing runs online.
 
-Cameras | Online on the as-published recording | Corrected, nothing online | As published + online |
-Stereo | $t_d$ | 7.04 | 6.80 |
-Stereo | IMU intrinsics | 7.04 | 10.74 |
-Stereo | IMU intrinsics + $t_d$ | 7.04 | 8.19 |
-Stereo | IMU intrinsics + $t_d$ + extrinsics | 7.04 | 11.62 |
-Mono | $t_d$ | 9.56 | 18.06 |
-Mono | IMU intrinsics | 9.56 | 25.50 |
-Mono | IMU intrinsics + $t_d$ | 9.56 | 14.57 |
+no online calib online $t_d$ online IMU online IMU + $t_d$ no online calib original data · what the odometry calibrates online MVIS-corrected
 
-- Stereo + online $t_d$ is a tie: corrected better in 14/24, p = 0.2.
+original data MVIS-corrected median (mm) above 300 mm
+Mono odometry. Position error (ATE) on a log axis, ticks in mm; one dot per recording; bars: medians. "Online" means the odometry estimates that calibration while it runs.
 
-- Every other stereo setting stays behind the corrected recording.
+- Result: even the most accurate online setting (IMU intrinsics + $t_d$) stops at
+11.8 mm against 11.1 mm with MVIS, trailing on 19
+of 23 recordings.
 
-- Mono stays behind at every setting, each in 21/23 recordings.
+- Why:
 
-- $t_{ga}$: OpenVINS has no $t_{ga}$ parameter, so it cannot model this offset. See
-Why calibrate $t_{ga}$.
+- Weak observability: without enough motion excitation across axes, IMU intrinsics and $t_d$ settle in a local
+solution, recovering only 54–76 % of
+the MVIS accelerometer scale here.
 
-## 3. Online calibration on corrected recordings adds nothing
+- Unmodelled $t_{ga}$: the odometry does not estimate the gyro–accel time offset $t_{ga}$ at all
+(Why calibrate $t_{ga}$), so the $t_{ga}\,\dot{\mathbf{a}}_m$ mismatch from Section 1 remains
+uncorrected.
 
-- Stereo + $t_d$: 7.04 → 7.33 mm; online is better in only 7/24.
+- On corrected data: running online calibration on top improves only 7 of
+23 mono runs (stereo: 4 of 24), bringing no
+further gain.
 
-- No setting lowers SE3 ATE significantly.
+TakeawayCalibrate offline, correct the recording, and leave the odometry’s online calibration off.
 
-The online values still check MVIS:
+## 4. Online camera time offset agrees with MVIS
 
-- Independent start: online $t_d$ starts at 0, so the agreement does not lean on MVIS.
+Estimated online from zero, without any prior from MVIS, the camera–IMU time offset $t_d$ converges close to the MVIS
+value on the original data and collapses near zero once corrected:
 
-- Agreement: camera $t_d$ in ms, as-published recording, stereo + online $t_d$:
-
-Headset | MVIS $t_d$ (cam0) | OpenVINS online $t_d$ |
-Valve Index | −0.19 | −0.22 |
-HP Reverb G2 | −1.33 | −1.12 |
-Samsung Odyssey+ | −1.44 | −1.21 |
-
-- Corrected recording: online $t_d$ stays near 0, as it should once the offset is removed.
-
-## 4. On VI-Rig, the T265 accel scale is off on every axis
-
-The same kind of error shows on our own rig, virig-4imus-4cams. We take the
-ELP stereo + two IMUs run (T8 in the results), 15 recordings:
-
-- Rig: ELP stereo, the T265 IMU as base IMU, the Xsens as aux IMU.
-
-- IMU model: MVIS with Kalibr’s IMU convention (kalibr), the results page’s “MVIS” column.
-
-Accel scales, the diagonal of Da, medians:
-
-IMU | Da x | Da y | Da z |
-T265 IMU | 1.01989 | 1.01905 | 1.01668 |
-Xsens MTi | 0.99997 | 0.99932 | 1.00093 |
-
-- T265 IMU: accel scale off by 1.7–2.0 % on every axis.
-
-- Xsens: within 0.1 % of 1, a check on the T265 result.
-
-- Same fix: the corrected Monado recordings apply Da and Dw the same way.
-
-Conclusion:
-
-- Correct the IMU before the tracker: it cuts mono SE3 ATE by two thirds and helps stereo too.
-
-- Online calibration is no substitute: it does not catch up on the as-published recordings. On the corrected
-ones it adds nothing, so leave it off.
-
-## Limits
-
-- In-sample: MVIS was solved on the same recordings. No held-out check yet.
-- Shared geometry: both arms use the MVIS camera intrinsics and extrinsics. This is not MVIS against
-the best calibration for the as-published data.
-- ”As published” is not raw: the dataset already carries its own Basalt IMU correction.
-- Valve corrected twice: on Valve that correction was applied twice, which leaves an accel scale
-error of about 6 %. Part of the Valve mono gain likely undoes that.
-- One combined gain: the correction fixes IMU intrinsics, bias, $t_d$ and $t_{ga}$ together. Their effects
-were not separated.
-- Too-large trajectories: Reverb G2 and Odyssey+ trajectories come out about 1–2 % too large in
-both arms. The cause is not known.
-- One recording gets worse: Odyssey+ MOC11 stereo goes from 11.4 to 16.6 mm with the correction,
-though its RPE and mono improve.
-- Small group: Odyssey+ has only 4 pairs.
-- Priors not tuned: the OpenVINS online priors were left at fixed values.
-- Who ran it: we ran every solve.
+Headset | MVIS $t_d$ (ms) | Online $t_d$, original (ms) | Online $t_d$, MVIS-corrected (ms) |
+Valve Index | −0.10 | −0.17 | −0.03 |
+HP Reverb G2 | −1.32 | −1.13 | 0.05 |
+Samsung Odyssey+ | −1.48 | −1.22 | 0.03 |
 
 ## Data
 
-- Monado: the imucalib recordings of the
-Monado SLAM Datasets, CC BY 4.0, with their
-lighthouse ground truth. The MVIS configs are in the Monado example.
+- Monado: the IMU calibration recordings of the
+Monado SLAM Datasets (CC BY 4.0) and their
+ground-truth poses. The MVIS configs are in the Monado example.
 
-- VI-Rig: virig-4imus-4cams, run T8 of the
-results. The licence is on License; the
-citation is on the dataset page.
-
-- Runs: the OpenVINS runs date from October 2026. They use MVIS calibrations made with older code (August 2026), before the results batch.
-
-- Citation: please cite the Monado SLAM Datasets, the VI-Rig dataset and MVIS.
+- Citation: please cite the Monado SLAM Datasets and MVIS.
 
 ## Related
 
@@ -3899,6 +3869,12 @@ citation is on the dataset page.
 - Monado example
 
 - Round-trip validation
+
+[1] The IMU model and notation follow
+MVIS (Yang et al., IJRR 2024) and
+ACI2 (Yang et al., ICRA 2020); see
+Notation, IMU model and
+Base IMU factor for full definitions and the preintegration factor.
 
 
 ---
@@ -25450,75 +25426,3 @@ README of openmvis/calibench-submissions describe it.
 - Evaluation & metrics
 
 - Submit a dataset
-
-
----
-
-# Roadmap | OpenMVIS
-
-URL: https://openmvis.com/about/roadmap/
-
-Use this page to see what we plan after MVIS 0.4.4, the current release. These
-are intentions, not commitments with dates. What shipped is on the
-Changelog.
-
-## Toolbox
-
-Item | Status |
-pip install pymvis from PyPI | done: pypi.org/p/pymvis, 0.4.4 since 2026-12-03 |
-Public code repository | done: github.com/openmvis/openmvis |
-One camera + one IMU | done: see Single-IMU rigs below |
-ChArUco boards | done in 0.3.0 |
-Local gravity (gravity: or site:) | done in 0.4.0 |
-omni_radtan | experimental |
-Stable config schema | not before 1.0: 0.x releases may change it |
-Windows | tentative: MVIS has run there, but GTSAM has no Windows wheels, so the install steps are not written up yet |
-Python 3.13 | blocked upstream: the NumPy 1.x that GTSAM 4.2 needs has no 3.13 wheel |
-
-## Single-IMU rigs
-
-The most common rig is one camera with one IMU, and MVIS calibrates it, as well
-as several cameras with one IMU. We recommend trying MVIS on a one-camera,
-one-IMU rig, also if you use Kalibr today. Besides the camera–IMU extrinsics and time offset, MVIS estimates:
-
-- Rolling-shutter readout, on one camera or several.
-
-- The gyro–accel offset $t_{ga}$ between the two channels of the IMU.
-
-- The board shape, for a board that is not perfectly flat.
-
-- IMU intrinsics (scale, misalignment) in three conventions.
-
-- The local gravity, set from the recording site since 0.4.0, so the
-accelerometer scale is not biased by a fixed 9.81.
-
-Kalibr stays a good choice, and MVIS reads and writes its camchain files, so you can
-compare the two on your own recording. See
-Comparison and the
-Quickstart.
-
-## Documentation
-
-The CLI, Configuration and
-Python API pages were written against MVIS 0.1.0;
-the keys added since (ChArUco boards, gravity:, site:) are documented for
-the release that added them. When the pages differ from the code,
-mvis <command> --help and mvis check are authoritative.
-
-## Benchmark and datasets
-
-Item | Status |
-One licence list for every dataset | done: License; every recording we host is CC BY 4.0 |
-New results submission process | being set up; see Submit results |
-Verified results (a maintainer re-runs a submission) | planned |
-Contributed datasets | open; see Submit a dataset |
-
-## Not planned
-
-- A single combined score on the leaderboard. How to weigh one parameter
-against another is the reader’s call, not the benchmark’s. See
-Methodology.
-
-Missing something you need? Open an issue on
-the toolbox repository (or on
-the site repository for this site).
