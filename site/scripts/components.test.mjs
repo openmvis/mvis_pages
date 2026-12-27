@@ -43,9 +43,13 @@ test('every Browse by link opens a view that exists', () => {
   const cat = read('../src/components/ComponentCatalog.astro');
   const ids = [...cat.matchAll(/view: '(\w+)'/g), ...cat.matchAll(/<section class="cc-view" id="(\w+)"/g)].map((m) => m[1]);
   const links = [...bar.matchAll(/id: '(\w+)', href: `\$\{page\}#(\w+)`/g)];
-  assert.equal(links.length, 4);
+  assert.equal(links.length, 5);
   for (const [, id, hash] of links) { assert.equal(id, hash); assert.ok(ids.includes(hash), `no view #${hash}`); }
   assert.match(read('../src/content/docs/devices/index.mdx'), /<DeviceBrowse current="type" \/>/);
+});
+
+test('the device maker view holds the sidebar devices once each', () => {
+  assert.deepEqual(C.device_makers.flatMap((m) => m.devices.map((d) => d.href)).sort(), NAV.map((n) => n.link).sort());
 });
 
 test('the field-of-view list holds the sidebar devices once each', () => {

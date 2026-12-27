@@ -270,7 +270,7 @@ def pub_entry(kind="photo"):
     p = {"group": "g1", "title": f"Rig {kind}", "description": "A test rig.", "lead": "Two cameras & an IMU.", "chips": ["2 cameras"],
          "hardware": [["Shutter", "Global", "Maker"], ["Weight", "Not published", "Unknown"], ["Mount", "Clip", "Unknown"], ["Lens", "M12", "Catalog"]],
          "dataset": [["Board", "AprilGrid 6×6"]], "folder": "rig/", "method": "Camera + IMU, intrinsics free.",
-         "limits": ["One recording.", "No second unit."], "card": {"tags": ["Global shutter", "2 cameras", "400 Hz IMU"]},
+         "limits": ["One recording.", "No second unit."], "card": {"brand": "Rig Co", "tags": ["Global shutter", "2 cameras", "400 Hz IMU"]},
          "components": {"cameras": [{"count": 2}], "imus": [{}]}}   # not known: the plain case
     if kind == "photo":
         p["components"] = {"cameras": [{"maker": "OmniVision", "part": "OV9282", "count": 2, "src": "maker", "via": "Datasheet", "url": "https://example.com/d"}],
