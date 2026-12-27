@@ -1,0 +1,114 @@
+---
+// EUCM figure for /benchmark/fisheye-models/ (conventions: geometry.ts header). The unified-sphere motivation is in
+// the omni-radtan figure; this one says what EUCM adds. (a) Side view, rays at 45° and 100°: ray → ellipsoid point →
+// perspective step from the centre C moved back along the axis → image plane z = 1. (b) Image radius against incidence angle.
+// Every coordinate comes from geometry.ts (eucmConstruction, unitRadius).
+import ModelFigure from './ModelFigure.astro';
+import RadiusPlot from './RadiusPlot.astro';
+import {
+  DEG, EUCM, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, eucmConstruction, fmt, hitOnPlane, radiusPeak, svgId,
+  unitRadius,
+} from './geometry.ts';
+
+// ---- panel (a): side view, O (the ellipsoid centre) at (SIDE_OX, 110), z up the page
+const U = SIDE_U, OX = SIDE_OX, OY = 110;
+const X = (x: number) => OX + U * x;
+const Y = (z: number) => OY - U * z;
+const planeY = Y(1);
+// one ray at angle deg: its 3D point `dist` units out, the arrowhead `at` of the way to O, the ellipsoid point S and
+// the pixel where the line from C through S meets the plane z = 1 (radius = the normalised radius)
+const ray = (deg: number, dist: number, at: number) => {
+  const th = deg * DEG, c = eucmConstruction(th), [sxN, szN] = c.surface[0];
+  const P = { x: X(dist * Math.sin(th)), y: Y(dist * Math.cos(th)) };
+  const r = hitOnPlane(c, 1);
+  return {
+    th, c, r, P, S: { x: X(sxN), y: Y(szN) }, pix: { x: X(r), y: planeY },
+    mid: { x: P.x + at * (OX - P.x), y: P.y + at * (OY - P.y) },
+  };
+};
+const near = ray(RAY_NEAR_DEG, 1.9, 0.2);     // beyond the image plane
+const wide = ray(RAY_WIDE_DEG, 1.6, 0.25);
+const C = { x: X(wide.c.centre[0]), y: Y(wide.c.centre[1]) };
+const ell = { rx: U / Math.sqrt(EUCM.beta), ry: U };   // β x² + z² = 1
+const shift = (-wide.c.centre[1]).toFixed(2);          // α / (1 − α)
+const dimX = OX - 20;
+const lead = { x: OX + ell.rx * Math.cos(45 * DEG), y: OY + ell.ry * Math.sin(45 * DEG) };   // ellipse, lower right
+const thLbl = { x: OX + 33 * Math.sin(72 * DEG), y: OY - 33 * Math.cos(72 * DEG) + 4 };
+const arrow = svgId('eucm', 'arrow');
+
+// ---- panel (b)
+const peak = radiusPeak('eucm');
+const peakDeg = fmt((peak ?? Math.PI) / DEG, 0);       // 127°
+const r90 = (unitRadius('eucm', 90 * DEG) ?? 0).toFixed(2);
+
+const ariaA = `Side view of EUCM with two 3D points, at ${RAY_NEAR_DEG} and ${RAY_WIDE_DEG} degrees from the optical `
+  + `axis. Each ray meets the ellipsoid, a nearly round sphere. The lines from the projection centre C, ${shift} behind `
+  + `the centre O, through those points reach the image plane at radius ${near.r.toFixed(2)} f for the 45 degree ray `
+  + `and ${wide.r.toFixed(2)} f for the 100 degree ray, past 90 degrees, which a pinhole cannot image.`;
+const ariaB = `Image radius r over f against incidence angle theta, 0 to 110 degrees. The dashed tan theta reference `
+  + `leaves the plot near 68 degrees. The EUCM curve stays close to the thin r equals theta line and ends a little `
+  + `below it at 90 degrees (${r90}). It peaks at ${peakDeg} degrees, off the plot. The light band up to `
+  + `${LENS_EDGE_DEG} degrees is the lens field of view (${LENS_FOV_DEG} degrees).`;
+
+const caption = 'EUCM keeps the sphere and the moved-back centre but drops radtan: its two shape parameters, '
+  + '$\\alpha$ and $\\beta$, are its whole distortion model, so going from a pixel back to a ray is a direct formula, '
+  + 'not a numerical search. $\\beta$ stretches the sphere into an ellipsoid $\\beta x^2 + z^2 = 1$, a second shape knob '
+  + `next to how far the centre moves back. Here $\\alpha = ${EUCM.alpha.toFixed(2)}$ moves $C$ back by `
+  + `$\\alpha/(1-\\alpha) = ${shift}$, and $\\beta = ${EUCM.beta.toFixed(2)}$ barely changes the sphere on this lens. `
+  + `Past ${peakDeg}° the radius shrinks again and two rays share a pixel.`;
+---
+
+<ModelFigure title="EUCM" caption={caption} labelA="Ellipsoid, then a centre moved back">
+  <svg slot="geometry" viewBox="0 0 320 260" role="img" aria-label={ariaA}>
+    <defs>
+      <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path class="hdg" d="M0,0L10,5L0,10z" />
+      </marker>
+    </defs>
+    <!-- ellipsoid β x² + z² = 1, optical axis, 90° direction -->
+    <ellipse class="sph" cx={OX} cy={OY} rx={fmt(ell.rx)} ry={fmt(ell.ry)} />
+    <line class="gd" x1={OX} y1="18" x2={OX} y2="250" />
+    <text class="ts te" x={OX - 6} y="14">optical axis</text>
+    <line class="mk" x1={OX} y1={OY} x2="306" y2={OY} />
+    <text class="ts te" x="306" y={OY - 6}>90°</text>
+    <line class="gd thin" x1={fmt(lead.x + 3)} y1={fmt(lead.y + 3)} x2="176" y2="190" />
+    <text class="ts" x="178" y="202">ellipsoid <tspan class="ti">β</tspan> = {EUCM.beta.toFixed(2)},</text>
+    <text class="ts" x="178" y="216">nearly the unit sphere</text>
+    <!-- image plane z = 1 -->
+    <line class="ln" x1="14" y1={fmt(planeY)} x2="306" y2={fmt(planeY)} />
+    <text class="ts" x="14" y={fmt(planeY - 6)}>image plane</text>
+    <!-- θ arc at O (the 100° ray) -->
+    <path class="ln thin" d={arc(OX, OY, 22, 0, wide.th)} />
+    <text class="t ti tm" x={fmt(thLbl.x)} y={fmt(thLbl.y)}>θ</text>
+    <!-- the rays from the 3D points to O: 45° gray solid, 100° gray dashed -->
+    <line class="gd" x1={fmt(near.P.x)} y1={fmt(near.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(near.P.x)},${fmt(near.P.y)}L${fmt(near.mid.x)},${fmt(near.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(near.P.x)} cy={fmt(near.P.y)} r="3.5" />
+    <text class="ts te" x={fmt(near.P.x - 8)} y={fmt(near.P.y - 2)}>3D point, 45°</text>
+    <line class="gd dash" x1={fmt(wide.P.x)} y1={fmt(wide.P.y)} x2={OX} y2={OY} />
+    <path class="gd" d={`M${fmt(wide.P.x)},${fmt(wide.P.y)}L${fmt(wide.mid.x)},${fmt(wide.mid.y)}`} marker-end={`url(#${arrow})`} />
+    <circle class="dot" cx={fmt(wide.P.x)} cy={fmt(wide.P.y)} r="3.5" />
+    <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
+    <!-- α: from O back to C, a dimension line left of the axis -->
+    <path class="gd thin" d={`M${dimX},${OY}V${fmt(C.y)}M${dimX - 4},${OY}H${dimX + 4}M${dimX - 4},${fmt(C.y)}H${dimX + 4}`} />
+    <text class="t te" x={dimX - 6} y={fmt(C.y - 24)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
+    <text class="t te" x={dimX - 6} y={fmt(C.y - 8)}>= {shift}</text>
+    <!-- perspective step: C through each ellipsoid point to the plane, 45° solid, 100° dashed -->
+    <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(near.pix.x)} y2={fmt(near.pix.y)} />
+    <line class="ac dash" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(wide.pix.x)} y2={fmt(wide.pix.y)} />
+    <circle class="dot" cx={fmt(near.S.x)} cy={fmt(near.S.y)} r="3" />
+    <circle class="dot" cx={fmt(wide.S.x)} cy={fmt(wide.S.y)} r="3" />
+    <text class="t ti" x={fmt(wide.S.x + 4)} y={fmt(wide.S.y + 17)}>S</text>
+    <circle class="dot" cx={OX} cy={OY} r="2.6" />
+    <text class="t te" x={OX - 7} y={OY + 16}>O</text>
+    <circle class="fa" cx={fmt(C.x)} cy={fmt(C.y)} r="3.5" />
+    <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + 5)}>C</text>
+    <circle class="fa" cx={fmt(near.pix.x)} cy={fmt(near.pix.y)} r="4" />
+    <circle class="fa" cx={fmt(wide.pix.x)} cy={fmt(wide.pix.y)} r="4" />
+    <text class="ta tm" x={fmt(near.pix.x)} y={fmt(planeY - 8)}>45°</text>
+    <text class="ta tm" x={fmt(wide.pix.x)} y={fmt(planeY - 8)}>100°</text>
+  </svg>
+
+  <RadiusPlot slot="plot" model="eucm" label="EUCM" theta bandTo={LENS_EDGE_DEG}
+    bandLabel={`lens field of view (${LENS_FOV_DEG}°)`} note={`peak at ${peakDeg}°, off the plot`} aria={ariaB} />
+</ModelFigure>

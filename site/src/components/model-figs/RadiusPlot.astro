@@ -1,0 +1,75 @@
+---
+// Panel (b) of every camera-model figure: image radius over the focal length at the axis (unitRadius) against the
+// incidence angle, 0 to 110°. Draws the shared parts in one style: the light band (nominal field of view, or the
+// field to the image corner), the grid and axes, 'r / f' and '90°' above the frame, the 90° marker, the dashed tan θ
+// reference, the thin θ line (equidistant ideal r = fθ), then the model curve with its label. A fisheye figure gives
+// `note` (fold or peak past the plot) and gets its label left of the 90° line with a leader up to the curve; pinhole
+// gives `labelXY` and `noPixel`. Extra marks go in the default slot. Put it in ModelFigure with slot="plot".
+import { DEG, fmt, plotFrame, sampleCurve, tanRadius, unitRadius } from './geometry.ts';
+import type { ModelName } from './geometry.ts';
+
+interface Props {
+  aria: string;
+  model: ModelName;
+  label: string;
+  /** right end of the light band, degrees, and its label */
+  bandTo: number;
+  bandLabel: string;
+  /** the thin θ line (fisheye figures) */
+  theta?: boolean;
+  /** a gray 'no pixel' zone from 90° (pinhole) */
+  noPixel?: boolean;
+  /** fixed label position (no leader); default: left of the 90° line with a leader to the curve at 80° */
+  labelXY?: { x: number; y: number; anchor?: 'start' | 'end' };
+  note?: string;
+  /** band label at the top of the frame instead of the bottom (pinhole: its curve runs along the bottom) */
+  bandLabelTop?: boolean;
+}
+const { aria, model, label, bandTo, bandLabel, theta = false, noPixel = false, labelXY, note, bandLabelTop = false } = Astro.props;
+
+const F = plotFrame();
+const b = F.clip;
+const H = b.y1 - b.y0;
+const tanPath = F.curve(sampleCurve(tanRadius));
+const thetaPath = F.curve(sampleCurve((t) => t));
+const modelPath = F.curve(sampleCurve((t) => unitRadius(model, t)));
+const tanTopDeg = Math.atan(2.5) / DEG;            // where tan θ leaves the top (68.2°)
+const x90 = F.sx(90);
+const LABEL_Y = 160;
+const leadX = F.sx(80);
+const leadTop = F.sy(unitRadius(model, 80 * DEG) ?? 0) + 5;
+---
+
+<svg viewBox="0 0 320 260" role="img" aria-label={aria}>
+  {/* light band: the field the lens covers; gray zone with no pixel */}
+  <rect class="fal" x={fmt(b.x0)} y={fmt(b.y0)} width={fmt(F.sx(bandTo) - b.x0)} height={fmt(H)} />
+  {noPixel && <rect class="fg" x={fmt(x90)} y={fmt(b.y0)} width={fmt(b.x1 - x90)} height={fmt(H)} />}
+  {F.yTicks.map((v) => <line class="grid" x1={fmt(b.x0)} y1={fmt(F.sy(v))} x2={fmt(b.x1)} y2={fmt(F.sy(v))} />)}
+  {F.xTicks.map((d) => <line class="grid" x1={fmt(F.sx(d))} y1={fmt(b.y0)} x2={fmt(F.sx(d))} y2={fmt(b.y1)} />)}
+  <path class="ax" d={`M${fmt(b.x0)},${fmt(b.y0)}V${fmt(b.y1)}H${fmt(b.x1)}`} />
+  {F.yTicks.map((v) => <text class="ts te" x={fmt(b.x0 - 5)} y={fmt(F.sy(v) + 4)}>{fmt(v)}</text>)}
+  {F.xTicks.map((d) => <text class="ts tm" x={fmt(F.sx(d))} y={fmt(b.y1 + 15)}>{d}</text>)}
+  <text class="ts tm" x={fmt((b.x0 + b.x1) / 2)} y="251"><tspan class="ti">θ</tspan> (°)</text>
+  <text class="ts" x={fmt(b.x0 + 2)} y="11"><tspan class="ti">r</tspan> / <tspan class="ti">f</tspan></text>
+  <text class="ts tm hl" x={fmt((b.x0 + F.sx(bandTo)) / 2)} y={fmt(bandLabelTop ? b.y0 + 14 : b.y1 - 8)}>{bandLabel}</text>
+  {noPixel && <text class="ts tm" x={fmt((x90 + b.x1) / 2)} y="112">no</text>}
+  {noPixel && <text class="ts tm" x={fmt((x90 + b.x1) / 2)} y="126">pixel</text>}
+  {/* 90° marker */}
+  <line class="mk" x1={fmt(x90)} y1={fmt(b.y0)} x2={fmt(x90)} y2={fmt(b.y1)} />
+  <text class="ts tm" x={fmt(x90)} y="11">90°</text>
+  {/* references */}
+  <path class="ref" d={tanPath} />
+  <text class="ts te hl" x={fmt(F.sx(tanTopDeg) - 10)} y={fmt(b.y0 + 14)}>tan <tspan class="ti">θ</tspan></text>
+  {theta && <path class="gd thin" d={thetaPath} />}
+  {theta && <text class="ts te ti" x={fmt(b.x1 - 2)} y={fmt(F.sy(110 * DEG) - 7)}>θ</text>}
+  {/* the model */}
+  <path class="ac" d={modelPath} />
+  {labelXY
+    ? <text class={`ta${labelXY.anchor === 'end' ? ' te' : ''}`} x={fmt(labelXY.x)} y={fmt(labelXY.y)}>{label}</text>
+    : <>
+        <line class="gd thin" x1={fmt(leadX)} y1={fmt(LABEL_Y - 14)} x2={fmt(leadX)} y2={fmt(leadTop)} />
+        <text class="ta te hl" x={fmt(x90 - 6)} y={LABEL_Y}>{label}</text>
+      </>}
+  {note && <text class="ts te hl" x={fmt(x90 - 6)} y={LABEL_Y + 17}>{note}</text>}
+  <slot />
+</svg>
