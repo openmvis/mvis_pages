@@ -214,13 +214,13 @@ def public_datasets() -> list[dict]:
 
 def components_json(pub: dict, datasets: list[dict]) -> tuple[str, list[str]]:
     """components.json from every device and every dataset evaluation, whichever sensors this run exports, with the
-    problems of each components block and the public lint of every word in it (our own hrefs are not text)."""
+    problems of each components block and the public lint of every word in it (our own hrefs and photo paths are not text)."""
     found = [x for slug, p in pub["sensors"].items() for x in component_problems(p.get("components"), slug)]
     found += [x for d in datasets for x in component_problems(d.get("components"), d["slug"], dataset=True)]
     if found:  # the labels can't be drawn from a bad block
         return "", found
     cat = catalog(pub, datasets, SENSOR_BASE, RESULTS)
-    words = json.dumps([{k: v for k, v in r.items() if k != "href"} for r in cat["devices"] + cat["datasets"]], ensure_ascii=False)
+    words = json.dumps([{k: v for k, v in r.items() if k not in ("href", "image")} for r in cat["devices"] + cat["datasets"]], ensure_ascii=False)
     return json.dumps(cat, ensure_ascii=False, indent=1) + "\n", found + [f"components: {x}" for x in public_problems(strip_urls(words))]
 
 

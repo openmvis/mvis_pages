@@ -148,6 +148,23 @@ def not_known(devices: list[dict]) -> dict:
                    for r in devices if any(not x.get("maker") for x in r[kind])] for kind in KINDS}
 
 
+def device_maker(p: dict) -> str:
+    """The company a device is listed under: card.brand when it differs from the maker printed on the card (the T265 is an
+    "Intel RealSense" there and a RealSense here), else the card's maker, else the header's."""
+    maker = p["card"].get("brand") or p["card"].get("maker") or p["header"].get("maker", {}).get("name")
+    if not maker:
+        raise ValueError(f"{p['title']}: no maker; set header.maker or card.brand")
+    return maker
+
+
+def device_makers(devices: list[dict]) -> list[dict]:
+    """The device maker view: one entry per maker, most devices first, then A to Z; devices keep the sidebar's order."""
+    by: dict[str, list[dict]] = {}
+    for d in devices:
+        by.setdefault(d["maker"], []).append({k: d[k] for k in ("name", "href", "image", "type")})
+    return [{"maker": m, "devices": by[m]} for m in sorted(by, key=lambda m: (-len(by[m]), m.casefold()))]
+
+
 def slug(maker: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", maker.lower()).strip("-")
 
@@ -158,6 +175,7 @@ def catalog(pub: dict, datasets: list[dict], device_base: str, results_base: str
     count four times if datasets were added)."""
     sensors = pub["sensors"]
     devices = [{"slug": slug_, "title": p["title"], "name": p["card"].get("name", p["title"]), "group": g["title"],
+                "maker": device_maker(p), "type": re.split(r":| with ", p["header"]["type"])[0], "image": f"/media/sensors/{slug_}/{p['header']['image']['file']}",
                 "href": f"{device_base}{slug_}/", **labels(p["components"])}
                for g in pub["groups"] for slug_, p in sensors.items() if p["group"] == g["id"]]
     if len(devices) != len(sensors):
@@ -165,4 +183,4 @@ def catalog(pub: dict, datasets: list[dict], device_base: str, results_base: str
     evals = [{"slug": d["slug"], "name": d["label"], "ours": bool(d.get("ours")), "href": f"{results_base}{d['slug']}/",
               **labels(d["components"])} for d in datasets]
     return {"devices": devices, "datasets": evals, "counts": tally(devices), "makers": by_maker(devices, evals),
-            "not_known": not_known(devices)}
+            "not_known": not_known(devices), "device_makers": device_makers(devices)}

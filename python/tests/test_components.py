@@ -6,6 +6,7 @@ import yaml
 
 from mvis_site import DATA
 from mvis_site import components as C
+from mvis_site import export_sensors as X
 
 SENSORS = yaml.safe_load((DATA / "public_sensors.yaml").read_text(encoding="utf-8"))["sensors"]
 DATASETS = yaml.safe_load((DATA / "public_results.yaml").read_text(encoding="utf-8"))["datasets"]
@@ -106,9 +107,9 @@ def test_label_html_module_unknown_and_escaping():
 
 
 PUB = {"groups": [{"id": "g1", "title": "First"}, {"id": "g2", "title": "Second"}],
-       "sensors": {"b": {"title": "B", "group": "g2", "card": {},
+       "sensors": {"b": {"title": "B", "group": "g2", "card": {}, "header": {"type": "Depth camera: stereo with an IMU", "maker": {"name": "Acme"}, "image": {"file": "b.webp"}},
                          "components": {"cameras": [{"maker": "OmniVision", "part": "OV1", "src": "maker", "via": "v"}], "imus": [{"module": "Xsens MTi"}]}},
-                   "a": {"title": "A", "group": "g1", "card": {"name": "A1"},
+                   "a": {"title": "A", "group": "g1", "card": {"name": "A1", "maker": "Zed"}, "header": {"type": "VR headset with two cameras", "maker": {"name": "Zed Ltd"}, "image": {"file": "a.webp"}},
                          "components": {"cameras": [{"maker": "Sony", "part": "IMX1", "count": 2, "src": "report", "via": "v"}, {"count": 1}],
                                         "imus": [{"maker": "Bosch", "part": "BMI088", "src": "maker", "via": "v"}]}}}}
 SETS = [{"slug": "s", "label": "Set S", "ours": True,
@@ -131,6 +132,33 @@ def test_by_maker_lists_parts_devices_first_with_their_source_tags():
     assert sony["parts"] == [{"part": "IMX1", "tags": ["Teardown", "Dataset"], "uses": [
         {"name": "A1", "href": "/devices/a/", "count": 2, "dataset": False}, {"name": "Set S", "href": "/r/s/", "count": 9, "dataset": True}]}]
     assert makers[0]["parts"][0]["tags"] == []   # a maker source needs no tag
+
+
+def test_device_makers_most_devices_first_then_a_to_z():
+    row = lambda name, maker: {"name": name, "maker": maker, "href": f"/{name}/", "image": f"/{name}.webp", "type": "t"}
+    got = C.device_makers([row("1", "beta"), row("2", "Zed"), row("3", "Alpha"), row("4", "Zed")])
+    assert [(m["maker"], [d["name"] for d in m["devices"]]) for m in got] == [("Zed", ["2", "4"]), ("Alpha", ["3"]), ("beta", ["1"])]
+    cat = C.catalog(PUB, SETS, "/devices/", "/r/")
+    assert cat["device_makers"] == [{"maker": "Acme", "devices": [{"name": "B", "href": "/devices/b/", "image": "/media/sensors/b/b.webp", "type": "Depth camera"}]},
+                                    {"maker": "Zed", "devices": [{"name": "A1", "href": "/devices/a/", "image": "/media/sensors/a/a.webp", "type": "VR headset"}]}]
+
+
+def test_a_device_without_a_maker_is_an_error():
+    with pytest.raises(ValueError, match="Rig: no maker"):
+        C.device_maker({"title": "Rig", "card": {}, "header": {}})
+
+
+def test_committed_devices_share_one_card_per_company():
+    """One spelling per company, and the T265 with the other RealSense cameras."""
+    makers = {slug: C.device_maker(p) for slug, p in SENSORS.items()}
+    assert {s for s, m in makers.items() if m == "RealSense"} == {"intel-t265", "realsense-d435i", "realsense-d455", "realsense-d456"}
+    assert len({m.casefold() for m in makers.values()}) == len(set(makers.values()))
+
+
+def test_the_committed_components_json_is_fresh():
+    text, problems = X.components_json(X.public_sensors(), X.public_datasets())
+    assert problems == []
+    assert (DATA.parent.parent / X.COMPONENTS).read_text(encoding="utf-8") == text, "public yaml changed; rewrite components.json with export_sensors"
 
 
 def test_not_known_lists_devices_only():

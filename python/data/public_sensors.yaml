@@ -18,7 +18,7 @@ sensors:
     title: Intel RealSense T265
     description: Global-shutter fisheye stereo tracking camera with a BMI055 IMU, calibrated with MVIS on one recording of our rig.
     lead: Tracking camera from Intel with two global-shutter fisheye cameras and a Bosch BMI055 IMU, solved here on its own IMU from one recording of our VI-Rig.
-    card: {name: "T265", tags: [Global shutter, 2 cameras, 200 Hz IMU]}
+    card: {name: "T265", brand: RealSense, tags: [Global shutter, 2 cameras, 200 Hz IMU]}
     components:   # chips by who made them; no maker = not known. src: maker | dataset | report (shown as Teardown)
       cameras:
         - {maker: OmniVision, part: OV9282, count: 2, src: maker, via: "Intel T265 datasheet 572522-004", url: "https://dev.realsenseai.com/download/42170/"}

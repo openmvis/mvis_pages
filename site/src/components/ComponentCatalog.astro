@@ -1,5 +1,5 @@
 ---
-// Cameras and IMUs (/devices/components/): every calibrated camera and IMU by chip, field of view, dataset or device.
+// Cameras and IMUs (/devices/components/): every calibrated camera and IMU by device maker, chip, field of view, dataset or device.
 // All data and groupings come from src/data/components.json (python/mvis_site/components.py, written by
 // export_sensors.py) and fov.json; this file only lays them out. Label html (.cl) is styled in custom.css. Each view has
 // its own #link. Without JS all views show, one under the other, and the links jump to them.
@@ -67,6 +67,27 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
       <p class="cc-more"><a href="#device" data-way="device">Every device with both chips, as a table</a></p>
     </section>
   ))}
+
+  <section class="cc-view" id="maker" aria-labelledby="cc-maker">
+    <h2 id="cc-maker">By device maker</h2>
+    <p class="cc-sum">{data.device_makers.length} companies, most devices first. This is who makes the device; the chips inside have their own views.</p>
+    <div class="cc-grid">
+      {data.device_makers.map((m) => (
+        <article class="cc-card set">
+          <h3>{m.maker}</h3>
+          <p class="cc-kind">{m.devices.length} {m.devices.length === 1 ? 'device' : 'devices'}</p>
+          <ul>
+            {m.devices.map((d) => (
+              <li><a class="cc-dev" href={d.href}>
+                <img src={d.image} alt="" width="800" height="533" loading="lazy" decoding="async" />
+                <span><b>{d.name}</b><small>{d.type}</small></span>
+              </a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
 
   <section class="cc-view" id="fov" aria-labelledby="cc-fov">
     <h2 id="cc-fov">By field of view</h2>
@@ -206,6 +227,12 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
   .cc-use.set { background: transparent; box-shadow: inset 0 0 0 1px var(--sl-color-hairline); }
   .cc-use em { margin-left: 0.25rem; font-style: normal; color: var(--sl-color-gray-3); }
   .cc-use:hover { color: var(--sl-color-text-accent); }
+  .cc-dev { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; line-height: 1.3; text-decoration: none; }
+  .cc-dev img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.3rem; background: var(--photo-bg); }
+  .cc-dev b { display: block; font-size: 0.93rem; color: var(--sl-color-white); overflow-wrap: break-word; }
+  .cc-dev small { font-size: 0.78rem; color: var(--sl-color-gray-3); }
+  .cc-dev:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+  .cc-dev:hover b { color: var(--sl-color-text-accent); }
   .cc-set-hd { display: flex; align-items: baseline; gap: 0.75rem; }
   .cc-set-hd h3 { flex: 1; min-width: 0; }
   .cc-set-hd a { font-size: 0.78rem; white-space: nowrap; text-decoration: none; }
@@ -223,8 +250,8 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
   .cc-cell + .cc-cell { margin-top: 0.45rem; }
   .cc-note { display: block; margin-top: 0.15rem; font-size: 0.76rem; color: var(--sl-color-gray-3); }
 
+  @media (max-width: 58rem) { .cc-view { scroll-margin-top: 17rem; } }   /* the bar takes two or three rows */
   @media (max-width: 48rem) {
-    .cc-view { scroll-margin-top: 17rem; }
     .cc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   /* The sidebar opens at 50rem and leaves the table less than the 32rem it needs until about 53rem. */
