@@ -10,8 +10,8 @@
 // scripts/model-figs.test.mjs checks them against values MVIS itself wrote (scripts/fixtures/model-figs-ref.json).
 // Plain erasable TypeScript, no imports, so node --test can load this file directly.
 //
-// How the figures are drawn (one hand for all five; the page section is "What each model does" on
-// /benchmark/fisheye-models/). Each figure is ModelFigure.astro with two 320 x 260 SVG panels and a caption:
+// How the figures are drawn (one hand for all five; each figure sits in its model's subsection of "Projection equations" on
+// /concepts/camera-model/). Each figure is ModelFigure.astro with two 320 x 260 SVG panels and a caption:
 //   (a) side view, x right = off the axis, z up = the optical axis. The four fisheye figures use one scale, SIDE_U px
 //       per unit of the unit sphere, with the centre O at x = SIDE_OX; the image plane is drawn at z = 1 (double
 //       sphere: its own plane z = 1 - xi, tangent to sphere 2) and the pixel placed with hitOnPlane(). Shared marks:

@@ -5,6 +5,12 @@ pageType: concept
 wide: true
 ---
 
+import Pinhole from '../../../components/model-figs/Pinhole.astro';
+import Kb4 from '../../../components/model-figs/Kb4.astro';
+import OmniRadtan from '../../../components/model-figs/OmniRadtan.astro';
+import Eucm from '../../../components/model-figs/Eucm.astro';
+import DoubleSphere from '../../../components/model-figs/DoubleSphere.astro';
+
 Use this page to pick the camera model for each camera in your rig, and to see
 the exact equations MVIS uses.
 
@@ -31,10 +37,10 @@ uses) and the unprojection. So every model works:
 | Kannala–Brandt KB4 | `kb4` (also `fisheye`, `kannala_brandt`) | Kannala–Brandt, $\theta$ from atan2 | `k1 k2 k3 k4` | Fisheye, including corners past 90° |
 | Equidistant | `equidistant` | Kannala–Brandt on $X/Z, Y/Z$ | `k1 k2 k3 k4` | Fisheye with every corner under 90° |
 | FOV | `fov` | Devernay–Faugeras | `omega` | Wide-angle, one parameter |
-| Double Sphere | `double_sphere` | Usenko et al. (Basalt) | `xi alpha` | Very wide field of view |
-| EUCM | `eucm` | Khomutenko et al. | `alpha beta` | Very wide field of view |
 | UCM | `ucm` | Unified model (Mei), $\alpha$ form | `alpha` | Very wide field of view; Kalibr `omni` / `none` |
 | Omni + radtan | `omni_radtan` | Mei, **experimental** | `xi k1 k2 p1 p2` | Catadioptric, ultra-wide |
+| EUCM | `eucm` | Khomutenko et al. | `alpha beta` | Very wide field of view |
+| Double Sphere | `double_sphere` | Usenko et al. (Basalt) | `xi alpha` | Very wide field of view |
 
 Every model shares the four intrinsics $f_u, f_v, c_u, c_v$ (`fx fy cx cy`).
 The distortion coefficients follow them.
@@ -46,6 +52,16 @@ cameras:
 ```
 
 ## Projection equations
+
+A pinhole's image radius $f\tan\theta$ runs off to infinity as $\theta$ nears 90°, so a ray at or past 90° gets no
+pixel. kb4 makes the radius a polynomial in the angle. omni_radtan, eucm and double_sphere put the ray on a sphere
+and project it from a centre moved back along the axis.
+
+In each model's figure, (a) follows two rays, 45° and 100° off the axis, to the image and (b) shows the image
+radius, over the focal length at the axis, against the angle off the axis. The thin $\theta$ line in (b) is the
+equidistant ideal $r = f\theta$. We draw radtan with a normal lens and the fisheye models with their fits to one
+195° lens. Up to the lens edge their (b) curves nearly overlap: they differ in how they get there (a) and past the
+data.
 
 Each model ends with the same affine step from a normalised point
 $[m_x\ m_y]^\top$ to pixels:
@@ -65,6 +81,8 @@ corners:
 
 ### radtan
 
+<Pinhole />
+
 Source: [`src/mvis/camera/pinhole_radtan.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/pinhole_radtan.py) (GTSAM `Cal3DS2`).
 
 $$
@@ -81,6 +99,8 @@ $$
 **Valid:** $Z > 0$.
 
 ### kb4 and equidistant
+
+<Kb4 />
 
 Both use the Kannala–Brandt odd polynomial in the incidence angle $\theta$
 (the angle of the ray off the optical axis):
@@ -132,35 +152,11 @@ On the optical axis the scale $r_d / r_u$ is its limit $2\tan(\omega/2)/\omega$.
 As $\omega \to 0$ the model becomes a plain pinhole.
 **Valid:** $Z > 0$.
 
-### double_sphere
-
-Source: [`src/mvis/camera/double_sphere.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/double_sphere.py).
-
-$$
-d_1 = \lVert \mathbf{P} \rVert, \qquad
-d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}
-$$
-
-$$
-w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}
-$$
-
-**Valid:** $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
-
-### eucm
-
-Source: [`src/mvis/camera/eucm.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/eucm.py).
-
-$$
-d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
-w = \alpha\, d + (1 - \alpha) Z, \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}
-$$
-
-**Valid:** $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
-
 ### ucm
+
+The unified sphere model was made for cameras that look into a curved mirror. The ray goes onto a unit sphere
+and is projected from a centre moved back along the axis, which stands in for the mirror's shape. Moving the
+centre back lets a ray past 90° reach the image. UCM has no figure of its own; see the [EUCM](#eucm) figure.
 
 Source: [`src/mvis/camera/ucm.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/ucm.py).
 UCM is EUCM with $\beta = 1$:
@@ -184,6 +180,8 @@ $$
 
 ### omni_radtan (experimental)
 
+<OmniRadtan />
+
 Source: [`src/mvis/camera/omni_radtan.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/omni_radtan.py).
 A projection onto the unit sphere with mirror parameter $\xi$, then radtan
 distortion on the normalised plane:
@@ -196,6 +194,40 @@ $$
 then $m_x, m_y$ from $x, y$ exactly as in [radtan](#radtan).
 **Valid:** $Z + \xi d > 0$. Expected range: $\xi \in [0, 5]$.
 This is Kalibr's `omni` / `radtan`.
+
+### eucm
+
+<Eucm />
+
+Source: [`src/mvis/camera/eucm.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/eucm.py).
+
+$$
+d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
+w = \alpha\, d + (1 - \alpha) Z, \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}
+$$
+
+**Valid:** $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
+
+### double_sphere
+
+<DoubleSphere />
+
+Source: [`src/mvis/camera/double_sphere.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/camera/double_sphere.py).
+
+$$
+d_1 = \lVert \mathbf{P} \rVert, \qquad
+d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}
+$$
+
+$$
+w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}
+$$
+
+**Valid:** $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
+
+How it compares with kb4 on 17 real lenses: [Fisheye models compared](/benchmark/fisheye-models/).
 
 All projection kernels outside GTSAM are in
 [`src/mvis/calibration/factors/custom_projections.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/calibration/factors/custom_projections.py),

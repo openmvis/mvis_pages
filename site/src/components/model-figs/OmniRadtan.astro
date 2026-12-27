@@ -1,6 +1,6 @@
 ---
-// omni-radtan (Mei's unified sphere model + radtan) figure for /benchmark/fisheye-models/ (conventions: geometry.ts
-// header). This figure carries the unified-sphere motivation; EUCM and double sphere say only what they add.
+// omni-radtan (Mei's unified sphere model + radtan) figure for /concepts/camera-model/ (conventions: geometry.ts
+// header). The unified-sphere (curved mirror) motivation is in the page's ucm text; this caption says what radtan adds.
 // (a) side view: the rays at 45° and 100° meet the unit sphere; each sphere point seen from C = (0, −ξ) lands on the
 // image plane.
 // (b) image radius against incidence angle, scaled to slope 1 at the axis, with tan θ and θ for reference.
@@ -41,12 +41,11 @@ const peakDeg = (radiusPeak('omni_radtan') ?? Math.PI) / DEG;     // 123.8°
 const r90 = unitRadius('omni_radtan', 90 * DEG) ?? 0;
 
 const caption =
-  'The unified sphere model was made for cameras that look into a curved mirror: the ray goes onto a unit sphere ' +
-  'and is projected from a centre $C$ moved back along the axis by $\\xi$, which stands in for the mirror\'s shape. ' +
-  `Moving the centre back lets a ray past 90° reach the image (a); on this lens $\\xi = ${xiLabel}$. The radtan part ` +
-  `then takes up the lens and small misalignments (here it moves the 100° pixel by ${fmt(radtanPx, 1)} px), but ` +
-  `going back from a pixel to a ray needs a numerical search. Past ${fmt(peakDeg, 0)}° the radius shrinks again ` +
-  'and two rays share a pixel.';
+  'Omni-radtan is UCM in $\\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is ' +
+  `projected from a centre $C$ moved back along the axis by $\\xi$, so a ray past 90° reaches the image (a); ` +
+  `$\\xi = ${xiLabel}$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° ` +
+  `pixel by ${fmt(radtanPx, 1)} px), but going back from a pixel to a ray needs a numerical search. Past ` +
+  `${fmt(peakDeg, 0)}° the radius shrinks again and two rays share a pixel.`;
 ---
 
 <ModelFigure title="omni-radtan" caption={caption} labelA={"A unit sphere seen from a centre $\\xi$ behind it"}>
