@@ -226,6 +226,9 @@ const total = (xs: { count: number }[]) => xs.reduce((n, x) => n + x.count, 0);
   @media (max-width: 48rem) {
     .cc-view { scroll-margin-top: 17rem; }
     .cc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* The sidebar opens at 50rem and leaves the table less than the 32rem it needs until about 53rem. */
+  @media (max-width: 54rem) {
     .cc-table thead { display: none; }
     .cc-table, .cc-table tbody, .cc-table tr, .cc-table td { display: block; width: 100%; }
     .cc-table tr { padding: 0.6rem 0; border-bottom: 1px solid var(--sl-color-hairline); }
