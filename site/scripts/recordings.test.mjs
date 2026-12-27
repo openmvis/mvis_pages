@@ -31,11 +31,11 @@ test('a set with no recordings stops the build', () => {
   assert.throws(() => table([f('v/full/a.bag', 'full', 'v', 'a')], 'nope'), /no recordings \* of nope/);
 });
 
-test('a prefix keeps one group of a shared folder: the Looper arm and chessboard takes', () => {
+test('a prefix keeps one group of a shared folder: the Looper arm, chessboard and circle-grid takes', () => {
   const files = JSON.parse(readFileSync(new URL('../public/downloads/community.json', import.meta.url))).files;
-  const arm = table(files, 'looper-insight9/data', 'looper_robot_arm_');
-  const board = table(files, 'looper-insight9/data', 'looper_chessboard_');
-  assert.deepEqual([arm.count, board.count], [2, 4]);
+  const t = (prefix) => table(files, 'looper-insight9/data', prefix);
+  const [arm, board, board10, dots] = ['looper_robot_arm_', 'looper_chessboard_0', 'looper_chessboard_1', 'looper_dotboard_'].map(t);
+  assert.deepEqual([arm.count, board.count, board10.count, dots.count], [2, 4, 1, 3]);
   assert.deepEqual(board.rows.map((r) => r.label), ['01', '02', '03', '04']);
   assert.throws(() => table(files, 'looper-insight9/data', 'looper_hand_'), /no recordings looper_hand_\* of/);
 });
