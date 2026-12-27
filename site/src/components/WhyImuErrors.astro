@@ -1,0 +1,150 @@
+---
+// /why/imu/ section 1: paired error-growth rows — left side holds the concise bullet explanation and
+// step-by-step derivation equation, right side holds the matching growth-shape card.
+// Symbols follow Notation, IMU model and Base IMU factor (MVIS / ACI2).
+import { renderTex, renderMath } from '../scripts/math.js';
+
+const W = 64, H = 32;
+const curve = (p: number) => Array.from({ length: 21 }, (_, i) => {
+  const t = i / 20;
+  return `${i ? 'L' : 'M'}${(4 + t * (W - 8)).toFixed(1)},${(H - 4 - Math.pow(t, p) * (H - 8)).toFixed(1)}`;
+}).join(' ');
+const steps = 'M4,28 H16 V21 H30 V14 H44 V7 H60';
+const flat = 'M4,17 H60';
+const jumps = 'M4,24 H18 V12 H34 V20 H48 V8 H60';
+const pulse = 'M4,26 H18 Q24,26 28,12 Q32,4 36,16 Q40,26 46,26 H60';
+
+interface Row {
+  title: string;
+  tag: string;
+  body: string;      // HTML with $...$ rendered via renderMath
+  eq: string;        // compact derivation formula rendered in display style (inline-block)
+  cardName: string;
+  cardGrow: string;
+  cardWhat: string;
+  d: string;
+}
+
+const rows: Row[] = [
+  {
+    title: 'Accelerometer bias',
+    tag: '\\delta\\mathbf{b}_a,\\;\\propto \\Delta t^2',
+    body: 'A constant specific-force error integrates once into velocity and twice into quadratic position drift:',
+    eq: '\\lVert\\delta\\mathbf{v}\\rVert \\approx \\lVert\\delta\\mathbf{b}_a\\rVert\\,\\Delta t \\;\\Rightarrow\\; \\lVert\\delta\\mathbf{p}\\rVert \\approx \\tfrac12\\,\\lVert\\delta\\mathbf{b}_a\\rVert\\,\\Delta t^2',
+    cardName: 'Accel bias',
+    cardGrow: '\\tfrac12\\,\\lVert\\delta\\mathbf{b}_a\\rVert\\,\\Delta t^2',
+    cardWhat: 'quadratic position drift',
+    d: curve(2),
+  },
+  {
+    title: 'Gyroscope bias',
+    tag: '\\delta\\mathbf{b}_g,\\;\\propto \\Delta t^3',
+    body: 'Attitude tilts linearly as $\\delta\\boldsymbol{\\theta}(\\tau) \\approx \\delta\\mathbf{b}_g\\,\\tau$, leaking gravity into acceleration so the double integral grows cubically:',
+    eq: '\\lVert\\delta{}^{G}\\mathbf{a}(\\tau)\\rVert \\sim g\\,\\lVert\\delta\\mathbf{b}_g\\rVert\\,\\tau \\;\\Rightarrow\\; \\lVert\\delta\\mathbf{p}\\rVert \\sim \\tfrac16\\,g\\,\\lVert\\delta\\mathbf{b}_g\\rVert\\,\\Delta t^3',
+    cardName: 'Gyro bias',
+    cardGrow: '\\tfrac16\\,g\\,\\lVert\\delta\\mathbf{b}_g\\rVert\\,\\Delta t^3',
+    cardWhat: 'cubic drift via gravity leak',
+    d: curve(3),
+  },
+  {
+    title: 'Accel scale & misalignment',
+    tag: '\\delta\\mathbf{D}_a',
+    body: 'Scales the full specific force, gravity included. A 1 % error shifts gravity by about 0.1 $\\mathrm{m/s^2}$ and jumps across axes whenever the headset turns—too abrupt for a slow bias estimate to absorb:',
+    eq: '\\delta{}^{I}\\mathbf{a} = \\delta\\mathbf{D}_a\\,{}^{I}\\mathbf{a} \\;\\Rightarrow\\; \\lVert\\delta\\mathbf{p}\\rVert \\approx \\tfrac12\\,\\lVert\\delta\\mathbf{D}_a\\,{}^{I}\\mathbf{a}\\rVert\\,\\Delta t^2',
+    cardName: 'Accel scale',
+    cardGrow: '\\tfrac12\\,\\lVert\\delta\\mathbf{D}_a\\,{}^{I}\\mathbf{a}\\rVert\\,\\Delta t^2',
+    cardWhat: 'jumps as gravity rotates',
+    d: jumps,
+  },
+  {
+    title: 'Gyro scale & misalignment',
+    tag: '\\delta\\mathbf{D}_w,\\;\\mathbf{T}_g',
+    body: 'Every turn $\\boldsymbol{\\theta}$ leaves a turn-dependent tilt that leaks gravity into position. Uncalibrated g-sensitivity $\\mathbf{T}_g$ similarly couples specific force into the gyro (held at $\\mathbf{0}$ by default):',
+    eq: '\\delta\\boldsymbol{\\theta} = \\delta\\mathbf{D}_w\\,\\boldsymbol{\\theta} \\;\\Rightarrow\\; \\lVert\\delta\\mathbf{p}\\rVert \\sim \\tfrac12\\,g\\,\\lVert\\delta\\mathbf{D}_w\\,\\boldsymbol{\\theta}\\rVert\\,\\Delta t^2',
+    cardName: 'Gyro scale',
+    cardGrow: '\\lVert\\delta\\mathbf{D}_w\\,\\boldsymbol{\\theta}\\rVert',
+    cardWhat: 'steps with every turn',
+    d: steps,
+  },
+  {
+    title: 'Camera–IMU time offset',
+    tag: '\\delta t_d',
+    body: 'Pairs each image with the IMU pose $\\delta t_d$ away—no growth with $\\Delta t$, but proportional to speed and turn rate:',
+    eq: '\\delta\\mathbf{p} \\approx {}^{G}\\mathbf{v}_I\\,\\delta t_d, \\qquad \\delta\\boldsymbol{\\theta} \\approx {}^{I}\\boldsymbol{\\omega}\\,\\delta t_d',
+    cardName: 'Camera time offset',
+    cardGrow: '\\lVert{}^{G}\\mathbf{v}_I\\rVert\\lvert\\delta t_d\\rvert,\\;\\lVert{}^{I}\\boldsymbol{\\omega}\\rVert\\lvert\\delta t_d\\rvert',
+    cardWhat: 'constant in time, scales with speed',
+    d: flat,
+  },
+  {
+    title: 'Gyro–accel time offset',
+    tag: 't_{ga}',
+    body: 'Misaligns accel and gyro samples inside the IMU, injecting error during brisk acceleration changes and biasing $t_d$ in estimators without $t_{ga}$ (Section 3 and <a href="/why/tga/">Why calibrate $t_{ga}$</a>):',
+    eq: '\\mathbf{a}_m(t + t_{ga}) \\approx \\mathbf{a}_m(t) + t_{ga}\\,\\dot{\\mathbf{a}}_m',
+    cardName: 'Gyro–accel offset',
+    cardGrow: '\\lVert t_{ga}\\,\\dot{\\mathbf{a}}_m\\rVert',
+    cardWhat: 'peaks on brisk acceleration',
+    d: pulse,
+  },
+];
+---
+<ul class="we-list not-content" role="list">
+  {rows.map((r) => (
+    <li class="we-row">
+      <div class="we-text">
+        <p class="we-p">
+          <span class="we-title">{r.title}</span>
+          <span class="we-tag">(<Fragment set:html={renderTex(r.tag)} />)</span>:{' '}
+          <Fragment set:html={renderMath(r.body)} />
+        </p>
+        <div class="we-eq" set:html={renderTex(r.eq, true)} />
+      </div>
+      <div class="we-card" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`}>
+          <line x1="4" x2={W - 4} y1={H - 4} y2={H - 4} class="we-axis" />
+          <path d={r.d} class="we-curve" />
+        </svg>
+        <span class="we-name">{r.cardName}</span>
+        <span class="we-grow" set:html={renderTex(r.cardGrow)} />
+        <span class="we-what">{r.cardWhat}</span>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .we-list { list-style: none; padding: 0; margin: 1.1rem 0 1.35rem; width: 100%; display: flex; flex-direction: column; gap: 0.75rem; }
+  .we-row { display: grid; grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 1rem; align-items: center;
+    padding: 0.8rem 0 0.85rem; border-top: 1px solid var(--rp-line); }
+  .we-row:first-child { border-top: none; padding-top: 0.1rem; }
+  .we-text { min-width: 0; padding-left: 0.95rem; position: relative; }
+  .we-text::before { content: ''; position: absolute; left: 0.15rem; top: 0.58rem; width: 0.36rem; height: 0.36rem;
+    border-radius: 999px; background: var(--rp-mvis); }
+  .we-p { margin: 0; font-size: 0.94rem; line-height: 1.55; color: var(--sl-color-gray-1, var(--rp-ink)); }
+  .we-p :global(a) { color: var(--sl-color-text-accent, var(--sl-color-accent)); text-decoration: underline; text-underline-offset: 2px; }
+  .we-title { font-weight: 700; color: var(--rp-ink); }
+  .we-tag { font-weight: 600; color: var(--rp-ink); margin-left: 0.2rem; }
+  .we-eq { margin-top: 0.35rem; overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  .we-eq :global(.katex-display) { margin: 0.25rem 0 0; text-align: left; }
+  .we-card { container-type: inline-size; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0;
+    padding: 0.75rem 0.85rem; border: 1px solid var(--rp-line); border-radius: 0.75rem; background: var(--sl-color-bg); }
+  .we-card svg { width: 3.8rem; height: auto; margin-bottom: 0.25rem; }
+  .we-axis { stroke: var(--rp-line); stroke-width: 1; }
+  .we-curve { fill: none; stroke: var(--rp-mvis); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .we-name { font-weight: 700; font-size: 0.88rem; color: var(--rp-ink); }
+  .we-grow { display: block; font-size: clamp(0.68rem, 6.8cqi, 0.88rem); line-height: 1.5; white-space: nowrap; color: var(--rp-ink); }
+  .we-what { font-size: 0.78rem; line-height: 1.35; color: var(--rp-mut); }
+
+  @media (max-width: 46rem) {
+    .we-row { grid-template-columns: 1fr; gap: 0.6rem; padding: 0.75rem 0; }
+    .we-card { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.05rem;
+      align-items: center; padding: 0.6rem 0.75rem; }
+    .we-card svg { grid-row: 1 / span 3; margin-bottom: 0; width: 3.6rem; }
+    .we-grow { font-size: 0.86rem; }
+  }
+  @media (max-width: 30rem) {
+    .we-p { font-size: 0.9rem; }
+    .we-eq :global(.katex-display) { font-size: 0.78em; }
+    .we-grow { font-size: 0.82rem; }
+  }
+</style>
