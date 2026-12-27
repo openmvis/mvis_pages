@@ -22000,7 +22000,7 @@ $\xi = \frac{\alpha}{1 - \alpha}, \qquad \gamma = \frac{f}{1 - \alpha}$
 omni-radtan. Omni-radtan is UCM in $\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is projected from a centre $C$ moved back along the axis by $\xi$, so a ray past 90° reaches the image (a); $\xi = 1.8$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° pixel by 2.8 px), but going back from a pixel to a ray needs a numerical search. Past 124° the radius shrinks again and two rays share a pixel.
 
 Source: src/mvis/camera/omni_radtan.py.
-A projection onto the unit sphere with mirror parameter $\xi$, then radtan
+A projection onto the unit sphere with the UCM shape parameter in $\xi$ form, then radtan
 distortion on the normalised plane:
 
 $d = \lVert \mathbf{P} \rVert, \qquad
@@ -22065,7 +22065,7 @@ stays valid past 90° up to its first fold (why).
 - Every corner under 90°, and you want equidistant by name: equidistant.
 It gives the same pixels as kb4 there.
 
-- Very wide field of view, a different shape: eucm, ucm or double_sphere.
+- Very wide field of view, a different shape: ucm, eucm or double_sphere.
 
 - Catadioptric (lens plus mirror): omni_radtan. It is experimental.
 
@@ -22115,13 +22115,13 @@ The camchain written for Kalibr uses these names:
 
 MVIS | Kalibr camera_model / distortion_model |
 radtan | pinhole / radtan |
-equidistant | pinhole / equidistant |
 kb4 | pinhole / equidistant: exact for $Z > 0$; MVIS warns when the fit used corners at or past 90°, which Kalibr cannot project |
+equidistant | pinhole / equidistant |
 fov | pinhole / fov |
-double_sphere | ds / none |
-eucm | eucm / none |
 ucm | omni / none, converted to $\xi$ form |
 omni_radtan | omni / radtan |
+eucm | eucm / none |
+double_sphere | ds / none |
 
 ## Rolling shutter
 
