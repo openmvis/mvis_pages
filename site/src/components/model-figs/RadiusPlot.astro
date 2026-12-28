@@ -33,7 +33,9 @@ const H = b.y1 - b.y0;
 const tanPath = F.curve(sampleCurve(tanRadius));
 const thetaPath = F.curve(sampleCurve((t) => t));
 const modelPath = F.curve(sampleCurve((t) => unitRadius(model, t)));
-const tanTopDeg = Math.atan(2.5) / DEG;            // where tan θ leaves the top (68.2°)
+// the pinhole label sits left of the dashed curve: at the top, or lower where the band label takes the top
+const tanY = bandLabelTop ? F.sy(1.5) : b.y0 + 14;
+const tanX = F.sx(Math.atan(bandLabelTop ? 1.5 : 2.5) / DEG) - 10;
 const x90 = F.sx(90);
 const LABEL_Y = 160;
 const leadX = F.sx(80);
@@ -59,9 +61,10 @@ const leadTop = F.sy(unitRadius(model, 80 * DEG) ?? 0) + 5;
   <text class="ts tm" x={fmt(x90)} y="11">90°</text>
   {/* references */}
   <path class="ref" d={tanPath} />
-  <text class="ts te hl" x={fmt(F.sx(tanTopDeg) - 10)} y={fmt(b.y0 + 14)}>tan <tspan class="ti">θ</tspan></text>
+  <text class="ts te hl" x={fmt(tanX)} y={fmt(tanY)}>pinhole: <tspan class="ti">r</tspan> / <tspan class="ti">f</tspan> = tan <tspan class="ti">θ</tspan></text>
   {theta && <path class="gd thin" d={thetaPath} />}
-  {theta && <text class="ts te ti" x={fmt(b.x1 - 2)} y={fmt(F.sy(110 * DEG) - 7)}>θ</text>}
+  {theta && <text class="ts te hl" x={fmt(b.x1 - 2)} y={fmt(F.sy(110 * DEG) - 22)}>ideal fisheye:</text>}
+  {theta && <text class="ts te hl" x={fmt(b.x1 - 2)} y={fmt(F.sy(110 * DEG) - 8)}><tspan class="ti">r</tspan> / <tspan class="ti">f</tspan> = <tspan class="ti">θ</tspan> (rad)</text>}
   {/* the model */}
   <path class="ac" d={modelPath} />
   {labelXY
