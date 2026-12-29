@@ -73,6 +73,26 @@ Each dot is one recording; the bar is the mean.
 - **What does show it:** a second recording with different coverage. If the lens position or the focal length
   moves by more than the spread, the coverage was not enough.
 
+## 4. Finding the board at the edge: edge views
+
+A board near the edge of a wide lens is strongly bent in the image, and a detector working on the plain image misses
+much of it. Going to the edge only helps if those corners are found.
+
+- **What edge views are:** MVIS renders extra views of the image, turned towards the rim, where the board looks
+  nearly undistorted, and looks for the board again in them. The corners it finds are added to those of the plain
+  image.
+- **When they run:** by default since MVIS 0.5, in camera-only runs with an AprilGrid, for each fisheye camera
+  whose first fit comes out over 140°. The camera is detected again with edge views and solved again; such a run
+  takes about 2–3 times as long. The setting is `board.detection.edge_views.enabled` (`auto`, `true` or `false`).
+- **What they change:** with kb4, 83 % more corners on the XGRIDS Lixel L2 Pro and 39 % more on the Lensagon
+  BF5M13720. Past 70° off axis, kb4's error on new images fell on every lens we scored there, by under 1 % to 29 %.
+- **Not always more:** on the low-resolution UZH-FPV DAVIS they left 43 % fewer corners, with a 2 % lower error. On
+  the Insta360 One-RS the error on the main test corners rose 3–6 % (0.004–0.008 px).
+- **They do not replace the motion:** edge views find a board that is at the edge. They cannot add corners where
+  the board never went.
+
+The numbers are from [Why kb4 for fisheye: what changed in MVIS 0.5](/why/kb4/#3-what-changed-in-mvis-05).
+
 **Conclusion:**
 
 - **Take the board to the image edge** on a wide lens, in the same recording as the centre.
@@ -106,5 +126,5 @@ Each dot is one recording; the bar is the mean.
 ## Related
 
 - [Calibration motion](/guides/calibration-motion/)
-- [Why kb4 for fisheye](/why/kb4/)
+- [Why kb4 for fisheye: five models compared](/why/kb4/)
 - [Camera model](/concepts/camera-model/)

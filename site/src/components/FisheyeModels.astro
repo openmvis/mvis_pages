@@ -1,8 +1,8 @@
 ---
-// The fisheye model page (/benchmark/fisheye-models/): the real-lens dot plot, the lens table, the rim table and the simulated-bench
-// grid, all from data/fisheye/models.json (written by the export in the fisheye study). Rendered at build time.
+// The fisheye model page (/why/kb4/; at /benchmark/fisheye-models/ until 2026-12-29): the real-lens dot plot, the lens table, the rim table, the kb4-or-equidistant
+// table and the simulated-bench grid, all from data/fisheye/models.json (written by the export in the fisheye study). Rendered at build time.
 import data from '../data/fisheye/models.json';
-interface Props { part: 'plot' | 'lenses' | 'rim' | 'sim' }
+interface Props { part: 'plot' | 'lenses' | 'rim' | 'sim' | 'equi' }
 const { part } = Astro.props;
 
 const SHOWN = [['eucm', 'EUCM'], ['double_sphere', 'double sphere'], ['omni_radtan', 'omni-radtan']] as const;
@@ -133,7 +133,7 @@ const px = (c: any) => !c ? '–' : c.median === null ? 'fail' : c.median >= 10 
   fitted images). Other columns: change against kb4 on the same corners, with the change in px below it outside the
   tie. Bold: more than {TIE} % lower error than kb4; grey: within ±{TIE} %, a tie. † the model failed on one camera
   of this lens; the change is over the others. Board reach: the largest corner angle off axis (– where not
-  measured). equidistant gives the same pixels as kb4 where it was run and is not shown.</p>
+  measured). equidistant has its own table below.</p>
 </div>
 )}
 
@@ -163,6 +163,47 @@ const px = (c: any) => !c ? '–' : c.median === null ? 'fail' : c.median >= 10 
 </div>
 <p class="fm-note">Corners past 70° off axis, found by edge views in both the kb4 and the omni-radtan run within 0.5 px, on
   recordings left out of the fit. Lenses with at least 1,000 such corners. Bold and grey as in the table above.</p>
+</div>
+)}
+
+{part === 'equi' && (
+<div class="fm-table">
+<p class="fm-swipe">Scroll sideways for all columns →</p>
+<div class="fm-scroll">
+<table class="fm-lens">
+  <thead>
+    <tr><th rowspan="2">Lens</th><th rowspan="2" class="fm-num">FOV</th><th rowspan="2" class="fm-num">Board reach</th>
+      <th colspan="3" class="fm-grp">all test corners, median (px)</th><th colspan="3" class="fm-grp">past 70° off axis, median (px)</th></tr>
+    <tr>{[0, 1].map(() => ['kb4', 'equidistant', 'change'].map((n, k) => <th class={`fm-num${k === 0 ? ' fm-gl' : ''}`}>{n}</th>))}</tr>
+  </thead>
+  <tbody>
+    {lenses.map((l) => {
+      const cells = (r: any, main = false) => {
+        const k = r?.models.kb4, e = r?.models.equidistant;
+        if (!r) return <td colspan="3" class="fm-num fm-gl fm-tie">–</td>;
+        if (!e || e.vs_kb4_pct === null) return <><td class="fm-num fm-gl">{k.median_px.toFixed(3)}</td><td colspan="2" class="fm-num fm-failc">{e ? 'failed' : 'not run'}</td></>;
+        const p = e.vs_kb4_pct;
+        return <><td class="fm-num fm-gl">{k.median_px.toFixed(3)}</td><td class="fm-num">{e.median_px.toFixed(3)}</td>
+          <td class={`fm-num${Math.abs(p) <= TIE ? ' fm-tie' : p > TIE ? ' fm-hi' : ''}`}>{pct(p)}{main && e.stuck > 0 && <span title={`MVIS flagged ${e.stuck} of ${e.fits} equidistant solves as stuck`}> ‡</span>}{e.failed > 0 && <span title={`failed on ${e.failed} camera${e.failed > 1 ? 's' : ''}`}> †</span>}{Math.abs(p) > TIE && <span class="fm-sub fm-dpx">{dpx(e)}</span>}</td></>;
+      };
+      return (
+        <tr>
+          <td>{l.name}{l.scored === 'held_out' ? '' : ' *'}<br /><span class="fm-sub">{l.dataset}</span></td>
+          <td class="fm-num">{Math.round(l.fov)}°</td>
+          <td class="fm-num">{l.reach === null ? '–' : `${l.reach}°`}</td>
+          {cells(l, true)}{cells(l.rim)}
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+</div>
+<p class="fm-note">Median reprojection error of kb4 and equidistant on the same corners, and the change of equidistant
+  against kb4 (median over cameras). Grey: within ±{TIE} %, a tie. Bold here: equidistant more than {TIE} % worse.
+  ‡ MVIS flagged at least one equidistant solve of this lens as stuck (hover for the count). † equidistant failed on
+  a camera; the change is over the others. * one recording: scored
+  on the fitted images. Past 70°: lenses with at least 1,000 such corners, – otherwise; these corners include some
+  past 88° that the equidistant fit was not given, scored with the shared curve.</p>
 </div>
 )}
 
