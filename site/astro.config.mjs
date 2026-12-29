@@ -176,10 +176,12 @@ export default defineConfig({
           label: 'Benchmark',
           // Order since 2026-11-11: Leaderboard, Methodology, Results by dataset (was "Datasets eval" until 2026-12-06), Examples;
           // Fisheye models was here from 2026-12-20 to 2026-12-29; it is now part of /why/kb4/.
+          // Boards after Results by dataset since 2026-12-29.
           items: [
             { label: 'Leaderboard', link: '/benchmark/results/' },
             { label: 'Methodology', link: '/benchmark/methodology/' },
             { label: 'Results by dataset', collapsed: true, items: resultsItems },
+            { label: 'Boards', link: '/benchmark/boards/' },
             {
               label: 'Examples',
               collapsed: true,

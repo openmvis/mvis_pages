@@ -1,0 +1,70 @@
+---
+// /benchmark/boards/: one row per board pattern, from site/src/data/boards/boards.json (written by
+// site/scripts/export_boards.py). part="stereo" is the stereo camera, part="two-lens" the 360° camera.
+// A board without a valid solve shows its status in place of numbers.
+import data from '../data/boards/boards.json';
+import M from './M.astro';
+
+interface Props { part: 'stereo' | 'two-lens' }
+const { part } = Astro.props;
+const stereo = part === 'stereo';
+const rows: any[] = (data as any).sets[stereo ? 'i9' : 'x6'].rows;
+const num = (v: number, dec: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(dec);
+const STATUS: Record<string, string> = { 'no valid solve': 'no valid solve', 'no result': 'no result yet' };
+// the status cell spans every column after the board name: 8 of 9 (stereo), 7 of 8 (two-lens)
+const span = stereo ? 8 : 7;
+---
+<div class="bcp-wrap not-content">
+  <table class="bcp">
+    <thead>
+      <tr>
+        <th scope="col">Board</th>
+        {stereo
+          ? <><th scope="col" class="bcp-num">Focal length, left <span class="bcp-u">(px)</span></th>
+              <th scope="col" class="bcp-num">Focal length, right <span class="bcp-u">(px)</span></th>
+              <th scope="col" class="bcp-num">Focal length, colour <span class="bcp-u">(px)</span></th>
+              <th scope="col" class="bcp-num">Baseline <span class="bcp-u">(mm)</span></th></>
+          : <><th scope="col" class="bcp-num">Focal length, first lens <span class="bcp-u">(px)</span></th>
+              <th scope="col" class="bcp-num">Focal length, second lens <span class="bcp-u">(px)</span></th>
+              <th scope="col" class="bcp-num">Lens distance <span class="bcp-u">(mm)</span></th></>}
+        <th scope="col" class="bcp-num"><M tex="t_{ga}" /> <span class="bcp-u">(ms)</span></th>
+        <th scope="col" class="bcp-num">Median reprojection error <span class="bcp-u">(px)</span></th>
+        <th scope="col" class="bcp-num">RMS error <span class="bcp-u">(px)</span></th>
+        <th scope="col" class="bcp-num">Points used</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          {r.status === 'solved'
+            ? <>{r.fx.map((v: number) => <td class="bcp-num">{v.toFixed(2)}</td>)}
+                <td class="bcp-num">{r.baseline_mm.toFixed(2)}</td>
+                <td class="bcp-num">{num(r.t_ga_ms, 2)}</td>
+                <td class="bcp-num">{r.median_px.toFixed(3)}</td>
+                <td class="bcp-num">{r.rms_px.toFixed(3)}</td>
+                <td class="bcp-num">{r.n_corners.toLocaleString('en-US')}</td></>
+            : <td class="bcp-none" colspan={span}>{STATUS[r.status]}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .bcp-wrap { overflow-x: auto; width: 100%; margin: 1rem 0 1.25rem; -webkit-overflow-scrolling: touch; }
+  .bcp { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.35; color: var(--rp-ink); }
+  .bcp thead th { background: var(--sl-color-gray-6); color: var(--rp-ink); font-weight: 600; text-align: left; vertical-align: bottom;
+    padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rp-line); }
+  .bcp tbody th, .bcp tbody td { padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rp-line); vertical-align: middle; }
+  .bcp tbody th { font-weight: 500; text-align: left; white-space: nowrap; }
+  .bcp .bcp-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bcp thead th.bcp-num { white-space: normal; }
+  .bcp .bcp-none { text-align: center; color: var(--rp-mut); }
+  .bcp-u { font-weight: 400; color: var(--rp-mut); white-space: nowrap; }
+  @media (max-width: 36rem) {
+    .bcp { font-size: 0.8rem; }
+    .bcp thead th, .bcp tbody th, .bcp tbody td { padding: 0.42rem 0.4rem; }
+    .bcp tbody th { white-space: normal; min-width: 6.2rem; }
+  }
+</style>
