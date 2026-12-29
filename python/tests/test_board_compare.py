@@ -200,4 +200,4 @@ def test_committed_data_is_public_and_matches_the_page():
     for line in ("Each board is one recording, so the differences between boards include the scatter between takes.",
                  "The coded dot board is not in a release yet.", "We have not found the cause"):
         assert line in re.sub(r"\s+", " ", page), line
-    assert not re.search(r"symmetric|edge view|fit filter|IMU time offset \$t_\{ga\}", page, re.I)
+    assert not re.search(r"symmetric|fit filter|IMU time offset \$t_\{ga\}", page, re.I)

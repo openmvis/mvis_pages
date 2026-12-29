@@ -1,6 +1,6 @@
 ---
 title: Calibration boards compared
-description: Eight board patterns on one stereo camera, one recording each. Focal length within 1.1 px of 330, baseline within 0.41 mm, gyro–accel time offset within 0.23 ms. On a 360° camera two boards are solved so far and five are open.
+description: Eight board patterns on one stereo camera, one recording each. Focal length within 1.1 px of 330, baseline within 0.40 mm, gyro–accel time offset within 0.23 ms. On a 360° camera two boards are solved so far and five are open.
 pageType: example
 wide: true
 ---
@@ -14,8 +14,8 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 
 **The answer first:**
 
-- **On the stereo camera the board hardly matters.** All 8 boards solve. The left focal length spans 1.08 px of
-  330 (0.33 %), the baseline (the distance between the two stereo cameras) 0.41 mm of 99.4, and the
+- **On the stereo camera the board hardly matters.** All 8 boards solve. The left focal length spans 1.09 px of
+  330 (0.33 %), the baseline (the distance between the two stereo cameras) 0.40 mm of 99.4, and the
   [gyro–accel time offset](/why/tga/) $t_{ga}$ 0.23 ms.
 - **That spread includes take-to-take scatter.** Each board is one recording, so the differences between boards
   include the scatter between takes. We cannot separate the board from the take.
@@ -42,12 +42,18 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 - **Boards:** shown full-screen on one 2560×1440 monitor. The camera was moved by hand, one recording per board.
 - **Recordings:** the stereo camera takes are 65 to 76 s, stereo pair at 20 Hz and colour camera at 10 Hz. The
   360° clips are 120 to 127 s, and we took frames from them at 10 Hz.
+- **Detection on the stereo camera:** with
+  [edge views](/why/image-edge/#4-finding-the-board-at-the-edge-edge-views), which also look for the board in
+  views turned toward the image edge. A detection that lies far from where the rest of the board puts it is
+  dropped before the solve.
+- **Detection on the 360° camera:** the plain detector, with neither step. Those two runs are older.
 - **Solve:** camera-IMU calibration with the same settings for every board. Only the board definition and the
   recording change. Camera intrinsics are free, $t_{ga}$ is estimated, the rolling-shutter readout time is
   estimated, and the board shape is estimated on the stereo camera. Each solve starts from a camera-only fit of
   each camera.
-- **Version:** run with a development build of the calibration toolbox newer than 0.5.2. The coded dot board is
-  not in a release yet.
+- **Version:** run with development builds of the calibration toolbox newer than 0.5.2. The coded dot board is
+  not in a release yet. Edge views for boards other than the AprilGrid, and the dropping of detections that do
+  not fit the board, are not in a release yet either.
 
 ## 1. The boards
 
@@ -79,24 +85,27 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 
 ## 2. Stereo camera: eight boards
 
-![Three dot plots, one mark per board. Left focal length: 329.92 to 331.00 px, a span of 1.08 px. Stereo baseline: 99.12 to 99.53 mm, a span of 0.41 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms.](/media/benchmark/boards-insight9.svg)
+![Three dot plots, one mark per board. Left focal length: 329.92 to 331.01 px, a span of 1.09 px. Stereo baseline: 99.13 to 99.53 mm, a span of 0.40 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms.](/media/benchmark/boards-insight9.svg)
 
 Each mark is one recording. Circles are corner boards, squares are dot-centre boards, and the grey line is the
 mean of the eight.
 
 <BoardCompare part="stereo" />
 
-- **Focal length:** the right camera spans 0.94 px, the colour camera 2.40 px of 770 (0.31 %).
-- **Principal point of the stereo pair:** within 0.32 px.
-- **Time offsets:** the camera–IMU time offset $t_d$ spans 0.14 ms on the stereo pair and 0.51 ms on the colour
+- **Focal length:** the right camera spans 0.97 px, the colour camera 2.35 px of 770 (0.31 %).
+- **Principal point of the stereo pair:** within 0.31 px.
+- **Time offsets:** the camera–IMU time offset $t_d$ spans 0.13 ms on the stereo pair and 0.45 ms on the colour
   camera.
-- **Median reprojection error:** 0.12 to 0.19 px on every board. The reprojection error is the distance between
+- **Median reprojection error:** 0.12 to 0.18 px on every board. The reprojection error is the distance between
   a detected point and where the calibration puts it.
-- **Points used:** coded dots 20×11 gives the most, 407,695, against 63,103 for the circle grid.
-- **Two boards have a few large errors:** the RMS error is 1.33 px on the chessboard and 0.69 px on the
-  AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 2.16 and 1.58 px
-  there). On the chessboard the stereo pair is also high (0.52 and 0.70 px, against 0.15 to 0.30 px on the other
-  boards). The cause is not explained.
+- **Points used:** coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
+- **Two boards have a few large errors:** the RMS error is 0.82 px on the chessboard and 0.48 px on the
+  AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 1.37 and 1.13 px
+  there). On the chessboard the right stereo camera is also high (0.26 and 0.46 px on the pair, against 0.15
+  to 0.26 px on the other boards).
+- **Part of it was wrongly placed detections:** the solve drops detections that do not fit the board (see
+  [The setup](#the-setup)). Without that step these two boards read 1.33 and 0.69 px. The rest is not
+  explained.
 
 ## 3. 360° camera: two boards solved
 
@@ -120,7 +129,7 @@ mean of the eight.
   <ul>
     <li><b>One recording per board.</b> There is no repeat, so this page cannot say which board is more
       accurate.</li>
-    <li><b>Dot-centre boards read higher.</b> The left focal length is 330.28 to 331.00 px on the five dot-centre
+    <li><b>Dot-centre boards read higher.</b> The left focal length is 330.28 to 331.01 px on the five dot-centre
       boards and 329.92 to 330.15 px on the three corner boards. Whether that is the pattern or the take is not
       tested.</li>
     <li><b>The open 360° rows are unexplained.</b> Five boards are not solved yet, and trial runs failed. We do
