@@ -1,0 +1,241 @@
+---
+title: "Fisheye evaluation: CO-Calib, Kalibr and MVIS"
+description: CO-Calib, Kalibr and MVIS on 184 simulated fisheye stereo sequences (180–240°) and 37 real recordings. Where each tool does better, and what we could not test.
+pageType: example
+wide: true
+---
+
+import CocalibResults from '../../../components/CocalibResults.astro';
+import DownloadTable from '../../../components/DownloadTable.astro';
+
+[CO-Calib](https://github.com/HKUST-Aerial-Robotics/CO-Calib) (HKUST Aerial Robotics, 2026) calibrates multi-fisheye rigs by
+giving [Kalibr](https://github.com/ethz-asl/kalibr) better corners and better frames. This page runs it next to Kalibr and MVIS on the
+same images. Every recording is linked under [Data](#data).
+
+This page compares calibration tools on fisheye cameras. To choose a lens model in MVIS, see
+[Why kb4 for fisheye: five models compared](/why/kb4/).
+
+:::note[Who ran this]
+We wrote MVIS and ran every tool ourselves, CO-Calib and Kalibr with their default settings. Accuracy on real recordings is
+not scored yet. If a tool is set up wrongly here, please open an
+[issue](https://github.com/openmvis/openmvis/issues) and we will correct the page.
+:::
+
+**The answer first:**
+
+- **On real recordings both tools were dependable.** CO-Calib gave a usable result on all 37 recordings, in each of its three runs.
+  MVIS with kb4, its recommended fisheye model (MVIS kb4), did on all 37. MVIS with double sphere, the model the other tools use
+  (MVIS DS), did on 35: it failed on both Insta360 X6 recordings.
+- **On simulated lenses MVIS was closer to the true lens.** MVIS DS and MVIS kb4 were correct on all 160 sequences. CO-Calib was
+  correct on 66. On 24 new sequences made after MVIS 0.5.1 was released it is 24 and 8. At 220° most of CO-Calib’s misses are near
+  misses: 36 of 40 pass with limits twice as wide. At 240° only 1 of 40 does.
+- **Against the true rig, on the simulated sequences,** MVIS stays within 0.07 px for the principal point, 0.06 mm and 0.17 mrad for the pose
+  between the cameras, in every run. CO-Calib’s medians at 220° and 240° are 0.12 to 0.15 px, up to 0.13 mm and up to 0.53 mrad.
+- **Same lens, two recordings:** MVIS gave the closer pair of lens curves on five lenses, CO-Calib on two.
+- **MVIS was improved during this study, CO-Calib was not.** An earlier MVIS lost to CO-Calib on these simulated sequences; 0.5.1 has the fixes.
+- **CO-Calib is faster:** about 5 minutes for a simulated sequence, against 9 to 12 for MVIS kb4 and 16 to 30 for MVIS DS.
+- **Plain Kalibr gave no result** on 159 of 160 simulated sequences and on 13 of 37 real recordings.
+
+## Which one to use
+
+- **Lenses past 200°, with an AprilGrid:** MVIS 0.5.1 or later. It turns edge views on by itself over 140°.
+- **360° cameras such as the Insta360 X6:** MVIS with kb4, or CO-Calib. MVIS DS failed there; see
+  [Why kb4 for fisheye: five models compared](/why/kb4/).
+- **You already use Kalibr on fisheyes:** CO-Calib keeps Kalibr’s models and output files, and it finished on every real recording
+  where Kalibr gave no result.
+- **You need camera–IMU calibration as well:** MVIS or Kalibr. CO-Calib’s own steps cover cameras only.
+
+## What each tool does
+
+| | CO-Calib | MVIS |
+|---|---|---|
+| Idea | Better corners and frames in front of Kalibr’s solver | Its own detection and solver |
+| Corners | Learned detector, for a 6×6 AprilGrid | Geometric detector; edge views re-read the rim of wide lenses |
+| Frames | Picks views that fix the lens and link the cameras | Thins to 5 Hz, then keeps frames where the board moved |
+| Solve | Kalibr, one view after another, in random order | All frames at once, fixed order |
+| Models past 90° | omni, EUCM, double sphere | kb4, UCM, EUCM, double sphere, omni-radtan |
+
+Their paper studies why wide lenses fail: when the board covers only a narrow ring of the image, focal length and lens shape cannot be told apart.
+
+## How we compared
+
+- **Same input:** the same grey images, board and time stamps for every tool, with each tool’s default settings.
+- **Same model:** double sphere (DS) for every tool, because every tool has it: Kalibr, both CO-Calib rows and the “MVIS DS” row.
+  “MVIS kb4” is the same MVIS with kb4, its recommended fisheye model.
+- **Simulated:** 160 stereo sequences, 480 pairs each, at 180, 200, 220 and 240°, with the cameras facing the same way or
+  90° apart. This is **our own rebuild** of the paper’s setup, because their 1,600 sequences are not public.
+- **Real:** 37 recordings of our own and from public datasets. Kalibr and CO-Calib ran three times on each, because their start is
+  random; MVIS ran once.
+- **Correct** (simulated only): the fitted lens curve is within 0.5 px RMS, and within 2 px at the worst angle, for both cameras. We had seen
+  first MVIS results when we chose these limits, so the plot shows every limit.
+- **Failures count.** Each solve had 30 minutes; MVIS had 60, because with edge views it solves twice.
+- **Rows:** “CO-Calib with Kalibr’s detector” is CO-Calib’s pipeline without its learned corners. Both MVIS rows are release 0.5.1 as
+  shipped.
+
+<CocalibResults part="rig" />
+
+**What a simulated sequence looks like.** Camera 0 is on the left, camera 1 on the right. The bright disc is what the lens sees; the board
+moves through it and is bent most near the rim. Each clip shows every third image pair of one sequence.
+
+<div class="cc-videos">
+  <figure>
+    <video controls muted playsinline loop preload="none" poster="/media/benchmark/fisheye-evaluation/fov180_yaw0_s20_poster.jpg" src="/media/benchmark/fisheye-evaluation/fov180_yaw0_s20.mp4"></video>
+    <figcaption><b>180°, same way.</b> Both cameras see almost the same picture.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted playsinline loop preload="none" poster="/media/benchmark/fisheye-evaluation/fov240_yaw0_s20_poster.jpg" src="/media/benchmark/fisheye-evaluation/fov240_yaw0_s20.mp4"></video>
+    <figcaption><b>240°, same way.</b> The board reaches far past 90°, to the rim, where it is bent most.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted playsinline loop preload="none" poster="/media/benchmark/fisheye-evaluation/fov240_yaw90_s20_poster.jpg" src="/media/benchmark/fisheye-evaluation/fov240_yaw90_s20.mp4"></video>
+    <figcaption><b>240°, 90° apart.</b> The board is in a different part of each image.</figcaption>
+  </figure>
+</div>
+
+<style>{`
+  .cc-videos { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin: 1rem 0; max-width: 46rem; }
+  .cc-videos figure { margin: 0; }
+  .cc-videos video { width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); border-radius: 0.4rem; background: #000; }
+  .cc-videos figcaption { font-size: 0.85rem; color: var(--sl-color-gray-2); margin-top: 0.3rem; }
+`}</style>
+
+## 1. Simulated lenses
+
+<CocalibResults part="curve" />
+
+<CocalibResults part="counts" />
+
+The 160 sequences cannot be downloaded: we deleted the images after the runs and kept the seeds and the true values.
+
+- **180°:** every tool except Kalibr is good. CO-Calib with Kalibr’s detector is correct on all 40; with its own detector on 27, and 39 with
+  limits twice as wide.
+- **200°:** CO-Calib is correct on 38 of 40. CO-Calib with Kalibr’s detector misses the 2 px limit by a little: all 40 pass at twice the limit.
+- **220° and 240°:** only MVIS stays within the limits. Its worst run uses 14 % of them.
+
+<CocalibResults part="error" />
+
+**A wrong lens can look fine.** Of CO-Calib’s 160 runs, 66 had a reprojection error under 1 px on both cameras but a lens outside our limits.
+MVIS had no such run. Check a wide lens on images left out of the fit.
+
+### Calibration errors against the truth
+
+The reprojection error is what each tool reports about its own fit. The other three tables compare the result with the true values of the
+simulated rig.
+
+<CocalibResults part="calib" />
+
+- **MVIS stays level at every setting.** Its median is at most 0.03 px for the principal point, 0.04 mm for the translation and 0.07 mrad for
+  the rotation, and its worst run is at 0.07 px, 0.06 mm and 0.17 mrad.
+- **CO-Calib is close up to 200° with the cameras facing the same way,** and further off at 220° and 240°: medians of 0.12 to 0.15 px,
+  0.03 to 0.13 mm and 0.15 to 0.53 mrad, with single runs at 5.4 px, 0.49 mm and 4.5 mrad.
+- **The error of the pose between the cameras is small in every row.** No median is over 0.13 mm. Where a tool misses our limits, the lens is off much
+  more than the pose between the cameras.
+- **Cameras 90° apart are harder for every tool.** The rotation error grows most: CO-Calib’s median is 0.77 mrad at 180°.
+- **The reprojection error follows the corners.** MVIS reports 0.12 to 0.16 px at every setting. CO-Calib’s grows from 0.22 px at 180° to
+  about 1 px at 240°.
+
+### New sequences, made after the release
+
+MVIS 0.5.1 was fixed on the 160 sequences above, so we made 24 more with new random seeds, three per setting, after its release.
+These 24 can be downloaded, each with a file of its true values: see [Data](#data).
+
+<CocalibResults part="fresh" />
+
+MVIS is correct on all 24 with both models, and CO-Calib on 8, as on the 160: good at 200°, outside the limits at 220° and 240°. Two MVIS DS
+runs at 180° first ran out of their 60 minutes while other work was running; repeated, both were correct in about 40 minutes.
+
+<details>
+<summary>Calibration errors on the 24 new sequences</summary>
+
+<CocalibResults part="freshcalib" />
+
+Three runs per setting, so a median here is the middle run. The picture is the same as on the 160: MVIS is at most 0.04 px, 0.04 mm and
+0.09 mrad in the median at every setting.
+
+</details>
+
+## 2. Real recordings
+
+<CocalibResults part="real" />
+
+- **Insta360 X6, MVIS DS:** on one recording the solve of both lenses together went wrong (40 px in one lens, 1.2 px when that lens
+  is solved alone), and MVIS reported the run as failed. The other ran out of its 60 minutes, also when repeated alone. With MVIS kb4 both
+  recordings end under 1 px.
+- **MGC and Hilti:** some cameras rarely see the board in the same frame. MVIS links the cameras through the views they do share, and every
+  camera ends under 1 px.
+- **Kalibr:** its failures come from views with fewer than six corners, which stop its start step (we read the logs of 3 of the 13
+  recordings). CO-Calib’s pipeline did not stop on any of them.
+
+**Do two recordings give the same lens?** There is no true lens for real cameras, so this shows how repeatable a tool is, not how accurate.
+
+<CocalibResults part="repeat" />
+
+No tool wins everywhere. Against CO-Calib, MVIS is more repeatable on TUM-VI, BF5M, the two narrowest lenses and the T265; CO-Calib is on
+BF2M and the GoPro. On BF5M, CO-Calib with Kalibr’s detector is within 0.01 px of MVIS.
+
+**Do two recordings give the same pose between the cameras?** Again repeatability, not accuracy.
+
+<CocalibResults part="rigrepeat" />
+
+The tools are close on every rig. MVIS has the lowest rotation spread on
+TUM-VI and on the HP Reverb G2; CO-Calib with Kalibr’s detector has the lowest on the T265.
+
+## 3. Detectors
+
+<CocalibResults part="detectors" />
+
+CO-Calib’s detector finds the most corners at the rim. Its large errors are on small tags: they are pushed away from the tag centre. MVIS finds fewer,
+and almost all of them are within 1 px. The MVIS row is release 0.5.1 with its defaults, which read the rim again on this lens (edge views).
+
+## 4. Time
+
+<CocalibResults part="time" />
+
+CO-Calib is the fastest, at about 5 minutes. MVIS kb4 takes 9 to 12 minutes and MVIS DS 16 to 30: over 140° MVIS reads the image rim again
+and solves twice. Measured on one laptop (Intel Core i9-14900HX with turbo off, RTX 4080 Laptop GPU), so the ratios matter more than the
+minutes.
+
+## Limits
+
+- **Not their benchmark:** the simulated images are our rebuild. The paper reports 97–100 % success for Kalibr at 180°; in our images Kalibr stops
+  at its start there, so we do not reproduce that result. We did not check the cause of each Kalibr failure at 200° and above.
+- **MVIS was improved during the study, CO-Calib was not.** The fixes in 0.5.1 were made after an earlier MVIS lost on these same 160
+  sequences, so they are not new to it. Tuned settings for CO-Calib could do better than its defaults.
+- **MVIS ran once per real recording,** the other tools three times. On every recording the three runs agreed.
+- **No accuracy on real cameras yet:** real cameras have no true values, so the calibration errors are from the simulated sequences only; the next step is to score every tool on corners that none of them chose.
+- **Rolling shutter:** the Hilti and X6 cameras are rolling shutter; every tool treats them as global shutter.
+- **VI-Rig:** its two T265 units are about 8 ms apart, and every tool treats them as one instant.
+
+## Data
+
+- **Our recordings on the Hub:** [VI-Rig, 5 IMUs + 4 cameras](/datasets/virig-5imus-4cams/) (the two T265 pairs of recordings 01–07,
+  [files](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/virig-5imus-4cams)) and the
+  [Insta360 X6](/devices/insta360-x6/) (`insta360_x6_both_back_01.bag` and `insta360_x6_both_front_01.bag`,
+  [files](https://huggingface.co/datasets/calibench-vi/community/tree/main/insta360-x6)). CC BY 4.0. Please cite the VI-Rig dataset and MVIS.
+- **Converted on the Hub:** [HP Reverb G2](/devices/hp-reverb-g2/), the four calibration rounds of the Monado SLAM datasets (MGC) of
+  Collabora and TUM, CC BY 4.0.
+- **Public datasets, not hosted by us:** [TUM-VI](/benchmark/results/tum-vi/) (its eight camera calibration recordings, as grey copies),
+  [TUM-Fisheye](https://cvg.cit.tum.de/research/vslam/double-sphere) (Usenko et al., 2018; five lenses, three recordings each) and the
+  [Hilti-Trimble SLAM Challenge 2026](/devices/insta360-one-rs-1inch-360/) (CC BY-NC-SA 3.0). Licences: [Datasets](/datasets/).
+- **Simulated, on the Hub:** the 24 new sequences, in
+  [`calibench-vi/datasets` → `sim-ftheta-stereo`](https://huggingface.co/datasets/calibench-vi/datasets/tree/main/sim-ftheta-stereo),
+  CC BY 4.0. Each bag has the two image topics; the `_truth.json` file next to it has the true focal length, image centre, the pose
+  between the cameras and the board pose of every frame. The 160 sequences of the main table cannot be downloaded.
+- **Same images for every tool:** CO-Calib and Kalibr read grey images, so we re-packed the VI-Rig, MGC, Hilti and X6 recordings as grey
+  images at up to 4 Hz. These copies are not published.
+
+<DownloadTable repo="datasets" folder="sim-ftheta-stereo" title="The 24 simulated sequences" />
+
+## Versions and credits
+
+- **MVIS** 0.5.1 as released, **CO-Calib** e0fab92 (Kalibr as bundled with it), **Kalibr** 1f60227. CO-Calib and Kalibr ran
+  2026-12-20 to 2026-12-25, MVIS 0.5.1 2026-12-26 to 2026-12-28.
+- **Paper:** P. Liu, Z. Tong, C. Feng, S. Shen,
+  [Observation Quality Matters: Robust Multi-Fisheye Calibration via Failure-Oriented Analysis](https://arxiv.org/abs/2607.05777), 2026.
+- **Kalibr** was developed by the Autonomous Systems Lab, ETH Zurich, and Skybotix AG.
+
+## Related
+
+- [Why kb4 for fisheye: five models compared](/why/kb4/)
+- [Comparison vs Kalibr / Basalt](/getting-started/comparison/)
+- [Why the image edge](/why/image-edge/)

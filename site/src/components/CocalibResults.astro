@@ -1,0 +1,244 @@
+---
+// The fisheye evaluation page (/benchmark/fisheye-evaluation/): every table and the success-against-limit plot, all from
+// data/cocalib/results.json (written by mira's scripts/mvis/cocalib_comparison/export_page.py). Rendered at build time.
+import data from '../data/cocalib/results.json';
+interface Props { part: 'rig' | 'curve' | 'counts' | 'error' | 'fresh' | 'real' | 'repeat' | 'detectors' | 'time' | 'calib' | 'freshcalib' | 'rigrepeat' }
+const { part } = Astro.props;
+const synth = data.synth as any[], fresh = (data.fresh ?? []) as any[], real = data.real as any[], total = data.real_total as any, repeat = data.repeat as any[];
+
+const V = data.mvis_version;
+const NAME: Record<string, string> = { S1: 'Kalibr', S1b: 'CO-Calib with Kalibr’s detector', S2: 'CO-Calib', S3n: 'MVIS DS', S4n: 'MVIS kb4' };   // DS = double sphere; the version is in the page text and the notes below
+const apart = (yaw: number) => yaw === 0 ? 'same way' : `${yaw}° apart`;
+const ROWS = ['S1', 'S1b', 'S2', 'S3n', 'S4n'];
+const COLS = ROWS;
+const FRESH = ['S1b', 'S2', 'S3n', 'S4n'];
+const SEEDED = ['S1', 'S1b', 'S2'];   // random start: three runs per real recording
+const ds = (what: string) => `DS = double sphere; Kalibr and both CO-Calib ${what} fit it too, and MVIS kb4 fits kb4. Both MVIS ${what} are MVIS ${V}.`;
+const px = (v: number | null) => v === null ? '–' : v.toFixed(2);
+const rigs = (data.rig_repeat ?? []) as any[];
+// calibration errors against the truth, one table each: key in results.json, table heading
+const CALIB = [['reproj', 'Reprojection error, RMS (px)'], ['pp', 'Principal point error (px)'],
+  ['t_mm', 'Camera-to-camera translation error (mm)'], ['rot_mrad', 'Camera-to-camera rotation error (mrad)']] as const;
+
+// small multiples: one panel per setting, x = both limits scaled by 1/8 .. 8 (log), y = sequences passing (0..20)
+const LINES = [['S1b', 'co', true], ['S2', 'co', false], ['S3n', 'mv', false], ['S4n', 'mv', true]] as const;
+const W = 190, H = 170, L = 26, B = 34, T = 22, R = 6, LO = Math.log2(1 / 8), HI = Math.log2(8);
+const x = (f: number) => L + ((Math.min(HI, Math.max(LO, Math.log2(f))) - LO) / (HI - LO)) * (W - L - R);
+const y = (n: number) => H - B - (n / 20) * (H - B - T);
+const step = (fs: number[]) => {
+  let d = `M${x(1 / 8)} ${y(fs.filter((f) => f <= 1 / 8).length)}`, n = fs.filter((f) => f <= 1 / 8).length;
+  for (const f of fs.filter((v) => v > 1 / 8 && v <= 8)) { d += `H${x(f).toFixed(1)}`; n += 1; d += `V${y(n).toFixed(1)}`; }
+  return `${d}H${W - R}`;
+};
+const panels = [0, 90].flatMap((yaw) => synth.filter((c) => c.yaw === yaw));
+---
+{part === 'rig' && (() => {
+  const sector = (cx: number, cy: number, dir: number, r = 46, half = 100) => {
+    const pt = (t: number) => `${(cx + r * Math.sin((t * Math.PI) / 180)).toFixed(1)} ${(cy - r * Math.cos((t * Math.PI) / 180)).toFixed(1)}`;
+    return `M${cx} ${cy}L${pt(dir - half)}A${r} ${r} 0 1 1 ${pt(dir + half)}Z`;
+  };
+  const axis = (cx: number, cy: number, dir: number, r = 30) => ({ x2: cx + r * Math.sin((dir * Math.PI) / 180), y2: cy - r * Math.cos((dir * Math.PI) / 180) });
+  const rigs = [{ t: 'Same way (0° apart)', d: 0 }, { t: '90° apart', d: 90 }];
+  return (
+<figure class="cc-fig cc-rig not-content">
+  <div class="cc-rigs">
+    {rigs.map(({ t, d }) => (
+      <svg viewBox="0 0 220 150" role="img" aria-label={`Top view of the two cameras, ${t}`}>
+        <defs><marker id={`cc-ar${d}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="cc-arh" d="M0 0L8 4L0 8Z" /></marker></defs>
+        <text class="cc-h" x="6" y="12">{t}</text>
+        <line class="cc-board" x1="62" x2="158" y1="26" y2="26" /><text class="cc-t" x="164" y="29">board</text>
+        <path class="cc-fov" d={sector(96, 100, 0)} /><path class="cc-fov" d={sector(124, 100, d)} />
+        <line class="cc-ax" x1="96" y1="100" {...axis(96, 100, 0)} marker-end={`url(#cc-ar${d})`} />
+        <line class="cc-ax" x1="124" y1="100" {...axis(124, 100, d)} marker-end={`url(#cc-ar${d})`} />
+        <circle class="cc-cam" cx="96" cy="100" r="4" /><circle class="cc-cam" cx="124" cy="100" r="4" />
+        <text class="cc-t" x="90" y="116" text-anchor="end">cam 0</text><text class="cc-t" x="130" y="116">cam 1</text>
+      </svg>
+    ))}
+  </div>
+  <figcaption>The simulated stereo pair from above, not to scale. The cameras are 5 cm apart and the board is about 0.5 m away. Arrow: where a
+    camera looks. Shaded: a 200° field of view; darker where both cameras see.</figcaption>
+</figure>
+  );
+})()}
+
+{part === 'curve' && (
+<figure class="cc-fig not-content">
+  <div class="cc-legend">
+    {LINES.map(([a, c, dash]) => <span><svg width="26" height="8" aria-hidden="true"><line class={`cc-line cc-${c}${dash ? ' cc-dash' : ''}`} x1="1" x2="25" y1="4" y2="4" /></svg>{NAME[a]}</span>)}
+  </div>
+  <div class="cc-grid">
+    {panels.map((c) => (
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.fov}°, cameras ${apart(c.yaw)}: sequences passing against the limit`}>
+        {[0, 10, 20].map((n) => <g><line class="cc-gl" x1={L} x2={W - R} y1={y(n)} y2={y(n)} /><text class="cc-t" x={L - 4} y={y(n) + 3} text-anchor="end">{n}</text></g>)}
+        <line class="cc-one" x1={x(1)} x2={x(1)} y1={T} y2={H - B} />
+        {[[1 / 4, '¼×'], [1, '1×'], [2, '2×'], [4, '4×'], [8, '8×']].map(([f, t]) => <text class="cc-t" x={x(f as number)} y={H - B + 13} text-anchor={f === 8 ? 'end' : 'middle'}>{t}</text>)}
+        {LINES.map(([a, k, dash]) => <path class={`cc-line cc-${k}${dash ? ' cc-dash' : ''}`} d={step(c.arms[a].factors)}><title>{`${NAME[a]}: ${c.arms[a].ok} of 20 at the limit, ${c.arms[a].ok2} at twice the limit`}</title></path>)}
+        <text class="cc-t" x={(L + W - R) / 2} y={H - 4} text-anchor="middle">pass limit (1× = ours)</text>
+        <text class="cc-h" x={L} y={11}>{c.fov}°, {apart(c.yaw)}</text>
+      </svg>
+    ))}
+  </div>
+  <figcaption>Up: how many of the 20 sequences pass. Across: how strict the pass limit is. 1× is our limit (0.5 px RMS and 2 px at the worst
+    angle); 2× is twice as loose, ¼× four times as strict. A line that is high on the left is better. DS = double sphere, the model every
+    tool has; kb4 is MVIS’s recommended fisheye model; both are MVIS {V}. Kalibr is not drawn: it returned one result in 160.</figcaption>
+</figure>
+)}
+
+{part === 'counts' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Correct, of 20</th>{synth.map((c) => <th class="cc-num">{c.fov}°<span class="cc-sub">{apart(c.yaw)}</span></th>)}<th class="cc-num">All</th></tr></thead>
+  <tbody>{ROWS.map((a) => (
+    <tr><td>{NAME[a]}</td>
+      {synth.map((c) => { const v = c.arms[a]; return <td class={`cc-num${v.ok === 20 ? ' cc-full' : ''}`}>{v.ok}{v.ok2 !== v.ok && <span class="cc-sub">2×: {v.ok2}</span>}</td>; })}
+      <td class="cc-num">{synth.reduce((s, c) => s + c.arms[a].ok, 0)} of {20 * synth.length}</td></tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">Correct: both cameras within 0.5 px RMS and 2 px at the worst angle of the true lens curve. “2×” gives the count with both
+  limits twice as wide, where it differs. Bold: all 20. {ds('rows')}</p></div>
+)}
+
+{part === 'error' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Median lens error, RMS (px)</th>{synth.map((c) => <th class="cc-num">{c.fov}°<span class="cc-sub">{apart(c.yaw)}</span></th>)}</tr></thead>
+  <tbody>{ROWS.map((a) => (
+    <tr><td>{NAME[a]}</td>
+      {synth.map((c) => { const v = c.arms[a]; return <td class="cc-num">{v.finished === 0 ? <span class="cc-sub">no result</span> : <>{px(v.rms)}<span class="cc-sub">worst {px(v.max)}</span>{v.finished < 20 && <span class="cc-sub">{v.finished} of 20</span>}</>}</td>; })}</tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">For the worse of the two cameras; “worst” is the error at the worst angle. Median over the runs that returned a result, with the
+  count when it is under 20. {ds('rows')}</p></div>
+)}
+
+{part === 'fresh' && fresh.length > 0 && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Correct, of {fresh[0].arms.S2.n}</th>{fresh.map((c) => <th class="cc-num">{c.fov}°<span class="cc-sub">{apart(c.yaw)}</span></th>)}<th class="cc-num">All</th></tr></thead>
+  <tbody>{FRESH.map((a) => (
+    <tr><td>{NAME[a]}</td>
+      {fresh.map((c) => { const v = c.arms[a]; return <td class={`cc-num${v.ok === v.n ? ' cc-full' : ''}`}>{v.ok}{v.finished > 0 && <span class="cc-sub">{px(v.rms)} px</span>}</td>; })}
+      <td class="cc-num">{fresh.reduce((s, c) => s + c.arms[a].ok, 0)} of {fresh.reduce((s, c) => s + c.arms[a].n, 0)}</td></tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">Same limits as above. Under each count: the median lens error (RMS, worse camera) of the runs that returned a result. Bold: all correct. {ds('rows')}</p></div>
+)}
+
+{(part === 'calib' || (part === 'freshcalib' && fresh.length > 0)) && (() => {
+  const cells = part === 'calib' ? synth : fresh, rows = part === 'calib' ? ROWS : FRESH, n = cells[0].arms.S2.n;
+  return <div class="cc-table">
+    {CALIB.map(([k, title]) => (
+      <div class="cc-scroll"><table>
+        <thead><tr><th>{title}</th>{cells.map((c) => <th class="cc-num">{c.fov}°<span class="cc-sub">{apart(c.yaw)}</span></th>)}</tr></thead>
+        <tbody>{rows.map((a) => (
+          <tr><td>{NAME[a]}</td>
+            {cells.map((c) => { const v = c.arms[a].calib[k]; return <td class="cc-num">{v === null ? <span class="cc-sub">no result</span> : <>{px(v.med)}<span class="cc-sub">worst {px(v.worst)}</span>{v.n < n && <span class="cc-sub">{v.n} of {n}</span>}</>}</td>; })}</tr>
+        ))}</tbody>
+      </table></div>
+    ))}
+    <p class="cc-note">Each cell: the median over the runs that returned a result, the worst run under it, and the count when it is under {n}. A run
+      without a result has no error, so read these tables with the counts above. Reprojection error: what the tool reports for its own corners, for the
+      worse camera. Principal point: distance to the true image centre, for the worse camera. Translation and rotation: the pose of camera 1 against
+      camera 0, compared with the true pose; rotation as the angle of log(R R<sub>true</sub><sup>T</sup>). 1 mrad is 0.057°. The focal length has no
+      table of its own: double sphere and kb4 focal lengths mean different things, so the lens error above covers focal length and distortion
+      together. {ds('rows')}</p></div>;
+})()}
+
+{part === 'rigrepeat' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Rig</th>{COLS.map((a) => <th class="cc-num">{NAME[a]}</th>)}</tr></thead>
+  <tbody>{rigs.map((r) => (
+    <tr><td>{r.name}<span class="cc-sub">{r.recordings} recordings</span></td>
+      {COLS.map((a) => { const v = r.arms[a]; return <td class="cc-num">{v.t_mm === null ? <span class="cc-sub">no result</span> : <>{px(v.t_mm)} mm<span class="cc-sub">{px(v.rot_mrad)} mrad</span>{v.solved < r.recordings && <span class="cc-sub">{v.solved} of {r.recordings}</span>}</>}</td>; })}</tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">Median distance between the pose of camera 1 against camera 0 from two recordings of the same rig: translation in mm, and under it
+  rotation in mrad (angle of log(R<sub>a</sub> R<sub>b</sub><sup>T</sup>)). Rigs with at least four recordings. Lower is more repeatable; a rig can
+  also change a little between recordings. “n of m”: recordings that gave a result. Two results of the same recording are never compared.
+  {ds('columns')}</p></div>
+)}
+
+{part === 'real' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Recordings with a usable result</th>{COLS.map((a) => <th class="cc-num">{NAME[a]}<span class="cc-sub">{SEEDED.includes(a) ? 3 : 1} run{SEEDED.includes(a) ? 's' : ''} per recording</span></th>)}</tr></thead>
+  <tbody>
+    {[...real, { name: 'All', recordings: real.reduce((s, r) => s + r.recordings, 0), arms: total }].map((r, i) => (
+      <tr class={i === real.length ? 'cc-sep' : undefined}><td>{r.url ? <a href={r.url}>{r.name}</a> : r.name}<span class="cc-sub">{r.recordings} recording{r.recordings > 1 ? 's' : ''}</span></td>
+        {COLS.map((a) => { const v = r.arms[a];
+          return <td class={`cc-num${v.rec_ok === r.recordings ? ' cc-full' : ''}`}>{v.rec_ok} of {r.recordings}{v.rec_broken > 0 && <span class="cc-sub">{v.rec_broken} broken</span>}{v.rec_none > 0 && <span class="cc-sub">{v.rec_none} no result</span>}</td>; })}</tr>
+    ))}
+  </tbody>
+</table></div>
+<p class="cc-note">Each cell counts recordings, of the number under the set name; every tool got the same recordings. Usable: the tool returned a
+  calibration with no camera over {data.limits.broken} px RMS. Kalibr and the two CO-Calib columns ran three times per recording, because their start
+  is random; on every recording the three runs agreed, all usable or none. MVIS has no random step and ran once. No result: stopped, or out of
+  time. Broken: the solve of all cameras together is wrong (over {data.limits.broken} px RMS in a camera); MVIS reports such a run as failed.
+  {ds('columns')} Bold: every recording. Usable is not the same as accurate.</p></div>
+)}
+
+{part === 'repeat' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Lens</th>{COLS.map((a) => <th class="cc-num">{NAME[a]}</th>)}</tr></thead>
+  <tbody>{repeat.map((r) => {
+    const best = Math.min(...COLS.map((a) => r.arms[a].px ?? Infinity));
+    return <tr><td>{r.name}<span class="cc-sub">{r.recordings} recordings, to {r.deg}°</span></td>
+      {COLS.map((a) => { const v = r.arms[a]; return <td class={`cc-num${v.px === best ? ' cc-full' : ''}`}>{v.px === null ? <span class="cc-sub">no result</span> : <>{v.px.toFixed(2)}{v.solved < r.recordings && <span class="cc-sub">{v.solved} of {r.recordings}</span>}</>}</td>; })}</tr>;
+  })}</tbody>
+</table></div>
+<p class="cc-note">Median distance in px between the lens curves fitted on two recordings of the same lens. Lower is more repeatable. Bold: lowest in the
+  row. “n of m”: recordings that gave a result. Tools that ran three times contribute all three results of a recording; two results of
+  the same recording are never compared. {ds('columns')}</p></div>
+)}
+
+{part === 'time' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Minutes for one calibration</th>{['S2', 'S4n', 'S3n'].map((a) => <th class="cc-num">{NAME[a]}</th>)}</tr></thead>
+  <tbody>{(data.timing as any[]).map((t) => (
+    <tr><td>{t.fov}°, {apart(t.yaw)}</td>{['S2', 'S4n', 'S3n'].map((a) => <td class="cc-num">{t.minutes[a].toFixed(1)}</td>)}</tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">One run at a time, from the 480 image pairs to the result, on three of the new sequences. {ds('columns')}</p></div>
+)}
+
+{part === 'detectors' && (
+<div class="cc-table"><div class="cc-scroll"><table>
+  <thead><tr><th>Detector</th><th class="cc-num">Visible corners found</th><th class="cc-num">Found past 100°</th><th class="cc-num">Found, but over 1 px off</th><th class="cc-num">Median error (px)</th></tr></thead>
+  <tbody>{(data.detectors as any[]).map((d) => (
+    <tr><td>{d.name}</td><td class="cc-num">{d.found.join(' / ')} %</td><td class="cc-num">{d.far.join(' / ')} %</td><td class="cc-num">{d.off.join(' / ')} %</td><td class="cc-num">{d.median.map((v: number) => v.toFixed(2)).join(' / ')}</td></tr>
+  ))}</tbody>
+</table></div>
+<p class="cc-note">Two simulated 240° sequences (first / second). Found: within 5 px of the true corner. MVIS is MVIS {V}.</p></div>
+)}
+
+<style>
+  .cc-fig { margin: 1.5rem 0; }
+  .cc-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.8rem; color: var(--rp-ink); margin-bottom: 0.5rem; }
+  .cc-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .cc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+  @media (max-width: 60rem) { .cc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cc-grid svg { width: 100%; height: auto; }
+  .cc-co { --cc: #f47230; } .cc-mv { --cc: #257de0; }
+  :root[data-theme='dark'] .cc-co { --cc: #e76624; } :root[data-theme='dark'] .cc-mv { --cc: #338ced; }
+  .cc-rigs { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: 0.6rem; }
+  .cc-rigs svg { width: 100%; height: auto; }
+  .cc-fov { fill: var(--rp-ink); fill-opacity: 0.12; stroke: var(--rp-mut); stroke-width: 0.8; }
+  .cc-board { stroke: var(--rp-ink); stroke-width: 4; }
+  .cc-ax { stroke: var(--rp-ink); stroke-width: 1.5; }
+  .cc-arh, .cc-cam { fill: var(--rp-ink); }
+  .cc-line { stroke: var(--cc); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .cc-dash { stroke-dasharray: 4 3; }
+  .cc-gl { stroke: var(--rp-line); stroke-width: 1; }
+  .cc-one { stroke: var(--rp-ink); stroke-width: 1; opacity: 0.45; }
+  .cc-t { font-size: 9px; fill: var(--rp-mut); }
+  .cc-h { font-size: 10px; font-weight: 600; fill: var(--rp-ink); }
+  .cc-fig figcaption { font-size: 0.8rem; color: var(--rp-mut); margin-top: 0.4rem; }
+  .cc-table { margin: 1rem 0; }
+  .cc-scroll { overflow-x: auto; }
+  .cc-table table { font-size: 0.8rem; }
+  .cc-table td, .cc-table th { padding: 0.3rem 0.45rem; vertical-align: top; }
+  .cc-table th:first-child, .cc-table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--sl-color-bg); min-width: 8rem; }
+  .cc-table thead th:first-child { background: var(--sl-color-gray-6); }
+  .cc-table td.cc-num { white-space: nowrap; }
+  .cc-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cc-sub { display: block; font-size: 0.7rem; font-weight: 400; color: var(--rp-mut); }
+  .cc-full { font-weight: 600; }
+  .cc-sep > td { border-top: 2px solid var(--rp-line); }
+  .cc-note { font-size: 0.8rem; color: var(--rp-mut); }
+</style>
