@@ -1,0 +1,662 @@
+{
+ "version": 1,
+ "sets": {
+  "i9": {
+   "camera": "stereo camera",
+   "rows": [
+    {
+     "board": "aprilgrid",
+     "label": "AprilGrid 6×6",
+     "short": "AprilGrid",
+     "points": 144,
+     "kind": "corner",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      330.02,
+      329.68,
+      769.51
+     ],
+     "cx": [
+      270.44,
+      269.87,
+      959.58
+     ],
+     "cy": [
+      320.2,
+      321.26,
+      539.98
+     ],
+     "baseline_mm": 99.48,
+     "t_ga_ms": -0.899,
+     "td_ms": [
+      2.575,
+      2.575,
+      -5.588
+     ],
+     "median_px": 0.179,
+     "rms_px": 0.482,
+     "cam_rms_px": [
+      0.258,
+      0.257,
+      1.126
+     ],
+     "n_corners": 214620
+    },
+    {
+     "board": "charuco",
+     "label": "ChArUco 14×9",
+     "short": "ChArUco",
+     "points": 104,
+     "kind": "corner",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      330.15,
+      329.76,
+      769.1
+     ],
+     "cx": [
+      270.41,
+      269.77,
+      958.83
+     ],
+     "cy": [
+      320.47,
+      321.52,
+      538.96
+     ],
+     "baseline_mm": 99.35,
+     "t_ga_ms": -0.828,
+     "td_ms": [
+      2.625,
+      2.615,
+      -5.613
+     ],
+     "median_px": 0.167,
+     "rms_px": 0.286,
+     "cam_rms_px": [
+      0.228,
+      0.232,
+      0.548
+     ],
+     "n_corners": 140623
+    },
+    {
+     "board": "chessboard",
+     "label": "Chessboard 10×7",
+     "short": "Chessboard",
+     "points": 54,
+     "kind": "corner",
+     "coded": false,
+     "status": "solved",
+     "fx": [
+      329.92,
+      329.69,
+      769.3
+     ],
+     "cx": [
+      270.69,
+      270.02,
+      958.67
+     ],
+     "cy": [
+      320.31,
+      321.37,
+      539.75
+     ],
+     "baseline_mm": 99.34,
+     "t_ga_ms": -0.981,
+     "td_ms": [
+      2.706,
+      2.695,
+      -5.31
+     ],
+     "median_px": 0.153,
+     "rms_px": 0.825,
+     "cam_rms_px": [
+      0.264,
+      0.455,
+      1.368
+     ],
+     "n_corners": 108680
+    },
+    {
+     "board": "dot",
+     "label": "Circle grid 5×7",
+     "short": "Circles",
+     "points": 35,
+     "kind": "dot",
+     "coded": false,
+     "status": "solved",
+     "fx": [
+      330.28,
+      329.96,
+      770.37
+     ],
+     "cx": [
+      270.7,
+      269.94,
+      958.54
+     ],
+     "cy": [
+      320.16,
+      321.31,
+      539.13
+     ],
+     "baseline_mm": 99.31,
+     "t_ga_ms": -0.873,
+     "td_ms": [
+      2.635,
+      2.622,
+      -5.6
+     ],
+     "median_px": 0.138,
+     "rms_px": 0.253,
+     "cam_rms_px": [
+      0.166,
+      0.17,
+      0.377
+     ],
+     "n_corners": 63103
+    },
+    {
+     "board": "dot_big",
+     "label": "Circle grid 5×7, big dots",
+     "short": "Big circles",
+     "points": 35,
+     "kind": "dot",
+     "coded": false,
+     "status": "solved",
+     "fx": [
+      331.01,
+      330.65,
+      771.45
+     ],
+     "cx": [
+      270.54,
+      270.05,
+      958.74
+     ],
+     "cy": [
+      320.19,
+      321.25,
+      539.79
+     ],
+     "baseline_mm": 99.53,
+     "t_ga_ms": -0.828,
+     "td_ms": [
+      2.697,
+      2.697,
+      -5.627
+     ],
+     "median_px": 0.163,
+     "rms_px": 0.32,
+     "cam_rms_px": [
+      0.215,
+      0.209,
+      0.485
+     ],
+     "n_corners": 63896
+    },
+    {
+     "board": "coded10x6",
+     "label": "Coded dots 10×6",
+     "short": "Coded 10×6",
+     "points": 60,
+     "kind": "dot",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      330.58,
+      330.23,
+      770.67
+     ],
+     "cx": [
+      270.66,
+      269.81,
+      958.55
+     ],
+     "cy": [
+      320.22,
+      321.37,
+      539.31
+     ],
+     "baseline_mm": 99.13,
+     "t_ga_ms": -0.892,
+     "td_ms": [
+      2.63,
+      2.65,
+      -5.686
+     ],
+     "median_px": 0.148,
+     "rms_px": 0.272,
+     "cam_rms_px": [
+      0.175,
+      0.175,
+      0.405
+     ],
+     "n_corners": 114237
+    },
+    {
+     "board": "coded12x7",
+     "label": "Coded dots 12×7",
+     "short": "Coded 12×7",
+     "points": 84,
+     "kind": "dot",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      330.71,
+      330.31,
+      770.93
+     ],
+     "cx": [
+      270.55,
+      269.83,
+      958.83
+     ],
+     "cy": [
+      320.37,
+      321.42,
+      539.1
+     ],
+     "baseline_mm": 99.38,
+     "t_ga_ms": -1.06,
+     "td_ms": [
+      2.673,
+      2.642,
+      -5.594
+     ],
+     "median_px": 0.129,
+     "rms_px": 0.242,
+     "cam_rms_px": [
+      0.162,
+      0.163,
+      0.357
+     ],
+     "n_corners": 156532
+    },
+    {
+     "board": "coded20x11",
+     "label": "Coded dots 20×11",
+     "short": "Coded 20×11",
+     "points": 220,
+     "kind": "dot",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      330.61,
+      330.21,
+      770.39
+     ],
+     "cx": [
+      270.57,
+      269.92,
+      958.58
+     ],
+     "cy": [
+      320.4,
+      321.44,
+      539.33
+     ],
+     "baseline_mm": 99.37,
+     "t_ga_ms": -0.831,
+     "td_ms": [
+      2.602,
+      2.61,
+      -5.756
+     ],
+     "median_px": 0.12,
+     "rms_px": 0.223,
+     "cam_rms_px": [
+      0.154,
+      0.149,
+      0.339
+     ],
+     "n_corners": 410052
+    }
+   ],
+   "spread": {
+    "fx": [
+     {
+      "min": 329.92,
+      "max": 331.01,
+      "range": 1.09,
+      "n": 8
+     },
+     {
+      "min": 329.68,
+      "max": 330.65,
+      "range": 0.97,
+      "n": 8
+     },
+     {
+      "min": 769.1,
+      "max": 771.45,
+      "range": 2.35,
+      "n": 8
+     }
+    ],
+    "cx": [
+     {
+      "min": 270.41,
+      "max": 270.7,
+      "range": 0.29,
+      "n": 8
+     },
+     {
+      "min": 269.77,
+      "max": 270.05,
+      "range": 0.28,
+      "n": 8
+     },
+     {
+      "min": 958.54,
+      "max": 959.58,
+      "range": 1.04,
+      "n": 8
+     }
+    ],
+    "cy": [
+     {
+      "min": 320.16,
+      "max": 320.47,
+      "range": 0.31,
+      "n": 8
+     },
+     {
+      "min": 321.25,
+      "max": 321.52,
+      "range": 0.27,
+      "n": 8
+     },
+     {
+      "min": 538.96,
+      "max": 539.98,
+      "range": 1.02,
+      "n": 8
+     }
+    ],
+    "baseline_mm": {
+     "min": 99.13,
+     "max": 99.53,
+     "range": 0.4,
+     "n": 8
+    },
+    "t_ga_ms": {
+     "min": -1.06,
+     "max": -0.828,
+     "range": 0.232,
+     "n": 8
+    },
+    "td_ms": [
+     {
+      "min": 2.575,
+      "max": 2.706,
+      "range": 0.131,
+      "n": 8
+     },
+     {
+      "min": 2.575,
+      "max": 2.697,
+      "range": 0.122,
+      "n": 8
+     },
+     {
+      "min": -5.756,
+      "max": -5.31,
+      "range": 0.446,
+      "n": 8
+     }
+    ],
+    "median_px": {
+     "min": 0.12,
+     "max": 0.179,
+     "range": 0.059,
+     "n": 8
+    },
+    "rms_px": {
+     "min": 0.223,
+     "max": 0.825,
+     "range": 0.602,
+     "n": 8
+    },
+    "cam_rms_px": [
+     {
+      "min": 0.154,
+      "max": 0.264,
+      "range": 0.11,
+      "n": 8
+     },
+     {
+      "min": 0.149,
+      "max": 0.455,
+      "range": 0.306,
+      "n": 8
+     },
+     {
+      "min": 0.339,
+      "max": 1.368,
+      "range": 1.029,
+      "n": 8
+     }
+    ]
+   }
+  },
+  "x6": {
+   "camera": "360° camera",
+   "rows": [
+    {
+     "board": "aprilgrid",
+     "label": "AprilGrid 6×6",
+     "short": "AprilGrid",
+     "points": 144,
+     "kind": "corner",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      1038.8,
+      1037.42
+     ],
+     "cx": [
+      1924.64,
+      1921.02
+     ],
+     "cy": [
+      1920.97,
+      1922.34
+     ],
+     "baseline_mm": 31.55,
+     "t_ga_ms": 0.579,
+     "td_ms": [
+      -8.38,
+      -8.44
+     ],
+     "median_px": 0.595,
+     "rms_px": 1.539,
+     "cam_rms_px": [
+      1.465,
+      1.64
+     ],
+     "n_corners": 130608
+    },
+    {
+     "board": "charuco",
+     "label": "ChArUco 14×9",
+     "short": "ChArUco",
+     "points": 104,
+     "kind": "corner",
+     "coded": true,
+     "status": "solved",
+     "fx": [
+      1039.51,
+      1037.94
+     ],
+     "cx": [
+      1924.98,
+      1921.26
+     ],
+     "cy": [
+      1922.09,
+      1922.87
+     ],
+     "baseline_mm": 31.71,
+     "t_ga_ms": 0.564,
+     "td_ms": [
+      -8.316,
+      -8.329
+     ],
+     "median_px": 0.396,
+     "rms_px": 1.04,
+     "cam_rms_px": [
+      1.038,
+      1.044
+     ],
+     "n_corners": 113988
+    },
+    {
+     "board": "chessboard",
+     "label": "Chessboard 10×7",
+     "short": "Chessboard",
+     "points": 54,
+     "kind": "corner",
+     "coded": false,
+     "status": "no result"
+    },
+    {
+     "board": "dot",
+     "label": "Circle grid 5×7",
+     "short": "Circles",
+     "points": 35,
+     "kind": "dot",
+     "coded": false,
+     "status": "no result"
+    },
+    {
+     "board": "dot_big",
+     "label": "Circle grid 5×7, big dots",
+     "short": "Big circles",
+     "points": 35,
+     "kind": "dot",
+     "coded": false,
+     "status": "no result"
+    },
+    {
+     "board": "coded12x7",
+     "label": "Coded dots 12×7",
+     "short": "Coded 12×7",
+     "points": 84,
+     "kind": "dot",
+     "coded": true,
+     "status": "no result"
+    },
+    {
+     "board": "coded20x11",
+     "label": "Coded dots 20×11",
+     "short": "Coded 20×11",
+     "points": 220,
+     "kind": "dot",
+     "coded": true,
+     "status": "no result"
+    }
+   ],
+   "spread": {
+    "fx": [
+     {
+      "min": 1038.8,
+      "max": 1039.51,
+      "range": 0.71,
+      "n": 2
+     },
+     {
+      "min": 1037.42,
+      "max": 1037.94,
+      "range": 0.52,
+      "n": 2
+     }
+    ],
+    "cx": [
+     {
+      "min": 1924.64,
+      "max": 1924.98,
+      "range": 0.34,
+      "n": 2
+     },
+     {
+      "min": 1921.02,
+      "max": 1921.26,
+      "range": 0.24,
+      "n": 2
+     }
+    ],
+    "cy": [
+     {
+      "min": 1920.97,
+      "max": 1922.09,
+      "range": 1.12,
+      "n": 2
+     },
+     {
+      "min": 1922.34,
+      "max": 1922.87,
+      "range": 0.53,
+      "n": 2
+     }
+    ],
+    "baseline_mm": {
+     "min": 31.55,
+     "max": 31.71,
+     "range": 0.16,
+     "n": 2
+    },
+    "t_ga_ms": {
+     "min": 0.564,
+     "max": 0.579,
+     "range": 0.015,
+     "n": 2
+    },
+    "td_ms": [
+     {
+      "min": -8.38,
+      "max": -8.316,
+      "range": 0.064,
+      "n": 2
+     },
+     {
+      "min": -8.44,
+      "max": -8.329,
+      "range": 0.111,
+      "n": 2
+     }
+    ],
+    "median_px": {
+     "min": 0.396,
+     "max": 0.595,
+     "range": 0.199,
+     "n": 2
+    },
+    "rms_px": {
+     "min": 1.04,
+     "max": 1.539,
+     "range": 0.499,
+     "n": 2
+    },
+    "cam_rms_px": [
+     {
+      "min": 1.038,
+      "max": 1.465,
+      "range": 0.427,
+      "n": 2
+     },
+     {
+      "min": 1.044,
+      "max": 1.64,
+      "range": 0.596,
+      "n": 2
+     }
+    ]
+   }
+  }
+ }
+}

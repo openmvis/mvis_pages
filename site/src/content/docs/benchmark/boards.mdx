@@ -1,0 +1,154 @@
+---
+title: Calibration boards compared
+description: Eight board patterns on one stereo camera, one recording each. Focal length within 1.1 px of 330, baseline within 0.40 mm, gyro–accel time offset within 0.23 ms. On a 360° camera two boards are solved so far and five are open.
+pageType: example
+wide: true
+---
+
+import BoardCompare from '../../../components/BoardCompare.astro';
+
+This page shows how much a calibration result depends on the board pattern: the same camera, calibrated once per
+board. You need no setup.
+Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
+[Insta360 X6](/devices/insta360-x6/), one recording per board.
+
+**The answer first:**
+
+- **On the stereo camera the board hardly matters.** All 8 boards solve. The left focal length spans 1.09 px of
+  330 (0.33 %), the baseline (the distance between the two stereo cameras) 0.40 mm of 99.4, and the
+  [gyro–accel time offset](/why/tga/) $t_{ga}$ 0.23 ms.
+- **That spread includes take-to-take scatter.** Each board is one recording, so the differences between boards
+  include the scatter between takes. We cannot separate the board from the take.
+- **On the 360° camera, the two solved boards give close answers.** AprilGrid and ChArUco: the distance between
+  the two lenses is 31.55 and 31.71 mm (0.16 mm apart), the focal lengths are within 0.71 px and the principal
+  point within 1.12 px. The errors are large (RMS 1.54 and 1.04 px). Two recordings are a consistency check,
+  not a comparison of boards.
+- **Five boards are open on the 360° camera.** The chessboard, both circle grids, coded dots 12×7 and coded dots
+  20×11 are not solved yet with the same code path. Trial runs failed on some of them. We have not found the
+  cause.
+
+## Which board to use
+
+- **On this stereo camera:** all eight boards gave the same calibration within the spreads above. That is one
+  camera with wide lenses (about 150°) and one take per board, not a rule for a class of cameras.
+- **On this 360° camera:** AprilGrid and ChArUco are the two boards with a result so far. The other five are
+  open, not ruled out.
+- **How to make and measure a board:** [Board setup](/guides/board-setup/).
+
+## The setup
+
+- **Stereo camera:** two global-shutter cameras (the stereo pair), one rolling-shutter colour camera and one IMU.
+- **360° camera:** two back-to-back fisheye lenses, rolling shutter, one IMU.
+- **Boards:** shown full-screen on one 2560×1440 monitor. The camera was moved by hand, one recording per board.
+- **Recordings:** the stereo camera takes are 65 to 76 s, stereo pair at 20 Hz and colour camera at 10 Hz. The
+  360° clips are 120 to 127 s, and we took frames from them at 10 Hz.
+- **Detection on the stereo camera:** with
+  [edge views](/why/image-edge/#4-finding-the-board-at-the-edge-edge-views), which also look for the board in
+  views turned toward the image edge. A detection that lies far from where the rest of the board puts it is
+  dropped before the solve.
+- **Detection on the 360° camera:** the plain detector, with neither step. Those two runs are older.
+- **Solve:** camera-IMU calibration with the same settings for every board. Only the board definition and the
+  recording change. Camera intrinsics are free, $t_{ga}$ is estimated, the rolling-shutter readout time is
+  estimated, and the board shape is estimated on the stereo camera. Each solve starts from a camera-only fit of
+  each camera.
+- **Version:** run with development builds of the calibration toolbox newer than 0.5.2. The coded dot board is
+  not in a release yet. Edge views for boards other than the AprilGrid, and the dropping of detections that do
+  not fit the board, are not in a release yet either.
+
+## 1. The boards
+
+<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/aprilgrid.png" alt="AprilGrid, 6 × 6 tags" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>AprilGrid 6×6</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/charuco.png" alt="ChArUco board, 14 × 9 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>ChArUco 14×9</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/chessboard.png" alt="Chessboard, 10 × 7 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Chessboard 10×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot.png" alt="Circle grid, 35 dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot_big.png" alt="Circle grid, 35 larger dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7, big dots</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded10x6.png" alt="Coded dot board, 10 × 6 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 10×6</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 12×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 20×11</figcaption></figure>
+</figure>
+
+| Board | Points | What is measured | Coded |
+|---|---|---|---|
+| AprilGrid 6×6 | 144 | tag corners | yes |
+| ChArUco 14×9 | 104 | chessboard corners | yes |
+| Chessboard 10×7 | 54 | corners | no |
+| Circle grid 5×7 | 35 | dot centres | no |
+| Circle grid 5×7, big dots | 35 | dot centres | no |
+| Coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
+| Coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
+| Coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
+
+- **Coded:** each point carries its identity, so a frame that shows only part of the board can still be used.
+- **Corner boards and dot-centre boards:** the first three measure corners, the other five the centres of dots.
+- **Coded dots 10×6** was not recorded with the 360° camera, so that camera has seven boards.
+
+## 2. Stereo camera: eight boards
+
+![Three dot plots, one mark per board. Left focal length: 329.92 to 331.01 px, a span of 1.09 px. Stereo baseline: 99.13 to 99.53 mm, a span of 0.40 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms.](/media/benchmark/boards-insight9.svg)
+
+Each mark is one recording. Circles are corner boards, squares are dot-centre boards, and the grey line is the
+mean of the eight.
+
+<BoardCompare part="stereo" />
+
+- **Focal length:** the right camera spans 0.97 px, the colour camera 2.35 px of 770 (0.31 %).
+- **Principal point of the stereo pair:** within 0.31 px.
+- **Time offsets:** the camera–IMU time offset $t_d$ spans 0.13 ms on the stereo pair and 0.45 ms on the colour
+  camera.
+- **Median reprojection error:** 0.12 to 0.18 px on every board. The reprojection error is the distance between
+  a detected point and where the calibration puts it.
+- **Points used:** coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
+- **Two boards have a few large errors:** the RMS error is 0.825 px on the chessboard and 0.482 px on the
+  AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 1.37 and 1.13 px
+  there). On the chessboard the right stereo camera is also high (0.26 and 0.46 px on the pair, against 0.15
+  to 0.26 px on the other boards).
+- **Part of it was wrongly placed detections:** the solve drops detections that do not fit the board (see
+  [The setup](#the-setup)). With the same detection and without that step, these two boards read 1.32 and 0.70 px. The rest is not
+  explained.
+
+## 3. 360° camera: two boards solved
+
+<BoardCompare part="two-lens" />
+
+- **AprilGrid and ChArUco are close:** lens distance 31.55 and 31.71 mm, focal length 1038.80 and 1039.51 px on
+  the first lens and 1037.42 and 1037.94 px on the second, $t_{ga}$ 0.58 and 0.56 ms.
+- **Where they differ most:** the principal point of the first lens, by 1.12 px. The errors are large on both:
+  RMS 1.54 and 1.04 px, median 0.595 and 0.396 px.
+- **Two recordings:** this is a consistency check, not a comparison of boards.
+- **Not solved yet:** the chessboard, both circle grids, coded dots 12×7 and coded dots 20×11 have no solve with
+  the code path of the two rows above.
+- **What we saw so far:** trial runs with unreleased code gave wrong or invalid results for the chessboard, both
+  circle grids and coded dots 12×7. That code is not cleared as the cause, so these runs settle nothing about the
+  boards, and we do not show their numbers.
+- **No figure here:** two valid points do not make a plot.
+
+## What we cannot say yet
+
+<div class="not-content rp-honest">
+  <ul>
+    <li><b>One recording per board.</b> There is no repeat, so this page cannot say which board is more
+      accurate.</li>
+    <li><b>Dot-centre boards read higher.</b> The left focal length is 330.28 to 331.01 px on the five dot-centre
+      boards and 329.92 to 330.15 px on the three corner boards. Whether that is the pattern or the take is not
+      tested.</li>
+    <li><b>The open 360° rows are unexplained.</b> Five boards are not solved yet, and trial runs failed. We do
+      not know if the board, the recording or the solve is the cause.</li>
+    <li><b>One unit of each camera, one monitor, one room.</b> There is no independent reference for either
+      camera.</li>
+    <li><b>Who ran it:</b> we recorded and solved everything.</li>
+  </ul>
+</div>
+
+## Data
+
+- **Recordings:** [Looper Insight 9](/devices/looper-insight9/), 8 recordings, and
+  [Insta360 X6](/devices/insta360-x6/), 7 recordings. The recordings are not on the Hub.
+- **Not affiliated with or endorsed by Looper Robotics or Insta360.**
+
+## Related
+
+- [Board setup](/guides/board-setup/)
+- [Why calibrate the board shape](/why/board-shape/)
+- [Why take the board to the image edge](/why/image-edge/)
+- [Why kb4 for fisheye: five models compared](/why/kb4/)
