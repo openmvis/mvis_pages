@@ -184,7 +184,7 @@ def test_committed_data_is_public_and_matches_the_page():
                  f'spans {two(td[0]["range"])} ms on the stereo pair and {two(td[2]["range"])} ms on the colour',
                  f'{two(sp["median_px"]["min"])} to {two(sp["median_px"]["max"])} px on every board',
                  f'{max(r["n_corners"] for r in row.values()):,}, against {row["dot"]["n_corners"]:,}',
-                 f'{two(row["chessboard"]["rms_px"])} px on the chessboard and {two(row["aprilgrid"]["rms_px"])} px on the AprilGrid',
+                 f'{row["chessboard"]["rms_px"]:.3f} px on the chessboard and {row["aprilgrid"]["rms_px"]:.3f} px on the AprilGrid',
                  f'RMS {two(row["chessboard"]["cam_rms_px"][2])} and {two(row["aprilgrid"]["cam_rms_px"][2])} px there',
                  f'({two(row["chessboard"]["cam_rms_px"][0])} and {two(row["chessboard"]["cam_rms_px"][1])} px',
                  f'({two(xs["baseline_mm"]["range"])} mm apart)', f'focal lengths are within {two(xs["fx"][0]["range"])} px',

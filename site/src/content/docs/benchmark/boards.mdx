@@ -99,12 +99,12 @@ mean of the eight.
 - **Median reprojection error:** 0.12 to 0.18 px on every board. The reprojection error is the distance between
   a detected point and where the calibration puts it.
 - **Points used:** coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
-- **Two boards have a few large errors:** the RMS error is 0.82 px on the chessboard and 0.48 px on the
+- **Two boards have a few large errors:** the RMS error is 0.825 px on the chessboard and 0.482 px on the
   AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 1.37 and 1.13 px
   there). On the chessboard the right stereo camera is also high (0.26 and 0.46 px on the pair, against 0.15
   to 0.26 px on the other boards).
 - **Part of it was wrongly placed detections:** the solve drops detections that do not fit the board (see
-  [The setup](#the-setup)). Without that step these two boards read 1.33 and 0.69 px. The rest is not
+  [The setup](#the-setup)). With the same detection and without that step, these two boards read 1.32 and 0.70 px. The rest is not
   explained.
 
 ## 3. 360° camera: two boards solved
