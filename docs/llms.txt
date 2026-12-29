@@ -37,7 +37,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 - [Why calibrate the IMU](https://openmvis.com/why/imu/): IMU and timing correction cut OpenVINS position error on Monado headset recordings
 - [Why calibrate t_ga](https://openmvis.com/why/tga/): the gyro–accel offset inside one IMU and how it shifts the camera–IMU time offset
 - [Why calibrate the board shape](https://openmvis.com/why/board-shape/): a non-flat board biases focal length, gyro scale and lever arm
-- [Why kb4 for fisheye](https://openmvis.com/why/kb4/): only kb4 projects rays past 90°
+- [Why kb4 for fisheye: five models compared](https://openmvis.com/why/kb4/): kb4, equidistant, EUCM, double sphere and omni-radtan on 17 public fisheye lenses; kb4 is the safe default and the only one of the two Kannala-Brandt forms that projects rays past 90°
 - [Why take the board to the image edge](https://openmvis.com/why/image-edge/): on fisheye lenses, recordings with the board only near the lens axis put each lens about 1.7 to 2.7 mm too far in along its axis
 - [Why calibrate rolling shutter](https://openmvis.com/why/rolling-shutter/): treating a rolling-shutter camera as global shutter biases the camera time offset
 - [Why calibrate cameras together](https://openmvis.com/why/multi-camera/): one joint solve for camera-to-camera extrinsics and per-camera time offsets
