@@ -340,7 +340,7 @@ Calibench-VI and name the owner or source in the table.
 - Not hosted: third-party sets we only link to keep their owners’ licences,
 listed under Linked datasets.
 
-- Last change: 2026-12-24.
+- Last change: 2026-12-29.
 
 ### Hosted recordings
 
@@ -350,6 +350,7 @@ VI-Rig, 4 IMUs + 3 cameras | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 VI-Rig, 4 IMUs + 3 cameras, ArUco | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 VI-Rig, 4 IMUs + 4 cameras | CC BY 4.0 | OpenMVIS | 2026-11-25 |
 VI-Rig, 5 IMUs + 4 cameras | CC BY 4.0 | OpenMVIS | 2026-11-25 |
+Simulated f-theta fisheye stereo | CC BY 4.0 | OpenMVIS | 2026-12-29 |
 Looper Insight 9, hand-held recordings | CC BY 4.0 | Looper Robotics | 2026-11-25 |
 GiLabs examples | CC BY 4.0 | GiLabs | 2026-11-25 |
 Monado SLAM, MIC (converted) | CC BY 4.0; the owner's licence | Collabora / TUM, Monado SLAM Datasets | upstream |
@@ -866,6 +867,9 @@ follow Installation.
 
 - Results on public data: the Leaderboard shows
 MVIS, Kalibr and Basalt side by side.
+
+- Fisheye stereo past 180°: Fisheye evaluation
+runs CO-Calib, Kalibr and MVIS on the same images.
 
 
 ---
@@ -4707,6 +4711,8 @@ calibench-vi/results → runs/tum-fisheye/2026-11-04.
 - Camera calibration: choose a fisheye model
 
 - Why the image edge
+
+- Fisheye evaluation: CO-Calib, Kalibr and MVIS: calibration tools compared on fisheye stereo
 
 - Methodology
 
@@ -20389,7 +20395,9 @@ Every dataset we use to test and benchmark MVIS, and where to get it. Three Hugg
 data; you need no account for any of them.
 
 - calibench-vi/datasets: the sets with a page here
-and an MVIS key, plus the third-party sets we host. Calibench-VI is our visual-inertial calibration benchmark;
+and an MVIS key, the third-party sets we host, and 24 simulated fisheye stereo recordings with their true values
+(sim-ftheta-stereo, used in the
+Fisheye evaluation). Calibench-VI is our visual-inertial calibration benchmark;
 this repository carries its DOI.
 
 - calibench-vi/community: one folder per device, the
