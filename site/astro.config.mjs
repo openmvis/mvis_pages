@@ -180,6 +180,7 @@ export default defineConfig({
             { label: 'Leaderboard', link: '/benchmark/results/' },
             { label: 'Methodology', link: '/benchmark/methodology/' },
             { label: 'Results by dataset', collapsed: true, items: resultsItems },
+            { label: 'Fisheye evaluation', link: '/benchmark/fisheye-evaluation/' },
             {
               label: 'Examples',
               collapsed: true,
