@@ -19,10 +19,10 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
   [gyro–accel time offset](/why/tga/) $t_{ga}$ 0.23 ms.
 - **That spread includes take-to-take scatter.** Each board is one recording, so the differences between boards
   include the scatter between takes. We cannot separate the board from the take.
-- **A ninth board, recorded two days later, lands close by.** The hollow coded dot board gives a left focal
+- **A ninth board, recorded two days later, lands close by.** The hollow-coded dot board gives a left focal
   length of 330.22 px and a baseline of 99.10 mm, 0.03 mm below the range of the eight. Its $t_{ga}$ is −0.69 ms,
   0.13 ms above their range. It is another take on another day, so it is not part of the spreads above.
-- **On the 360° camera, three boards agree.** ChArUco, coded dots 20×11 and the hollow coded dots 12×7: the
+- **On the 360° camera, three boards agree.** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7: the
   distance between the two lenses is 32.15, 31.07 and 31.37 mm (1.08 mm apart), and the focal length of the first
   lens is within 0.66 px. Their RMS errors are 1.04, 0.93 and 0.71 px.
 - **The chessboard solves there, but disagrees.** Its error is low (RMS 0.32 px), yet its lens distance is
@@ -36,7 +36,7 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 - **On this stereo camera:** all eight boards of the first session gave the same calibration within the spreads
   above, and the hollow board recorded later lands close to them. That is one
   camera with wide lenses (about 150°) and one take per board, not a rule for a class of cameras.
-- **On this 360° camera:** ChArUco, coded dots 20×11 and the hollow coded dots 12×7 gave results that agree.
+- **On this 360° camera:** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7 gave results that agree.
   The other five are not ruled out: we do not know yet if the board, the recording or the solve is the cause.
 - **Coded dot boards need a development build.** They are not in a release yet.
 - **How to make and measure a board:** [Board setup](/guides/board-setup/).
@@ -70,10 +70,10 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/chessboard.png" alt="Chessboard, 10 × 7 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Chessboard 10×7</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot.png" alt="Circle grid, 35 dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot_big.png" alt="Circle grid, 35 larger dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7, big dots</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded10x6.png" alt="Coded dot board, 10 × 6 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 10×6</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 12×7</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 20×11</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow12x7.png" alt="Hollow coded dot board, 12 × 7 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Coded dots 12×7, hollow</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded10x6.png" alt="Coded dot board, 10 × 6 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 10×6</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 12×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 20×11</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow12x7.png" alt="Hollow-coded dot board, 12 × 7 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 12×7</figcaption></figure>
 </figure>
 
 | Board | Points | What is measured | Coded |
@@ -83,10 +83,10 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 | Chessboard 10×7 | 54 | corners | no |
 | Circle grid 5×7 | 35 | dot centres | no |
 | Circle grid 5×7, big dots | 35 | dot centres | no |
-| Coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
-| Coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
-| Coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
-| Coded dots 12×7, hollow (not in a release yet) | 84 | dot centres | yes |
+| Size-coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
+| Size-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
+| Size-coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
+| Hollow-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
 
 - **Downloads:** every board as a screen image and a print file, with its config, is in the
   [board guide](/guides/board-setup/#5-no-printer-use-a-screen-board).
@@ -94,7 +94,7 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 - **Corner boards and dot-centre boards:** the first three measure corners, the other six the centres of dots.
 - **Two ways to code a dot board:** the first three coded dot boards mark each dot by its size. The hollow board
   uses dots of one size, and a dot with a white hole in its centre is the other code value.
-- **Coded dots 10×6** was not recorded with the 360° camera, so that camera has eight boards.
+- **Size-coded dots 10×6** was not recorded with the 360° camera, so that camera has eight boards.
 
 ## 2. Stereo camera: eight boards and a later ninth
 
@@ -111,7 +111,7 @@ mean of the eight. The hollow board, recorded two days later, is in the table an
   camera.
 - **Median reprojection error:** 0.12 to 0.18 px on every board. The reprojection error is the distance between
   a detected point and where the calibration puts it.
-- **Points used:** coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
+- **Points used:** size-coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
 - **Two boards have a few large errors:** the RMS error is 0.825 px on the chessboard and 0.482 px on the
   AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 1.37 and 1.13 px
   there). On the chessboard the right stereo camera is also high (0.26 and 0.46 px on the pair, against 0.15
@@ -143,7 +143,7 @@ board gives for it:
 
 <BoardCompare part="two-lens" />
 
-- **Three boards agree:** ChArUco, coded dots 20×11 and the hollow coded dots 12×7. Lens distance 32.15, 31.07
+- **Three boards agree:** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7. Lens distance 32.15, 31.07
   and 31.37 mm; focal length 1038.86, 1038.54 and 1038.20 px on the first lens and 1037.05, 1038.40 and
   1038.57 px on the second; $t_{ga}$ 0.56, 0.55 and 0.59 ms.
 - **Their errors are larger than on the stereo camera:** RMS 1.04, 0.93 and 0.71 px, median 0.431, 0.354 and

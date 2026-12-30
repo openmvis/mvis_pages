@@ -117,7 +117,7 @@ def test_figure_marks(tmp_path):
     n_dot = sum(r["kind"] == "dot" for r in rows)
     assert svg.count("<rect") == 3 * n_dot + 1 and svg.count("<circle") == 3 * (8 - n_dot) + 1  # + the key
     assert svg.count("<title>") == 1 + 3 * (8 + 1)  # the figure, then each mark and each mean line
-    assert "Coded dots 20×11: 400.70" in svg and "Left focal length (px)" in svg
+    assert "Size-coded dots 20×11: 400.70" in svg and "Left focal length (px)" in svg
     part = B.panel_svg(B.load_set(tmp_path, "x6"), "baseline_mm", None, "Lens distance", 0, 320)
     assert part.count("<circle") == 2 and part.count("<rect") == 0 and "Big circles" in part
     # the larger value sits higher (smaller y), and negative numbers carry a true minus

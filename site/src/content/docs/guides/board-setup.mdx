@@ -5,6 +5,7 @@ pageType: guide
 ---
 
 import BoardDownloads from '../../../components/BoardDownloads.astro';
+import BoardFields from '../../../components/BoardFields.astro';
 
 Step 1 of the walkthrough. Here you pick a board, measure it and describe it to MVIS.
 
@@ -36,39 +37,114 @@ config is shown [below](#example-a-charuco-board).
 | Chessboard 10×7 | no | 54 corners | yes | solved | solved, disagrees |
 | Circle grid 5×7 | no | 35 dot centres | no | solved | no valid result |
 | Circle grid 5×7, big dots | no | 35 dot centres | no | solved | no valid result |
-| Coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
-| Coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
-| Coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
-| Coded dots 12×7, hollow | yes | 84 dot centres | no | solved | solved, agrees |
+| Size-coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
+| Size-coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
+| Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
+| Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved, agrees |
 
 - **One recording per board and camera.** "No valid result" means that one recording did not give a usable
   calibration. We have not found out whether the board, the recording or the solve is the cause.
 - **Coded dot boards need the next toolbox release.** The other boards work with the versions in the
   downloads table.
 
-Each board type needs these fields:
+- **Which to pick:**
+  - **AprilGrid:** still gives corners when part of it is out of view. Kalibr and Basalt read it too.
+  - **Chessboard:** has to be fully in view in every frame.
+  - **ChArUco:** a chessboard with a marker in each white square. It gives chessboard corners and still works
+    when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if you want to compare
+    with them.
+  - **Circle grid:** each point comes from a whole dot's edge, so its points are very precise, and it shows well on
+    a screen. Like the chessboard it has to be fully in view.
+  - **Coded dot boards:** a grid of dots that also says which dot is which, so it gives dot centres and still works
+    when part of it is out of view. A **size-coded** board uses two dot sizes; a **hollow-coded** board uses dots
+    of one size, some with a white hole.
+
+Each board type needs these fields. The figures below show what each one measures.
 
 | Board | `board_type` | Required fields |
 |---|---|---|
 | AprilGrid | `apriltag` | `rows`, `cols`, `tag_size` (m), `tag_spacing` (gap ÷ tag size), `tag_family` |
 | Chessboard | `chessboard` | `rows`, `cols` (**inner corners**), `square_size` (m) |
 | ChArUco | `charuco` | `rows`, `cols` (**squares**), `square_size` (m), `marker_size` (m), `aruco_dict` |
-| Circle grid | `dotboard` | `rows` (rows of dots, **odd**), `cols` (dots per row), `square_size` (m, OpenCV's spacing: dots in a row are 2 × this apart), `dot_diameter` (m) |
-| Coded dots | `coded_dotboard` | `rows`, `cols`, `square_size` (m, centre to centre), `dot_diameter` and `dot_diameter_small` (m), `code` (one line of 0 and 1 per row) |
-| Coded dots, hollow | `coded_dotboard` | as above with `code_kind: hollow` and `hole_diameter` (m) in place of `dot_diameter_small` |
+| Circle grid | `dotboard` | `rows` (rows of dots, **odd**), `cols` (dots per row), `square_size` (m), `dot_diameter` (m) |
+| Size-coded dots | `coded_dotboard` | `rows`, `cols`, `square_size` (m), `dot_diameter` and `dot_diameter_small` (m), `code` |
+| Hollow-coded dots | `coded_dotboard` | `code_kind: hollow`, `rows`, `cols`, `square_size` (m), `dot_diameter` and `hole_diameter` (m), `code` |
+| ArUco grid | `aruco` | `rows`, `cols`, `marker_size` (m), `marker_separation` (m), `aruco_dict` |
 
-- **Which to pick:** an AprilGrid still gives corners when part of it is out of view. A chessboard has to be
-  fully in view. A ChArUco board, a chessboard with a marker in each white square, gives chessboard corners
-  and still works when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if
-  you want to compare with them. A circle grid gives each point from a whole dot's edge, so its points are very
-  precise, and it shows well on a screen. Like the chessboard it has to be fully in view, and its rows must be
-  odd so the dots keep their order when the board is upside down. A coded dot board is a grid of dots that
-  also says which dot is which: by two dot sizes, or on the hollow board by a white hole in some dots. It gives
-  dot centres and still works when part of it is out of view. Copy its `code` from the downloaded config.
-- **AprilGrid tags:** `tag_family: t36h11` is the Kalibr AprilGrid, which has a 2-bit black border round each
-  tag. Use `t36h11b1` for standard AprilTag 3 tags, which have a 1-bit border.
-- **ArUco boards** also work (`board_type: aruco`). See [Configuration](/reference/configuration/).
 - **A Kalibr target file:** no config key reads one. Copy its values into the `board:` block, as in section 2.
+- **Every key:** [Configuration](/reference/configuration/#board).
+
+### What each field measures
+
+Each figure shows a small board of one type. The block under it describes exactly that board.
+
+<BoardFields part="legend" />
+
+Jump to: [AprilGrid](#aprilgrid) · [Chessboard](#chessboard) · [ChArUco](#charuco) · [Circle grid](#circle-grid) ·
+[Size-coded dots](#size-coded-dots) · [Hollow-coded dots](#hollow-coded-dots) · [ArUco grid](#aruco-grid)
+
+#### AprilGrid
+
+<BoardFields board="apriltag" />
+
+- **`tag_size`** is one tag's black square, edge to edge, in metres. Measure it on your print.
+- **`tag_spacing`** is a ratio, not a length: the gap between two tags divided by the tag size. Here
+  0.3 × 88 mm = 26.4 mm.
+- **`tag_family: t36h11`** is the Kalibr AprilGrid, which has a 2-bit black border round each tag. Use `t36h11b1`
+  for standard AprilTag 3 tags, which have a 1-bit border.
+
+#### Chessboard
+
+<BoardFields board="chessboard" />
+
+- **`rows` and `cols` count inner corners** (the blue points, where four squares meet), not squares. This board
+  has 6 × 4 squares, so `cols: 5` and `rows: 3`.
+- **`square_size`** is the side of one square in metres.
+
+#### ChArUco
+
+<BoardFields board="charuco" />
+
+- **`rows` and `cols` count squares**, as board generators print them. (A chessboard counts inner corners.)
+- **`square_size` and `marker_size`** are in metres; the marker is smaller than the square.
+- **`aruco_dict`** must be the dictionary the board was printed with. A full example with a common layout is
+  [below](#example-a-charuco-board).
+
+#### Circle grid
+
+<BoardFields board="dotboard" />
+
+- **`rows`** counts the rows of dots and must be **odd**, so the dots keep their order when the board is upside
+  down. **`cols`** counts the dots in one row.
+- **`square_size`** is OpenCV's spacing for this layout: the next row is `square_size` lower and shifted sideways
+  by `square_size`. Two dots in the same row are therefore 2 × `square_size` apart.
+- **`dot_diameter`** is in metres.
+
+#### Size-coded dots
+
+<BoardFields board="coded" />
+
+- **`square_size`** is the distance between two neighbouring dot centres, across and down.
+- **`dot_diameter`** is the large dot, **`dot_diameter_small`** the small one. Both in metres.
+- **`code`** has one line per row of dots, top row first: 1 is a large dot, 0 a small one (the digits in the
+  figure). Copy it from the config that comes with the board; do not type it.
+
+#### Hollow-coded dots
+
+<BoardFields board="hollow" />
+
+- **`code_kind: hollow`** says every dot has the same size, `dot_diameter`.
+- **In `code`, 1 is a ring:** a dot with a round hole of `hole_diameter` in its middle. 0 is a solid dot. There is
+  no `dot_diameter_small`.
+- **The hole** has to be between 0.3 and 0.7 of the dot. After printing, measure the hole too.
+
+#### ArUco grid
+
+<BoardFields board="aruco" />
+
+- **`marker_size`** is one marker's black square, edge to edge; **`marker_separation`** is the white gap between
+  two markers. Both in metres.
+- **`aruco_dict`** must be the dictionary the board was printed with.
 
 ### Example: a ChArUco board
 

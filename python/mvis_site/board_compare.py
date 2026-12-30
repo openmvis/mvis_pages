@@ -20,10 +20,10 @@ BOARDS = (
     ("chessboard", "Chessboard 10×7", "Chessboard", 54, "corner", False, "chessboard_10x7_2560x1440.png"),
     ("dot", "Circle grid 5×7", "Circles", 35, "dot", False, "dotboard_5x7_2560x1440.png"),
     ("dot_big", "Circle grid 5×7, big dots", "Big circles", 35, "dot", False, "dotboard_5x7_big_2560x1440.png"),
-    ("coded10x6", "Coded dots 10×6", "Coded 10×6", 60, "dot", True, "coded_dotboard_10x6_2560x1440.png"),
-    ("coded12x7", "Coded dots 12×7", "Coded 12×7", 84, "dot", True, "coded_dotboard_12x7_2560x1440.png"),
-    ("coded20x11", "Coded dots 20×11", "Coded 20×11", 220, "dot", True, "coded_dotboard_20x11_2560x1440.png"),
-    ("hollow12x7", "Coded dots 12×7, hollow", "Hollow 12×7", 84, "dot", True, "hollow_dotboard_12x7_2560x1440.png"),
+    ("coded10x6", "Size-coded dots 10×6", "Coded 10×6", 60, "dot", True, "coded_dotboard_10x6_2560x1440.png"),
+    ("coded12x7", "Size-coded dots 12×7", "Coded 12×7", 84, "dot", True, "coded_dotboard_12x7_2560x1440.png"),
+    ("coded20x11", "Size-coded dots 20×11", "Coded 20×11", 220, "dot", True, "coded_dotboard_20x11_2560x1440.png"),
+    ("hollow12x7", "Hollow-coded dots 12×7", "Hollow 12×7", 84, "dot", True, "hollow_dotboard_12x7_2560x1440.png"),
 )
 # The only folders ever read: <dir>/<board> under the results folder, except the boards of LATER.
 # "skip" lists boards that were not recorded with that camera.
