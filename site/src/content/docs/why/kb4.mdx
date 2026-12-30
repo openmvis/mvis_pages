@@ -32,7 +32,7 @@ pick `distortion_model`. You need nothing to run here; the numbers come from our
   give a median 0.02–0.14 px of lens-curve error (how far the fitted lens curve is from the true one) with any
   model; boards only at the image edge give 0.3–0.7 px.
 - **These numbers are for MVIS 0.5.** Older versions give different results on wide lenses
-  ([section 3](#3-what-changed-in-mvis-05)).
+  ([changelog](/about/changelog/#fisheye-solves-in-openmvis-05-2026-12-25)).
 
 ## Which model to use
 
@@ -79,6 +79,9 @@ Choosing kb4 costs nothing below 90°:
   past 90°, which Kalibr cannot project. Camera-only results have no Kalibr export.
 - **The fold is checked:** a Kannala–Brandt polynomial can turn back, so $r$ stops growing with $\theta$. MVIS
   reports the fold angle of every fit, warns when the fold is inside the image and flags corners past it.
+  In our runs (MVIS `b03d456`, all corners), 13 of 16 kb4 fits on TUM-VI fold inside the image; the smallest margin
+  to a corner is 22.2°. On BF2M every kb4 fit folds at 120–128°, 712–743 px from the principal point, with the image
+  corner 822 px away. No corner lies past the fold; pixels beyond that radius have no ray.
 
 ## The setup
 
@@ -139,7 +142,7 @@ UZH-FPV Snapdragon. On the 360° cameras double sphere is far off.
 - **TUM-Fisheye BF2M2020S23 (board to 101°):** equidistant ends at 0.324 px against kb4's 0.124 px, 153–177 % worse
   on each of the three recordings, with a focal length 10–13 px longer than kb4's. The solver stopped before it
   converged: MVIS flags two of the three solves as stuck (‡). With older code it did not move at all
-  ([Earlier runs](#earlier-runs-november-2026)).
+  ([November runs](/about/changelog/#fisheye-models-november-runs-2026-11)).
 - **Insta360 X6 (board to 107°):** six of the seven recordings tie or are close (−4 % to +2 %). On the seventh, a
   recording with both lenses, equidistant ends 69 % worse (0.750 against 0.444 px) and its solve is flagged stuck.
   The lens median is +4.6 %.
@@ -165,50 +168,6 @@ Placements, as a share of the half field of view: **centre** 0–20 %, **middle*
   board close by, as in a hand-held recording. Double sphere and omni-radtan cannot
   follow it and end 2.7–3.9 px off; kb4 0.14 px. This row favours kb4 by construction; it shows what happens when a
   model cannot follow the lens. On the real HP Reverb G2 (130°), the gap is about 0.02 px.
-
-## 3. What changed in MVIS 0.5
-
-With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
-worse with boards only at the image edge of wide lenses.
-
-- **double sphere and omni-radtan start from a kb4 fit.** kb4 is solved first, its curve is converted to the
-  target model, and one solve with every parameter free follows. Before, double sphere could get stuck in a wrong
-  solution and omni-radtan froze its `xi` after a first rough estimate.
-- **Boards seen past 80° off axis are kept.** On wide lenses, a board near the image edge used to lose most of
-  its corners in the first pose estimate, and the view was dropped. Now its pose is estimated again with the camera
-  turned towards the board. On the 95 simulated edge-only cases per model, failed solves went from 31 to 0 (kb4),
-  17 to 3 (double sphere) and 7 to 0 (omni-radtan). With both changes, 5, 6 and 10 of these cases got more than
-  0.1 px worse, against 49, 24 and 35 that got better.
-- **Edge views are on by default over 140°** (camera-only, AprilGrid). They change which corners are used:
-  with kb4, +83 % on the XGRIDS L2 Pro and +39 % on BF5M, but 43 % fewer on the low-resolution UZH-FPV DAVIS, where the
-  error still went down 2 %. Past 70°, kb4's error fell on every lens in the rim table, from under 1 % (XGRIDS) to 29 %
-  (UZH-FPV Snapdragon); double sphere on the X6 got worse there, 2.8 to 3.9 px. On the main test corners most lenses moved by less than 2.5 %. The main exception is the Hilti
-  One-RS: kb4, EUCM and omni-radtan got 3–6 % worse (0.004–0.008 px).
-- **EUCM no longer gets stuck with edge views.** The second solve, after the edge views are added, starts from the
-  first one's lens.
-
-## Earlier runs (November 2026)
-
-These runs are older than MVIS 0.5 and were not repeated. They are kept because published results rest on them.
-
-- **Same result where no corner passes 90°** (MVIS main `644f7a2` and `197549a`): fitted separately, kb4 and
-  equidistant agreed to rounding. So published results solved with `equidistant` on such lenses hold for `kb4` too.
-
-| Data | Solves | kb4 − equidistant |
-|---|---|---|
-| Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 $\le 1.9\times10^{-6}$ px, intrinsics $\le 7.8\times10^{-7}$ px |
-| Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation $\le 1.0\times10^{-11}$ rad, lever $\le 1.9\times10^{-9}$ mm, $t_d$ $\le 1.5\times10^{-10}$ ms |
-| TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation $\le 2.2\times10^{-13}$ rad |
-| TUM-Fisheye, 4 lenses, 12 recordings; largest corner 58–89° by TUM's calibration | 24 pairs, one and all corners | same `fx` to 0.01 px |
-
-- **Equidistant stalled on BF2M** (MVIS main `f902d39`, 2026-11-11, all corners, no edge views): on the three
-  TUM-Fisheye BF2M2020S23 recordings it stayed at its starting values, 15–24 px off TUM's own calibration in `fx`;
-  kb4 came within 0.4 px. With MVIS 0.5 it leaves the start (table above).
-- **Kalibr did not do better** (2026-11-04): its `pinhole-equi` failed to converge on all 3 BF2M recordings, even
-  seeded with TUM's `fx`, and on 1 of the 12 other TUM-Fisheye recordings.
-- **Folds** (MVIS `b03d456`, all corners): on TUM-VI, 13 of 16 kb4 fits fold inside the image; the smallest margin
-  to a corner is 22.2°. On BF2M every kb4 fit folds at 120–128°, 712–743 px from the principal point, with the image
-  corner 822 px away. No corner lies past the fold; pixels beyond that radius have no ray, and MVIS warns about it.
 
 ## Limits
 
@@ -248,7 +207,7 @@ These runs are older than MVIS 0.5 and were not repeated. They are kept because 
 ## Data
 
 - **Runs:** real lenses 2026-12-25 to 2026-12-26 (code: see Solver in The setup), equidistant 2026-12-29, simulation
-  2026-12-20 to 2026-12-25. The earlier runs name their code in that section.
+  2026-12-20 to 2026-12-25. The [November runs](/about/changelog/#fisheye-models-november-runs-2026-11) name their code there.
 - **Our recordings:** [Intel T265 on VI-Rig](/devices/intel-t265/) and the [Insta360 X6](/devices/insta360-x6/),
   CC BY 4.0. Please cite the VI-Rig dataset and MVIS.
 - **Community recordings on the Hub:** [Looper Insight 9](/datasets/looper-insight9/) and
