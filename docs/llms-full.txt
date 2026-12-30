@@ -2661,7 +2661,7 @@ bags :
 The spread of extrinsics and intrinsics across recordings tells you far more
 about accuracy than any single run’s residual.
 
-## $t_{ga}$t_ga: gyro–accel offset (on by default)
+## $t_{ga}$: gyro–accel offset (on by default)
 
 $t_{ga}$ is each IMU’s internal delay between its gyroscope and its
 accelerometer. MVIS solves it by default, and our config sets it:
@@ -3919,7 +3919,7 @@ How to turn it on: $t_{ga}$ in step 4. MVIS fits $t_{ga}$ by default
 
 - The question: what happens to $t_d$ and the IMU scales when the IMU has a $t_{ga}$?
 
-## 1. With $t_{ga}$t_ga = 0, the three tools agree
+## 1. With $t_{ga}$ = 0, the three tools agree
 
 - Two datasets: Looper Insight 9 (looper_1) and Intel T265 (VI-Rig april_01).
 
@@ -3943,7 +3943,7 @@ Corrected bag, no injected delay. Scale error is the largest |scale − 1| over 
 
 - Not caused by $t_{ga}$: that offset is there with no delay.
 
-## 2. Without a $t_{ga}$t_ga, $t_d$td takes a steady share of the delay
+## 2. Without a $t_{ga}$, $t_d$ takes a steady share of the delay
 
 - Sweep: we delayed only the accel by $\tau$ = −50, −20, −10, −5, −2, 0, 2, 5, 10, 20 and 50 ms, and left
 everything else unchanged. That is 11 recordings per device; the true $t_{ga}$ of each is $\tau$.
@@ -3976,7 +3976,7 @@ T265 reaches 0.3 % in accel at ±2 ms.
 - Where it lands: it depends on the recording, likely on how much the gyro and the accel each drive the fit.
 We have not tested this.
 
-## 3. Real devices have a $t_{ga}$t_ga
+## 3. Real devices have a $t_{ga}$
 
 - Measured: on the raw recordings MVIS reads $t_{ga}$ = −5.03 ms on the Looper and
 −5.69 ms on the T265.
@@ -3990,7 +3990,7 @@ Intel T265 | −5.69 ± 0.43 ms | 0.30 → −1.72 ms | 0.28 → −1.60 ms |
 On the raw bags, Kalibr's $t_d$ really differs from MVIS's by about this much
 (−3.16 ms on Looper, −1.91 ms on the T265).
 
-## 4. On the running example, only the T265 IMU has a large $t_{ga}$t_ga
+## 4. On the running example, only the T265 IMU has a large $t_{ga}$
 
 The guides use the VI-Rig recording virig-4imus-4cams. Its four IMUs on one rig
 show $t_{ga}$ on four devices at once.
@@ -4014,7 +4014,7 @@ T265 IMU | −6.74 |
 sd 0.135, in the ELP stereo run (T8). In
 those two runs the T265 IMU is the base IMU.
 
-## 5. Without $t_{ga}$t_ga, a round trip leaves a $t_d$td error
+## 5. Without $t_{ga}$, a round trip leaves a $t_d$ error
 
 This test ran on older MVIS code; the date is in Data.
 
@@ -8894,7 +8894,7 @@ return w, a
 We checked all three against ImuModel.correct in MVIS on random
 intrinsics; they agree to machine precision.
 
-### Shifting the accel by $t_{ga}$t_ga
+### Shifting the accel by $t_{ga}$
 
 Do this first, on the whole recording: re-sample the accel channel at each
 stamp plus $t_{ga}$, so that gyro and accel describe the same instant.
@@ -8926,7 +8926,7 @@ $\mathbf{T}_g$ and the triad rotation. --keep-bias leaves the biases in;
 An auxiliary IMU entry without imu_intr_xi is read with identity intrinsics,
 so only its saved bias (if any) and its stamps change.
 
-## $t_{ga}$t_ga: the gyro–accel offset
+## $t_{ga}$: the gyro–accel offset
 
 $t_{ga}$ is the time offset between the gyroscope and accelerometer channels
 inside one IMU.
@@ -9513,7 +9513,7 @@ the biases and $\mathbf{D}_w$ can also explain. It separates only with strong
 linear acceleration on all axes. Hand-held motion rarely gives that, so it stays
 pinned by default.
 
-### $t_{ga}$t_ga: seen through the change in acceleration
+### $t_{ga}$: seen through the change in acceleration
 
 The accelerometer reading that belongs to gyro time $t$ is the one stamped
 $t + t_{ga}$. To first order:
@@ -12982,7 +12982,7 @@ All three can add Tg, the gyro’s sensitivity to linear acceleration. Set the
 convention with estimate.imu.model or solve.imu_intrinsics_model. How to
 correct raw readings with each one: IMU model.
 
-### Which sign does $t_d$td have?
+### Which sign does $t_d$ have?
 
 Answer: $t_d$ is the camera–IMU time offset. An image stamped $t_C$
 sees the IMU pose at $t_C + t_d$.
@@ -12996,7 +12996,7 @@ they are.
 - Aux IMUs: their $t_d$ is relative to the base IMU, with the same sign as
 Kalibr’s per-IMU time_offset.
 
-### What is $t_{ga}$t_ga, and why is it on by default?
+### What is $t_{ga}$, and why is it on by default?
 
 Answer: $t_{ga}$ is the time offset between an IMU’s gyroscope and its
 accelerometer. MVIS estimates it in every camera–IMU run
@@ -13206,7 +13206,7 @@ changes of speed.
 
 See Round-trip validation.
 
-### $t_d$td or the lever arm look wrong on a fast-moving rig
+### $t_d$ or the lever arm look wrong on a fast-moving rig
 
 Answer: keep state_hz at its default, 30 Hz.
 
@@ -14209,7 +14209,7 @@ The integration runs once, at the biases and intrinsics of the start point.
 Small changes after that are applied through the Jacobians. A detection gap is
 bridged by one factor over the whole gap.
 
-## The gyro-to-accel offset $t_{ga}$t_ga
+## The gyro-to-accel offset $t_{ga}$
 
 Many drivers publish gyro and accelerometer on one stamp, though the two were
 sampled at different instants. MVIS takes the stamp as gyro time. The
