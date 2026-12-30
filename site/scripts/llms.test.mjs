@@ -80,3 +80,22 @@ test('llms-full keeps the given order and skips pages past the size limit', () =
   assert.ok(text.indexOf('# Three') < text.indexOf('# One'));
   assert.ok(!text.includes('# Two'));
 });
+
+test('pages are grouped as docs, results or devices, and llms-full puts docs first', () => {
+  const u = (p) => `https://openmvis.com${p}`;
+  assert.equal(L.pageGroup(u('/devices/insta360-x6/')), 'devices');
+  assert.equal(L.pageGroup(u('/devices/')), 'docs');
+  assert.equal(L.pageGroup(u('/devices/components/')), 'docs');
+  assert.equal(L.pageGroup(u('/benchmark/results/monado-mgc/')), 'results');
+  assert.equal(L.pageGroup(u('/benchmark/examples/virig-4imus-3cams/')), 'results');
+  assert.equal(L.pageGroup(u('/benchmark/results/')), 'docs');
+  assert.equal(L.pageGroup(u('/about/faq/')), 'docs');
+  const order = [u('/devices/a/'), u('/'), u('/benchmark/results/b/'), u('/about/faq/'), u('/devices/c/')];
+  assert.deepEqual(L.coreFirst(order), [u('/'), u('/about/faq/'), u('/benchmark/results/b/'), u('/devices/a/'), u('/devices/c/')]);
+});
+
+test('llms-full and the section files name what they hold in the header', () => {
+  const pages = new Map([['u1', { title: 'One', text: 'a' }]]);
+  assert.ok(L.fullText(['u1'], pages).text.startsWith('# OpenMVIS: every page as text\n'));
+  assert.ok(L.fullText(['u1'], pages, 1000, 'device pages as text').text.startsWith('# OpenMVIS: device pages as text\n'));
+});
