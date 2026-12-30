@@ -32,7 +32,7 @@ SETS = {"i9": {"camera": "stereo camera", "skip": (), "dir": "board_comparison_2
 # Boards recorded two days after the rest of their set: shown as a row, kept out of the spread and the figure.
 LATER = {("i9", "hollow12x7"): "hollow_board_20261230/a", ("x6", "hollow12x7"): "hollow_board_20261230/x6"}
 REQUIRED = "i9"  # every board of this set must be solved, or nothing is written
-DECIMALS = {"fx": 2, "cx": 2, "cy": 2, "baseline_mm": 2, "t_ga_ms": 3, "td_ms": 3, "median_px": 3, "rms_px": 3, "cam_rms_px": 3}
+DECIMALS = {"fx": 2, "cx": 2, "cy": 2, "baseline_mm": 2, "colour_mm": 2, "t_ga_ms": 3, "td_ms": 3, "median_px": 3, "rms_px": 3, "cam_rms_px": 3}
 PER_CAM = ("fx", "cx", "cy", "td_ms", "cam_rms_px")
 # figure panels: (key, camera index or None, title)
 PANELS = (("fx", 0, "Left focal length (px)"), ("baseline_mm", None, "Stereo baseline (mm)"), ("t_ga_ms", None, "Gyro–accel time offset (ms)"))
@@ -70,9 +70,11 @@ def status(run: dict | None) -> str:
 
 
 def board_values(run: dict) -> dict:
-    """The unrounded numbers of one solved run. Baseline is the distance between the first two cameras."""
+    """The unrounded numbers of one solved run. Baseline is the distance between the first two cameras;
+    colour_mm, with a third camera, is its distance to the first."""
     cams = run["cams"]
-    return {"fx": [c["intr"][0] for c in cams], "cx": [c["intr"][2] for c in cams], "cy": [c["intr"][3] for c in cams],
+    third = {"colour_mm": math.dist(cams[0]["p_CinI_mm"], cams[2]["p_CinI_mm"])} if len(cams) > 2 else {}
+    return {**third, "fx": [c["intr"][0] for c in cams], "cx": [c["intr"][2] for c in cams], "cy": [c["intr"][3] for c in cams],
             "baseline_mm": math.dist(cams[0]["p_CinI_mm"], cams[1]["p_CinI_mm"]), "t_ga_ms": run["t_ga_ms"],
             "td_ms": [c["td_ms"] for c in cams], "median_px": run["reproj_median_px"], "rms_px": run["reproj_rms_px"],
             "cam_rms_px": [c["reproj"] for c in cams], "n_corners": run["reproj_n_corners"]}
@@ -130,7 +132,8 @@ def spreads(rows: list[dict]) -> dict:
     if len(solved) < 2:
         return {}
     n_cam = min(len(r["fx"]) for r in solved)
-    return {k: [spread(rows, k, i) for i in range(n_cam)] if k in PER_CAM else spread(rows, k) for k in DECIMALS}
+    return {k: [spread(rows, k, i) for i in range(n_cam)] if k in PER_CAM else spread(rows, k)
+            for k in DECIMALS if all(k in r for r in solved)}          # colour_mm: only with a third camera
 
 
 def build(root: Path) -> dict:

@@ -220,3 +220,19 @@ def test_committed_data_is_public_and_matches_the_page():
                  "The coded dot board is not in a release yet.", "We have not found the cause"):
         assert line in re.sub(r"\s+", " ", page), line
     assert not re.search(r"symmetric|fit filter|IMU time offset \$t_\{ga\}", page, re.I)
+
+
+def test_colour_camera_section_matches_the_data():
+    i9 = json.loads(DATA.read_text())["sets"]["i9"]
+    rows, sp = B.same_session(i9["rows"]), i9["spread"]
+    flat = re.sub(r"\s+", " ", PAGE.read_text())
+    two = lambda v: f"{v:.2f}".replace("-", "−")
+    rms = sorted(r["cam_rms_px"][2] for r in rows)
+    for want in (f'{two(sp["fx"][2]["min"])} to {two(sp["fx"][2]["max"])} px over the eight boards, a span of {two(sp["fx"][2]["range"])} px',
+                 f'within {two(sp["cx"][2]["range"])} px across and {two(sp["cy"][2]["range"])} px down, against {two(max(sp[k][i]["range"] for k in ("cx", "cy") for i in (0, 1)))} px',
+                 f'{two(sp["colour_mm"]["min"])} to {two(sp["colour_mm"]["max"])} mm, a span of {two(sp["colour_mm"]["range"])} mm',
+                 f'{two(sp["td_ms"][2]["min"])} to {two(sp["td_ms"][2]["max"])} ms, a span of {two(sp["td_ms"][2]["range"])} ms. The stereo pair spans {two(max(sp["td_ms"][i]["range"] for i in (0, 1)))} ms',
+                 f'{two(rms[0])} to {two(rms[5])} px on six boards, and {two(rms[6])} and {two(rms[7])} px'):
+        assert want in flat, want
+    assert all(r["cam_rms_px"][2] >= 2 * max(r["cam_rms_px"][:2]) for r in i9["rows"])          # "at least twice"
+    assert "colour_mm" not in json.loads(DATA.read_text())["sets"]["x6"]["spread"]              # two lenses: no third camera

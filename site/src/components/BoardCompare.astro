@@ -1,20 +1,54 @@
 ---
 // /benchmark/boards/: one row per board pattern, from site/src/data/boards/boards.json (written by
-// site/scripts/export_boards.py). part="stereo" is the stereo camera, part="two-lens" the 360° camera.
+// site/scripts/export_boards.py). part="stereo" is the stereo camera, part="colour" its colour camera,
+// part="two-lens" the 360° camera.
 // A board without a valid solve shows its status in place of numbers. A row with "later" was recorded two days
 // after the others of its camera.
 import data from '../data/boards/boards.json';
 import M from './M.astro';
 
-interface Props { part: 'stereo' | 'two-lens' }
+interface Props { part: 'stereo' | 'colour' | 'two-lens' }
 const { part } = Astro.props;
 const stereo = part === 'stereo';
-const rows: any[] = (data as any).sets[stereo ? 'i9' : 'x6'].rows;
+const colour = part === 'colour';
+const rows: any[] = (data as any).sets[stereo || colour ? 'i9' : 'x6'].rows;
 const num = (v: number, dec: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(dec);
 const STATUS: Record<string, string> = { 'no valid solve': 'no valid solve', 'no result': 'no result yet' };
 // the status cell spans every column after the board name: 8 of 9 (stereo), 7 of 8 (two-lens)
 const span = stereo ? 8 : 7;
 ---
+{colour ? (
+<div class="bcp-wrap not-content">
+  <table class="bcp">
+    <thead>
+      <tr>
+        <th scope="col">Board</th>
+        <th scope="col" class="bcp-num">Focal length <span class="bcp-u">(px)</span></th>
+        <th scope="col" class="bcp-num">Principal point <span class="bcp-u">(px)</span></th>
+        <th scope="col" class="bcp-num">Distance to the left camera <span class="bcp-u">(mm)</span></th>
+        <th scope="col" class="bcp-num"><M tex="t_d" /> <span class="bcp-u">(ms)</span></th>
+        <th scope="col" class="bcp-num">RMS error, colour <span class="bcp-u">(px)</span></th>
+        <th scope="col" class="bcp-num">RMS error, left and right <span class="bcp-u">(px)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
+          {r.status === 'solved'
+            ? <><td class="bcp-num">{r.fx[2].toFixed(2)}</td>
+                <td class="bcp-num">{r.cx[2].toFixed(2)}, {r.cy[2].toFixed(2)}</td>
+                <td class="bcp-num">{r.colour_mm.toFixed(2)}</td>
+                <td class="bcp-num">{num(r.td_ms[2], 2)}</td>
+                <td class="bcp-num">{r.cam_rms_px[2].toFixed(3)}</td>
+                <td class="bcp-num">{r.cam_rms_px[0].toFixed(3)}, {r.cam_rms_px[1].toFixed(3)}</td></>
+            : <td class="bcp-none" colspan="6">{STATUS[r.status]}</td>}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+) : (
 <div class="bcp-wrap not-content">
   <table class="bcp">
     <thead>
@@ -51,6 +85,7 @@ const span = stereo ? 8 : 7;
     </tbody>
   </table>
 </div>
+)}
 
 <style>
   .bcp-wrap { overflow-x: auto; width: 100%; margin: 1rem 0 1.25rem; -webkit-overflow-scrolling: touch; }
