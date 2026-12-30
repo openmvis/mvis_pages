@@ -20,13 +20,13 @@ BOARDS = (
     ("dot", "Circle grid 5×7", "dotboard_5x7", "A4", "dotboard --cols 5 --rows 7", "0.5.0"),
     ("dot_big", "Circle grid 5×7, big dots", "dotboard_5x7_big", "A4",
      f"dotboard --cols 5 --rows 7 --spacing-px 191 --dot-px 172 --bold-marks --name dotboard_5x7_big_{SCREEN}", "0.5.0"),
-    ("coded10x6", "Coded dots 10×6", "coded_dotboard_10x6", "A3",
+    ("coded10x6", "Size-coded dots 10×6", "coded_dotboard_10x6", "A3",
      "coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98", None),
-    ("coded12x7", "Coded dots 12×7", "coded_dotboard_12x7", "A3",
+    ("coded12x7", "Size-coded dots 12×7", "coded_dotboard_12x7", "A3",
      "coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84", None),
-    ("coded20x11", "Coded dots 20×11", "coded_dotboard_20x11", "A3",
+    ("coded20x11", "Size-coded dots 20×11", "coded_dotboard_20x11", "A3",
      "coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48", None),
-    ("hollow12x7", "Coded dots 12×7, hollow", "coded_dotboard_hollow_12x7", "A3",
+    ("hollow12x7", "Hollow-coded dots 12×7", "coded_dotboard_hollow_12x7", "A3",
      "coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 "
      f"--name coded_dotboard_hollow_12x7_{SCREEN}", None),
 )

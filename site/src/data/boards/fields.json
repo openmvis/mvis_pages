@@ -1,0 +1,322 @@
+[
+ {
+  "id": "apriltag",
+  "title": "AprilGrid",
+  "board_type": "apriltag",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "apriltag",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "2",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "3",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "tag_size",
+    "value": "0.088",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "tag_spacing",
+    "value": "0.3",
+    "role": "length",
+    "note": "gap ÷ tag size"
+   },
+   {
+    "key": "tag_family",
+    "value": "t36h11",
+    "role": "name",
+    "note": null
+   }
+  ],
+  "figure": "board-fields-apriltag.svg"
+ },
+ {
+  "id": "chessboard",
+  "title": "Chessboard",
+  "board_type": "chessboard",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "chessboard",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "3",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "5",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "square_size",
+    "value": "0.03",
+    "role": "length",
+    "note": "metres"
+   }
+  ],
+  "figure": "board-fields-chessboard.svg"
+ },
+ {
+  "id": "charuco",
+  "title": "ChArUco",
+  "board_type": "charuco",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "charuco",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "4",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "5",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "square_size",
+    "value": "0.04",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "marker_size",
+    "value": "0.03",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "aruco_dict",
+    "value": "DICT_5X5_250",
+    "role": "name",
+    "note": null
+   }
+  ],
+  "figure": "board-fields-charuco.svg"
+ },
+ {
+  "id": "dotboard",
+  "title": "Circle grid",
+  "board_type": "dotboard",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "dotboard",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "5",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "3",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "square_size",
+    "value": "0.02",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "dot_diameter",
+    "value": "0.01",
+    "role": "length",
+    "note": "metres"
+   }
+  ],
+  "figure": "board-fields-dotboard.svg"
+ },
+ {
+  "id": "coded",
+  "title": "Size-coded dots",
+  "board_type": "coded_dotboard",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "coded_dotboard",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "4",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "6",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "square_size",
+    "value": "0.03",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "dot_diameter",
+    "value": "0.0192",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "dot_diameter_small",
+    "value": "0.012",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "code",
+    "value": "|-",
+    "role": "name",
+    "note": null,
+    "more": [
+     "101110",
+     "000110",
+     "000011",
+     "010100"
+    ]
+   }
+  ],
+  "figure": "board-fields-coded.svg"
+ },
+ {
+  "id": "hollow",
+  "title": "Hollow-coded dots",
+  "board_type": "coded_dotboard",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "coded_dotboard",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "code_kind",
+    "value": "hollow",
+    "role": "name",
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "4",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "6",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "square_size",
+    "value": "0.03",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "dot_diameter",
+    "value": "0.0192",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "hole_diameter",
+    "value": "0.0096",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "code",
+    "value": "|-",
+    "role": "name",
+    "note": null,
+    "more": [
+     "101110",
+     "000110",
+     "000011",
+     "010100"
+    ]
+   }
+  ],
+  "figure": "board-fields-hollow.svg"
+ },
+ {
+  "id": "aruco",
+  "title": "ArUco grid",
+  "board_type": "aruco",
+  "block": [
+   {
+    "key": "board_type",
+    "value": "aruco",
+    "role": null,
+    "note": null
+   },
+   {
+    "key": "rows",
+    "value": "2",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "cols",
+    "value": "3",
+    "role": "count",
+    "note": null
+   },
+   {
+    "key": "marker_size",
+    "value": "0.04",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "marker_separation",
+    "value": "0.01",
+    "role": "length",
+    "note": "metres"
+   },
+   {
+    "key": "aruco_dict",
+    "value": "DICT_6X6_250",
+    "role": "name",
+    "note": null
+   }
+  ],
+  "figure": "board-fields-aruco.svg"
+ }
+]

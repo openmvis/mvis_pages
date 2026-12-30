@@ -1330,13 +1330,13 @@ Circle grid 5×7
 
 Circle grid 5×7, big dots
 
-Coded dots 10×6
+Size-coded dots 10×6
 
-Coded dots 12×7
+Size-coded dots 12×7
 
-Coded dots 20×11
+Size-coded dots 20×11
 
-Coded dots 12×7, hollow
+Hollow-coded dots 12×7
 
 These are the nine boards we tested. Each calibrated the same stereo camera to nearly the same result, and a
 360° camera separates them: see Calibration boards compared for the numbers. You can
@@ -1349,42 +1349,185 @@ ChArUco 14×9 | yes | 104 chessboard corners | no | solved | solved, agrees |
 Chessboard 10×7 | no | 54 corners | yes | solved | solved, disagrees |
 Circle grid 5×7 | no | 35 dot centres | no | solved | no valid result |
 Circle grid 5×7, big dots | no | 35 dot centres | no | solved | no valid result |
-Coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
-Coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
-Coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
-Coded dots 12×7, hollow | yes | 84 dot centres | no | solved | solved, agrees |
+Size-coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
+Size-coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
+Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
+Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved, agrees |
 
-- One recording per board and camera. “No valid result” means that one recording did not give a usable
+-
+One recording per board and camera. “No valid result” means that one recording did not give a usable
 calibration. We have not found out whether the board, the recording or the solve is the cause.
 
-- Coded dot boards need the next toolbox release. The other boards work with the versions in the
+-
+Coded dot boards need the next toolbox release. The other boards work with the versions in the
 downloads table.
 
-Each board type needs these fields:
+-
+Which to pick:
+
+- AprilGrid: still gives corners when part of it is out of view. Kalibr and Basalt read it too.
+
+- Chessboard: has to be fully in view in every frame.
+
+- ChArUco: a chessboard with a marker in each white square. It gives chessboard corners and still works
+when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if you want to compare
+with them.
+
+- Circle grid: each point comes from a whole dot’s edge, so its points are very precise, and it shows well on
+a screen. Like the chessboard it has to be fully in view.
+
+- Coded dot boards: a grid of dots that also says which dot is which, so it gives dot centres and still works
+when part of it is out of view. A size-coded board uses two dot sizes; a hollow-coded board uses dots
+of one size, some with a white hole.
+
+Each board type needs these fields. The figures below show what each one measures.
 
 Board | board_type | Required fields |
 AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (gap ÷ tag size), tag_family |
 Chessboard | chessboard | rows, cols (inner corners), square_size (m) |
 ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict |
-Circle grid | dotboard | rows (rows of dots, odd), cols (dots per row), square_size (m, OpenCV’s spacing: dots in a row are 2 × this apart), dot_diameter (m) |
-Coded dots | coded_dotboard | rows, cols, square_size (m, centre to centre), dot_diameter and dot_diameter_small (m), code (one line of 0 and 1 per row) |
-Coded dots, hollow | coded_dotboard | as above with code_kind: hollow and hole_diameter (m) in place of dot_diameter_small |
-
-- Which to pick: an AprilGrid still gives corners when part of it is out of view. A chessboard has to be
-fully in view. A ChArUco board, a chessboard with a marker in each white square, gives chessboard corners
-and still works when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if
-you want to compare with them. A circle grid gives each point from a whole dot’s edge, so its points are very
-precise, and it shows well on a screen. Like the chessboard it has to be fully in view, and its rows must be
-odd so the dots keep their order when the board is upside down. A coded dot board is a grid of dots that
-also says which dot is which: by two dot sizes, or on the hollow board by a white hole in some dots. It gives
-dot centres and still works when part of it is out of view. Copy its code from the downloaded config.
-
-- AprilGrid tags: tag_family: t36h11 is the Kalibr AprilGrid, which has a 2-bit black border round each
-tag. Use t36h11b1 for standard AprilTag 3 tags, which have a 1-bit border.
-
-- ArUco boards also work (board_type: aruco). See Configuration.
+Circle grid | dotboard | rows (rows of dots, odd), cols (dots per row), square_size (m), dot_diameter (m) |
+Size-coded dots | coded_dotboard | rows, cols, square_size (m), dot_diameter and dot_diameter_small (m), code |
+Hollow-coded dots | coded_dotboard | code_kind: hollow, rows, cols, square_size (m), dot_diameter and hole_diameter (m), code |
+ArUco grid | aruco | rows, cols, marker_size (m), marker_separation (m), aruco_dict |
 
 - A Kalibr target file: no config key reads one. Copy its values into the board: block, as in section 2.
+
+- Every key: Configuration.
+
+### What each field measures
+
+Each figure shows a small board of one type. The block under it describes exactly that board.
+
+blue counts: rows, cols orange sizes you measure, in metres purple names and codes that must match the print
+
+Jump to: AprilGrid · Chessboard · ChArUco · Circle grid ·
+Size-coded dots · Hollow-coded dots · ArUco grid
+
+#### AprilGrid
+
+config.yaml: the board in the figureboard:
+board_type: apriltag
+rows: 2
+cols: 3
+tag_size: 0.088 # metres
+tag_spacing: 0.3 # gap ÷ tag size
+tag_family: t36h11
+
+- tag_size is one tag’s black square, edge to edge, in metres. Measure it on your print.
+
+- tag_spacing is a ratio, not a length: the gap between two tags divided by the tag size. Here
+0.3 × 88 mm = 26.4 mm.
+
+- tag_family: t36h11 is the Kalibr AprilGrid, which has a 2-bit black border round each tag. Use t36h11b1
+for standard AprilTag 3 tags, which have a 1-bit border.
+
+#### Chessboard
+
+config.yaml: the board in the figureboard:
+board_type: chessboard
+rows: 3
+cols: 5
+square_size: 0.03 # metres
+
+- rows and cols count inner corners (the blue points, where four squares meet), not squares. This board
+has 6 × 4 squares, so cols: 5 and rows: 3.
+
+- square_size is the side of one square in metres.
+
+#### ChArUco
+
+config.yaml: the board in the figureboard:
+board_type: charuco
+rows: 4
+cols: 5
+square_size: 0.04 # metres
+marker_size: 0.03 # metres
+aruco_dict: DICT_5X5_250
+
+- rows and cols count squares, as board generators print them. (A chessboard counts inner corners.)
+
+- square_size and marker_size are in metres; the marker is smaller than the square.
+
+- aruco_dict must be the dictionary the board was printed with. A full example with a common layout is
+below.
+
+#### Circle grid
+
+config.yaml: the board in the figureboard:
+board_type: dotboard
+rows: 5
+cols: 3
+square_size: 0.02 # metres
+dot_diameter: 0.01 # metres
+
+- rows counts the rows of dots and must be odd, so the dots keep their order when the board is upside
+down. cols counts the dots in one row.
+
+- square_size is OpenCV’s spacing for this layout: the next row is square_size lower and shifted sideways
+by square_size. Two dots in the same row are therefore 2 × square_size apart.
+
+- dot_diameter is in metres.
+
+#### Size-coded dots
+
+config.yaml: the board in the figureboard:
+board_type: coded_dotboard
+rows: 4
+cols: 6
+square_size: 0.03 # metres
+dot_diameter: 0.0192 # metres
+dot_diameter_small: 0.012 # metres
+code: |-
+101110
+000110
+000011
+010100
+
+- square_size is the distance between two neighbouring dot centres, across and down.
+
+- dot_diameter is the large dot, dot_diameter_small the small one. Both in metres.
+
+- code has one line per row of dots, top row first: 1 is a large dot, 0 a small one (the digits in the
+figure). Copy it from the config that comes with the board; do not type it.
+
+#### Hollow-coded dots
+
+config.yaml: the board in the figureboard:
+board_type: coded_dotboard
+code_kind: hollow
+rows: 4
+cols: 6
+square_size: 0.03 # metres
+dot_diameter: 0.0192 # metres
+hole_diameter: 0.0096 # metres
+code: |-
+101110
+000110
+000011
+010100
+
+- code_kind: hollow says every dot has the same size, dot_diameter.
+
+- In code, 1 is a ring: a dot with a round hole of hole_diameter in its middle. 0 is a solid dot. There is
+no dot_diameter_small.
+
+- The hole has to be between 0.3 and 0.7 of the dot. After printing, measure the hole too.
+
+#### ArUco grid
+
+config.yaml: the board in the figureboard:
+board_type: aruco
+rows: 2
+cols: 3
+marker_size: 0.04 # metres
+marker_separation: 0.01 # metres
+aruco_dict: DICT_6X6_250
+
+- marker_size is one marker’s black square, edge to edge; marker_separation is the white gap between
+two markers. Both in metres.
+
+- aruco_dict must be the dictionary the board was printed with.
 
 ### Example: a ChArUco board
 
@@ -1511,10 +1654,10 @@ ChArUco 14×9 | image (PNG, 91 KB) · MVIS config | PDF (A3) · MVIS config | 0.
 Chessboard 10×7 | image (PNG, 41 KB) · MVIS config · Kalibr config | PDF (A4) · MVIS config · Kalibr config | 0.1.0 or later |
 Circle grid 5×7 | image (PNG, 34 KB) · MVIS config | PDF (A4) · MVIS config | 0.5.0 or later |
 Circle grid 5×7, big dots | image (PNG, 50 KB) · MVIS config | PDF (A4) · MVIS config | 0.5.0 or later |
-Coded dots 10×6 | image (PNG, 57 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Coded dots 12×7 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Coded dots 20×11 | image (PNG, 71 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Coded dots 12×7, hollow | image (PNG, 67 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 10×6 | image (PNG, 57 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 12×7 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 20×11 | image (PNG, 71 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Hollow-coded dots 12×7 | image (PNG, 67 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 
 - The text line on each image: a small grey line in the margin names OpenMVIS, this guide, the board in
 pixels and the config file that goes with the image. It lies outside the pattern. In 600 rendered views per
@@ -1535,10 +1678,10 @@ ChArUco 14×9 | mvis board make charuco --cols 14 --rows 9 --screen 2560x1440 --
 Chessboard 10×7 | mvis board make chessboard --cols 10 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875 |
 Circle grid 5×7 | mvis board make dotboard --cols 5 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875 |
 Circle grid 5×7, big dots | mvis board make dotboard --cols 5 --rows 7 --spacing-px 191 --dot-px 172 --bold-marks --name dotboard_5x7_big_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
-Coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875 |
-Coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84 --screen 2560x1440 --mm-per-px 0.2716875 |
-Coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48 --screen 2560x1440 --mm-per-px 0.2716875 |
-Coded dots 12×7, hollow | mvis board make coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 --name coded_dotboard_hollow_12x7_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48 --screen 2560x1440 --mm-per-px 0.2716875 |
+Hollow-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 --name coded_dotboard_hollow_12x7_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
 
 - Another screen: change --screen to your resolution and give your pixel pitch with --mm-per-px. Without
 the pitch, the config says its sizes are not measured.
@@ -12262,6 +12405,14 @@ is 1.00 to 1.01, not 1.05 to 1.06. If you downloaded the recordings before this 
 stereo camera’s rolling-shutter colour camera: focal length, principal point, distance to the left camera,
 time offset and error.
 
+## Board guide: a figure for every board type (2026-12-30)
+
+- Figures: Set up the calibration board shows, for each of
+the seven board types, a small board with every config field drawn on it and the block that describes it.
+
+- Names: the two coded dot boards are now called size-coded dots (two dot sizes) and hollow-coded dots (one
+dot size, some dots with a hole). Config keys and file names are unchanged.
+
 ## Board downloads for all tested boards (2026-12-30)
 
 - Board guide: Set up the calibration board lists the nine tested boards, each with
@@ -13415,11 +13566,11 @@ gyro–accel time offset $t_{ga}$ 0.23 ms.
 - That spread includes take-to-take scatter. Each board is one recording, so the differences between boards
 include the scatter between takes. We cannot separate the board from the take.
 
-- A ninth board, recorded two days later, lands close by. The hollow coded dot board gives a left focal
+- A ninth board, recorded two days later, lands close by. The hollow-coded dot board gives a left focal
 length of 330.22 px and a baseline of 99.10 mm, 0.03 mm below the range of the eight. Its $t_{ga}$ is −0.69 ms,
 0.13 ms above their range. It is another take on another day, so it is not part of the spreads above.
 
-- On the 360° camera, three boards agree. ChArUco, coded dots 20×11 and the hollow coded dots 12×7: the
+- On the 360° camera, three boards agree. ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7: the
 distance between the two lenses is 32.15, 31.07 and 31.37 mm (1.08 mm apart), and the focal length of the first
 lens is within 0.66 px. Their RMS errors are 1.04, 0.93 and 0.71 px.
 
@@ -13436,7 +13587,7 @@ dots 12×7 end with an error above 5 px or do not solve. We have not found the c
 above, and the hollow board recorded later lands close to them. That is one
 camera with wide lenses (about 150°) and one take per board, not a rule for a class of cameras.
 
-- On this 360° camera: ChArUco, coded dots 20×11 and the hollow coded dots 12×7 gave results that agree.
+- On this 360° camera: ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7 gave results that agree.
 The other five are not ruled out: we do not know yet if the board, the recording or the solve is the cause.
 
 - Coded dot boards need a development build. They are not in a release yet.
@@ -13483,13 +13634,13 @@ Circle grid 5×7
 
 Circle grid 5×7, big dots
 
-Coded dots 10×6
+Size-coded dots 10×6
 
-Coded dots 12×7
+Size-coded dots 12×7
 
-Coded dots 20×11
+Size-coded dots 20×11
 
-Coded dots 12×7, hollow
+Hollow-coded dots 12×7
 
 Board | Points | What is measured | Coded |
 AprilGrid 6×6 | 144 | tag corners | yes |
@@ -13497,10 +13648,10 @@ ChArUco 14×9 | 104 | chessboard corners | yes |
 Chessboard 10×7 | 54 | corners | no |
 Circle grid 5×7 | 35 | dot centres | no |
 Circle grid 5×7, big dots | 35 | dot centres | no |
-Coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
-Coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
-Coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
-Coded dots 12×7, hollow (not in a release yet) | 84 | dot centres | yes |
+Size-coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
+Size-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
+Size-coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
+Hollow-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
 
 - Downloads: every board as a screen image and a print file, with its config, is in the
 board guide.
@@ -13512,7 +13663,7 @@ board guide.
 - Two ways to code a dot board: the first three coded dot boards mark each dot by its size. The hollow board
 uses dots of one size, and a dot with a white hole in its centre is the other code value.
 
-- Coded dots 10×6 was not recorded with the 360° camera, so that camera has eight boards.
+- Size-coded dots 10×6 was not recorded with the 360° camera, so that camera has eight boards.
 
 ## 2. Stereo camera: eight boards and a later ninth
 
@@ -13525,10 +13676,10 @@ ChArUco 14×9 | 330.15 | 329.76 | 769.10 | 99.35 | −0.83 | 0.167 | 0.286 | 140
 Chessboard 10×7 | 329.92 | 329.69 | 769.30 | 99.34 | −0.98 | 0.153 | 0.825 | 108,680 |
 Circle grid 5×7 | 330.28 | 329.96 | 770.37 | 99.31 | −0.87 | 0.138 | 0.253 | 63,103 |
 Circle grid 5×7, big dots | 331.01 | 330.65 | 771.45 | 99.53 | −0.83 | 0.163 | 0.320 | 63,896 |
-Coded dots 10×6 | 330.58 | 330.23 | 770.67 | 99.13 | −0.89 | 0.148 | 0.272 | 114,237 |
-Coded dots 12×7 | 330.71 | 330.31 | 770.93 | 99.38 | −1.06 | 0.129 | 0.242 | 156,532 |
-Coded dots 20×11 | 330.61 | 330.21 | 770.39 | 99.37 | −0.83 | 0.120 | 0.223 | 410,052 |
-Coded dots 12×7, hollowrecorded two days later | 330.22 | 329.90 | 770.26 | 99.10 | −0.69 | 0.109 | 0.195 | 164,025 |
+Size-coded dots 10×6 | 330.58 | 330.23 | 770.67 | 99.13 | −0.89 | 0.148 | 0.272 | 114,237 |
+Size-coded dots 12×7 | 330.71 | 330.31 | 770.93 | 99.38 | −1.06 | 0.129 | 0.242 | 156,532 |
+Size-coded dots 20×11 | 330.61 | 330.21 | 770.39 | 99.37 | −0.83 | 0.120 | 0.223 | 410,052 |
+Hollow-coded dots 12×7recorded two days later | 330.22 | 329.90 | 770.26 | 99.10 | −0.69 | 0.109 | 0.195 | 164,025 |
 
 - Focal length: the right camera spans 0.97 px, the colour camera 2.35 px of 770 (0.31 %).
 
@@ -13540,7 +13691,7 @@ camera.
 - Median reprojection error: 0.12 to 0.18 px on every board. The reprojection error is the distance between
 a detected point and where the calibration puts it.
 
-- Points used: coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
+- Points used: size-coded dots 20×11 gives the most, 410,052, against 63,103 for the circle grid.
 
 - Two boards have a few large errors: the RMS error is 0.825 px on the chessboard and 0.482 px on the
 AprilGrid, with normal medians. Most of it sits on the rolling-shutter colour camera (RMS 1.37 and 1.13 px
@@ -13566,10 +13717,10 @@ ChArUco 14×9 | 769.10 | 958.83, 538.96 | 49.70 | −5.61 | 0.548 | 0.228, 0.232
 Chessboard 10×7 | 769.30 | 958.67, 539.75 | 49.81 | −5.31 | 1.368 | 0.264, 0.455 |
 Circle grid 5×7 | 770.37 | 958.54, 539.13 | 49.75 | −5.60 | 0.377 | 0.166, 0.170 |
 Circle grid 5×7, big dots | 771.45 | 958.74, 539.79 | 49.83 | −5.63 | 0.485 | 0.215, 0.209 |
-Coded dots 10×6 | 770.67 | 958.55, 539.31 | 49.75 | −5.69 | 0.405 | 0.175, 0.175 |
-Coded dots 12×7 | 770.93 | 958.83, 539.10 | 49.79 | −5.59 | 0.357 | 0.162, 0.163 |
-Coded dots 20×11 | 770.39 | 958.58, 539.33 | 49.80 | −5.76 | 0.339 | 0.154, 0.149 |
-Coded dots 12×7, hollowrecorded two days later | 770.26 | 958.44, 539.25 | 49.67 | −5.74 | 0.287 | 0.130, 0.130 |
+Size-coded dots 10×6 | 770.67 | 958.55, 539.31 | 49.75 | −5.69 | 0.405 | 0.175, 0.175 |
+Size-coded dots 12×7 | 770.93 | 958.83, 539.10 | 49.79 | −5.59 | 0.357 | 0.162, 0.163 |
+Size-coded dots 20×11 | 770.39 | 958.58, 539.33 | 49.80 | −5.76 | 0.339 | 0.154, 0.149 |
+Hollow-coded dots 12×7recorded two days later | 770.26 | 958.44, 539.25 | 49.67 | −5.74 | 0.287 | 0.130, 0.130 |
 
 - Focal length: 769.10 to 771.45 px over the eight boards, a span of 2.35 px (0.31 %). As on the stereo
 pair, the dot-centre boards read higher than the corner boards.
@@ -13592,11 +13743,11 @@ ChArUco 14×9 | 1038.86 | 1037.05 | 32.15 | 0.56 | 0.431 | 1.043 | 119,409 |
 Chessboard 10×7 | 1043.38 | 1043.93 | 28.78 | 0.57 | 0.214 | 0.324 | 53,010 |
 Circle grid 5×7 | no valid solve |
 Circle grid 5×7, big dots | no valid solve |
-Coded dots 12×7 | no valid solve |
-Coded dots 20×11 | 1038.54 | 1038.40 | 31.07 | 0.55 | 0.354 | 0.933 | 235,862 |
-Coded dots 12×7, hollowrecorded two days later | 1038.20 | 1038.57 | 31.37 | 0.59 | 0.320 | 0.710 | 92,873 |
+Size-coded dots 12×7 | no valid solve |
+Size-coded dots 20×11 | 1038.54 | 1038.40 | 31.07 | 0.55 | 0.354 | 0.933 | 235,862 |
+Hollow-coded dots 12×7recorded two days later | 1038.20 | 1038.57 | 31.37 | 0.59 | 0.320 | 0.710 | 92,873 |
 
-- Three boards agree: ChArUco, coded dots 20×11 and the hollow coded dots 12×7. Lens distance 32.15, 31.07
+- Three boards agree: ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7. Lens distance 32.15, 31.07
 and 31.37 mm; focal length 1038.86, 1038.54 and 1038.20 px on the first lens and 1037.05, 1038.40 and
 1038.57 px on the second; $t_{ga}$ 0.56, 0.55 and 0.59 ms.
 

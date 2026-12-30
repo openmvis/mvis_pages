@@ -1,0 +1,50 @@
+---
+// The board guide's field figures: a small board with each config field drawn on it, and the block for that board.
+// Data: src/data/boards/fields.json and public/media/guides/board-setup/, written by scripts/make_board_figures.py
+// (python/mvis_site/board_figures.py). part="legend" prints the colour legend once.
+import rows from '../data/boards/fields.json';
+
+interface Props { board?: string; part?: 'legend' }
+const { board, part } = Astro.props;
+const r = board ? rows.find((x) => x.id === board) : undefined;
+if (board && !r) throw new Error(`BoardFields: no board "${board}" in fields.json`);
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const key = (l: { key: string; role: string | null }) => (l.role ? `<span class="bf-${l.role}">${l.key}</span>` : l.key);
+const text = r && ['board:', ...r.block.flatMap((l: any) => {
+  const head = `  ${l.key}: ${l.value}`;
+  const note = l.note ? `${' '.repeat(Math.max(2, 28 - head.length))}<span class="bf-c"># ${esc(l.note)}</span>` : '';
+  return [`  ${key(l)}: ${esc(l.value)}${note}`, ...(l.more ?? []).map((m: string) => `    ${esc(m)}`)];
+})].join('\n');
+---
+{part === 'legend' && (
+  <p class="bf-legend not-content">
+    <span><b class="bf-count">blue</b> counts: <code>rows</code>, <code>cols</code></span>
+    <span><b class="bf-length">orange</b> sizes you measure, in metres</span>
+    <span><b class="bf-name">purple</b> names and codes that must match the print</span>
+  </p>
+)}
+{r && (
+  <div class="bf not-content">
+    <figure class="bf-fig">
+      <img src={`/media/guides/board-setup/${r.figure}`} loading="lazy"
+        alt={`${r.title}: a small board with ${r.block.filter((l: any) => l.role).map((l: any) => l.key).join(', ')} marked on it`} />
+    </figure>
+    <pre class="bf-yaml"><span class="bf-t">config.yaml: the board in the figure</span><Fragment set:html={text} /></pre>
+  </div>
+)}
+
+<style>
+  .bf { margin: 1rem 0; }
+  .bf-fig { margin: 0 0 0.6rem; overflow-x: auto; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: #fff; }
+  .bf-fig img { display: block; width: 100%; min-width: 540px; height: auto; }
+  .bf-yaml { margin: 0; padding: 0.8rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;
+    background: var(--sl-color-gray-6); font-family: var(--__sl-font-mono); font-size: var(--sl-text-sm); line-height: 1.55; overflow-x: auto; }
+  .bf-t { display: block; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); margin-bottom: 0.4rem; }
+  .bf-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: var(--sl-text-sm); margin: 1rem 0 0.5rem; }
+  .bf-legend code { font-size: 0.9em; }
+  /* :global because the block's spans come in through set:html, which scoped styles do not reach */
+  :global(.bf-count) { color: #1565c0; font-weight: 700; } :global(.bf-length) { color: #c2410c; font-weight: 700; }
+  :global(.bf-name) { color: #6d28d9; font-weight: 700; } :global(.bf-c) { color: var(--sl-color-gray-3); }
+  :global([data-theme='dark'] .bf-count) { color: #7db4ff; } :global([data-theme='dark'] .bf-length) { color: #ff9f6e; }
+  :global([data-theme='dark'] .bf-name) { color: #bfa3ff; }
+</style>
