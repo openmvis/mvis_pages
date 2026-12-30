@@ -1,7 +1,8 @@
 ---
 // /benchmark/boards/: one row per board pattern, from site/src/data/boards/boards.json (written by
 // site/scripts/export_boards.py). part="stereo" is the stereo camera, part="two-lens" the 360° camera.
-// A board without a valid solve shows its status in place of numbers.
+// A board without a valid solve shows its status in place of numbers. A row with "later" was recorded two days
+// after the others of its camera.
 import data from '../data/boards/boards.json';
 import M from './M.astro';
 
@@ -36,7 +37,7 @@ const span = stereo ? 8 : 7;
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}</th>
+          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
           {r.status === 'solved'
             ? <>{r.fx.map((v: number) => <td class="bcp-num">{v.toFixed(2)}</td>)}
                 <td class="bcp-num">{r.baseline_mm.toFixed(2)}</td>
@@ -62,6 +63,7 @@ const span = stereo ? 8 : 7;
   .bcp thead th.bcp-num { white-space: normal; }
   .bcp .bcp-none { text-align: center; color: var(--rp-mut); }
   .bcp-u { font-weight: 400; color: var(--rp-mut); white-space: nowrap; }
+  .bcp-later { display: block; font-size: 0.85em; }
   @media (max-width: 36rem) {
     .bcp { font-size: 0.8rem; }
     .bcp thead th, .bcp tbody th, .bcp tbody td { padding: 0.42rem 0.4rem; }

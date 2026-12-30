@@ -315,6 +315,46 @@
       0.339
      ],
      "n_corners": 410052
+    },
+    {
+     "board": "hollow12x7",
+     "label": "Coded dots 12×7, hollow",
+     "short": "Hollow 12×7",
+     "points": 84,
+     "kind": "dot",
+     "coded": true,
+     "status": "solved",
+     "later": true,
+     "fx": [
+      330.22,
+      329.9,
+      770.26
+     ],
+     "cx": [
+      270.72,
+      269.79,
+      958.44
+     ],
+     "cy": [
+      320.38,
+      321.47,
+      539.25
+     ],
+     "baseline_mm": 99.1,
+     "t_ga_ms": -0.695,
+     "td_ms": [
+      2.509,
+      2.499,
+      -5.741
+     ],
+     "median_px": 0.109,
+     "rms_px": 0.195,
+     "cam_rms_px": [
+      0.13,
+      0.13,
+      0.287
+     ],
+     "n_corners": 164025
     }
    ],
    "spread": {
@@ -454,32 +494,7 @@
      "points": 144,
      "kind": "corner",
      "coded": true,
-     "status": "solved",
-     "fx": [
-      1038.8,
-      1037.42
-     ],
-     "cx": [
-      1924.64,
-      1921.02
-     ],
-     "cy": [
-      1920.97,
-      1922.34
-     ],
-     "baseline_mm": 31.55,
-     "t_ga_ms": 0.579,
-     "td_ms": [
-      -8.38,
-      -8.44
-     ],
-     "median_px": 0.595,
-     "rms_px": 1.539,
-     "cam_rms_px": [
-      1.465,
-      1.64
-     ],
-     "n_corners": 130608
+     "status": "no valid solve"
     },
     {
      "board": "charuco",
@@ -490,30 +505,30 @@
      "coded": true,
      "status": "solved",
      "fx": [
-      1039.51,
-      1037.94
+      1038.86,
+      1037.05
      ],
      "cx": [
-      1924.98,
-      1921.26
+      1925.03,
+      1921.23
      ],
      "cy": [
-      1922.09,
-      1922.87
+      1921.77,
+      1922.73
      ],
-     "baseline_mm": 31.71,
+     "baseline_mm": 32.15,
      "t_ga_ms": 0.564,
      "td_ms": [
-      -8.316,
-      -8.329
+      -8.302,
+      -8.321
      ],
-     "median_px": 0.396,
-     "rms_px": 1.04,
+     "median_px": 0.431,
+     "rms_px": 1.043,
      "cam_rms_px": [
-      1.038,
-      1.044
+      1.007,
+      1.087
      ],
-     "n_corners": 113988
+     "n_corners": 119409
     },
     {
      "board": "chessboard",
@@ -522,7 +537,32 @@
      "points": 54,
      "kind": "corner",
      "coded": false,
-     "status": "no result"
+     "status": "solved",
+     "fx": [
+      1043.38,
+      1043.93
+     ],
+     "cx": [
+      1925.46,
+      1921.74
+     ],
+     "cy": [
+      1921.48,
+      1922.53
+     ],
+     "baseline_mm": 28.78,
+     "t_ga_ms": 0.573,
+     "td_ms": [
+      -8.346,
+      -8.348
+     ],
+     "median_px": 0.214,
+     "rms_px": 0.324,
+     "cam_rms_px": [
+      0.323,
+      0.326
+     ],
+     "n_corners": 53010
     },
     {
      "board": "dot",
@@ -531,7 +571,7 @@
      "points": 35,
      "kind": "dot",
      "coded": false,
-     "status": "no result"
+     "status": "no valid solve"
     },
     {
      "board": "dot_big",
@@ -540,7 +580,7 @@
      "points": 35,
      "kind": "dot",
      "coded": false,
-     "status": "no result"
+     "status": "no valid solve"
     },
     {
      "board": "coded12x7",
@@ -549,7 +589,7 @@
      "points": 84,
      "kind": "dot",
      "coded": true,
-     "status": "no result"
+     "status": "no valid solve"
     },
     {
      "board": "coded20x11",
@@ -558,102 +598,162 @@
      "points": 220,
      "kind": "dot",
      "coded": true,
-     "status": "no result"
+     "status": "solved",
+     "fx": [
+      1038.54,
+      1038.4
+     ],
+     "cx": [
+      1925.35,
+      1921.71
+     ],
+     "cy": [
+      1920.29,
+      1920.62
+     ],
+     "baseline_mm": 31.07,
+     "t_ga_ms": 0.546,
+     "td_ms": [
+      -8.282,
+      -8.418
+     ],
+     "median_px": 0.354,
+     "rms_px": 0.933,
+     "cam_rms_px": [
+      0.922,
+      0.949
+     ],
+     "n_corners": 235862
+    },
+    {
+     "board": "hollow12x7",
+     "label": "Coded dots 12×7, hollow",
+     "short": "Hollow 12×7",
+     "points": 84,
+     "kind": "dot",
+     "coded": true,
+     "status": "solved",
+     "later": true,
+     "fx": [
+      1038.2,
+      1038.57
+     ],
+     "cx": [
+      1925.84,
+      1921.72
+     ],
+     "cy": [
+      1922.92,
+      1923.6
+     ],
+     "baseline_mm": 31.37,
+     "t_ga_ms": 0.587,
+     "td_ms": [
+      -8.35,
+      -8.38
+     ],
+     "median_px": 0.32,
+     "rms_px": 0.71,
+     "cam_rms_px": [
+      0.723,
+      0.693
+     ],
+     "n_corners": 92873
     }
    ],
    "spread": {
     "fx": [
      {
-      "min": 1038.8,
-      "max": 1039.51,
-      "range": 0.71,
-      "n": 2
+      "min": 1038.54,
+      "max": 1043.38,
+      "range": 4.84,
+      "n": 3
      },
      {
-      "min": 1037.42,
-      "max": 1037.94,
-      "range": 0.52,
-      "n": 2
+      "min": 1037.05,
+      "max": 1043.93,
+      "range": 6.88,
+      "n": 3
      }
     ],
     "cx": [
      {
-      "min": 1924.64,
-      "max": 1924.98,
-      "range": 0.34,
-      "n": 2
+      "min": 1925.03,
+      "max": 1925.46,
+      "range": 0.43,
+      "n": 3
      },
      {
-      "min": 1921.02,
-      "max": 1921.26,
-      "range": 0.24,
-      "n": 2
+      "min": 1921.23,
+      "max": 1921.74,
+      "range": 0.51,
+      "n": 3
      }
     ],
     "cy": [
      {
-      "min": 1920.97,
-      "max": 1922.09,
-      "range": 1.12,
-      "n": 2
+      "min": 1920.29,
+      "max": 1921.77,
+      "range": 1.48,
+      "n": 3
      },
      {
-      "min": 1922.34,
-      "max": 1922.87,
-      "range": 0.53,
-      "n": 2
+      "min": 1920.62,
+      "max": 1922.73,
+      "range": 2.11,
+      "n": 3
      }
     ],
     "baseline_mm": {
-     "min": 31.55,
-     "max": 31.71,
-     "range": 0.16,
-     "n": 2
+     "min": 28.78,
+     "max": 32.15,
+     "range": 3.37,
+     "n": 3
     },
     "t_ga_ms": {
-     "min": 0.564,
-     "max": 0.579,
-     "range": 0.015,
-     "n": 2
+     "min": 0.546,
+     "max": 0.573,
+     "range": 0.027,
+     "n": 3
     },
     "td_ms": [
      {
-      "min": -8.38,
-      "max": -8.316,
+      "min": -8.346,
+      "max": -8.282,
       "range": 0.064,
-      "n": 2
+      "n": 3
      },
      {
-      "min": -8.44,
-      "max": -8.329,
-      "range": 0.111,
-      "n": 2
+      "min": -8.418,
+      "max": -8.321,
+      "range": 0.097,
+      "n": 3
      }
     ],
     "median_px": {
-     "min": 0.396,
-     "max": 0.595,
-     "range": 0.199,
-     "n": 2
+     "min": 0.214,
+     "max": 0.431,
+     "range": 0.217,
+     "n": 3
     },
     "rms_px": {
-     "min": 1.04,
-     "max": 1.539,
-     "range": 0.499,
-     "n": 2
+     "min": 0.324,
+     "max": 1.043,
+     "range": 0.719,
+     "n": 3
     },
     "cam_rms_px": [
      {
-      "min": 1.038,
-      "max": 1.465,
-      "range": 0.427,
-      "n": 2
+      "min": 0.323,
+      "max": 1.007,
+      "range": 0.684,
+      "n": 3
      },
      {
-      "min": 1.044,
-      "max": 1.64,
-      "range": 0.596,
-      "n": 2
+      "min": 0.326,
+      "max": 1.087,
+      "range": 0.761,
+      "n": 3
      }
     ]
    }
