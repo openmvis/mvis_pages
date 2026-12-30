@@ -12248,6 +12248,14 @@ commit history has every change.
 - Site changes: see the
 site repository.
 
+## Hampo 3436: IMU data corrected (2026-12-30)
+
+- What was wrong: we had misread the IMU data in the maker’s file. IMU times were about 2 ms early, and 6 % of
+the gyro samples held accelerometer values. The camera and the recording were fine.
+
+- What changed: the Hampo 3436 values and its recordings on Hugging Face. The gyro scale
+is 1.00 to 1.01, not 1.05 to 1.06. If you downloaded the recordings before this date, download them again.
+
 ## Calibration boards compared: colour camera (2026-12-30)
 
 - Colour camera: Calibration boards compared now shows what each board gives for the
@@ -24045,8 +24053,8 @@ The 3D scene MVIS recovered from this recording.
 
 Reprojection median 0.24 px
 cam0–cam1 baseline 65.0 mm
-cam0 $t_d$ −2.60 ms
-cam0 lever arm 34.8 mm
+cam0 $t_d$ +0.43 ms
+cam0 lever arm 34.3 mm
 
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
@@ -24071,8 +24079,8 @@ From above
 From the front
 
 Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
-cam0 | −31.8, −0.6, +14.1 | 34.8 | [−0.006, +0.004, +0.005] | −2.60 | 144° × 99° |
-cam1 | +33.2, −0.5, +14.1 | 36.1 | [−0.001, −0.005, +0.005] | −2.58 | 143° × 99° |
+cam0 | −31.7, −0.8, +13.0 | 34.3 | [−0.007, +0.004, +0.005] | +0.43 | 144° × 99° |
+cam1 | +33.3, −0.6, +13.1 | 35.8 | [−0.001, −0.005, +0.005] | +0.45 | 143° × 99° |
 
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
@@ -24084,64 +24092,63 @@ Calibrated field of view, horizontal × vertical. cam0: 144° × 99°, corners r
 cam0 cam1
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
-IMU Gyro–accel time offset $t_{ga}$ +0.64 ms
-Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.64 ± 0.46 ms.
-Gyro scale x+4.77 %
-Gyro scale y+5.51 %
-Gyro scale z+6.13 %
+IMU Gyro–accel time offset $t_{ga}$ −0.03 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: −0.03 ± 0.46 ms.
+Gyro scale x+0.29 %
+Gyro scale y+0.87 %
+Gyro scale z−0.01 %
 Accel scale x−0.06 %
 Accel scale y+0.03 %
-Accel scale z−0.25 %
+Accel scale z−0.22 %
 −8 %0+8 %
 
-Timing cam0 $t_d$ −2.60 ms
+Timing cam0 $t_d$ +0.43 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$.
-cam0 $t_d$−2.60 ms
-cam1 $t_d$−2.58 ms
-IMU $t_{ga}$+0.64 ms
+cam0 $t_d$+0.43 ms
+cam1 $t_d$+0.45 ms
+IMU $t_{ga}$−0.03 ms
 −10 ms0+10 ms
 
 Full results Every solved parameter
 Rotation is log(R) in rad, camera in the IMU frame.
 Parameter | MVIS |
 cam0 |
-fx px | 597.62 |
-fy px | 597.40 |
-cx px | 969.51 |
-cy px | 561.56 |
-k1 | 0.23002 |
-k2 | −0.00504 |
-k3 | −0.03575 |
-k4 | 0.01142 |
-Lever x mm | −31.81 |
-Lever y mm | −0.61 |
-Lever z mm | +14.07 |
-log(R) rad | [−0.0064, +0.0039, +0.0048] |
-$t_d$ ms | −2.595 |
-Reprojection px | 0.383 |
+fx px | 597.67 |
+fy px | 597.42 |
+cx px | 969.54 |
+cy px | 561.62 |
+k1 | 0.23005 |
+k2 | −0.00517 |
+k3 | −0.03567 |
+k4 | 0.01137 |
+Lever x mm | −31.74 |
+Lever y mm | −0.79 |
+Lever z mm | +12.99 |
+log(R) rad | [−0.0065, +0.0037, +0.0048] |
+$t_d$ ms | +0.434 |
+Reprojection px | 0.302 |
 cam1 |
-fx px | 600.98 |
-fy px | 601.33 |
-cx px | 955.55 |
-cy px | 582.08 |
-k1 | 0.22640 |
-k2 | 0.00410 |
-k3 | −0.04189 |
-k4 | 0.01276 |
-Lever x mm | +33.20 |
-Lever y mm | −0.47 |
-Lever z mm | +14.14 |
-log(R) rad | [−0.0009, −0.0048, +0.0045] |
-$t_d$ ms | −2.577 |
-Reprojection px | 0.431 |
+fx px | 600.99 |
+fy px | 601.37 |
+cx px | 955.52 |
+cy px | 582.09 |
+k1 | 0.22582 |
+k2 | 0.00575 |
+k3 | −0.04387 |
+k4 | 0.01344 |
+Lever x mm | +33.26 |
+Lever y mm | −0.64 |
+Lever z mm | +13.10 |
+log(R) rad | [−0.0009, −0.0051, +0.0045] |
+$t_d$ ms | +0.454 |
+Reprojection px | 0.316 |
 IMU |
-$t_{ga}$ ms | +0.64 ± 0.46 |
+$t_{ga}$ ms | −0.03 ± 0.46 |
 
 ## Limits
 
 - One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
-- Gyro scale solves 5 to 6 % above 1 on all axes, against a scale tolerance of about 0.5 % for the ICM-42688-P. The cause is likely in how the recorder converts the gyro data; not confirmed.
-- The recorder cuts off the last accelerometer sample of every frame; the bag fills each one in by interpolation.
+- Corrected 2026-12-30: this page first showed a gyro scale of 1.05 to 1.06 and said the recorder cuts off accelerometer samples. Both came from our mistake in reading the IMU data in Hampo's file, not from the camera or the recording. Read correctly, the gyro scale is 1.00 to 1.01 and no sample is missing. If you downloaded the recordings before that date, download them again. Thanks to Hampo for the format details.
 - Gravity is set for Dongguan, the maker's city; where the recording was made isn't on record.
 
 ## Specifications
@@ -24149,7 +24156,7 @@ $t_{ga}$ ms | +0.64 ± 0.46 |
 Published by the maker |
 Design | The 3372 design with a small PCB change for the mass-production housing |
 Image sensors | SmartSens SC235HGS on Hampo's listing for the 3372; not confirmed on this unit |
-IMU chip | TDK ICM-42688-P, named by Hampo. Its accelerometer at ±8 g (4096 LSB/g) fits this recording; its gyroscope at ±1000 °/s (32.8 LSB/(°/s)) reads 5 to 6 % low here |
+IMU chip | TDK ICM-42688-P, named by Hampo. Its accelerometer at ±8 g (4096 LSB/g) fits this recording; its gyroscope at ±1000 °/s (32.8 LSB/(°/s)) fits within 1 % |
 Measured in these recordings |
 Shutter | Global: a rolling-shutter readout solved free comes out at 0.06 to 0.29 ms and changes nothing else |
 Cameras | 2 × 1920×1200 at 30 fps, colour, in one side-by-side H.264 stream |
@@ -24164,7 +24171,7 @@ Office phone | +86 769 8798 9852 |
 
 ## How it was run
 
-- Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-13.
+- Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-30.
 
 ## Dataset
 
@@ -24189,7 +24196,7 @@ The recording on this page is free to download. You can run the same calibration
 cd calibench-community/hampo-3436
 
 - Calibrate:mvis cam-imu -c config/lite/cam_imu.yaml
-Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in data/full/); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad. The page values come from a newer MVIS than pymvis 0.4.4 on PyPI; with 0.4.4 the lite solve comes within 0.17 mm, 0.003 ms and 3.7 mrad of them.
+Your result and HTML report land in replay/. Compare them with the values on this page. This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in data/full/); with pymvis 0.5.2 from PyPI the lite solve comes within 0.08 mm, 0.01 ms and 0.08 mrad of them.
 Another camera or IMU module
 Have another camera or IMU module? Send us a recording and we calibrate it with MVIS, Kalibr and Basalt and publish it in the Device wiki. See Submit a dataset.
 

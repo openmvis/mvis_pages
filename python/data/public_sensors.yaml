@@ -854,7 +854,7 @@ sensors:
         imu: {v: 505 Hz, tag: measured}
         output: {v: MP4 + IMU file, tag: measured}
   hampo-3436:
-    try_it: {"folder": "hampo-3436", "config": "config/lite/cam_imu.yaml", "data": "data/hampo_3436_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in `data/full/`); the lite solve differs from them by at most 0.023 mm, 0.002 ms and 0.043 mrad. The page values come from a newer MVIS than pymvis 0.4.4 on PyPI; with 0.4.4 the lite solve comes within 0.17 mm, 0.003 ms and 3.7 mrad of them.", "size": "about 1.3 GB", "time": "about 15 minutes on a desktop"}   # lite solve 2026-12-13 with MVIS main of that day; replayed 2026-12-13 from a fresh Hub download with pymvis 0.4.4 (clean venv): 0.17 mm, 0.003 ms, 3.7 mrad from the page values
+    try_it: {"folder": "hampo-3436", "config": "config/lite/cam_imu.yaml", "data": "data/hampo_3436_01_lite.bag", "others": "This is the lite recording: every frame as JPEG 95, every IMU sample. The values on this page come from the full recording (2.1 GB, in `data/full/`); with pymvis 0.5.2 from PyPI the lite solve comes within 0.08 mm, 0.01 ms and 0.08 mrad of them.", "size": "about 1.3 GB", "time": "about 15 minutes on a desktop"}   # replayed 2026-12-30 from a fresh Hub download with pymvis 0.5.2 (clean venv): at most 0.075 mm, 0.009 ms, 0.079 mrad from the page values
     group: head-worn
     key: hampo-3436
     title: Hampo 3436
@@ -873,7 +873,7 @@ sensors:
       - [Sync, "Both cameras share one frame time; the stream gives each camera's exposure start and length", Measured]
       - [Design, "The 3372 design with a small PCB change for the mass-production housing", Maker]
       - [Image sensors, "SmartSens SC235HGS on Hampo's listing for the 3372; not confirmed on this unit", Maker]
-      - [IMU chip, "TDK ICM-42688-P, named by Hampo. Its accelerometer at ±8 g (4096 LSB/g) fits this recording; its gyroscope at ±1000 °/s (32.8 LSB/(°/s)) reads 5 to 6 % low here", Maker]
+      - [IMU chip, "TDK ICM-42688-P, named by Hampo. Its accelerometer at ±8 g (4096 LSB/g) fits this recording; its gyroscope at ±1000 °/s (32.8 LSB/(°/s)) fits within 1 %", Maker]
     dataset:
       - [Recording, "94.9 s, 2,848 frames per camera"]
       - [Format, "One H.264 file with both cameras side by side and the IMU in the stream, converted to EuRoC layout"]
@@ -881,11 +881,10 @@ sensors:
       - [Board, "AprilGrid 6×6, tag 35.2 mm, spacing 0.3"]
       - ["Bags, configs and results", "__HUB:community/hampo-3436/__"]
       - [Licence, "__LICENCE:community-hampo-3436__"]
-    method: "Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-13."
+    method: "Recording converted to EuRoC layout and stamped at mid-exposure, camera-only solve per camera, then camera + IMU with camera intrinsics free and $t_{ga}$ estimated, at the gravity of Dongguan. Solved 2026-12-30."
     limits:
       - One recording, with no independent reference. These values show what MVIS solved, not how close they are to the truth.
-      - Gyro scale solves 5 to 6 % above 1 on all axes, against a scale tolerance of about 0.5 % for the ICM-42688-P. The cause is likely in how the recorder converts the gyro data; not confirmed.
-      - The recorder cuts off the last accelerometer sample of every frame; the bag fills each one in by interpolation.
+      - "Corrected 2026-12-30: this page first showed a gyro scale of 1.05 to 1.06 and said the recorder cuts off accelerometer samples. Both came from our mistake in reading the IMU data in Hampo's file, not from the camera or the recording. Read correctly, the gyro scale is 1.00 to 1.01 and no sample is missing. If you downloaded the recordings before that date, download them again. Thanks to Hampo for the format details."
       - Gravity is set for Dongguan, the maker's city; where the recording was made isn't on record.
     demo: {from: "hampo-3436_small", note: "The 3D scene MVIS recovered from this recording."}
     supplied_by: {name: Hampo, site: "https://www.hampotech.com/", what: the calibration recordings on this page}   # collaborating maker, as in partners.ts (credit pass, 2026-12-19)

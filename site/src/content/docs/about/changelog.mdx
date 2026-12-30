@@ -14,6 +14,13 @@ in the datasets. Notable changes come newest first.
 - **Site changes:** see the
   [site repository](https://github.com/openmvis/mvis_pages).
 
+## Hampo 3436: IMU data corrected (2026-12-30)
+
+- **What was wrong:** we had misread the IMU data in the maker's file. IMU times were about 2 ms early, and 6 % of
+  the gyro samples held accelerometer values. The camera and the recording were fine.
+- **What changed:** the [Hampo 3436](/devices/hampo-3436/) values and its recordings on Hugging Face. The gyro scale
+  is 1.00 to 1.01, not 1.05 to 1.06. If you downloaded the recordings before this date, download them again.
+
 ## Calibration boards compared: colour camera (2026-12-30)
 
 - **Colour camera:** [Calibration boards compared](/benchmark/boards/) now shows what each board gives for the
