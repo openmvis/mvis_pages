@@ -1,0 +1,68 @@
+---
+// The tested calibration boards of the board guide: pictures, the downloads table and the generator commands.
+// Data: src/data/boards/downloads.json, written by scripts/copy_boards.py (python/mvis_site/board_downloads.py).
+import rows from '../data/boards/downloads.json';
+
+interface Props { part: 'pictures' | 'downloads' | 'commands' }
+const { part } = Astro.props;
+const url = (name: string) => `/downloads/boards/${name}`;
+const NEXT = 'next release';
+---
+{part === 'pictures' && (
+  <div class="bdl-pics">
+    {rows.map((r) => (
+      <figure>
+        <a href={url(r.files.image)}><img src={url(r.files.image)} alt={`${r.label}, screen image`} loading="lazy" /></a>
+        <figcaption>{r.label}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}
+{part === 'downloads' && (
+  <div class="bdl-wrap">
+    <table class="bdl">
+      <thead>
+        <tr><th scope="col">Board</th><th scope="col">For a screen (2560 × 1440)</th><th scope="col">To print</th><th scope="col">Toolbox version</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr id={`board-${r.board}`}>
+            <th scope="row">{r.label}</th>
+            <td>
+              <a href={url(r.files.image)} download>image</a> (PNG, {r.image_kb} KB) · <a href={url(r.files.config)} download>MVIS config</a>
+              {r.files.kalibr && <> · <a href={url(r.files.kalibr)} download>Kalibr config</a></>}
+            </td>
+            <td>
+              <a href={url(r.files.print)} download>PDF</a> ({r.page}) · <a href={url(r.files.print_config)} download>MVIS config</a>
+              {r.files.print_kalibr && <> · <a href={url(r.files.print_kalibr)} download>Kalibr config</a></>}
+            </td>
+            <td>{r.since ? `${r.since} or later` : NEXT}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+{part === 'commands' && (
+  <div class="bdl-wrap">
+    <table class="bdl">
+      <thead><tr><th scope="col">Board</th><th scope="col">Command that draws its screen image and config</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (<tr><th scope="row">{r.label}</th><td><code>{r.make}</code></td></tr>))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .bdl-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .bdl-pics figure { margin: 0; }
+  .bdl-pics img { width: 100%; border: 1px solid var(--sl-color-gray-5); display: block; }
+  .bdl-pics figcaption { font-size: var(--sl-text-sm); margin-top: 0.3rem; }
+  .bdl-wrap { overflow-x: auto; margin: 1rem 0; }
+  .bdl { border-collapse: collapse; font-size: var(--sl-text-sm); width: 100%; display: table; }
+  .bdl th, .bdl td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--sl-color-gray-5); text-align: left; vertical-align: top; }
+  .bdl thead th { background: var(--sl-color-gray-6); white-space: nowrap; }
+  .bdl tbody th { font-weight: 600; white-space: nowrap; }
+  .bdl code { font-size: 0.85em; }
+</style>
