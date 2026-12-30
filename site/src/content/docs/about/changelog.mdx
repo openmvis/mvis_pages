@@ -35,7 +35,7 @@ in the datasets. Notable changes come newest first.
   [Why kb4 for fisheye: five models compared](/why/kb4/). The old address `/benchmark/fisheye-models/` redirects there.
 - **Equidistant as a fifth model:** run with OpenMVIS 0.5.1 on the page's lenses. It ties with kb4 on 14 of the 16
   lenses where it ran and ends far off on one lens and one recording whose board passes 90°
-  ([kb4 or equidistant](/why/kb4/#kb4-or-equidistant)). The November runs are kept in a dated section.
+  ([kb4 or equidistant](/why/kb4/#kb4-or-equidistant)). The November runs are kept in a dated section, since 2026-12-30 [in this changelog](#fisheye-models-november-runs-2026-11).
 - **Image edge:** [Why take the board to the image edge](/why/image-edge/#4-finding-the-board-at-the-edge-edge-views)
   gains a section on edge views.
 
@@ -51,6 +51,28 @@ in the datasets. Notable changes come newest first.
 - **Example:** OpenMVIS 0.5.2 adds the board image and MVIS config under
   [`examples/boards/`](https://github.com/openmvis/openmvis/tree/v0.5.2/examples/boards) and a config set that solves
   circle-grid take 1 ([`examples/configs/looper_dotboard/`](https://github.com/openmvis/openmvis/tree/v0.5.2/examples/configs/looper_dotboard)).
+
+## Fisheye solves in OpenMVIS 0.5 (2026-12-25)
+
+Moved from [Why kb4 for fisheye](/why/kb4/) on 2026-12-30.
+With releases up to v0.4.4, double sphere and omni-radtan give different numbers, and every model, kb4 included, does
+worse with boards only at the image edge of wide lenses.
+
+- **double sphere and omni-radtan start from a kb4 fit.** kb4 is solved first, its curve is converted to the
+  target model, and one solve with every parameter free follows. Before, double sphere could get stuck in a wrong
+  solution and omni-radtan froze its `xi` after a first rough estimate.
+- **Boards seen past 80° off axis are kept.** On wide lenses, a board near the image edge used to lose most of
+  its corners in the first pose estimate, and the view was dropped. Now its pose is estimated again with the camera
+  turned towards the board. On the 95 simulated edge-only cases per model, failed solves went from 31 to 0 (kb4),
+  17 to 3 (double sphere) and 7 to 0 (omni-radtan). With both changes, 5, 6 and 10 of these cases got more than
+  0.1 px worse, against 49, 24 and 35 that got better.
+- **Edge views are on by default over 140°** (camera-only, AprilGrid). They change which corners are used:
+  with kb4, +83 % on the XGRIDS L2 Pro and +39 % on BF5M, but 43 % fewer on the low-resolution UZH-FPV DAVIS, where the
+  error still went down 2 %. Past 70°, kb4's error fell on every lens in the rim table, from under 1 % (XGRIDS) to 29 %
+  (UZH-FPV Snapdragon); double sphere on the X6 got worse there, 2.8 to 3.9 px. On the main test corners most lenses moved by less than 2.5 %. The main exception is the Hilti
+  One-RS: kb4, EUCM and omni-radtan got 3–6 % worse (0.004–0.008 px).
+- **EUCM no longer gets stuck with edge views.** The second solve, after the edge views are added, starts from the
+  first one's lens.
 
 ## Datasets: lite recordings are the default download (2026-12-03)
 
@@ -85,6 +107,26 @@ in the datasets. Notable changes come newest first.
 - **Community recordings:** the XQ20, Hampo, ALG, Dibuli and Looper recordings
   in `calibench-vi/community` are CC BY 4.0, commercial use included.
 - **New datasets** that we host are published under CC BY 4.0.
+
+## Fisheye models: November runs (2026-11)
+
+Moved from [Why kb4 for fisheye](/why/kb4/) on 2026-12-30. These runs are older than MVIS 0.5 and were not repeated. They are kept because published results rest on them.
+
+- **Same result where no corner passes 90°** (MVIS main `644f7a2` and `197549a`): fitted separately, kb4 and
+  equidistant agreed to rounding. So published results solved with `equidistant` on such lenses hold for `kb4` too.
+
+| Data | Solves | kb4 − equidistant |
+|---|---|---|
+| Intel T265, VI-Rig, 7 recordings, camera-only | 28 pairs | mapping gap p95 $\le 1.9\times10^{-6}$ px, intrinsics $\le 7.8\times10^{-7}$ px |
+| Intel T265, VI-Rig, 7 recordings, camera–IMU | 28 pairs | rotation $\le 1.0\times10^{-11}$ rad, lever $\le 1.9\times10^{-9}$ mm, $t_d$ $\le 1.5\times10^{-10}$ ms |
+| TUM-VI, imu1–4, camera–IMU | 8 pairs | rotation $\le 2.2\times10^{-13}$ rad |
+| TUM-Fisheye, 4 lenses, 12 recordings; largest corner 58–89° by TUM's calibration | 24 pairs, one and all corners | same `fx` to 0.01 px |
+
+- **Equidistant stalled on BF2M** (MVIS main `f902d39`, 2026-11-11, all corners, no edge views): on the three
+  TUM-Fisheye BF2M2020S23 recordings it stayed at its starting values, 15–24 px off TUM's own calibration in `fx`;
+  kb4 came within 0.4 px. With MVIS 0.5 it leaves the start ([kb4 or equidistant](/why/kb4/#kb4-or-equidistant)).
+- **Kalibr did not do better** (2026-11-04): its `pinhole-equi` failed to converge on all 3 BF2M recordings, even
+  seeded with TUM's `fx`, and on 1 of the 12 other TUM-Fisheye recordings.
 
 ## MVIS 0.4.4
 
