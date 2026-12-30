@@ -1,7 +1,10 @@
 // LLM- and crawler-facing files, written into the built site by post-build.mjs:
 //   - llms.txt: public/llms.txt (hand-written) with its {{devices}} {{results}} {{examples}} {{datasets}} {{faq}}
 //     lines filled from the site's data files and the built pages, so new pages show up by themselves.
-//   - llms-full.txt: the text of every page in the sitemap, llms.txt pages first.
+//   - llms-full.txt: the text of every page in the sitemap: docs first (llms.txt order), then the per-dataset
+//     results and example pages, then the device pages, so an overflow drops device pages before docs.
+//   - llms-results.txt, llms-devices.txt: the results/example pages and the device pages on their own; the build
+//     fails if either would leave a page out.
 //   - sitemap lastmod: each page's "Last updated" <time datetime>.
 //   - FAQPage JSON-LD on /about/faq/: every "…?" question whose first paragraph starts "Answer:".
 // Pure string functions here (tested in llms.test.mjs); file reading and writing in writeLlmsFiles().
@@ -11,7 +14,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const SITE = 'https://openmvis.com';
-const FULL_LIMIT = 1_000_000;   // bytes; llms-full.txt stays under about 1 MB
+const FULL_LIMIT = 1_500_000;   // bytes, for each llms-*.txt file
 
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', mdash: '—', ndash: '–',
   hellip: '…', times: '×', deg: '°', micro: 'µ', copy: '©', rarr: '→', larr: '←', le: '≤', ge: '≥', minus: '−', plusmn: '±' };
@@ -136,9 +139,19 @@ export function addLastmod(xml, timeOf) {
 export const sitemapLocs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const linksIn = (text) => [...text.matchAll(/\]\((https:\/\/openmvis\.com\/[^)#\s]*)\)/g)].map((m) => m[1]);
 
-// Pages in llms.txt order first, then the rest of the sitemap; each with its title, URL and text.
-export function fullText(order, pages, limit = FULL_LIMIT) {
-  const head = '# OpenMVIS: every page as text\n\nGenerated from https://openmvis.com at build time. Index: https://openmvis.com/llms.txt\n';
+// 'devices' for a device page, 'results' for a per-dataset results or example page, else 'docs'.
+export function pageGroup(url) {
+  const p = new URL(url).pathname;
+  if (/^\/devices\/[^/]+\/$/.test(p) && p !== '/devices/components/') return 'devices';
+  if (/^\/benchmark\/(results|examples)\/[^/]+\/$/.test(p)) return 'results';
+  return 'docs';
+}
+const GROUP_RANK = { docs: 0, results: 1, devices: 2 };
+export const coreFirst = (order) => [...order].sort((a, b) => GROUP_RANK[pageGroup(a)] - GROUP_RANK[pageGroup(b)]);
+
+// The given pages in the given order, each with its title, URL and text; a page that would pass the limit is skipped.
+export function fullText(order, pages, limit = FULL_LIMIT, title = 'every page as text') {
+  const head = `# OpenMVIS: ${title}\n\nGenerated from https://openmvis.com at build time. Index: https://openmvis.com/llms.txt\n`;
   const parts = [head];
   let size = Buffer.byteLength(head), skipped = 0;
   for (const url of order) {
@@ -211,8 +224,15 @@ export async function writeLlmsFiles(out, src) {
     if (!h || /http-equiv="refresh"/i.test(h)) continue;
     pages.set(loc, { title: pageTitle(h), text: htmlToText(mainContent(h)) });
   }
-  const order = [...new Set([`${SITE}/`, ...linksIn(llms).filter((u) => pages.has(u)), ...locs])];
+  const order = coreFirst([...new Set([`${SITE}/`, ...linksIn(llms).filter((u) => pages.has(u)), ...locs])]);
   const full = fullText(order, pages);
   await writeFile(join(out, 'llms-full.txt'), full.text);
-  return { faqQuestions: ld ? ld.mainEntity.length : 0, dated, urls: locs.length, fullBytes: Buffer.byteLength(full.text), skipped: full.skipped };
+  const split = {};
+  for (const [group, title] of [['results', 'results and example pages as text'], ['devices', 'device pages as text']]) {
+    const part = fullText(order.filter((u) => pageGroup(u) === group), pages, FULL_LIMIT, title);
+    if (part.skipped) throw new Error(`llms-${group}.txt: ${part.skipped} pages over the ${FULL_LIMIT} byte limit`);
+    await writeFile(join(out, `llms-${group}.txt`), part.text);
+    split[group] = Buffer.byteLength(part.text);
+  }
+  return { faqQuestions: ld ? ld.mainEntity.length : 0, dated, urls: locs.length, fullBytes: Buffer.byteLength(full.text), skipped: full.skipped, split };
 }

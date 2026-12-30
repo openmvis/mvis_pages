@@ -27,5 +27,5 @@ if (code) process.exit(code);
 const moved = JSON.parse(await readFile(new URL('../src/data/moved.json', import.meta.url), 'utf8'));
 console.log(`post-build: ${await writeMovedPages(out, moved)} moved-page redirects (keep #fragment)`);
 const llms = await writeLlmsFiles(out, new URL('../src/', import.meta.url).pathname);
-console.log(`post-build: llms.txt filled, llms-full.txt ${(llms.fullBytes / 1024).toFixed(0)} kB (${llms.skipped} pages over the limit), `
+console.log(`post-build: llms.txt filled, llms-full.txt ${(llms.fullBytes / 1024).toFixed(0)} kB (${llms.skipped} pages over the limit), llms-results.txt ${(llms.split.results / 1024).toFixed(0)} kB, llms-devices.txt ${(llms.split.devices / 1024).toFixed(0)} kB, `
   + `sitemap lastmod on ${llms.dated} of ${llms.urls} pages, FAQPage JSON-LD with ${llms.faqQuestions} questions`);
