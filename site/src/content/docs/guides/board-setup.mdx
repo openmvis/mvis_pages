@@ -249,6 +249,19 @@ and as a PDF to print, with its MVIS config and, where Kalibr can read the board
 - **The sizes in a screen config are for our monitor** (0.2717 mm per pixel). Measure yours as below.
 - **"Next release":** the coded dot boards are not in a toolbox release yet.
 
+### More boards, not tested with a camera
+
+The toolbox ships four more coded dot boards in other sizes. We have **not recorded them with a camera**: each
+was only checked on rendered images, where the detector found every dot. They are not in
+[Calibration boards compared](/benchmark/boards/).
+
+<BoardDownloads part="more" />
+
+- **Which size:** more dots give more points per frame, and smaller dots that a camera has to see from closer.
+  Pick the size whose dots stay clearly visible at your working distance.
+- **Same fields:** the config that comes with each board has the same fields as the
+  [size-coded](#size-coded-dots) and [hollow-coded](#hollow-coded-dots) examples above.
+
 ### Draw a board yourself
 
 `mvis board make` draws the same images, or a board for your own screen or paper size, and writes the config

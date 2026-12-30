@@ -2,6 +2,7 @@
  {
   "board": "aprilgrid",
   "label": "AprilGrid 6×6",
+  "tested": true,
   "page": "A3",
   "since": "0.1.0",
   "make": "mvis board make apriltag --cols 6 --rows 6 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -18,6 +19,7 @@
  {
   "board": "charuco",
   "label": "ChArUco 14×9",
+  "tested": true,
   "page": "A3",
   "since": "0.3.0",
   "make": "mvis board make charuco --cols 14 --rows 9 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -32,6 +34,7 @@
  {
   "board": "chessboard",
   "label": "Chessboard 10×7",
+  "tested": true,
   "page": "A4",
   "since": "0.1.0",
   "make": "mvis board make chessboard --cols 10 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -48,6 +51,7 @@
  {
   "board": "dot",
   "label": "Circle grid 5×7",
+  "tested": true,
   "page": "A4",
   "since": "0.5.0",
   "make": "mvis board make dotboard --cols 5 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -62,6 +66,7 @@
  {
   "board": "dot_big",
   "label": "Circle grid 5×7, big dots",
+  "tested": true,
   "page": "A4",
   "since": "0.5.0",
   "make": "mvis board make dotboard --cols 5 --rows 7 --spacing-px 191 --dot-px 172 --bold-marks --name dotboard_5x7_big_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -76,6 +81,7 @@
  {
   "board": "coded10x6",
   "label": "Size-coded dots 10×6",
+  "tested": true,
   "page": "A3",
   "since": null,
   "make": "mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -90,6 +96,7 @@
  {
   "board": "coded12x7",
   "label": "Size-coded dots 12×7",
+  "tested": true,
   "page": "A3",
   "since": null,
   "make": "mvis board make coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -104,6 +111,7 @@
  {
   "board": "coded20x11",
   "label": "Size-coded dots 20×11",
+  "tested": true,
   "page": "A3",
   "since": null,
   "make": "mvis board make coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -118,6 +126,7 @@
  {
   "board": "hollow12x7",
   "label": "Hollow-coded dots 12×7",
+  "tested": true,
   "page": "A3",
   "since": null,
   "make": "mvis board make coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 --name coded_dotboard_hollow_12x7_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
@@ -128,5 +137,65 @@
    "print_config": "coded_dotboard_hollow_12x7_A3_mvis.yaml"
   },
   "image_kb": 67
+ },
+ {
+  "board": "coded15x8",
+  "label": "Size-coded dots 15×8",
+  "tested": false,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_15x8_2560x1440.png",
+   "config": "coded_dotboard_15x8_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_15x8_A3.pdf",
+   "print_config": "coded_dotboard_15x8_A3_mvis.yaml"
+  },
+  "image_kb": 62
+ },
+ {
+  "board": "hollow20x11",
+  "label": "Hollow-coded dots 20×11",
+  "tested": false,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 --name coded_dotboard_hollow_20x11_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_hollow_20x11_2560x1440.png",
+   "config": "coded_dotboard_hollow_20x11_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_hollow_20x11_A3.pdf",
+   "print_config": "coded_dotboard_hollow_20x11_A3_mvis.yaml"
+  },
+  "image_kb": 95
+ },
+ {
+  "board": "hollow15x8",
+  "label": "Hollow-coded dots 15×8",
+  "tested": false,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 --name coded_dotboard_hollow_15x8_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_hollow_15x8_2560x1440.png",
+   "config": "coded_dotboard_hollow_15x8_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_hollow_15x8_A3.pdf",
+   "print_config": "coded_dotboard_hollow_15x8_A3_mvis.yaml"
+  },
+  "image_kb": 81
+ },
+ {
+  "board": "hollow10x6",
+  "label": "Hollow-coded dots 10×6",
+  "tested": false,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 --name coded_dotboard_hollow_10x6_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_hollow_10x6_2560x1440.png",
+   "config": "coded_dotboard_hollow_10x6_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_hollow_10x6_A3.pdf",
+   "print_config": "coded_dotboard_hollow_10x6_A3_mvis.yaml"
+  },
+  "image_kb": 72
  }
 ]
