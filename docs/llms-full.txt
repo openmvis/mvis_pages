@@ -12657,7 +12657,8 @@ the reason.
 
 ### What is OpenMVIS?
 
-Answer: open-source multi-visual-inertial sensor calibration.
+Answer: open-source camera-IMU (visual-inertial) calibration for rigs with
+one or more cameras and IMUs.
 
 - OpenMVIS: the project.
 
@@ -12675,8 +12676,9 @@ Contributors & citation.
 
 ### Is MVIS a Kalibr alternative that runs without ROS?
 
-Answer: yes. MVIS is pure Python: it installs with pip and reads ROS1 and
-ROS2 bags itself, with no ROS install and no C++ build.
+Answer: yes. MVIS is pure Python: it installs with pip and reads ROS 1 and
+ROS 2 bags itself, so camera, stereo and camera-IMU calibration need no ROS
+install and no C++ build.
 
 - Kalibr: needs a ROS workspace (ROS 1, or Docker).
 
@@ -12762,6 +12764,86 @@ on our datasets.
 
 Full terms: License. BibTeX entries:
 Contributors & citation.
+
+## Devices
+
+### How do I calibrate the camera and IMU of a RealSense D435i, D455 or D456?
+
+Answer: record a ROS bag with the cameras and the IMU in front of a board,
+then run mvis cam-imu. Both infrared cameras, the RGB camera and the IMU go
+into one solve.
+
+- One IMU topic: MVIS reads one sensor_msgs/Imu topic that holds both
+the gyroscope and the accelerometer. The Intel RealSense ROS wrapper
+publishes them separately unless you set its unite_imu_method.
+
+- Rolling shutter: the D435i’s RGB camera is rolling shutter, so MVIS also
+solves its readout. The D455 and D456 cameras are global shutter.
+
+- Intel’s IMU tool: rs-imu-calibration calibrates the IMU itself and
+writes it to the camera. It gives no camera–IMU extrinsics or time offset.
+
+What we solved, from each device page:
+
+Device | Camera | Lever arm | $t_d$ |
+D435i | RGB | 30.4 mm | +6.26 ms |
+D455 | left infrared | 33.1 mm | +7.16 ms |
+D456 | left infrared | 35.5 mm | +7.08 ms |
+
+The lever arm is the camera–IMU position offset and $t_d$ the camera–IMU time
+offset, at the first image row for the D435i’s rolling-shutter camera. The
+D435i had four recordings with an AprilGrid, the D455 and D456 one each with a
+chessboard on a screen. On the D435i the four recordings agree on the infrared baseline
+(49.98 to 50.08 mm, against 50.05 mm stored in the camera) but spread 4.1 mm
+along the optical axis; the device page explains why. The tracking camera
+T265 has its own page: Intel RealSense T265.
+
+### Which cameras and devices has MVIS calibrated?
+
+Answer: depth and tracking cameras, head-worn cameras, VR headsets, 360°
+cameras and handheld scanners. Each has its own page in the
+Device wiki, with the recordings and the full results.
+
+- Depth and tracking cameras: Intel RealSense D435i, D455, D456 and T265,
+Stereolabs ZED 2, Orbbec Gemini 2, and stereo modules from several makers.
+
+- Head-worn cameras: egocentric cameras, a stereo headset and a gripper
+camera.
+
+- VR headsets: Valve Index, HP Reverb G2 and Samsung Odyssey+.
+
+- 360° cameras: Insta360 X6 and Insta360 ONE RS 1-Inch 360 Edition.
+
+- Handheld scanners: XGRIDS Lixel L2 Pro and Lixel K2, and two more.
+
+The same devices by camera chip, IMU chip and field of view:
+Cameras and IMUs.
+
+### Can MVIS calibrate a 360° camera such as the Insta360 X6?
+
+Answer: yes. Both fisheye lenses and the IMU go into one solve, with the
+kb4 fisheye model and the rolling-shutter readout.
+
+- Our X6: median reprojection 0.20 to 0.27 px, 31.4 to 31.9 mm between the
+lenses, readout 14.6 ms (the camera’s own value is 14.56 ms).
+
+- Take the board to the image edge: a fisheye fit is only pinned down where
+the board was seen. See Wide lenses.
+
+- Input: MVIS does not read .insv files. Convert the clip’s frames and
+IMU to a bag or an image folder first.
+
+Device page: Insta360 X6. CO-Calib, Kalibr and MVIS on
+fisheye rigs: Fisheye evaluation.
+
+### Can you calibrate my camera or IMU module?
+
+Answer: yes. Send us a recording; we calibrate it with MVIS, Kalibr and
+Basalt and publish it in the Device wiki.
+
+- What to record: Record the dataset.
+
+- How to send it: Submit a dataset.
 
 ## Install
 
@@ -12859,7 +12941,8 @@ are not tested.
 
 ### Which camera model should I use?
 
-Answer: pick by the lens.
+Answer: pick by the lens: radtan for an ordinary lens, kb4 for a
+fisheye.
 
 - Ordinary (non-fisheye) lens: radtan, the pinhole model with
 radial-tangential distortion.
@@ -12943,7 +13026,60 @@ board_points on, MVIS estimates a height per corner along the board normal,
 with a 3 mm prior. It is off by default; our VI-Rig runs turn it on. See
 Why calibrate the board shape.
 
+### Which board should I use: AprilGrid, chessboard, ChArUco or circle grid?
+
+Answer: an AprilGrid, unless you have a reason not to. It may run partly
+off the image, so you can fill the corners; a chessboard must stay whole in
+view.
+
+- Boards compared: on one wide-angle stereo camera, eight boards, from
+AprilGrid and ChArUco to chessboard and circle grids, gave the same
+calibration within the take-to-take spread. On the 360° camera only AprilGrid
+and ChArUco are solved so far. See Boards compared.
+
+- Extras: apriltag for an AprilGrid, aruco for ChArUco; a chessboard
+needs none. Circle grids need MVIS 0.5.0 or later.
+
+- Making and measuring a board: Board setup.
+
 ## Running
+
+### How should I move the rig, and how long should a camera-IMU recording be?
+
+Answer: about 60 s (50 s also works), turning about every axis and moving
+along every axis, with the board filling the image out to its corners.
+
+- Rest at both ends: hold still for about 3 s at the start and the end.
+
+- No motion blur: enough light for a short exposure, about 2 ms.
+
+- Several cameras: they must see the board at the same time in part of the
+recording, for the camera-camera extrinsics.
+
+- Wide lenses: take the board to the image edge.
+
+Video and step by step: Record the dataset. The
+mvis inspect command reports what a recording holds before you solve.
+
+### Which files does MVIS write, and can Kalibr or OpenVINS read them?
+
+Answer: MVIS writes its own JSON and YAML files, an HTML report and a
+Kalibr camchain-imucam file.
+
+- Camera–IMU run: cam_imu.json, cam_imu_calib.yaml,
+cam_imu_camchain-imucam.yaml and cam_imu_report.html.
+
+- Kalibr: the camchain-imucam file is in Kalibr’s format. kb4 is written
+as pinhole + equidistant, the readout as line_delay. Set your own
+rostopic names.
+
+- OpenVINS: its kalibr_imucam_chain.yaml takes T_imu_cam, the inverse of
+Kalibr’s T_cam_imu, under a %YAML:1.0 header.
+
+- Corrected bags: mvis apply-calib writes a bag with the calibration
+applied.
+
+Every file and field: Result formats.
 
 ### Few or no detections
 
@@ -13116,6 +13252,24 @@ length on a bent board.
 
 mvis.io.kalibr reads and writes Kalibr camchains, which is the reliable way to
 compare. Our side-by-side results are on the Leaderboard.
+
+### Why do the camera-to-camera extrinsics differ between the camera-only and camera-IMU solves?
+
+Answer: the camera–IMU solve frees every camera’s pose again; the
+camera-only result is only its start. On our rigs the two agree to about
+0.2 mm in baseline and 0.02° to 0.08° in rotation.
+
+- No prior by default: from the same recording, a prior would count the
+same images twice and make the uncertainty too small. A prior from
+independent data is an open request:
+GitHub issue #3.
+
+- Both repeat about equally: over repeated recordings the baseline spreads
+0.01 to 0.21 mm in the camera–IMU solve and 0.04 to 0.18 mm in the
+camera-only one.
+
+- A larger gap: check that the cameras saw the board together often
+enough. If it stays, the recording or both result files help us find why.
 
 ### Results differ between recordings of the same rig
 
