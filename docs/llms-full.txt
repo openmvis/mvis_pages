@@ -12248,6 +12248,12 @@ commit history has every change.
 - Site changes: see the
 site repository.
 
+## Calibration boards compared: colour camera (2026-12-30)
+
+- Colour camera: Calibration boards compared now shows what each board gives for the
+stereo camera’s rolling-shutter colour camera: focal length, principal point, distance to the left camera,
+time offset and error.
+
 ## Board downloads for all tested boards (2026-12-30)
 
 - Board guide: Set up the calibration board lists the nine tested boards, each with
@@ -13505,7 +13511,7 @@ uses dots of one size, and a dot with a white hole in its centre is the other co
 Each mark is one recording. Circles are corner boards, squares are dot-centre boards, and the grey line is the
 mean of the eight. The hollow board, recorded two days later, is in the table and not in the figure.
 
-Board | Focal length, left (px) | Focal length, right (px) | Focal length, colour (px) | Baseline (mm) | $t_{ga}$ (ms) | Median reprojection error (px) | RMS error (px) | Points used |
+Board | Focal length, left (px) | Focal length, right (px) | Focal length, colour (px) | Baseline (mm) | $t_{ga}$(ms) | Median reprojection error (px) | RMS error (px) | Points used |
 AprilGrid 6×6 | 330.02 | 329.68 | 769.51 | 99.48 | −0.90 | 0.179 | 0.482 | 214,620 |
 ChArUco 14×9 | 330.15 | 329.76 | 769.10 | 99.35 | −0.83 | 0.167 | 0.286 | 140,623 |
 Chessboard 10×7 | 329.92 | 329.69 | 769.30 | 99.34 | −0.98 | 0.153 | 0.825 | 108,680 |
@@ -13541,9 +13547,38 @@ explained.
 of it the same day reads 0.260 and 0.138 px, so the difference to the other boards is within what one more
 take changes. The numbers above (spans, medians, points) are over the eight boards of the first session.
 
+### The colour camera
+
+The stereo camera also has a rolling-shutter colour camera. It is part of every solve above; this is what each
+board gives for it:
+
+Board | Focal length (px) | Principal point (px) | Distance to the left camera (mm) | $t_d$(ms) | RMS error, colour (px) | RMS error, left and right (px) |
+AprilGrid 6×6 | 769.51 | 959.58, 539.98 | 50.01 | −5.59 | 1.126 | 0.258, 0.257 |
+ChArUco 14×9 | 769.10 | 958.83, 538.96 | 49.70 | −5.61 | 0.548 | 0.228, 0.232 |
+Chessboard 10×7 | 769.30 | 958.67, 539.75 | 49.81 | −5.31 | 1.368 | 0.264, 0.455 |
+Circle grid 5×7 | 770.37 | 958.54, 539.13 | 49.75 | −5.60 | 0.377 | 0.166, 0.170 |
+Circle grid 5×7, big dots | 771.45 | 958.74, 539.79 | 49.83 | −5.63 | 0.485 | 0.215, 0.209 |
+Coded dots 10×6 | 770.67 | 958.55, 539.31 | 49.75 | −5.69 | 0.405 | 0.175, 0.175 |
+Coded dots 12×7 | 770.93 | 958.83, 539.10 | 49.79 | −5.59 | 0.357 | 0.162, 0.163 |
+Coded dots 20×11 | 770.39 | 958.58, 539.33 | 49.80 | −5.76 | 0.339 | 0.154, 0.149 |
+Coded dots 12×7, hollowrecorded two days later | 770.26 | 958.44, 539.25 | 49.67 | −5.74 | 0.287 | 0.130, 0.130 |
+
+- Focal length: 769.10 to 771.45 px over the eight boards, a span of 2.35 px (0.31 %). As on the stereo
+pair, the dot-centre boards read higher than the corner boards.
+
+- Principal point: within 1.04 px across and 1.02 px down, against 0.31 px on the stereo pair.
+
+- Distance to the left camera: 49.70 to 50.01 mm, a span of 0.31 mm.
+
+- Time offset $t_d$: −5.76 to −5.31 ms, a span of 0.45 ms. The stereo pair spans 0.13 ms.
+
+- Error: the RMS error is 0.34 to 0.55 px on six boards, and 1.13 and 1.37 px on the AprilGrid and the
+chessboard. On every board it is at least twice the stereo pair’s. We have not separated the rolling shutter from
+the lower frame rate (10 Hz against 20 Hz) as the cause.
+
 ## 3. 360° camera: four of eight boards solve
 
-Board | Focal length, first lens (px) | Focal length, second lens (px) | Lens distance (mm) | $t_{ga}$ (ms) | Median reprojection error (px) | RMS error (px) | Points used |
+Board | Focal length, first lens (px) | Focal length, second lens (px) | Lens distance (mm) | $t_{ga}$(ms) | Median reprojection error (px) | RMS error (px) | Points used |
 AprilGrid 6×6 | no valid solve |
 ChArUco 14×9 | 1038.86 | 1037.05 | 32.15 | 0.56 | 0.431 | 1.043 | 119,409 |
 Chessboard 10×7 | 1043.38 | 1043.93 | 28.78 | 0.57 | 0.214 | 0.324 | 53,010 |

@@ -123,6 +123,22 @@ mean of the eight. The hollow board, recorded two days later, is in the table an
   of it the same day reads 0.260 and 0.138 px, so the difference to the other boards is within what one more
   take changes. The numbers above (spans, medians, points) are over the eight boards of the first session.
 
+### The colour camera
+
+The stereo camera also has a rolling-shutter colour camera. It is part of every solve above; this is what each
+board gives for it:
+
+<BoardCompare part="colour" />
+
+- **Focal length:** 769.10 to 771.45 px over the eight boards, a span of 2.35 px (0.31 %). As on the stereo
+  pair, the dot-centre boards read higher than the corner boards.
+- **Principal point:** within 1.04 px across and 1.02 px down, against 0.31 px on the stereo pair.
+- **Distance to the left camera:** 49.70 to 50.01 mm, a span of 0.31 mm.
+- **Time offset $t_d$:** −5.76 to −5.31 ms, a span of 0.45 ms. The stereo pair spans 0.13 ms.
+- **Error:** the RMS error is 0.34 to 0.55 px on six boards, and 1.13 and 1.37 px on the AprilGrid and the
+  chessboard. On every board it is at least twice the stereo pair's. We have not separated the rolling shutter from
+  the lower frame rate (10 Hz against 20 Hz) as the cause.
+
 ## 3. 360° camera: four of eight boards solve
 
 <BoardCompare part="two-lens" />
