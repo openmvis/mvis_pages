@@ -80,7 +80,7 @@ datasets:
     components:   # what this evaluation calibrated, by chip; same fields as public_sensors.yaml, plus device: the device it sits on
       cameras:
         - {maker: OmniVision, part: OV9282, count: 2, device: "RealSense T265", src: maker, via: "Intel T265 datasheet 572522-004", url: "https://dev.realsenseai.com/download/42170/"}
-        - {maker: OmniVision, part: OV9750, count: 2, device: "ELP stereo, rolling shutter", src: maker, via: "ELP page for the ELP-960P2CAM-V90", url: "https://www.hdusbcameras.com/elp-960p-synchronization-usb-stereo-camera-module-mini-80165mm-board-mjpeg-2560x960-dual-lens-ov9750-3d-vr-usb-webcam-for-windows-android-linux-raspberry-pi.html", note: "module ELP-960P2CAM-V90-VC, from the MVIS paper (Yang et al., IJRR 2024)"}
+        - {maker: OmniVision, part: OV9750, count: 2, device: "ELP stereo, rolling shutter", src: maker, via: "ELP page for the ELP-960P2CAM-V90", url: "https://www.hdusbcameras.com/elp-960p-synchronization-usb-stereo-camera-module-mini-80165mm-board-mjpeg-2560x960-dual-lens-ov9750-3d-vr-usb-webcam-for-windows-android-linux-raspberry-pi.html", note: "module ELP-960P2CAM-V90-VC, from the MVIS paper (IJRR 2024)"}
       imus:
         - {maker: Bosch, part: BMI055, count: 1, device: "RealSense T265", src: maker, via: "Intel T265 datasheet 572522-004", url: "https://dev.realsenseai.com/download/42170/"}
         - {module: Xsens MTi-100, device: VI-Rig}
