@@ -83,10 +83,9 @@ Choosing kb4 costs nothing below 90°:
 ## The setup
 
 - **Models:** `kb4` (Kannala–Brandt, 4 + 4 parameters), `eucm` and `double_sphere` (4 + 2), `omni_radtan` (4 + 5,
-  its mirror parameter `xi` free). `equidistant` (4 + 4) is the same Kannala–Brandt curve as `kb4`
+  its shape parameter `xi` free). `equidistant` (4 + 4) is the same Kannala–Brandt curve as `kb4`
   without the rays past 90°; it has its own table. UCM and FOV were not run on every lens and are left out.
-- **Solver:** MVIS 0.5, `mvis cam` with its defaults, every parameter free. The equidistant fits are from release
-  0.5.1.
+- **Solver:** MVIS 0.5, `mvis cam` with its defaults, every parameter free.
 - **Edge views:** when the first fit of an AprilGrid camera comes out over 140°, MVIS looks for the board again in
   views turned towards the image edge, and solves again. For `equidistant` this second solve leaves out the corners
   past 88°, which that model cannot use. This ran on 13 of the 17 lenses. It is not run on
@@ -204,7 +203,7 @@ These runs are older than MVIS 0.5 and were not repeated. They are kept because 
 
 - **Equidistant stalled on BF2M** (MVIS main `f902d39`, 2026-11-11, all corners, no edge views): on the three
   TUM-Fisheye BF2M2020S23 recordings it stayed at its starting values, 15–24 px off TUM's own calibration in `fx`;
-  kb4 came within 0.4 px. With MVIS 0.5.1 it leaves the start (table above).
+  kb4 came within 0.4 px. With MVIS 0.5 it leaves the start (table above).
 - **Kalibr did not do better** (2026-11-04): its `pinhole-equi` failed to converge on all 3 BF2M recordings, even
   seeded with TUM's `fx`, and on 1 of the 12 other TUM-Fisheye recordings.
 - **Folds** (MVIS `b03d456`, all corners): on TUM-VI, 13 of 16 kb4 fits fold inside the image; the smallest margin
