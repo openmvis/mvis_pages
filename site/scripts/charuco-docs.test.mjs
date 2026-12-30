@@ -38,8 +38,8 @@ test('screen board: 2560 x 1440 PNG, config sizes are 144 / 108 px at 43.47 mm p
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2560, 1440]);
   const k = boardKeys(read(join(BOARDS, 'charuco_14x9_2560x1440_mvis.yaml')));
   const mmPerPx = 43.47 / 160 / 1000;
-  assert.equal(Number(k.square_size), Number((144 * mmPerPx).toFixed(5)));
-  assert.equal(Number(k.marker_size), Number((108 * mmPerPx).toFixed(5)));
+  assert.ok(Math.abs(Number(k.square_size) - 144 * mmPerPx) < 5e-6, k.square_size);   // the toolbox writes more digits
+  assert.ok(Math.abs(Number(k.marker_size) - 108 * mmPerPx) < 5e-6, k.marker_size);
   assert.deepEqual([k.board_type, k.rows, k.cols, k.aruco_dict], ['charuco', '9', '14', 'DICT_5X5_250']);
 });
 
