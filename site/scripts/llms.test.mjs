@@ -99,3 +99,8 @@ test('llms-full and the section files name what they hold in the header', () => 
   assert.ok(L.fullText(['u1'], pages).text.startsWith('# OpenMVIS: every page as text\n'));
   assert.ok(L.fullText(['u1'], pages, 1000, 'device pages as text').text.startsWith('# OpenMVIS: device pages as text\n'));
 });
+
+test('a heading formula is written once: its hidden plain copy is dropped', () => {
+  const tex = '<span class="katex"><span class="katex-mathml"><math><semantics><mrow></mrow><annotation encoding="application/x-tex">t_d</annotation></semantics></math></span></span>';
+  assert.equal(L.htmlToText(`Which sign does ${tex}<span hidden class="math-plain">td</span> have?`), 'Which sign does $t_d$ have?');
+});

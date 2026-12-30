@@ -48,6 +48,7 @@ export function htmlToText(html) {
   let s = katexToTex(html)
     .replace(/<(script|style|svg|template|noscript|button)\b[\s\S]*?<\/\1>/gi, '')
     .replace(/<span class="sr-only"[^>]*>[\s\S]*?<\/span>/gi, '')
+    .replace(/<span\b[^>]*\bmath-plain\b[^>]*>[\s\S]*?<\/span>/gi, '')   // heading formula's plain copy (rehype-math-headings)
     .replace(/<a class="sl-anchor-link"[\s\S]*?<\/a>/gi, '')
     .replace(/<h([1-6])\b[^>]*>/gi, (_, n) => `\n\n${'#'.repeat(Number(n))} `)
     .replace(/<\/h[1-6]>/gi, '\n\n')
