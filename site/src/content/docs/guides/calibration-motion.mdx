@@ -37,10 +37,19 @@ its uncertainty.
 
 <CalibMotionPlayer />
 
-Pick the chip for your board, then follow the **Now** panel. With a coded dot board, follow the AprilGrid
-motion: both boards may run partly off the image. It names the move, says what to do, counts down
+Pick the chip for your board, then follow the **Now** panel. It names the move, says what to do, counts down
 and shows what comes next. The camera card on the right shows what the camera sees, and which parts of the
 image are still empty.
+
+**Hollow-coded dots motion:** the four moves of the AprilGrid motion, in front of the hollow-coded board
+12 × 7 from [step 1](/guides/board-setup/) (538 × 293 mm on a monitor). The board is wider than the AprilGrid,
+so close up only part of it is in view. That is fine: each dot counts on its own. With a size-coded dot board,
+follow the same motion. Reading these boards needs the next toolbox release.
+
+Its twin check is still running: the dot on its chip stays grey until the verdict is in. The check also has
+one limit. The twin tests that the motion pins down every parameter from the dot centres. It does not simulate
+reading rings and solid dots, so it does not show how fast you may move before the detector loses the code. Our
+two real takes with this board are in the [example below](#example-a-hollow-coded-board).
 
 **Chessboard motion:** the same four moves, built from our chessboard example. It swings less, comes in only
 to 0.28 m and turns only a little in the loop, so the whole board stays in view. It also passes the twin.
@@ -105,8 +114,8 @@ toolbox release; with MVIS 0.5.2, record with an AprilGrid. This is how we recor
 3. **Check its size with a ruler:** dot centre to dot centre, across and down, as the
    [board block](/guides/board-setup/#example-a-hollow-coded-board) says. Put your numbers in the block if they
    differ.
-4. **Record the moves of section 3:** rest, left–right, up–down, in–out, loop, rest. Parts of the board may leave
-   the image.
+4. **Record the moves of section 3:** rest, left–right, up–down, in–out, loop, rest. The **Hollow-coded dots**
+   chip in [section 2](#the-motion) plays them. Parts of the board may leave the image.
 5. **Solve** as in [step 3](/guides/camera-calibration/) and [step 4](/guides/camera-imu-calibration/), with this
    board block in the config.
 
@@ -161,7 +170,8 @@ The measurements are on [Why take the board to the image edge](/why/image-edge/)
 ## How we judged it
 
 The twin is a simulated Looper Insight 9 in front of the board, with realistic corner and IMU noise, motion
-blur and dropped detections.
+blur and dropped detections. For the hollow-coded board the points are the dot centres, with the same noise
+and drop rules as corners; the reading of the code is not simulated.
 
 We solved each motion on 3 noise draws and once without noise. Each solve estimated $t_{ga}$ (the time offset
 between the gyroscope and the accelerometer) and left the camera intrinsics (focal length, image centre and
