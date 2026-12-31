@@ -224,7 +224,7 @@ NOTE = {"tag_size": "metres", "square_size": "metres", "marker_size": "metres", 
         "tag_spacing": "gap ÷ tag size"}
 ORDER = ["board_type", "code_kind", "rows", "cols", "tag_size", "tag_spacing", "tag_family", "square_size",
          "marker_size", "marker_separation", "aruco_dict", "dot_diameter", "dot_diameter_small", "hole_diameter", "code"]
-BOARDS = (apriltag, chessboard, charuco, dotboard, coded, hollow, aruco)      # page order
+BOARDS = (hollow, coded, apriltag, charuco, aruco, chessboard, dotboard)      # page order, our pick first
 
 
 def block_lines(b: dict) -> list[dict]:

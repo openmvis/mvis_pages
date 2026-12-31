@@ -1310,7 +1310,7 @@ Step 1 of the walkthrough. Here you pick a board, measure it and describe it to 
 - You get: a board: block for your config. Step 2 records with this board,
 and step 3 puts the block in its config.
 
-- Check: the tag or square size in the block matches what you measured on the board.
+- Check: the sizes in the block match what you measured on the board.
 
 Running example
 Every guide step uses the same rig: the VI-Rig recording set
@@ -1319,6 +1319,14 @@ ELP stereo pair. You can download it from the Hub,
 calibench-vi/datasets, with no account.
 
 ## 1. Pick a board type
+
+Hollow-coded dots 12×7
+
+Size-coded dots 10×6
+
+Size-coded dots 12×7
+
+Size-coded dots 20×11
 
 AprilGrid 6×6
 
@@ -1330,66 +1338,78 @@ Circle grid 5×7
 
 Circle grid 5×7, big dots
 
-Size-coded dots 10×6
-
-Size-coded dots 12×7
-
-Size-coded dots 20×11
-
-Hollow-coded dots 12×7
-
 These are the nine boards we tested. Each calibrated the same stereo camera to nearly the same result, and a
 360° camera separates them: see Calibration boards compared for the numbers. You can
-download every one in section 5, or draw your own with one command. A ChArUco
-config is shown below.
+download every one in section 5, or draw your own with one command. Full
+configs are shown below for a hollow-coded board and a
+ChArUco board.
 
 Board | Works when partly in view | Points | Kalibr and Basalt can read it | On the stereo camera | On the 360° camera |
+Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved, agrees |
+Size-coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
+Size-coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
+Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
 AprilGrid 6×6 | yes | 144 tag corners | yes | solved | no valid result |
 ChArUco 14×9 | yes | 104 chessboard corners | no | solved | solved, agrees |
 Chessboard 10×7 | no | 54 corners | yes | solved | solved, disagrees |
 Circle grid 5×7 | no | 35 dot centres | no | solved | no valid result |
 Circle grid 5×7, big dots | no | 35 dot centres | no | solved | no valid result |
-Size-coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
-Size-coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
-Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
-Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved, agrees |
 
--
-One recording per board and camera. “No valid result” means that one recording did not give a usable
+- One recording per board and camera. “No valid result” means that one recording did not give a usable
 calibration. We have not found out whether the board, the recording or the solve is the cause.
 
--
-Coded dot boards need the next toolbox release. The other boards work with the versions in the
+- Coded dot boards need the next toolbox release. The other boards work with the versions in the
 downloads table.
 
--
-Which to pick:
+- The row order is our pick, see below. It does not follow the 360° column. On that camera the size-coded
+12×7 and the AprilGrid gave no valid result in the one recording we have, and the size-coded 10×6 was not
+recorded there.
 
-- AprilGrid: still gives corners when part of it is out of view. Kalibr and Basalt read it too.
+### Which to pick
 
-- Chessboard: has to be fully in view in every frame.
+The order below is our pick, not a measured ranking. Where we have a second take of a board, it changes the
+result as much as a change of board does: see Calibration boards compared.
 
-- ChArUco: a chessboard with a marker in each white square. It gives chessboard corners and still works
-when part of it is out of view. Kalibr and Basalt cannot read it, so pick another board if you want to compare
-with them.
+- Hollow-coded dots 12×7, on a screen: our first pick.
 
-- Circle grid: each point comes from a whole dot’s edge, so its points are very precise, and it shows well on
-a screen. Like the chessboard it has to be fully in view.
+- Why: every dot has the same size, so the board has no step between two kinds of dot. It works when
+only part of the board is in view.
 
-- Coded dot boards: a grid of dots that also says which dot is which, so it gives dot centres and still works
-when part of it is out of view. A size-coded board uses two dot sizes; a hollow-coded board uses dots
-of one size, some with a white hole.
+- Needs the next toolbox release. With MVIS 0.5.2, use an AprilGrid.
+
+- Kalibr and Basalt cannot read it.
+
+- Tested on a screen only, in this one size. A printed one is not tested.
+
+- From rendered images, not measured on a camera: move steadily, use a short exposure and keep the dots
+small in the image. Blur can break a ring, and a bright reflection in a solid dot can read as a hole.
+
+- Not shown to be more accurate than the other boards.
+
+- Size-coded dots. Two dot sizes carry the code. Take it if you cannot move steadily or the screen has glare
+(from rendered images, not measured on a camera). It needs the next toolbox release too, and Kalibr and Basalt
+cannot read it.
+
+- AprilGrid. It works in every released version, still gives corners when part of it is out of view, and
+Kalibr and Basalt read it. Take it today on MVIS 0.5.2, to compare tools, or if you own a printed one.
+
+- ChArUco, then an ArUco grid: the other tag boards. A ChArUco board is a chessboard with a marker in each
+white square. It gives chessboard corners and still works when part of it is out of view. Kalibr and Basalt
+cannot read it.
+
+- Chessboard, then a circle grid. Both have to be fully in view in every frame. A circle grid takes each
+point from a whole dot’s edge and shows well on a screen.
 
 Each board type needs these fields. The figures below show what each one measures.
 
 Board | board_type | Required fields |
-AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (gap ÷ tag size), tag_family |
-Chessboard | chessboard | rows, cols (inner corners), square_size (m) |
-ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict |
-Circle grid | dotboard | rows (rows of dots, odd), cols (dots per row), square_size (m), dot_diameter (m) |
-Size-coded dots | coded_dotboard | rows, cols, square_size (m), dot_diameter and dot_diameter_small (m), code |
 Hollow-coded dots | coded_dotboard | code_kind: hollow, rows, cols, square_size (m), dot_diameter and hole_diameter (m), code |
+Size-coded dots | coded_dotboard | rows, cols, square_size (m), dot_diameter and dot_diameter_small (m), code |
+AprilGrid | apriltag | rows, cols, tag_size (m), tag_spacing (gap ÷ tag size), tag_family |
+ChArUco | charuco | rows, cols (squares), square_size (m), marker_size (m), aruco_dict |
 ArUco grid | aruco | rows, cols, marker_size (m), marker_separation (m), aruco_dict |
+Chessboard | chessboard | rows, cols (inner corners), square_size (m) |
+Circle grid | dotboard | rows (rows of dots, odd), cols (dots per row), square_size (m), dot_diameter (m) |
 
 - A Kalibr target file: no config key reads one. Copy its values into the board: block, as in section 2.
 
@@ -1401,95 +1421,8 @@ Each figure shows a small board of one type. The block under it describes exactl
 
 blue counts: rows, cols orange sizes you measure, in metres purple names and codes that must match the print
 
-Jump to: AprilGrid · Chessboard · ChArUco · Circle grid ·
-Size-coded dots · Hollow-coded dots · ArUco grid
-
-#### AprilGrid
-
-config.yaml: the board in the figureboard:
-board_type: apriltag
-rows: 2
-cols: 3
-tag_size: 0.088 # metres
-tag_spacing: 0.3 # gap ÷ tag size
-tag_family: t36h11
-
-- tag_size is one tag’s black square, edge to edge, in metres. Measure it on your print.
-
-- tag_spacing is a ratio, not a length: the gap between two tags divided by the tag size. Here
-0.3 × 88 mm = 26.4 mm.
-
-- tag_family: t36h11 is the Kalibr AprilGrid, which has a 2-bit black border round each tag. Use t36h11b1
-for standard AprilTag 3 tags, which have a 1-bit border.
-
-#### Chessboard
-
-config.yaml: the board in the figureboard:
-board_type: chessboard
-rows: 3
-cols: 5
-square_size: 0.03 # metres
-
-- rows and cols count inner corners (the blue points, where four squares meet), not squares. This board
-has 6 × 4 squares, so cols: 5 and rows: 3.
-
-- square_size is the side of one square in metres.
-
-#### ChArUco
-
-config.yaml: the board in the figureboard:
-board_type: charuco
-rows: 4
-cols: 5
-square_size: 0.04 # metres
-marker_size: 0.03 # metres
-aruco_dict: DICT_5X5_250
-
-- rows and cols count squares, as board generators print them. (A chessboard counts inner corners.)
-
-- square_size and marker_size are in metres; the marker is smaller than the square.
-
-- aruco_dict must be the dictionary the board was printed with. A full example with a common layout is
-below.
-
-#### Circle grid
-
-config.yaml: the board in the figureboard:
-board_type: dotboard
-rows: 5
-cols: 3
-square_size: 0.02 # metres
-dot_diameter: 0.01 # metres
-
-- rows counts the rows of dots and must be odd, so the dots keep their order when the board is upside
-down. cols counts the dots in one row.
-
-- square_size is OpenCV’s spacing for this layout: the next row is square_size lower and shifted sideways
-by square_size. Two dots in the same row are therefore 2 × square_size apart.
-
-- dot_diameter is in metres.
-
-#### Size-coded dots
-
-config.yaml: the board in the figureboard:
-board_type: coded_dotboard
-rows: 4
-cols: 6
-square_size: 0.03 # metres
-dot_diameter: 0.0192 # metres
-dot_diameter_small: 0.012 # metres
-code: |-
-101110
-000110
-000011
-010100
-
-- square_size is the distance between two neighbouring dot centres, across and down.
-
-- dot_diameter is the large dot, dot_diameter_small the small one. Both in metres.
-
-- code has one line per row of dots, top row first: 1 is a large dot, 0 a small one (the digits in the
-figure). Copy it from the config that comes with the board; do not type it.
+Jump to: Hollow-coded dots · Size-coded dots · AprilGrid ·
+ChArUco · ArUco grid · Chessboard · Circle grid
 
 #### Hollow-coded dots
 
@@ -1509,10 +1442,73 @@ code: |-
 
 - code_kind: hollow says every dot has the same size, dot_diameter.
 
-- In code, 1 is a ring: a dot with a round hole of hole_diameter in its middle. 0 is a solid dot. There is
-no dot_diameter_small.
+- square_size is the distance between two neighbouring dot centres, across and down. In metres, like
+dot_diameter and hole_diameter.
+
+- code has one line per row of dots, top row first. 1 is a ring: a dot with a round hole of
+hole_diameter in its middle. 0 is a solid dot (the digits in the figure). Copy the code from the config that
+comes with the board; do not type it.
 
 - The hole has to be between 0.3 and 0.7 of the dot. After printing, measure the hole too.
+
+- A full config: below.
+
+#### Size-coded dots
+
+config.yaml: the board in the figureboard:
+board_type: coded_dotboard
+rows: 4
+cols: 6
+square_size: 0.03 # metres
+dot_diameter: 0.0192 # metres
+dot_diameter_small: 0.012 # metres
+code: |-
+101110
+000110
+000011
+010100
+
+- Differs from the hollow-coded board in the code only: no code_kind, and no hole_diameter.
+
+- dot_diameter is the large dot, dot_diameter_small the small one. Both in metres.
+
+- In code, 1 is a large dot and 0 a small one. square_size and the rule “copy the code, do not type it”
+are the same.
+
+#### AprilGrid
+
+config.yaml: the board in the figureboard:
+board_type: apriltag
+rows: 2
+cols: 3
+tag_size: 0.088 # metres
+tag_spacing: 0.3 # gap ÷ tag size
+tag_family: t36h11
+
+- tag_size is one tag’s black square, edge to edge, in metres. Measure it on your print.
+
+- tag_spacing is a ratio, not a length: the gap between two tags divided by the tag size. Here
+0.3 × 88 mm = 26.4 mm.
+
+- tag_family: t36h11 is the Kalibr AprilGrid, which has a 2-bit black border round each tag. Use t36h11b1
+for standard AprilTag 3 tags, which have a 1-bit border.
+
+#### ChArUco
+
+config.yaml: the board in the figureboard:
+board_type: charuco
+rows: 4
+cols: 5
+square_size: 0.04 # metres
+marker_size: 0.03 # metres
+aruco_dict: DICT_5X5_250
+
+- rows and cols count squares, as board generators print them. (A chessboard counts inner corners.)
+
+- square_size and marker_size are in metres; the marker is smaller than the square.
+
+- aruco_dict must be the dictionary the board was printed with. A full example with a common layout is
+below.
 
 #### ArUco grid
 
@@ -1528,6 +1524,84 @@ aruco_dict: DICT_6X6_250
 two markers. Both in metres.
 
 - aruco_dict must be the dictionary the board was printed with.
+
+#### Chessboard
+
+config.yaml: the board in the figureboard:
+board_type: chessboard
+rows: 3
+cols: 5
+square_size: 0.03 # metres
+
+- rows and cols count inner corners (the blue points, where four squares meet), not squares. This board
+has 6 × 4 squares, so cols: 5 and rows: 3.
+
+- square_size is the side of one square in metres.
+
+#### Circle grid
+
+config.yaml: the board in the figureboard:
+board_type: dotboard
+rows: 5
+cols: 3
+square_size: 0.02 # metres
+dot_diameter: 0.01 # metres
+
+- rows counts the rows of dots and must be odd, so the dots keep their order when the board is upside
+down. cols counts the dots in one row.
+
+- square_size is OpenCV’s spacing for this layout: the next row is square_size lower and shifted sideways
+by square_size. Two dots in the same row are therefore 2 × square_size apart.
+
+- dot_diameter is in metres.
+
+### Example: a hollow-coded board
+
+The tested 12 × 7 board for a 2560 × 1440 monitor (download; needs the next toolbox
+release). The file that comes with the image holds this block:
+
+config.yaml
+board :
+
+board_type : coded_dotboard
+
+code_kind : hollow
+
+rows : 7
+
+cols : 12
+
+square_size : 0.0489038 # metres, dot centre to dot centre
+
+dot_diameter : 0.0315158 # metres
+
+hole_diameter : 0.0157579 # metres
+
+code : |-
+
+101110001001
+
+000110011000
+
+000011000110
+
+010100101111
+
+010000010101
+
+011111111101
+
+111000100011
+
+- These sizes are for our monitor (0.2717 mm per pixel). Show the image at 100 %, full screen, and measure
+yours as in section 5.
+
+- Ruler check: from the centre of the top-left dot to the centre of the top-right dot is 537.9 mm on our
+monitor, and 293.4 mm down to the bottom-left dot. The three corner rings carry small crosses in their holes
+to measure from.
+
+- Which dot is which: MVIS numbers the dots row by row from the top-left, 0 to 83. It reads a dot’s number
+from the rings and solid dots around it, so part of the board is enough.
 
 ### Example: a ChArUco board
 
@@ -1598,7 +1672,8 @@ tag_family : t36h11
 
 Measure the printed board
 Print at 100 % and measure one tag with calipers. If it differs from tag_size, every translation in the
-rig scales by the same factor. No residual shows this error.
+rig scales by the same factor. No residual shows this error. On a dot board, measure the two ruler-check
+distances its config names, across and down.
 
 ## 4. A board is never flat
 
@@ -1649,15 +1724,15 @@ You can show the board on a monitor. Each tested board comes as a full-screen im
 and as a PDF to print, with its MVIS config and, where Kalibr can read the board, a Kalibr config:
 
 Board | For a screen (2560 × 1440) | To print | Toolbox version |
+Hollow-coded dots 12×7 | image (PNG, 67 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 10×6 | image (PNG, 57 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 12×7 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 20×11 | image (PNG, 71 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 AprilGrid 6×6 | image (PNG, 66 KB) · MVIS config · Kalibr config | PDF (A3) · MVIS config · Kalibr config | 0.1.0 or later |
 ChArUco 14×9 | image (PNG, 91 KB) · MVIS config | PDF (A3) · MVIS config | 0.3.0 or later |
 Chessboard 10×7 | image (PNG, 41 KB) · MVIS config · Kalibr config | PDF (A4) · MVIS config · Kalibr config | 0.1.0 or later |
 Circle grid 5×7 | image (PNG, 34 KB) · MVIS config | PDF (A4) · MVIS config | 0.5.0 or later |
 Circle grid 5×7, big dots | image (PNG, 50 KB) · MVIS config | PDF (A4) · MVIS config | 0.5.0 or later |
-Size-coded dots 10×6 | image (PNG, 57 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Size-coded dots 12×7 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Size-coded dots 20×11 | image (PNG, 71 KB) · MVIS config | PDF (A3) · MVIS config | next release |
-Hollow-coded dots 12×7 | image (PNG, 67 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 
 - The text line on each image: a small grey line in the margin names OpenMVIS, this guide, the board in
 pixels and the config file that goes with the image. It lies outside the pattern. In 600 rendered views per
@@ -1673,25 +1748,25 @@ The toolbox ships four more coded dot boards in other sizes. We have not recorde
 was only checked on rendered images, where the detector found every dot. They are not in
 Calibration boards compared.
 
-Size-coded dots 15×8
-
 Hollow-coded dots 20×11
 
 Hollow-coded dots 15×8
 
 Hollow-coded dots 10×6
 
+Size-coded dots 15×8
+
 Board | For a screen (2560 × 1440) | To print | Toolbox version |
-Size-coded dots 15×8 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 Hollow-coded dots 20×11 | image (PNG, 95 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 Hollow-coded dots 15×8 | image (PNG, 81 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 Hollow-coded dots 10×6 | image (PNG, 72 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Size-coded dots 15×8 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
 
 Board | Command that draws its screen image and config |
-Size-coded dots 15×8 | mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875 |
 Hollow-coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 --name coded_dotboard_hollow_20x11_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
 Hollow-coded dots 15×8 | mvis board make coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 --name coded_dotboard_hollow_15x8_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
 Hollow-coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 --name coded_dotboard_hollow_10x6_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 15×8 | mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875 |
 
 - Which size: more dots give more points per frame, and smaller dots that a camera has to see from closer.
 Pick the size whose dots stay clearly visible at your working distance.
@@ -1705,15 +1780,15 @@ mvis board make draws the same images, or a board for your own screen or paper s
 next to it. It comes with the next toolbox release (after 0.5.2).
 
 Board | Command that draws its screen image and config |
+Hollow-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 --name coded_dotboard_hollow_12x7_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84 --screen 2560x1440 --mm-per-px 0.2716875 |
+Size-coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48 --screen 2560x1440 --mm-per-px 0.2716875 |
 AprilGrid 6×6 | mvis board make apriltag --cols 6 --rows 6 --screen 2560x1440 --mm-per-px 0.2716875 |
 ChArUco 14×9 | mvis board make charuco --cols 14 --rows 9 --screen 2560x1440 --mm-per-px 0.2716875 |
 Chessboard 10×7 | mvis board make chessboard --cols 10 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875 |
 Circle grid 5×7 | mvis board make dotboard --cols 5 --rows 7 --screen 2560x1440 --mm-per-px 0.2716875 |
 Circle grid 5×7, big dots | mvis board make dotboard --cols 5 --rows 7 --spacing-px 191 --dot-px 172 --bold-marks --name dotboard_5x7_big_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
-Size-coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875 |
-Size-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84 --screen 2560x1440 --mm-per-px 0.2716875 |
-Size-coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48 --screen 2560x1440 --mm-per-px 0.2716875 |
-Hollow-coded dots 12×7 | mvis board make coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 --name coded_dotboard_hollow_12x7_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
 
 - Another screen: change --screen to your resolution and give your pixel pitch with --mm-per-px. Without
 the pitch, the config says its sizes are not measured.
@@ -12437,6 +12512,19 @@ is 1.00 to 1.01, not 1.05 to 1.06. If you downloaded the recordings before this 
 stereo camera’s rolling-shutter colour camera: focal length, principal point, distance to the left camera,
 time offset and error.
 
+## Board guide: our pick comes first (2026-12-30)
+
+- Order: Set up the calibration board now lists hollow-coded dots first,
+then size-coded dots, then the AprilGrid, then the other boards. This is our pick for the boards’ design, not a
+ranking: the comparison does not show one board to be more accurate.
+
+- Limits stated with the pick: coded dot boards need the next toolbox release (with MVIS 0.5.2, use an
+AprilGrid), Kalibr and Basalt cannot read them, and the hollow-coded board is tested on a screen only.
+
+- New example: a full config for the hollow-coded 12×7 board.
+
+- FAQ: “Which board should I use” follows the same order, and its 360° sentence now matches the comparison.
+
 ## Board guide: four more coded dot boards to download (2026-12-30)
 
 - More sizes: Set up the calibration board adds
@@ -13312,17 +13400,19 @@ Why calibrate the board shape.
 
 ### Which board should I use: AprilGrid, chessboard, ChArUco or circle grid?
 
-Answer: an AprilGrid, unless you have a reason not to. It may run partly
-off the image, so you can fill the corners; a chessboard must stay whole in
-view.
+Answer: our first pick is the hollow-coded dot board, shown on a screen, then the size-coded dot board, then
+an AprilGrid. That order is our pick for the boards’ design, not a measured ranking. Coded dot boards need the
+next toolbox release: with MVIS 0.5.2, use an AprilGrid. Kalibr and Basalt read an AprilGrid and cannot read
+the coded dot boards. All three may run partly off the image, so you can fill the corners; a chessboard must stay
+whole in view.
 
-- Boards compared: on one wide-angle stereo camera, eight boards, from
-AprilGrid and ChArUco to chessboard and circle grids, gave the same
-calibration within the take-to-take spread. On the 360° camera only AprilGrid
-and ChArUco are solved so far. See Boards compared.
+- Boards compared: on one wide-angle stereo camera, the eight boards of one session and a ninth recorded
+later, from AprilGrid and ChArUco to chessboard, circle grids and coded dots, gave the same calibration within
+the take-to-take spread. On the 360° camera ChArUco, size-coded dots 20×11 and hollow-coded dots 12×7 agree; the
+AprilGrid has no valid result there in the one recording we have. See Boards compared.
 
 - Extras: apriltag for an AprilGrid, aruco for ChArUco; a chessboard
-needs none. Circle grids need MVIS 0.5.0 or later.
+needs none. Circle grids need MVIS 0.5.0 or later; coded dot boards need the next release.
 
 - Making and measuring a board: Board setup.
 
@@ -13629,6 +13719,9 @@ camera with wide lenses (about 150°) and one take per board, not a rule for a c
 The other five are not ruled out: we do not know yet if the board, the recording or the solve is the cause.
 
 - Coded dot boards need a development build. They are not in a release yet.
+
+- The board guide lists hollow-coded dots first. That is our pick for its design. This page does not show it
+to be more accurate.
 
 - How to make and measure a board: Board setup.
 
