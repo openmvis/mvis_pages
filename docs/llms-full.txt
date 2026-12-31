@@ -14703,6 +14703,398 @@ Observation Quality Matters: Robust Multi-Fisheye Calibration via Failure-Orient
 
 ---
 
+# Camera calibration algorithm | OpenMVIS
+
+URL: https://openmvis.com/concepts/camera-calibration-algorithm/
+
+## Calibration overview
+
+Camera-only calibration uses time-stamped images of a board with known dimensions.
+From views taken at different angles and distances, MVIS estimates each camera’s
+intrinsics and its pose relative to the board. With multiple cameras, it also
+estimates the fixed rotation and translation between them. No IMU data is needed.
+
+(a) Single-camera calibration
+
+(b) Multi-camera calibration
+
+One board corner seen from several viewpoints. In (a), one camera observes the same corner at three different times. In (b), two cameras share a fixed relative pose, even if their clocks differ.
+
+### What parameters are estimated?
+
+Let $B$ be the board frame and $C_0$ the reference camera.
+Each camera has one set of intrinsics for the whole recording.
+
+Parameter | Symbol | Meaning |
+Camera intrinsics | $\mathbf x_{C_{in}}$ | Focal lengths, principal point and model-specific distortion parameters. |
+Camera pose | ${}^{B}_{C}\mathbf T(t)$ | Position and orientation of camera $C$ in the board frame at time $t$. |
+Camera extrinsics | ${}^{C_0}_{C_i}\mathbf T$ | Fixed transform from camera $C_i$ to the reference camera $C_0$. |
+Time offset | $t_{d,i}$ | Time added to a timestamp on $C_i$ to express it on the reference clock. |
+Readout time | $t_{r,i}$ | Time to read one frame of a rolling-shutter camera. |
+
+Camera-to-camera extrinsics and clock offsets apply only to multi-camera rigs.
+Estimating clock offsets, readout times and board shape is optional.
+
+### Calibration objective
+
+The camera model predicts where
+each board corner should appear in the image. The difference between the
+detected and predicted pixel positions is the reprojection error.
+
+MVIS starts with an initial estimate and refines the parameters over all
+observed corners. The basic visual objective is a weighted nonlinear
+least-squares problem.
+
+$\hat{\mathbf x} =
+\underset{\mathbf x}{\arg\min}
+\sum_{i,j,k}
+\left\|
+\mathbf z_{C_i}^{j,k} - \mathbf h_{C_i}^{j,k}(\mathbf x)
+\right\|_{\mathbf Q_{C_i}^{-1}}^2$
+
+- $\mathbf x$ contains the camera poses and calibration parameters being estimated.
+
+- $\mathbf z_{C_i}^{j,k}$ is the detected pixel of corner $k$ in frame $j$ of camera $i$.
+
+- $\mathbf h_{C_i}^{j,k}(\mathbf x)$ predicts that pixel from the current estimate.
+
+- $\mathbf Q_{C_i}$ is the pixel noise covariance. Its inverse weights the error.
+
+MVIS also uses a Huber loss to reduce the influence of outliers and
+priors to constrain the solution.
+
+## Visual measurements
+
+### Feature extraction
+
+Each detected corner has an ID. On an AprilGrid or an ArUco grid, the tag ID
+and the corner’s position on that tag identify a single point on the
+board.
+On a chessboard, the row and column serve the same purpose.
+
+The board layout gives the 3D coordinates of corner $k$. The detector gives
+its pixel coordinates in frame $j$ of camera $C_i$.
+
+${}^B\mathbf p_k =
+\begin{bmatrix}X_k\\Y_k\\Z_k\end{bmatrix}
+\;\longleftrightarrow\;
+\mathbf z_{C_i}^{j,k} =
+\begin{bmatrix}u_{i,j,k}\\v_{i,j,k}\end{bmatrix}$
+The same corner can appear at a different pixel in every frame. The known
+spacing between corners sets the physical scale of the calibration.
+
+### Reprojection error
+
+The current pose places the corner in the camera frame. The
+forward model then predicts its
+pixel position. Subtract that prediction from the detection to get a
+two-dimensional residual.
+
+$\mathbf r_{C_i}^{j,k} =
+\mathbf z_{C_i}^{j,k} - \mathbf h_{C_i}^{j,k}(\mathbf x)$
+The residual points from the predicted pixel to the detected pixel.
+Its length $e_{i,j,k}=\lVert\mathbf r_{C_i}^{j,k}\rVert_2$ is the error in pixels.
+
+(a) From board to image
+
+(b) Image detail in pixels
+
+Reprojecting one corner. The ring is the predicted pixel. The detector places corner $k$ four pixels to the right and three pixels lower. The residual is $[4,3]^\top$ px and its length is $5$ px.
+
+## Camera initialisation
+
+MVIS first estimates each camera’s intrinsics, then uses them to find a
+starting pose for each frame. The lens model determines how the first
+estimate is obtained.
+
+### Pinhole cameras
+
+For Radtan, MVIS uses OpenCV’s implementation
+of Zhang’s method. Consider a flat board with $Z_k=0$. In the ideal pinhole
+model, a single matrix, the homography $\mathbf H_j$, maps board
+coordinates to image coordinates up to a scale $s$.
+
+$s\begin{bmatrix}u\\v\\1\end{bmatrix}
+=
+\underbrace{\mathbf K
+\begin{bmatrix}\mathbf r_1 & \mathbf r_2 & \mathbf t\end{bmatrix}}_{\mathbf H_j}
+\begin{bmatrix}X_k\\Y_k\\1\end{bmatrix}$
+Here $\mathbf r_1$ and $\mathbf r_2$ are the first two columns of the
+board-to-camera rotation, and $\mathbf t$ is its translation. Tilting the
+board changes $\mathbf H_j$ while the intrinsic matrix
+$\mathbf K$ stays the same. The different views constrain that one matrix.
+
+How to recover the intrinsic matrix from several views
+Fit one homography per view. For each matched pair, write
+$\mathbf q=[X_k,Y_k,1]^\top$ and $\mathbf u=[u,v,1]^\top$.
+The cross product $\mathbf u\times(\mathbf H_j\mathbf q)=\mathbf 0$
+eliminates $s$ and gives two independent linear equations. Stack the
+equations for the view and use the right singular vector with the smallest
+singular value to recover $\mathbf H_j$ up to scale.
+Use the rotation constraints. Let $\mathbf h_1,\mathbf h_2,\mathbf h_3$
+be the columns of one homography. Define the symmetric matrix
+$\mathbf B=\mathbf K^{-\top}\mathbf K^{-1}$. The first two rotation columns
+are perpendicular and have equal length, so each view gives two constraints.
+$\begin{aligned}
+\mathbf h_1^\top\mathbf B\mathbf h_2 &= 0,\\
+\mathbf h_1^\top\mathbf B\mathbf h_1 &=
+\mathbf h_2^\top\mathbf B\mathbf h_2.
+\end{aligned}$Recover the intrinsics. Collect the six independent entries of $\mathbf B$
+in $\mathbf b$. Stacking both constraints from each view gives a linear
+system $\mathbf V\mathbf b=\mathbf 0$. With at least three sufficiently
+different board orientations, the right singular vector for the smallest
+singular value of $\mathbf V$ determines $\mathbf B$ up to scale. Choose the sign that makes
+$\mathbf B$ positive definite. A Cholesky factorisation $\mathbf B=\mathbf U^\top\mathbf U$ gives
+$\mathbf K$ from $\mathbf U^{-1}$ after normalising $K_{33}$ to one.
+Recover a pose. The columns of $\mathbf K^{-1}\mathbf H_j$ give
+$\mathbf r_1$, $\mathbf r_2$ and $\mathbf t$ up to a common scale.
+Normalise the rotation columns, choose the sign that puts the board in
+front of the camera and form $\mathbf r_3=\mathbf r_1\times\mathbf r_2$.
+With noisy data, project the resulting matrix onto the nearest rotation.
+The subsequent fit accounts for lens distortion.
+
+### Wide-angle cameras
+
+MVIS uses the same vanishing-point method to initialise the focal length for
+KB4 and equidistant,
+FOV, Double Sphere,
+EUCM and UCM.
+
+It fits circles to the images of parallel rows or columns of board corners.
+Two fitted circles can intersect at two vanishing points
+$\mathbf v_1$ and $\mathbf v_2$.
+
+The two points represent opposite directions along the same line.
+Under the equidistant approximation, their angular separation of $\pi$
+radians gives a focal length estimate in pixels.
+
+$f_0 \approx \frac{\lVert\mathbf v_1-\mathbf v_2\rVert_2}{\pi}$
+MVIS takes the median of valid estimates and starts the principal point
+at the image centre. The remaining initial values depend on the lens model.
+
+(a) Pinhole · Zhang’s method
+
+(b) Fisheye · Vanishing points
+
+Initialising the intrinsics. Each view of the board gives a homography $\mathbf H_j$ that constrains the same $\mathbf K$. For a fisheye lens, the distance $d$ between the two vanishing points gives a starting estimate of the focal length.
+
+For Omni-Radtan,
+MVIS also estimates $\xi$, which sets the position of the projection centre.
+It uses singular value decomposition (SVD) to fit a conic to each visible
+row of board corners and takes the median of the resulting focal length
+estimates. If none are valid, it uses the vanishing-point estimate when available.
+
+For each candidate value of $\xi$, MVIS adjusts the focal length, back-projects
+the corners to estimate the board pose and reprojects them into the image.
+It keeps the pair of values with the lowest mean reprojection error.
+
+### Camera pose from board corners
+
+Given a camera model, the perspective-n-point (PnP) algorithm estimates the
+board-to-camera transform from the 3D–2D matches in one frame. Its inverse
+is the camera pose ${}^B_C\mathbf T$ used here.
+
+For Radtan, RANSAC fits candidate poses to small subsets of corners and
+checks how many of the remaining observations agree. For wide-angle models such as KB4,
+MVIS back-projects pixels to
+bearing rays for the pose estimate. Frames with too few usable corners or
+unreliable poses can drop out before refinement.
+
+## Single-camera optimisation
+
+### One lens, many poses
+
+PnP estimates each pose separately. MVIS now fits all views of one camera
+together. With $N$ frames, the basic state is
+
+$\mathbf x =
+\left\{\mathbf x_{C_{in}},\
+{}^B_C\mathbf T(t_1),\ldots,{}^B_C\mathbf T(t_N)\right\}.$
+A change in focal length affects every view. A change in one pose affects
+only observations that use that pose. The Levenberg–Marquardt (LM)
+algorithm iteratively adjusts the lens parameters and poses to reduce the
+reprojection error. If board shape estimation is
+enabled, the fit also refines each corner’s height above or below the
+nominal board plane.
+
+### Rolling-shutter calibration
+
+A global shutter exposes all rows at the same time. With a
+rolling shutter, the camera can
+move between the first and last rows. In a camera-only run, the frame
+timestamp $t_C$ refers to the top row. A corner measured at row $m$,
+counting from zero in an image of height $M$, has capture time
+
+$t=t_C+\frac{m}{M}t_r.$
+Given two poses at $t_a$ and $t_b$ that bracket $t$, the fraction of the
+interval elapsed is $\lambda=(t-t_a)/(t_b-t_a)$. MVIS interpolates the
+rotation on $\mathrm{SO}(3)$ and the camera position along a straight line.
+
+$\begin{aligned}
+\mathbf R(t) &= \mathbf R_a\,\mathrm{Exp}\!\left(
+\lambda\,\mathrm{Log}(\mathbf R_a^\top\mathbf R_b)\right),\\
+\mathbf p(t) &= (1-\lambda)\mathbf p_a+\lambda\mathbf p_b.
+\end{aligned}$
+(a) Global shutter
+
+(b) Rolling shutter
+
+From image row to camera pose. Here $M=480$, the frame starts at $t_C=t_a$, and $t_b-t_a=20$ ms. In (a), all three corners use pose $a$. In (b), a 16 ms readout places rows 0, 120 and 360 at $\lambda=0$, $0.2$ and $0.6$ along the same motion.
+
+MVIS can estimate $t_r$ along with the intrinsics and poses. Changing $t_r$
+moves the sampling time of every row below the first. If the camera and
+board stay still, all these poses coincide and the images cannot constrain
+the readout time.
+
+For a single camera, the solve ends here. For multiple cameras,
+each camera’s refined trajectory provides the starting point for alignment.
+
+## Multi-camera initialisation
+
+Each camera on a rigid rig records the motion in its own coordinate frame
+and on its own clock. The reference camera $C_0$ sets the spatial and time
+origins for the rig.
+
+### Temporal alignment
+
+For the same physical instant, the two clocks satisfy
+
+$t_{C_0}=t_{C_i}+t_{d,i}.$
+Time offset estimation is optional. When enabled, MVIS compares angular speed
+signals from the individual pose tracks. It can also derive a rotation
+signal from homographies between successive images. Cross-correlation
+finds the shift that brings the motion peaks into alignment.
+
+A nearly constant signal gives little evidence for a particular shift.
+Repeating the same motion can produce several equally plausible shifts.
+For synchronised cameras, the offset can stay fixed at zero.
+
+### Spatial alignment
+
+At a common time $t$, the board provides a shared coordinate frame.
+The transform from $C_i$ to $C_0$ is
+
+${}^{C_0}_{C_i}\mathbf T =
+\left({}^{B}_{C_0}\mathbf T(t)\right)^{-1}
+{}^B_{C_i}\mathbf T(t).$
+Each matched pair of poses gives an estimate of the same rigid transform.
+MVIS combines estimates across the recording, first fitting the relative
+rotation and then the translation, while rejecting inconsistent matches.
+
+(a) Align the clocks
+
+(b) Recover the relative pose
+
+Matching the same motion. The same turn peaks at 40 ms on $C_1$ and 60 ms on $C_0$, so $t_{d,1}=+20$ ms. At a common time, the two poses relative to board $B$ determine the transform from $C_1$ to $C_0$.
+
+## Joint optimisation
+
+### Shared trajectory
+
+After alignment, one reference trajectory describes the motion of the
+whole rig. Combining it with the fixed extrinsics gives the pose of
+any camera at time $t$.
+
+${}^B_{C_i}\mathbf T(t)=
+{}^B_{C_0}\mathbf T(t)\,{}^{C_0}_{C_i}\mathbf T$
+
+### Multi-camera reprojection
+
+For a corner on row $m$ of camera $C_i$, first express its capture time
+on the reference clock.
+
+$t=t_{C_i}+t_{d,i}+\frac{m}{M}t_{r,i}$
+The clock offset shifts every row by the same amount. The readout
+term varies within the frame. A global shutter has $t_{r,i}=0$,
+and the reference camera has $t_{d,0}=0$.
+
+In this example, the timestamp on $C_1$ is 40 ms. Adding the 20 ms clock
+offset places the first row at 60 ms on $C_0$. The camera reads 480 rows
+in 16 ms. Move the slider to see which pose MVIS uses for each row.
+
+Row $m$ on $C_1$ 360 Frame time on $C_1$ 40 ms
+Clock offset $t_{d,1}$+20 ms
+Row delay $(m/M)t_{r,1}$+12.00 ms
+Capture time on $C_0$ 72.00 ms
+
+Two cameras on one trajectory. The grey pairs show the rig at the ends of the interval. The blue rays show the views of the same board corner at the selected time. The cameras keep the same relative pose as the rig moves.
+
+MVIS interpolates the reference pose at $t$, applies the fixed extrinsics
+and projects the corner with camera $C_i$‘s own lens model. A single
+pixel residual can therefore constrain the timing, the relative pose
+and the lens parameters together.
+
+### Joint objective
+
+The solve combines the observations from all cameras with a robust
+loss $\rho$ and a cost $E_{\mathrm{prior}}$ for the priors.
+
+$\min_{\mathbf x}
+\sum_{i,j,k}\rho\!\left(
+\left\|\mathbf r_{C_i}^{j,k}\right\|^2_{\mathbf Q_{C_i}^{-1}}
+\right)+E_{\mathrm{prior}}$
+
+Quantity | How it enters the solve |
+Intrinsics and distortion | One set per camera, shared across frames. |
+Extrinsics | One fixed transform per non-reference camera. |
+Clock offset | One per non-reference camera, if enabled. |
+Readout time | One per rolling-shutter camera, estimated or held fixed. |
+Trajectory | One sequence of reference poses for the entire rig. |
+Board shape | Optional corner heights shared across all views and cameras. |
+
+The calibration graph
+shows when each quantity enters the solve.
+
+## Robustness and outlier rejection
+
+### Robust loss
+
+A misplaced corner can pull the entire fit towards it. During both
+single-camera and joint optimisation, MVIS applies a Huber loss to
+each corner’s two-dimensional residual.
+
+Let $e=\lVert\mathbf r\rVert_{\mathbf Q^{-1}}$ be the residual length
+after accounting for pixel noise. With threshold $\delta$, the loss is
+
+$L_\delta(e)=
+\begin{cases}
+\tfrac12 e^2 & e\le\delta,\\[3pt]
+\delta(e-\tfrac12\delta) & e>\delta.
+\end{cases}$
+In the joint objective, $\rho(e^2)=L_\delta(e)$. A large residual still
+contributes to the fit, but its influence is limited.
+
+(a) Squared loss and Huber loss
+
+(b) A corner with a large residual
+
+Downweighting and rejection. Beyond $\delta$, the Huber loss grows linearly, so a large residual has less influence on the fit. If MVIS rejects that corner, the next solve omits its observation.
+
+### Outlier rejection and re-optimisation
+
+After the first multi-camera joint solve, MVIS can remove unreliable
+observations and solve again.
+
+- Check frames. For each camera, reject frames with an unusually high
+median reprojection error.
+
+- Check corners. In the remaining frames, discard individual observations
+with excessive errors or invalid projections. Drop frames left with too
+few usable corners.
+
+- Refit. Start from the first joint solution and optimise the retained
+observations.
+
+- Validate. Keep the first solution if too little data remains, the
+intrinsics become implausible or the fit deteriorates substantially.
+
+The camera-only calibration guide
+shows how to read the final reprojection errors alongside the motion and
+image coverage in the recording.
+
+
+---
+
 # Auxiliary IMU factor | OpenMVIS
 
 URL: https://openmvis.com/concepts/camera-imu-math/aux-imu/
