@@ -8352,40 +8352,241 @@ estimate.board_points: true, MVIS solves one height $h_m$ per corner.
 
 URL: https://openmvis.com/concepts/camera-model/
 
-Use this page to pick the camera model for each camera in your rig, and to see
-the exact equations MVIS uses.
+A camera model maps a 3D point in the camera frame to a pixel.
+Compare the eight models or
+choose one for your lens. Cameras in the same rig can use
+different models.
 
-A camera model $\Pi$ maps a 3D point $\mathbf{P} = [X\ Y\ Z]^\top$ in the camera
-frame $\{C_i\}$ to a pixel $[u\ v]^\top$: a projection plus a lens distortion.
-Symbols follow Notation & glossary.
+### Forward projection
 
-Each model lives in one class under
-src/mvis/camera/.
-The class holds the projection, its Jacobians (the derivatives the optimiser
-uses) and the unprojection. So every model works:
+Suppose a camera observes a corner of a calibration board.
+The state $\mathbf x$ includes the corner position, camera pose and intrinsics.
+The model $\mathbf h_C$ predicts a pixel $[u,v]^\top$ from this state.
+The observation $\mathbf z_C$ also includes measurement noise $\mathbf n_C$.
 
-- in camera-only and camera–IMU calibration;
+$\mathbf z_C=\mathbf h_C(\mathbf x)+\mathbf n_C$
+All eight models share this observation equation. For a pinhole camera,
+the prediction combines projection $\mathbf h_p$ with distortion and
+pixel mapping $\mathbf h_d$.
 
-- with a calibration board of known corner positions, and in feature mode,
-where the corners’ 3D positions are not given and are solved as well
-(example: VI-Rig 4 IMUs + 3 cams, ArUco);
+$\begin{aligned}
+\mathbf h_C(\mathbf x)
+&= \mathbf h_d(\mathbf z_n,\mathbf x_{C_{in}})\\
+&= \mathbf h_d\big(\mathbf h_p({}^{C}\mathbf p_f),\mathbf x_{C_{in}}\big)
+\end{aligned}$
+Evaluate these functions from the 3D corner to the pixel.
 
-- mixed across cameras in one rig.
+-
+Transform. Express the global point ${}^{G}\mathbf p_f$ in the camera frame.
 
-## The eight models
+$\begin{aligned}
+{}^{C}\mathbf p_f
+&=\mathbf h_t({}^{C}_{G}\mathbf R,{}^{G}\mathbf p_C,{}^{G}\mathbf p_f)\\
+&={}^{C}_{G}\mathbf R\big({}^{G}\mathbf p_f-{}^{G}\mathbf p_C\big)
+\end{aligned}$
+Here ${}^{G}\mathbf p_C$ is the camera centre and ${}^{C}_{G}\mathbf R$
+rotates vectors from the global frame into the camera frame.
 
-Model | Config value | Origin | Distortion coefficients, in file order | Suits |
-Pinhole + radial-tangential | radtan | Brown–Conrady | k1 k2 p1 p2 | Normal lenses |
-Kannala–Brandt KB4 | kb4 (also fisheye, kannala_brandt) | Kannala–Brandt, $\theta$ from atan2 | k1 k2 k3 k4 | Fisheye, including corners past 90° |
-Equidistant | equidistant | Kannala–Brandt on $X/Z, Y/Z$ | k1 k2 k3 k4 | Fisheye with every corner under 90° |
-FOV | fov | Devernay–Faugeras | omega | Wide-angle, one parameter |
-UCM | ucm | Unified model (Mei), $\alpha$ form | alpha | Very wide field of view; Kalibr omni / none |
-Omni + radtan | omni_radtan | Mei, experimental | xi k1 k2 p1 p2 | Catadioptric, ultra-wide |
-EUCM | eucm | Khomutenko et al. | alpha beta | Very wide field of view |
-Double Sphere | double_sphere | Usenko et al. (Basalt) | xi alpha | Very wide field of view |
+-
+Project. For a point
+${}^{C}\mathbf p_f=[{}^{C}x_f,{}^{C}y_f,{}^{C}z_f]^\top$ in front of the
+camera, divide by its depth ${}^{C}z_f>0$ to obtain normalised coordinates.
 
-Every model shares the four intrinsics $f_u, f_v, c_u, c_v$ (fx fy cx cy).
-The distortion coefficients follow them.
+$\mathbf z_n=\mathbf h_p({}^{C}\mathbf p_f)
+=\begin{bmatrix}u_n\\v_n\end{bmatrix}
+=\frac{1}{{}^{C}z_f}\begin{bmatrix}{}^{C}x_f\\{}^{C}y_f\end{bmatrix}$
+
+-
+Map to pixels. Using the intrinsics
+$\mathbf x_{C_{in}}$, $\mathbf h_d$ applies lens distortion
+to get $(u_d,v_d)$, then scales and shifts these coordinates to $(u,v)$.
+
+The division by depth is specific to the pinhole step. A KB4
+fisheye camera uses the ray angle directly. UCM first maps the ray
+to a unit sphere.
+
+### Back-projection
+
+Where the calibrated model has a unique inverse, a single pixel determines
+a direction. Moving the corner along that ray leaves the pixel unchanged.
+In the camera frame, the corner position is the unit bearing
+${}^{C}\mathbf b_f$ multiplied by the range $r_f$.
+
+${}^{C}\mathbf p_f=r_f\,{}^{C}\mathbf b_f,\qquad
+\lVert{}^{C}\mathbf b_f\rVert=1,\quad r_f>0$
+The range $r_f$ is the distance from the camera centre. The depth
+${}^{C}z_f$ is the component of this displacement along the optical axis.
+
+Range $r_f$5.0 m Depth ${}^C z_f$2.50 m
+Horizontal offset ${}^C x_f$4.33 m
+Ratio $u_n={}^C x_f/{}^C z_f$1.732
+Pixel $(u,v)$(580, 240)
+
+One pixel, many possible ranges. Changing $r_f$ moves the corner along the 60° ray. The ratio $u_n$ stays constant, so the blue dot stays fixed. This ideal pinhole camera has $f_u=f_v=150$ px and $(c_u,c_v)=(320,240)$. Pixel values are rounded.
+
+How do we recover the bearing? For any of the eight models, first
+undo the pixel scaling and shift.
+
+$u_d=\frac{u-c_u}{f_u},\qquad v_d=\frac{v-c_v}{f_v}$
+For pinhole + Radtan, undo distortion to recover $(u_n,v_n)$.
+These coordinates give the ratios of the first two components of the
+3D point to its depth. Normalising the vector cancels the unknown depth
+and gives the unit bearing.
+
+$\begin{aligned}
+{}^{C}\mathbf p_f &= {}^{C}z_f [u_n,v_n,1]^\top \\[4pt]
+{}^{C}\mathbf b_f &= \frac{[u_n,v_n,1]^\top}{\sqrt{u_n^2+v_n^2+1}}
+\end{aligned}$
+For KB4, recover the ray angle $\theta$ from
+$\theta_d=\sqrt{u_d^2+v_d^2}$ on the valid branch of the polynomial.
+For UCM, lift the point back to the unit sphere.
+
+## Projection model
+
+A projection model maps a ray to a reference position $\mathbf z_n$
+in normalised image coordinates, before any distortion. For fixed
+projection parameters, only the ray direction ${}^{C}\mathbf b_f$ matters.
+
+$\mathbf z_n
+=\begin{bmatrix}u_n\\v_n\end{bmatrix}
+=\mathbf h_p({}^{C}\mathbf b_f)$
+The eight models differ in how $\mathbf h_p$
+maps a ray to the image. The three examples below use the same board,
+camera pose and focal length.
+
+Where does the same ray land? Let $\theta$ be its angle from the optical
+axis in radians. With $f_u=f_v=f$, the radius $r_d$ is the distance in
+pixels from the principal point to the blue dot.
+
+(a) Pinhole
+$r_d=f\tan\theta$
+260 px
+
+$(u,v)\approx(580,240)$
+
+(b) Equidistant
+$r_d=f\theta$
+157 px
+
+$(u,v)\approx(477,240)$
+
+(c) UCM
+$r_d=\dfrac{f\sin\theta}{\alpha+(1-\alpha)\cos\theta}$
+173 px
+
+$(u,v)\approx(493,240)$
+
+One board, three projections. The blue dot marks the same board point, 60° to the right of the optical axis. The ring marks $(c_u,c_v)=(320,240)$. Each image is $640\times480$ pixels with $f_u=f_v=150$ px. In (a) and (b) the radtan and KB4 coefficients are zero. In (c) $\alpha=0.5$.
+
+- Pinhole. The radius is proportional to $\tan\theta$.
+Straight lines stay straight.
+
+- Equidistant. Equal steps in angle give equal
+steps in radius. The outer grid lines curve even with all four KB4
+coefficients set to zero.
+
+- Sphere or ellipsoid. UCM projects the ray onto a unit sphere
+and views it from a shifted centre. EUCM uses an ellipsoid and
+Double Sphere uses two spheres.
+
+The three blue dots correspond to the same 60° ray. The different radii
+come from the choice of projection alone.
+
+## Distortion model
+
+Distortion describes how
+a lens shifts a point relative to its reference projection.
+The function $\mathbf h_d(\mathbf z_n,\mathbf x_{C_{in}})$ combines
+lens distortion with the final pixel mapping.
+
+$\mathbf z_n
+\xrightarrow{\text{distort}}
+\begin{bmatrix}u_d\\v_d\end{bmatrix}
+\xrightarrow{\text{scale and shift}}
+\begin{bmatrix}u\\v\end{bmatrix}$
+UCM, EUCM and Double Sphere use their
+shape parameters in the projection itself. They skip the distortion step, so
+$(u_d,v_d)=(u_n,v_n)$.
+
+For the other five models, compare the dashed and blue grids within
+each panel to see what one coefficient changes.
+
+(a) Radial
+$k_1=-0.17$
+(b) Tangential
+$p_2=0.06$
+(c) Angular
+$k_1=0.35$
+(d) FOV
+$\omega=1.4$
+
+One coefficient at a time. Dashed lines show the reference projection. Blue lines show the effect of the coefficient below each grid. In (c) the reference is already curved because it is equidistant. The other three start from a pinhole grid.
+
+- Radial and tangential. Radial distortion pulls points towards the
+centre (barrel) or pushes them outwards (pincushion). Tangential
+distortion shifts points asymmetrically when lens elements are off-centre.
+Radtan applies both effects after pinhole projection.
+Omni + radtan applies them after sphere projection.
+
+- Angular. KB4 and equidistant use the same
+four coefficients to adjust $\theta$ to $\theta_d$. The dashed grid
+in (c) uses the ideal equidistant projection, where $\theta_d=\theta$.
+
+- FOV. The parameter $\omega$ controls how the image radius
+changes with distance from the optical axis.
+
+## Intrinsic matrix
+
+All eight models use the same final step. The
+focal lengths $f_u,f_v$ scale
+the two coordinates into pixels. The
+principal point $(c_u,c_v)$
+sets the pixel where the optical axis meets the image.
+
+$\begin{bmatrix}u\\v\end{bmatrix}
+=
+\begin{bmatrix}f_u&0\\0&f_v\end{bmatrix}
+\begin{bmatrix}u_d\\v_d\end{bmatrix}
++\begin{bmatrix}c_u\\c_v\end{bmatrix}$
+This is the final step of $\mathbf h_d$. In homogeneous coordinates,
+the intrinsic matrix $\mathbf K$ performs the same operation.
+
+$\begin{bmatrix}u\\v\\1\end{bmatrix}
+=
+\underbrace{\begin{bmatrix}
+f_u & 0 & c_u\\
+0 & f_v & c_v\\
+0 & 0 & 1
+\end{bmatrix}}_{\mathbf{K}}
+\begin{bmatrix}u_d\\v_d\\1\end{bmatrix}$
+The full intrinsic vector $\mathbf x_{C_{in}}$ also includes the lens
+parameters. For Radtan it is
+
+$\mathbf x_{C_{in}} =
+[f_u,f_v,c_u,c_v,k_1,k_2,p_1,p_2]^\top$
+In the pinhole example, $u_d=\tan(60°)$ and $v_d=0$. With $f_u=f_v=150$
+and $(c_u,c_v)=(320,240)$, the blue dot lands at
+$u=150\tan(60°)+320\approx580$ and $v=240$.
+
+## The eight camera models
+
+Set distortion_model for each camera.
+This one setting selects the complete model. Follow a name to see its
+equations, diagrams and valid domain.
+
+Model | Projection | Distortion | Parameters | Suits |
+radtan | Pinhole | Radial + tangential | k1 k2 p1 p2 | Normal lenses |
+kb4 | Direct angle | KB polynomial | k1 k2 k3 k4 | Fisheye, even past 90° |
+equidistant | Pinhole to angle | KB polynomial | k1 k2 k3 k4 | Fisheye below 90° |
+fov | Pinhole | FOV | omega | Wide angle |
+ucm | Unit sphere | None | alpha | Ultra-wide |
+omni_radtan | Unit sphere | Radial + tangential | xi k1 k2 p1 p2 | Mirror systems |
+eucm | Ellipsoid | None | alpha beta | Ultra-wide |
+double_sphere | Two spheres | None | xi alpha | Ultra-wide |
+
+Parameters appear in file order after fx fy cx cy. None means the
+shape parameters control the projection without a separate distortion step.
+omni_radtan is experimental. Both fisheye and kannala_brandt select kb4.
 
 config.yaml
 cameras :
@@ -8394,170 +8595,227 @@ cameras :
 
 distortion_model : kb4
 
-## Projection equations
+Reading the equations. To keep the
+eight formulas short, write $(X,Y,Z)=({}^{C}x_f,{}^{C}y_f,{}^{C}z_f)$.
+Each model gives $(u_d,v_d)$ for the same pixel mapping.
 
-A pinhole’s image radius $f\tan\theta$ runs off to infinity as $\theta$ nears 90°, so a ray at or past 90° gets no
-pixel. kb4 makes the radius a polynomial in the angle. omni_radtan, eucm and double_sphere put the ray on a sphere
-and project it from a centre moved back along the axis.
+$u=f_u u_d+c_u,\qquad v=f_v v_d+c_v$
+Notation and configuration parameters
+The site notation uses $\Pi$ for the mapping from
+a camera-frame point to a pixel. The forward model
+$\mathbf h_C$ also accounts for the pose when the point is given in
+the global frame.
+In a configuration file, fx fy cx cy correspond to $f_u,f_v,c_u,c_v$.
+The model-specific parameters below follow the file names and order.
+For kb4 and equidistant, k1 through k4 are angular coefficients.
+For radtan and omni_radtan, k1 and k2 are radial coefficients,
+and p1 and p2 are tangential coefficients.
 
-In each model’s figure, (a) follows two rays, 45° and 100° off the axis, to the image and (b) shows the image
-radius, over the focal length at the axis, against the angle off the axis. The thin $\theta$ line in (b) is the
-equidistant ideal $r = f\theta$. We draw radtan with a normal lens and the fisheye models with their fits to one
-195° lens. Up to the lens edge their (b) curves nearly overlap: they differ in how they get there (a) and past the
-data.
+In each figure, (a) traces rays at 45° and 100° and (b) plots
+the image radius divided by the focal length at the axis. The dashed curve
+is the pinhole reference. KB4, Omni + radtan, EUCM and Double Sphere use
+fits to the same 195° lens. FOV and UCM use illustrative parameters.
 
-Each model ends with the same affine step from a normalised point
-$[m_x\ m_y]^\top$ to pixels:
+How MVIS handles points outside the valid domain
+A point outside the model’s domain has no pixel. MVIS excludes that corner
+from error statistics and from the camera–IMU cost. To keep a low error
+from hiding lost observations, it counts the dropped corners.
 
-$u = f_u\, m_x + c_u, \qquad v = f_v\, m_y + c_v$
-What differs is how $[m_x\ m_y]$ comes from $\mathbf{P}$.
-A point outside a model’s valid domain has no pixel. That corner is left out
-of the error statistics and, in camera–IMU, out of the cost. Left uncounted,
-it would make the error look smaller than it is. So the result counts dropped
-corners:
+- past_fold records a Kannala–Brandt corner past the fold.
 
-- past_fold: a Kannala–Brandt corner past the fold;
+- other_invalid covers other cases, such as $Z\leq 0$ for equidistant.
 
-- other_invalid: anything else, such as $Z \le 0$ under equidistant.
+### Radtan
 
-### radtan
+The Brown–Conrady model starts with a pinhole projection. The radial
+coefficients $k_1,k_2$ scale both coordinates by the same factor.
+The tangential coefficients $p_1,p_2$ add a direction-dependent shift.
 
 (a) How two rays reach the image
 
-(b) Image radius against incidence angle
+(b) Radius vs. incidence angle
 
-pinhole + radtan. A pinhole sends every ray through one centre onto a flat image, so a ray at angle $\theta$ lands at radius $f\tan\theta$ and straight lines stay straight. That radius runs off to infinity at 90°, so a ray at or past 90° gets no pixel (a). The radtan part scales the pinhole point by $1 + k_1 r^2 + k_2 r^4$ for a lens that bends lines a little, and $p_1, p_2$ shift it for lens elements slightly off centre. It holds only inside the field it was fitted on, here to the image corner at 54°; past it the curve runs away and crosses $\tan\theta$ at 63°.
+Pinhole + radtan. The open circle marks the pinhole position. Radial and tangential distortion move the point to the blue dot. The shaded band reaches the image corner at 54°. Beyond the fitted range the curve crosses $\tan\theta$ at 63°.
 
-Source: src/mvis/camera/pinhole_radtan.py (GTSAM Cal3DS2).
-
-$x = \frac{X}{Z},\quad y = \frac{Y}{Z},\quad r^2 = x^2 + y^2$
+$u_n = \frac{X}{Z},\quad v_n = \frac{Y}{Z},\quad r^2 = u_n^2+v_n^2$
 $\begin{aligned}
-m_x &= x\,(1 + k_1 r^2 + k_2 r^4) + 2 p_1 x y + p_2\,(r^2 + 2x^2) \\
-m_y &= y\,(1 + k_1 r^2 + k_2 r^4) + p_1\,(r^2 + 2y^2) + 2 p_2 x y
+d &= 1+k_1r^2+k_2r^4 \\
+u_d &= d u_n + 2p_1u_nv_n + p_2(r^2+2u_n^2) \\
+v_d &= d v_n + p_1(r^2+2v_n^2) + 2p_2u_nv_n
 \end{aligned}$
-Valid: $Z > 0$.
+Valid domain $Z>0$.
 
-### kb4 and equidistant
+Back to the comparison · pinhole_radtan.py (GTSAM Cal3DS2).
+
+### KB4 and equidistant
+
+Both models use the same Kannala–Brandt polynomial. KB4 measures the
+angle directly from the ray. equidistant first divides by $Z$ to get
+a point on the pinhole plane. This limits it to rays in front of the camera.
 
 (a) The angle becomes the radius
 
-(b) Image radius against incidence angle
+(b) Radius vs. incidence angle
 
-kb4. A fisheye lens is built so that the image radius grows about in step with the angle, $r \approx f\theta$. The kb4 model uses the angle itself: the arc (length $\theta$) is laid flat, then the polynomial $\theta_d = \theta(1 + k_1\theta^2 + k_2\theta^4 + k_3\theta^6 + k_4\theta^8)$ moves it to $\theta_d$, and the pixel sits at radius $f\theta_d$. So a ray at or past 90° still gets a pixel, and the four coefficients bend the straight line $r = f\theta$ to the real lens. The equidistant model uses the same polynomial but goes through the flat image first, so it stops at 90°.
+KB4 and equidistant. The 45° ray reaches the image with either model. Only KB4 can also follow the 100° ray shown here. The thin line in (b) is the ideal equidistant radius $f\theta$. The blue curve shows the fitted radius $f\theta_d$.
 
-Both use the Kannala–Brandt odd polynomial in the incidence angle $\theta$
-(the angle of the ray off the optical axis):
+Let $\rho=\sqrt{X^2+Y^2}$ be the distance from the optical axis. Each
+$k_i$ weights a successively higher odd power of $\theta$.
 
 $\theta_d = \theta\,(1 + k_1\theta^2 + k_2\theta^4 + k_3\theta^6 + k_4\theta^8)$
-$m_x = \frac{\theta_d}{\rho}\, X, \qquad m_y = \frac{\theta_d}{\rho}\, Y, \qquad \rho = \sqrt{X^2 + Y^2}$
-The two differ only in how they get $\theta$:
+$u_d = \frac{\theta_d}{\rho}\, X, \qquad v_d = \frac{\theta_d}{\rho}\, Y$
+On the optical axis ($\rho=0$, $Z>0$), both give $(u_d,v_d)=(0,0)$.
 
 Model | $\theta$ | Valid domain |
 kb4 | $\theta = \operatorname{atan2}(\rho, Z)$ | $0 \le \theta < \pi$ and $\theta$ below the first fold $\theta_f$ |
 equidistant | $\theta = \arctan(\rho / Z)$, after dividing by $Z$ | $Z > 0$, so $\theta < 90°$ |
 
-The first fold $\theta_f$ is the smallest $\theta > 0$ where
-$\mathrm{d}\theta_d / \mathrm{d}\theta = 1 + 3k_1\theta^2 + 5k_2\theta^4 + 7k_3\theta^6 + 9k_4\theta^8 = 0$
-($\pi$ when there is none). Past it, $\theta_d$ falls again and two rays share
-one pixel, so the inverse is no longer unique.
+The first fold $\theta_f$ is the smallest positive angle where
+$\mathrm{d}\theta_d/\mathrm{d}\theta=0$. If there is no such angle below
+$\pi$, use $\theta_f=\pi$. Once the radius starts decreasing, two different
+rays can reach the same pixel and back-projection becomes ambiguous.
 
-- Below 90° the two models give the same pixels for the same coefficients.
+- Below 90°, the same parameters give the same pixel wherever both models are valid.
 
-- At or past 90° only kb4 has a pixel. This is why fisheye means kb4
-(Why kb4 for fisheye).
+- At or past 90°, only KB4 can project the ray, up to its first fold.
 
-- After a solve MVIS logs the fold angle and the radius in pixels where the
-valid domain ends. It warns when that radius lies inside the image.
+- After a solve, MVIS logs the fold angle and the radius in pixels where
+the valid domain ends. It warns when that radius lies inside the image.
 
-Source: src/mvis/camera/kb4.py,
-src/mvis/camera/kb_domain.py,
-src/mvis/camera/pinhole_equidistant.py (GTSAM Cal3Fisheye).
+Back to the comparison · kb4.py,
+kb_domain.py,
+pinhole_equidistant.py (GTSAM Cal3Fisheye).
 
-### fov
+### FOV
 
-Source: src/mvis/camera/fov_model.py.
+The Devernay–Faugeras model changes the radius of a pinhole point
+while keeping its direction. The single parameter $\omega$ controls
+how strongly the outer part of the image is compressed.
 
-$x = \frac{X}{Z},\quad y = \frac{Y}{Z},\quad r_u = \sqrt{x^2 + y^2},\quad
-r_d = \frac{1}{\omega}\arctan\!\Big(2\, r_u \tan\frac{\omega}{2}\Big)$
-$m_x = \frac{r_d}{r_u}\, x, \qquad m_y = \frac{r_d}{r_u}\, y$
-On the optical axis the scale $r_d / r_u$ is its limit $2\tan(\omega/2)/\omega$.
-As $\omega \to 0$ the model becomes a plain pinhole.
-Valid: $Z > 0$.
+(a) How two rays reach the image
 
-### ucm
+(b) Radius vs. incidence angle
 
-The unified sphere model was made for cameras that look into a curved mirror. The ray goes onto a unit sphere
-and is projected from a centre moved back along the axis, which stands in for the mirror’s shape. Moving the
-centre back lets a ray past 90° reach the image. UCM has no figure of its own; see the EUCM figure.
+Pinhole + FOV. With $\omega = 1.4$, the 45° ray moves from a normalised radius of 1 to 0.74. The radius stays finite near 90°, but the initial pinhole step still requires $Z\gt 0$.
 
-Source: src/mvis/camera/ucm.py.
-UCM is EUCM with $\beta = 1$:
+Here $r_u$ and $r_d$ are radii in normalised coordinates, before
+the conversion to pixels.
 
-$d = \lVert \mathbf{P} \rVert, \qquad
-w = \alpha\, d + (1 - \alpha) Z, \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
-Valid: $Z > -w_f\, d$, with
-$w_f = (1-\alpha)/\alpha$ for $\alpha > 0.5$, else $w_f = \alpha/(1-\alpha)$.
-Past that bound the image folds back. Expected range: $\alpha \in [0, 1)$.
+$u_n=\frac{X}{Z},\quad v_n=\frac{Y}{Z},\quad r_u=\sqrt{u_n^2+v_n^2}$
+$\begin{aligned}
+r_d &= \frac{1}{\omega}\arctan\!\Big(2\,r_u\tan\frac{\omega}{2}\Big)\\
+(u_d,v_d) &= \frac{r_d}{r_u}(u_n,v_n)
+\end{aligned}$
+On the optical axis use the limiting scale $2\tan(\omega/2)/\omega$.
+As $\omega \to 0$, the projection approaches a plain pinhole.
 
-Kalibr’s omni camera with distortion none is the same model in $\xi$ form.
-MVIS converts on import and export only:
+Valid domain $Z>0$.
+
+Back to the comparison · fov_model.py.
+
+### UCM
+
+The unified camera model was developed for cameras that look into a curved
+mirror. The parameter $\alpha$ moves the projection centre along the optical
+axis, allowing rays beyond 90° to reach the image. This is the same model as
+EUCM with $\beta=1$.
+
+(a) Unit sphere and shifted centre
+
+(b) Radius vs. incidence angle
+
+UCM. For $\alpha = 0.5$, the projection centre $C$ sits one sphere radius behind $O$. A line from $C$ through each point on the sphere meets the image plane. The marked rays land at $0.83f$ and $2.38f$. This example gives the stereographic projection $r = 2f\tan(\theta/2)$.
+
+$\begin{aligned}
+d &= r_f = \lVert {}^{C}\mathbf p_f \rVert \\
+w &= \alpha d+(1-\alpha)Z \\
+(u_d,v_d) &= (X/w,Y/w)
+\end{aligned}$
+Valid domain $Z > -w_f\,d$, with $w_f=(1-\alpha)/\alpha$ for
+$\alpha>0.5$ and $w_f=\alpha/(1-\alpha)$ otherwise. The expected range is
+$\alpha\in[0,1)$. Beyond the domain boundary the image folds back.
+
+Kalibr represents this model as omni with distortion
+none. MVIS converts the shape parameter and focal length on import and export.
 
 $\xi = \frac{\alpha}{1 - \alpha}, \qquad \gamma = \frac{f}{1 - \alpha}$
+Back to the comparison · ucm.py.
 
-### omni_radtan (experimental)
+### Omni radtan (experimental)
+
+This model applies radial and tangential
+distortion to a unified sphere projection. The parameter $\xi$
+sets the position of the projection centre.
 
 (a) A unit sphere seen from a centre $\xi$ behind it
 
-(b) Image radius against incidence angle
+(b) Radius vs. incidence angle
 
-omni-radtan. Omni-radtan is UCM in $\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is projected from a centre $C$ moved back along the axis by $\xi$, so a ray past 90° reaches the image (a); $\xi = 1.8$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° pixel by 2.8 px), but going back from a pixel to a ray needs a numerical search. Past 124° the radius shrinks again and two rays share a pixel.
+omni-radtan. For this lens, $\xi = 1.8$ moves the projection centre behind the sphere centre. The radtan correction shifts the 100° point by 2.8 px. The radius starts decreasing beyond 124°. Back-projection requires a numerical search.
 
-Source: src/mvis/camera/omni_radtan.py.
-A projection onto the unit sphere with the UCM shape parameter in $\xi$ form, then radtan
-distortion on the normalised plane:
+$u_n=\frac{X}{Z+\xi r_f},\qquad v_n=\frac{Y}{Z+\xi r_f}$
+Here $r_f=\lVert{}^{C}\mathbf p_f\rVert$. Apply the Radtan distortion
+to these $u_n,v_n$ to get $u_d,v_d$. The expected range is $\xi\in[0,5]$.
 
-$d = \lVert \mathbf{P} \rVert, \qquad
-x = \frac{X}{Z + \xi d}, \quad y = \frac{Y}{Z + \xi d}$
-then $m_x, m_y$ from $x, y$ exactly as in radtan.
-Valid: $Z + \xi d > 0$. Expected range: $\xi \in [0, 5]$.
-This is Kalibr’s omni / radtan.
+Valid domain $Z+\xi r_f>0$.
 
-### eucm
+Back to the comparison · omni_radtan.py.
+
+### EUCM
+
+The extended unified camera model replaces the sphere with an ellipsoid.
+$\beta$ controls its shape and $\alpha$ sets the position of the projection
+centre.
 
 (a) Ellipsoid, then a centre moved back
 
-(b) Image radius against incidence angle
+(b) Radius vs. incidence angle
 
-EUCM. EUCM keeps the sphere and the moved-back centre but drops radtan: its two shape parameters, $\alpha$ and $\beta$, are its whole distortion model, so going from a pixel back to a ray is a direct formula, not a numerical search. $\beta$ stretches the sphere into an ellipsoid $\beta x^2 + z^2 = 1$, a second shape knob next to how far the centre moves back. Here $\alpha = 0.63$ moves $C$ back by $\alpha/(1-\alpha) = 1.69$, and $\beta = 1.05$ barely changes the sphere on this lens. Past 127° the radius shrinks again and two rays share a pixel.
+EUCM. On the 195° lens, $\alpha = 0.63$ moves $C$ back by $\alpha/(1-\alpha) = 1.69$. The second parameter $\beta = 1.05$ changes the unit sphere into a slightly narrower ellipsoid $\beta x^2 + z^2 = 1$. These two parameters give a closed-form back-projection. Past 127° the radius shrinks again and two rays share a pixel.
 
-Source: src/mvis/camera/eucm.py.
+$\begin{aligned}
+d &= \sqrt{\beta(X^2+Y^2)+Z^2} \\
+w &= \alpha d+(1-\alpha)Z \\
+(u_d,v_d) &= (X/w,Y/w)
+\end{aligned}$
+Valid domain $w>0$. The expected ranges are $\alpha\in[0,1]$ and $\beta>0$.
 
-$d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
-w = \alpha\, d + (1 - \alpha) Z, \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
-Valid: $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
+Back to the comparison · eucm.py.
 
-### double_sphere
+### Double Sphere
+
+The Double Sphere model maps a ray onto two
+spheres in succession. $\xi$ moves the centre of the second sphere and
+$\alpha$ sets the final projection centre.
+Both projection and back-projection have closed-form solutions, useful
+when a tracker needs a ray for every feature in each frame.
 
 (a) Two spheres, then a centre moved back
 
-(b) Image radius against incidence angle
+(b) Radius vs. incidence angle
 
-double sphere. Going from a pixel back to a ray is slow with kb4: it needs trigonometry and a numerical search for $\theta$, and tracking and SLAM do that for every point in every frame. Double sphere was made for that: two shape parameters, $\xi$ and $\alpha$, are its whole distortion model, and both directions are direct formulas with only square roots, while it fits most fisheye lenses about as well as kb4 (in our fisheye comparison it ties kb4 on 12 of 17 lenses). The ray meets sphere 1 at $S_1$, moves onto a second unit sphere at $S_2$, and is projected from $C$, $\alpha/(1-\alpha) = 1.45$ behind the centre of sphere 2; the second sphere is a second shape knob, like EUCM's $\beta$, and here $\xi = −0.18$ puts its centre 0.18 towards the scene, so $S_1 \approx S_2$. Past 126° the radius shrinks again and two rays share a pixel.
+double sphere. The ray meets the first sphere at $S_1$ and the second at $S_2$. Here $\xi = −0.18$ puts the second centre 0.18 units towards the scene, so $S_1 \approx S_2$. The final centre $C$ lies 1.45 units behind the second centre. Beyond 126° the radius decreases and two rays can share a pixel.
 
-Source: src/mvis/camera/double_sphere.py.
+$\begin{aligned}
+d_1 &= r_f = \lVert {}^{C}\mathbf p_f \rVert \\
+d_2 &= \sqrt{X^2+Y^2+(\xi d_1+Z)^2} \\
+w &= \alpha d_2+(1-\alpha)(\xi d_1+Z) \\
+(u_d,v_d) &= (X/w,Y/w)
+\end{aligned}$
+Valid domain $w>0$. The expected ranges are $\xi\in[-1,1]$ and
+$\alpha\in[0,1]$.
 
-$d_1 = \lVert \mathbf{P} \rVert, \qquad
-d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}$
-$w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
-m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
-Valid: $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
+Double Sphere tied KB4 on 12 of 17 lenses in the fisheye comparison.
 
-How it compares with kb4 on 17 real lenses: Five fisheye models compared.
+Back to the comparison · double_sphere.py.
 
-All projection kernels outside GTSAM are in
-src/mvis/calibration/factors/custom_projections.py,
+Calibration modes and implementation
+All eight models work in camera-only and camera–IMU calibration, both
+with known board corners and in feature mode,
+where the optimiser also estimates the 3D corner positions.
+Each class in src/mvis/camera/
+provides projection, its Jacobians and back-projection. The models outside
+GTSAM use custom projections
 with analytical Jacobians.
 
 ## Choosing one
@@ -8639,35 +8897,39 @@ double_sphere | ds / none |
 
 ## Rolling shutter
 
-A rolling-shutter camera exposes its rows one after another, so one image
-spans a range of times. The readout $t_r$ is the time from the first row to
-the last.
+A rolling-shutter camera exposes its rows one after another. Let $t_C$
+be the frame timestamp, $t_d$ the camera–IMU time offset and $t_r$ the
+frame readout time. For a corner in row $m$ of an image with $M$ rows,
+the frame time $t_I$ and the corner’s capture time $t$ on the IMU clock are
 
-A corner observed in row $v$ of an image of height $H$ was captured at
+$t_I = t_C + t_d,\qquad t = t_I + \eta(m)\,t_r$
+OpenMVIS adds $t_d$ to the camera timestamp to obtain the frame time
+on the IMU clock. Use the same sign convention
+in your configuration file.
 
-$t_I = t_C + t_d + \eta(v)\, t_r$
-The row factor $\eta(v)$ depends on which row the driver stamps.
-In a camera–IMU config, set it with camera_input.rolling_mode (default 0), or per camera with camera_input.cameras[i].rolling_mode.
-A camera-only run has no such key and always uses the top row, $\eta(v) = v/H$.
+The row factor $\eta(m)$ depends on which row the driver stamps.
+In a camera–IMU config, set camera_input.rolling_mode (default 0) or
+camera_input.cameras[i].rolling_mode for one camera.
+Camera-only runs always use the top row.
 
-rolling_mode | Frame stamp at | $\eta(v)$ |
-0 | top row | $v / H$ |
-1 | middle row | $v / H - 0.5$ |
-2 | bottom row | $(v - H) / H$ |
+rolling_mode | Frame stamp at | $\eta(m)$ |
+0 | top row | $m / M$ |
+1 | middle row | $m / M - 0.5$ |
+2 | bottom row | $(m - M) / M$ |
 
-Source: src/mvis/core/shutter.py.
-For a global-shutter camera $t_r = 0$, so every corner of a frame shares one time.
+The row offset function
+uses the measured row coordinate, counting from zero at the top.
+For a global shutter, $t_r=0$ and all corners share one time.
 
-The camera–IMU vision factor uses that per-corner time directly. It takes the
-pose of $\{I\}$ at $t_I$ from the base IMU, composes the extrinsics, and then
-projects:
+The camera–IMU vision factor evaluates the base IMU pose at $t$ and
+applies the camera extrinsics to obtain ${}^{C}\mathbf p_f(t)$ for
+each board corner. It then predicts the pixel using the same
+measurement model.
 
-$\mathbf{z}_{i,m} = \Pi\big({}^{C_i}\mathbf{p}_{m}(t_I)\big) + \mathbf{n}$
-where ${}^{C_i}\mathbf{p}_m(t_I)$ is board corner $m$ in the camera frame at
-the corner’s capture time. Projection, time offset, readout and extrinsics sit
-in one factor, so $t_d$ and $t_r$ get Jacobians and are solved with everything
-else, not corrected afterwards. The HTML report uses the same projection code,
-so the residuals it shows are the ones the optimiser minimised.
+$\mathbf z_C = \mathbf h_C\big(\mathbf x(t)\big)+\mathbf n_C$
+This lets the optimiser estimate $t_d$ and $t_r$ together with the
+extrinsics when enabled. The HTML report uses the same projection code
+to compute residuals.
 
 Turn it on per camera:
 
