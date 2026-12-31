@@ -57,7 +57,7 @@ test('nowState: start, a move boundary +-1 ms, last sample', () => {
 
 test('every short cue fits: at most 80 characters (real takes 60)', () => {
   for (const [f, id, max] of [['v6/guideH_60', 'guideH_60', 80], ['v4/guide06c_60', 'guide06c_60', 80], ['v5/guide09_60', 'guide09_60', 80],
-    ['real_takes/aprilgrid_06', 'aprilgrid_06', 60], ['real_chess/chessboard_1109_09', 'chessboard_1109_09', 60]]) {
+    ['real_hollow/hollow_1231_02', 'hollow_1231_02', 60], ['real_takes/aprilgrid_06', 'aprilgrid_06', 60], ['real_chess/chessboard_1109_09', 'chessboard_1109_09', 60]]) {
     for (const g of prep(read(`${DATA}${f}.json`), id).segs) assert.ok(g.short && g.short.length <= max, `${id} ${g.label}: ${g.short}`);
   }
 });
@@ -131,7 +131,7 @@ test('fill next: the largest 4-connected empty region', () => {
   assert.equal(largestRegion([3, 4], 4, 3).size, 1);   // 3 and 4 are on different rows, not neighbours
 });
 
-const ALL = [['v6/guideH_60', 'guideH_60'], ['v4/guide06c_60', 'guide06c_60'], ['v5/guide09_60', 'guide09_60'], ['real_takes/aprilgrid_06', 'aprilgrid_06'],
+const ALL = [['real_hollow/hollow_1231_02', 'hollow_1231_02'], ['v6/guideH_60', 'guideH_60'], ['v4/guide06c_60', 'guide06c_60'], ['v5/guide09_60', 'guide09_60'], ['real_takes/aprilgrid_06', 'aprilgrid_06'],
   ['real_chess/chessboard_1109_09', 'chessboard_1109_09']].map(([f, id]) => prep(read(`${DATA}${f}.json`), id));
 
 test('mergeSegs: same label and cue back to back play as one move, beats renumbered; empty segments dropped', () => {
@@ -206,8 +206,7 @@ test('sidecar: delta-coded corners decode to the exporter pairs and land inside 
   assert.equal(c.uv[1].length, 0);
   assert.deepEqual(c.tt, [0.1, 0, 0]);
   assert.equal(c.nReach, 2);
-  for (const id of ['aprilgrid_06', 'chessboard_1109_09']) {
-    const dir = id.startsWith('april') ? 'real_takes' : 'real_chess';
+  for (const [dir, id] of [['real_hollow', 'hollow_1231_02'], ['real_takes', 'aprilgrid_06'], ['real_chess', 'chessboard_1109_09']]) {
     for (const k of prepCams(read(`${DATA}${dir}/${id}.cams.json`))) {
       const [W, H] = k.size;
       for (const f of k.uv) for (let q = 0; q < f.length; q += 2) assert.ok(f[q] >= -2 && f[q] <= W + 2 && f[q + 1] >= -2 && f[q + 1] <= H + 2, `${id} ${k.name}`);
@@ -234,7 +233,7 @@ test('coverage: a cell first seen at 0.15 s does not count at 0.11 s (no 0.05 s 
   assert.equal(camCoverage(c, 0.15), 100);
 });
 
-const REAL = [['real_takes', 'aprilgrid_06'], ['real_chess', 'chessboard_1109_09']];
+const REAL = [['real_hollow', 'hollow_1231_02'], ['real_takes', 'aprilgrid_06'], ['real_chess', 'chessboard_1109_09']];
 const realCams = Object.fromEntries(REAL.map(([dir, id]) => [id, prepCams(read(`${DATA}${dir}/${id}.cams.json`))]));
 const realDur = Object.fromEntries(REAL.map(([dir, id]) => [id, read(`${DATA}${dir}/index.json`).variants.find((v) => v.id === id).duration_s]));
 
@@ -317,7 +316,8 @@ test('corners: whole takes, every 1/30 s in a normal gap with corners on both si
         const t = i / 30, { k0, k1 } = bracket(c.t, t);
         if (k0 === k1 || !c.uv[k0].length || !c.uv[k1].length) continue;
         const none = /^no corners/.test(cardNote({ ...camFrame(c, t), pct: 0 }));
-        if (c.t[k1] - c.t[k0] <= 2 * c.period + 1e-6) { samples++; if (none) blinks++; } else { realGap++; if (none) realGapNone++; }
+        if (c.t[k1] - c.t[k0] <= 2 * c.period + 1e-6) { samples++; if (none) blinks++; }
+        else if (Math.min(t - c.t[k0], c.t[k1] - t) > c.period / 2 + 1e-6) { realGap++; if (none) realGapNone++; }   // within half a period of a frame its corners still show
       }
     }
   }
@@ -378,8 +378,8 @@ test('outline at 1x: a drawn frame (1/30 s) moves it no further than the frames 
   }
 });
 
-test('coverage: the cam0 card at the end equals the index cov_cam0 (81 % chessboard, 98 % AprilGrid); it grows', () => {
-  for (const [dir, id, want] of [['real_chess', 'chessboard_1109_09', 81], ['real_takes', 'aprilgrid_06', 98]]) {
+test('coverage: the cam0 card at the end equals the index cov_cam0 (81 % chessboard, 98 % AprilGrid, 100 % hollow-coded); it grows', () => {
+  for (const [dir, id, want] of [['real_chess', 'chessboard_1109_09', 81], ['real_takes', 'aprilgrid_06', 98], ['real_hollow', 'hollow_1231_02', 100]]) {
     const ix = read(`${DATA}${dir}/index.json`).variants.find((v) => v.id === id);
     const [c0] = prepCams(read(`${DATA}${dir}/${id}.cams.json`));
     const end = camCoverage(c0, ix.duration_s);
@@ -459,10 +459,11 @@ test('primary button: Play, Pause while playing or counting, Again at the end', 
   assert.equal(playMode({ playing: false, counting: 0, t: 59.9, dur: 60 }), 'play');
 });
 
-test('start labels name the board and say the length: 60 s guides, 41 s and 51 s real takes', () => {
+test('start labels name the board and say the length: 60 s guides, 62 s, 41 s and 51 s real takes', () => {
   assert.equal(startLabel(prep(read(`${DATA}v6/guideH_60.json`), 'guideH_60'), false), 'Start the hollow-coded motion · 60 s');
   assert.equal(startLabel(guide, false), 'Start the AprilGrid motion · 60 s');
   assert.equal(startLabel(chess, false), 'Start the chessboard motion · 60 s');
+  assert.equal(startLabel(prep(read(`${DATA}real_hollow/hollow_1231_02.json`), 'hollow_1231_02'), true), 'Play the real recording · 62 s');
   assert.equal(startLabel(realAG, true), 'Play the real recording · 41 s');
   assert.equal(startLabel(realCB, true), 'Play the real recording · 51 s');
 });

@@ -1,9 +1,9 @@
 ---
 // Calibration-motion player (guides/calibration-motion), made to be followed: Now panel, 3D view from behind the
 // operator, camera cards (drawn board and detected corners, never a camera image), transport, move chips, sensor traces.
-// Code: src/scripts/calib-motion.js. Data: public/data/calib-motion/{v4,v3,real_takes,real_chess}/ (anim v1 with segment
+// Code: src/scripts/calib-motion.js. Data: public/data/calib-motion/{v6,v4,v5,real_hollow,real_takes,real_chess}/ (anim v1 with segment
 // beats; the real examples also <variant>.cams.json, loaded when opened), written by site/scripts/export_calib_motion.py.
-// mode = 'main' (the guide motions: hollow-coded dots, AprilGrid, chessboard) or 'real' (the AprilGrid and the chessboard example).
+// mode = 'main' (the guide motions: hollow-coded dots, AprilGrid, chessboard) or 'real' (the hollow-coded, the AprilGrid and the chessboard example).
 interface Props { mode?: 'main' | 'real' }
 const { mode = 'main' } = Astro.props;
 const main = mode === 'main';
@@ -49,7 +49,7 @@ const main = mode === 'main';
         </button>
         <p class="cm-steps3" data-role="steps3">{main
           ? <><span><b>1</b> Watch it once</span><span><b>2</b> Practise each move</span><span><b>3</b> Follow along with your rig</span></>
-          : <span>Watch the path and the corners each camera detected</span>}</p>
+          : <span>Watch the path and the points each camera detected</span>}</p>
       </div>
       <div class="cm-over cm-end" data-role="end" hidden>
         <p class="cm-endq">Done. Did your board reach every corner?</p>
