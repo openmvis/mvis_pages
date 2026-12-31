@@ -30,10 +30,11 @@ def test_export_copies_the_listed_files_and_writes_the_list(tmp_path):
     assert [r["board"] for r in rows] == [b[0] for b in D.BOARDS + D.MORE] and json.loads((tmp_path / "data/downloads.json").read_text()) == rows
     chess = next(r for r in rows if r["board"] == "chessboard")
     assert set(chess["files"]) == {"image", "config", "kalibr", "print", "print_config", "print_kalibr"}
-    assert "kalibr" not in rows[0]["files"]                         # no such file in the source: no link
+    assert "kalibr" not in next(r for r in rows if r["board"] == "aprilgrid")["files"]   # no such file in the source: no link
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted(n for r in rows for n in r["files"].values())
-    last = [r for r in rows if r["tested"]][-1]
-    assert last["make"].startswith("mvis board make coded_dotboard --code own:12x7 --code-kind hollow") and last["since"] is None
+    first = rows[0]                                                 # our pick leads the page
+    assert first["board"] == "hollow12x7" and first["since"] is None
+    assert first["make"].startswith("mvis board make coded_dotboard --code own:12x7 --code-kind hollow")
     assert [r["board"] for r in rows if not r["tested"]] == [b[0] for b in D.MORE]     # the untested boards come last, marked
 
 
@@ -67,3 +68,39 @@ def test_committed_list_matches_the_files_the_guide_and_the_comparison():
         assert cells[5].startswith(want), line
         points = next(b[3] for b in board_compare.BOARDS if b[0] == r["board"])
         assert cells[2].startswith(f"{points} "), line
+
+
+def _board_block(text):
+    """key -> value of a `board:` block, the code rows as a tuple; comments dropped."""
+    out, code = {}, []
+    for line in text.split("board:", 1)[1].splitlines():
+        line = line.split("#")[0].rstrip()
+        if re.fullmatch(r"\s+[01]+", line):
+            code.append(line.strip())
+        elif ":" in line:
+            k, v = line.strip().split(":", 1)
+            out[k] = v.strip()
+    return out | {"code": tuple(code)}
+
+
+def test_the_guides_hollow_example_is_the_shipped_board():
+    sec = GUIDE.read_text().split("### Example: a hollow-coded board")[1].split("### Example: a ChArUco board")[0]
+    fence = re.search(r'```yaml title="config\.yaml"\n(.*?)```', sec, re.S).group(1)
+    shipped = _board_block((FILES / "coded_dotboard_hollow_12x7_2560x1440_mvis.yaml").read_text())
+    assert _board_block(fence) == shipped and len(shipped["code"]) == 7 and shipped["code_kind"] == "hollow"
+    assert "537.9 mm" in sec and "293.4 mm" in sec       # the ruler check the shipped file names
+    assert "537.9 mm across, 293.4 mm down" in (FILES / "coded_dotboard_hollow_12x7_2560x1440_mvis.yaml").read_text()
+
+
+def test_the_pick_order_is_the_same_everywhere_on_the_guide():
+    guide = GUIDE.read_text()
+    pick = guide.split("### Which to pick")[1].split("Each board type needs these fields")[0]
+    assert "our pick, not a measured ranking" in pick and "With MVIS 0.5.2, use an AprilGrid" in pick
+    assert not re.search(r"\b(best|most accurate|better than|winner)\b", pick, re.I)
+    order = ["Hollow-coded dots", "Size-coded dots", "AprilGrid", "ChArUco", "Chessboard", "Circle grid"]
+    table = [l.split("|")[1].strip() for l in guide.splitlines() if re.match(r"\| .* \| (yes|no) \| \d+ ", l)]
+    assert [next(o for o in order if t.startswith(o)) for t in table] == sorted(
+        [next(o for o in order if t.startswith(o)) for t in table], key=order.index) and table[0].startswith(order[0])
+    heads = re.findall(r"(?m)^#### (.+)$", guide)
+    assert heads == ["Hollow-coded dots", "Size-coded dots", "AprilGrid", "ChArUco", "ArUco grid", "Chessboard", "Circle grid"]
+    assert [r["board"] for r in json.loads(DATA.read_text())][:5] == ["hollow12x7", "coded10x6", "coded12x7", "coded20x11", "aprilgrid"]
