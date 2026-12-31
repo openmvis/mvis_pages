@@ -5,7 +5,7 @@
 //   v6/guideH_60.json            hollow-coded dot board guide motion (the AprilGrid motion's moves on the dot board)
 //   v4/guide06c_60.json          AprilGrid guide motion (calib-motion-demo/anim v1, segments with beats)
 //   v5/guide09_60.json           chessboard version (built from the chessboard example)
-//   real_hollow/hollow_1231_01.json the hollow-coded example (real take of 2026-12-31), + .cams.json
+//   real_hollow/hollow_1231_02.json the hollow-coded example (real take of 2026-12-31), + .cams.json
 //   real_takes/aprilgrid_06.json the AprilGrid example (real take 06 of 2026-11-08), + .cams.json (camera cards)
 //   real_chess/chessboard_1109_09.json  the chessboard example (real take 09 of 2026-11-09), + .cams.json
 //   <set>/index.json (length, coverage) and <set>/twin_verdicts.json (passed) for the chip dots and the table.
@@ -20,8 +20,8 @@ export const VARIANTS = {
   guideH_60: { set: 'v6', label: 'Hollow-coded dots', start: 'Start the hollow-coded motion', why: 'The four moves of the AprilGrid motion in front of the hollow-coded dot board 12 × 7. Reading this board needs the next toolbox release.' },
   guide06c_60: { set: 'v4', label: 'AprilGrid', start: 'Start the AprilGrid motion', why: 'Four moves at a comfortable hand pace, built from the AprilGrid example.' },
   guide09_60: { set: 'v5', label: 'Chessboard', start: 'Start the chessboard motion', why: 'The same four moves, built from the chessboard example, with smaller swings so the whole chessboard stays in view.' },
-  hollow_1231_01: { set: 'realh', label: 'Hollow-coded example', why: 'Our 78 s hand-held take in front of a monitor hollow-coded dot board, recorded to follow the hollow-coded motion.',
-    diff: 'The same four moves in the same order, in 78 s: more swings, faster at its peaks (up to 0.7 m/s and 3.9 rad/s), and it stays farther out (30 cm at the closest, two in-outs).' },
+  hollow_1231_02: { set: 'realh', label: 'Hollow-coded example', why: 'Our 62 s hand-held take in front of a monitor hollow-coded dot board, recorded to follow the hollow-coded motion.',
+    diff: 'The same four moves in the same order, in 62 s: in to 23 cm like the guide, faster at its peaks (up to 0.6 m/s and 3.9 rad/s), and almost no rest at the start.' },
   aprilgrid_06: { set: 'real', label: 'AprilGrid example', why: 'Our 41 s hand-held take in front of a monitor AprilGrid, the take the guide motion is built from.',
     diff: 'The same four moves in the same order, but in 41 s: about twice the guide’s speed (up to 0.75 m/s and 5 rad/s) and closer to the board (16 cm).' },
   chessboard_1109_09: { set: 'realc', label: 'Chessboard example', why: 'Our 51 s hand-held take in front of a monitor chessboard, the take the chessboard motion is built from.',
@@ -30,7 +30,7 @@ export const VARIANTS = {
 const SETS = {
   v6: { dir: 'v6/' }, v4: { dir: 'v4/' }, v5: { dir: 'v5/' }, realh: { dir: 'real_hollow/', cams: true }, real: { dir: 'real_takes/', cams: true }, realc: { dir: 'real_chess/', cams: true },
 };
-const MODES = { main: ['guideH_60', 'guide06c_60', 'guide09_60'], real: ['hollow_1231_01', 'aprilgrid_06', 'chessboard_1109_09'] };
+const MODES = { main: ['guideH_60', 'guide06c_60', 'guide09_60'], real: ['hollow_1231_02', 'aprilgrid_06', 'chessboard_1109_09'] };
 // One short cue per move (at most 80 characters; real takes: what was done, at most 60), by variant and segment role.
 export const SHORT = {
   guideH_60: {
@@ -57,10 +57,10 @@ export const SHORT = {
     circle: 'Circle parallel to the board, about 20 × 37 cm, 2×, the whole board in view.',
     rest1: 'Hold still. Count 3. Done.',
   },
-  hollow_1231_01: {
-    rest0: 'Held still, face-on.', lr: 'Swung left–right round the board, about 3×.',
-    ud: 'Swung up–down, tipping past the board, about 3×.', bf: 'In and out 2×, rolling as it went.',
-    circle: 'Circled parallel to the board, about 3×.', rest1: 'Held still. Done.',
+  hollow_1231_02: {
+    rest0: 'Held still, under a second.', lr: 'Swung left–right round the board, 2 to 3×.',
+    ud: 'Swung up–down, tipping past the board, about 3×.', bf: 'In to 23 cm and out, rolling as it went.',
+    circle: 'Circled parallel to the board.', rest1: 'Held still. Done.',
   },
   aprilgrid_06: {
     rest0: 'Held still, face-on.', lr: 'Swung left–right round the board, turning past it.',

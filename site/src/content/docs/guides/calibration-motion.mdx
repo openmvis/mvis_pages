@@ -49,7 +49,7 @@ follow the same motion. Reading these boards needs the next toolbox release.
 It passes the twin, with one limit. The twin tests that the motion pins down every parameter from the dot
 centres. It does not simulate
 reading rings and solid dots, so it does not show how fast you may move before the detector loses the code. Our
-three real takes with this board are in the [example below](#example-a-hollow-coded-board).
+four real takes with this board are in the [example below](#example-a-hollow-coded-board).
 
 **Chessboard motion:** the same four moves, built from our chessboard example. It swings less, comes in only
 to 0.28 m and turns only a little in the loop, so the whole board stays in view. It also passes the twin.
@@ -119,9 +119,9 @@ toolbox release; with MVIS 0.5.2, record with an AprilGrid. This is how we recor
 5. **Solve** as in [step 3](/guides/camera-calibration/) and [step 4](/guides/camera-imu-calibration/), with this
    board block in the config.
 
-- **What we measured:** three hand-held takes of 68 to 78 s with a wide-angle stereo camera and its colour camera,
-  0.22 to 0.67 m from a 2560 × 1440 monitor, mostly under 0.5 m/s. All three solved, with a reprojection error of
-  0.20, 0.23 and 0.26 px. The 0.23 px take follows the hollow-coded motion; it is the first card under
+- **What we measured:** four hand-held takes of 62 to 78 s with a wide-angle stereo camera and its colour camera,
+  0.22 to 0.67 m from a 2560 × 1440 monitor, mostly under 0.5 m/s. All four solved, with a reprojection error of
+  0.20 to 0.26 px. The 62 s take follows the hollow-coded motion; it is the first card under
   [Real examples](#real-examples).
 - **How large the dots were:** 16 to 48 px wide in the stereo cameras and 36 to 112 px in the colour camera.
 - **From rendered images, not measured on a camera:** a ring breaks when the blur is longer than about half a
@@ -132,13 +132,7 @@ toolbox release; with MVIS 0.5.2, record with an AprilGrid. This is how we recor
 ## Real examples
 
 Three hand-held recordings of our Looper Insight 9, solved with MVIS. The cards show the points MVIS detected in
-each of the three cameras (dot centres or corners), drawn without the camera images.
-
-- **AprilGrid and chessboard examples:** both pass the twin.
-- **Hollow-coded example:** it passes the twin on 21 of the 22 parameters and fails on one. The principal point
-  cx lands more than three times its stated uncertainty away on two of the three noise draws (about 0.17 px).
-  This take stays 30 cm or more from the board and goes in and out twice; the guide motion goes in to 22 cm, three
-  times, and passes.
+each of the three cameras (dot centres or corners), drawn without the camera images. All three pass the twin.
 
 <CalibMotionPlayer mode="real" />
 
