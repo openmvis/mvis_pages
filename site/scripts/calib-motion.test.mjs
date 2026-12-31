@@ -7,7 +7,7 @@ import {
   kb4Project, boardDetections, nowState, prep, segSecs, segAt, largestRegion, mergeSegs, prepCams, bracket,
   lerpOutline, camFrame, cardNote,
   camCoverage, fillNext, advance, quatToR, screenStep, playMode, startLabel, getReadyText, hardestMove, enterPractice,
-  exitPractice, practiceBadge, PRACTICE_SPEED, followPractice, toggleRepeat, VARIANTS,
+  exitPractice, practiceBadge, PRACTICE_SPEED, followPractice, toggleRepeat, VARIANTS, boardHoles,
 } from '../src/scripts/calib-motion.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
@@ -56,7 +56,7 @@ test('nowState: start, a move boundary +-1 ms, last sample', () => {
 });
 
 test('every short cue fits: at most 80 characters (real takes 60)', () => {
-  for (const [f, id, max] of [['v4/guide06c_60', 'guide06c_60', 80], ['v5/guide09_60', 'guide09_60', 80],
+  for (const [f, id, max] of [['v6/guideH_60', 'guideH_60', 80], ['v4/guide06c_60', 'guide06c_60', 80], ['v5/guide09_60', 'guide09_60', 80],
     ['real_takes/aprilgrid_06', 'aprilgrid_06', 60], ['real_chess/chessboard_1109_09', 'chessboard_1109_09', 60]]) {
     for (const g of prep(read(`${DATA}${f}.json`), id).segs) assert.ok(g.short && g.short.length <= max, `${id} ${g.label}: ${g.short}`);
   }
@@ -79,6 +79,29 @@ test('chessboard detections are all or none', () => {
     const n = boardDetections(d.board, d.camera.intr8, d.camera.image_size, quatToR(s.q_wxyz[i]), s.p_C[i]).n;
     assert.ok(n === 0 || n === 54, `t ${s.t[i]}: ${n}`);
   }
+});
+
+test('hollow-coded dot board: every dot counts on its own; rings are drawn where the shipped board has them', () => {
+  const raw = read(`${DATA}v6/guideH_60.json`);
+  const { board, camera, samples: s } = raw;
+  assert.equal(board.type, 'dotgrid');
+  assert.equal(board.points.length, 84);
+  const ns = new Set();
+  for (let i = 0; i < s.t.length; i += 7) ns.add(boardDetections(board, camera.intr8, camera.image_size, quatToR(s.q_wxyz[i]), s.p_C[i]).n);
+  assert.ok(ns.has(84) && [...ns].some((n) => n > 0 && n < 84), 'whole board in some frames, part of it in others');
+  const d = prep(raw, 'guideH_60');
+  assert.equal(d.tags.length, 84);
+  const rings = board.spec.code.join('').split('').filter((c) => c === '1').length;
+  assert.equal(d.holes.length, rings);
+  assert.equal(boardHoles(read(`${DATA}v4/guide06c_60.json`).board).length, 0);
+  // the 3D view's axes: x to the operator's right, y up. Top row as you look at the board, from the left: ring, solid
+  const mid = (poly) => [0, 1].map((a) => poly.reduce((u, q) => u + q[a], 0) / poly.length);
+  const dots = d.tags.map(mid), holes = d.holes.map(mid);
+  const top = Math.max(...dots.map((q) => q[1]));
+  const row = dots.filter((q) => Math.abs(q[1] - top) < 1e-6).sort((u, v) => u[0] - v[0]);
+  const ring = (q) => holes.some((h) => Math.hypot(h[0] - q[0], h[1] - q[1]) < 1e-6);
+  assert.equal(row.map((q) => (ring(q) ? '1' : '0')).join(''), board.spec.code[0]);
+  assert.match(cardNote({ n: 5, pct: 10, soFar: 5, noun: 'dots' }), /^5 dots · /);
 });
 
 test('labels: chips and the Now panel share names and seconds; repeats get (2nd); the last rest says Done', () => {
@@ -108,7 +131,7 @@ test('fill next: the largest 4-connected empty region', () => {
   assert.equal(largestRegion([3, 4], 4, 3).size, 1);   // 3 and 4 are on different rows, not neighbours
 });
 
-const ALL = [['v4/guide06c_60', 'guide06c_60'], ['v5/guide09_60', 'guide09_60'], ['real_takes/aprilgrid_06', 'aprilgrid_06'],
+const ALL = [['v6/guideH_60', 'guideH_60'], ['v4/guide06c_60', 'guide06c_60'], ['v5/guide09_60', 'guide09_60'], ['real_takes/aprilgrid_06', 'aprilgrid_06'],
   ['real_chess/chessboard_1109_09', 'chessboard_1109_09']].map(([f, id]) => prep(read(`${DATA}${f}.json`), id));
 
 test('mergeSegs: same label and cue back to back play as one move, beats renumbered; empty segments dropped', () => {
@@ -437,6 +460,7 @@ test('primary button: Play, Pause while playing or counting, Again at the end', 
 });
 
 test('start labels name the board and say the length: 60 s guides, 41 s and 51 s real takes', () => {
+  assert.equal(startLabel(prep(read(`${DATA}v6/guideH_60.json`), 'guideH_60'), false), 'Start the hollow-coded motion · 60 s');
   assert.equal(startLabel(guide, false), 'Start the AprilGrid motion · 60 s');
   assert.equal(startLabel(chess, false), 'Start the chessboard motion · 60 s');
   assert.equal(startLabel(realAG, true), 'Play the real recording · 41 s');
@@ -444,6 +468,7 @@ test('start labels name the board and say the length: 60 s guides, 41 s and 51 s
 });
 
 test('guide chips are named after their board', () => {
+  assert.equal(VARIANTS.guideH_60.label, 'Hollow-coded dots');
   assert.equal(VARIANTS.guide06c_60.label, 'AprilGrid');
   assert.equal(VARIANTS.guide09_60.label, 'Chessboard');
 });

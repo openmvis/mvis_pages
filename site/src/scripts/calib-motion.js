@@ -2,6 +2,7 @@
 // comes next), a 3D view seen from behind the operator, camera cards (what the camera detects, coverage so far), a
 // transport with move steps, repeat and speed, and the sensor traces folded away.
 // Data (public/data/calib-motion/, schemas in site/scripts/export_calib_motion.py):
+//   v6/guideH_60.json            hollow-coded dot board guide motion (the AprilGrid motion's moves on the dot board)
 //   v4/guide06c_60.json          AprilGrid guide motion (calib-motion-demo/anim v1, segments with beats)
 //   v5/guide09_60.json           chessboard version (built from the chessboard example)
 //   real_takes/aprilgrid_06.json the AprilGrid example (real take 06 of 2026-11-08), + .cams.json (camera cards)
@@ -15,6 +16,7 @@
 // The 3D view draws in D = diag(-1, -1, 1) B: x to the operator's right, y up, z toward the operator.
 
 export const VARIANTS = {
+  guideH_60: { set: 'v6', label: 'Hollow-coded dots', start: 'Start the hollow-coded motion', why: 'The four moves of the AprilGrid motion in front of the hollow-coded dot board 12 × 7. Reading this board needs the next toolbox release.' },
   guide06c_60: { set: 'v4', label: 'AprilGrid', start: 'Start the AprilGrid motion', why: 'Four moves at a comfortable hand pace, built from the AprilGrid example.' },
   guide09_60: { set: 'v5', label: 'Chessboard', start: 'Start the chessboard motion', why: 'The same four moves, built from the chessboard example, with smaller swings so the whole chessboard stays in view.' },
   aprilgrid_06: { set: 'real', label: 'AprilGrid example', why: 'Our 41 s hand-held take in front of a monitor AprilGrid, the take the guide motion is built from.',
@@ -23,11 +25,19 @@ export const VARIANTS = {
     diff: 'The same four moves in the same order, but in 51 s: about 1.5× the guide’s speed (up to 0.6 m/s and 2.5 rad/s), with more swings and loops.' },
 };
 const SETS = {
-  v4: { dir: 'v4/' }, v5: { dir: 'v5/' }, real: { dir: 'real_takes/', cams: true }, realc: { dir: 'real_chess/', cams: true },
+  v6: { dir: 'v6/' }, v4: { dir: 'v4/' }, v5: { dir: 'v5/' }, real: { dir: 'real_takes/', cams: true }, realc: { dir: 'real_chess/', cams: true },
 };
-const MODES = { main: ['guide06c_60', 'guide09_60'], real: ['aprilgrid_06', 'chessboard_1109_09'] };
+const MODES = { main: ['guideH_60', 'guide06c_60', 'guide09_60'], real: ['aprilgrid_06', 'chessboard_1109_09'] };
 // One short cue per move (at most 80 characters; real takes: what was done, at most 60), by variant and segment role.
 export const SHORT = {
+  guideH_60: {
+    rest0: 'Hold still, face-on, about 42 cm away. Count 3.',
+    lr: 'Swing left–right round the board, 2×; turn past it at each end.',
+    ud: 'Swing up–down, 2×; tip past the board at the top and bottom.',
+    bf: 'In to 22 cm, out to 52 cm, 3×, rolling like a steering wheel.',
+    circle: 'Circle parallel to the board, about 40 cm across, 2×, rolling a little.',
+    rest1: 'Hold still. Count 3. Done.',
+  },
   guide06c_60: {
     rest0: 'Hold still, face-on, about 42 cm away. Count 3.',
     lr: 'Swing left–right round the board, 2×; turn past it at each end.',
@@ -106,7 +116,8 @@ export function kb4Project(intr8, X) {
 }
 
 // The board corners a camera at (R_BC, p_C) sees, with the twin's detection rule: an AprilGrid tag counts when its 4
-// corners are in the image and seen at under 75° incidence; a chessboard counts only whole.
+// corners are in the image and seen at under 75° incidence; a chessboard counts only whole; on a coded dot board
+// (type 'dotgrid') every dot centre counts on its own.
 export function boardDetections(board, intr8, size, R_BC, p_C) {
   const [W, H] = size;
   const pts = board.points;
@@ -121,6 +132,8 @@ export function boardDetections(board, intr8, size, R_BC, p_C) {
   const det = new Array(pts.length).fill(false);
   if (board.type === 'chessboard') {
     if (ok.every(Boolean)) det.fill(true);
+  } else if (board.type === 'dotgrid') {
+    ok.forEach((v, k) => { det[k] = v; });
   } else {
     for (let k = 0; k + 3 < pts.length; k += 4) if (ok[k] && ok[k + 1] && ok[k + 2] && ok[k + 3]) det.fill(true, k, k + 4);
   }
@@ -178,7 +191,18 @@ export function mergeSegs(segs) {
   return out;
 }
 
+const disc = (c, r) => Array.from({ length: 16 }, (_, a) => toD([c[0] + r * Math.cos((a * Math.PI) / 8), c[1] + r * Math.sin((a * Math.PI) / 8), 0]));
+
+// The holes of a hollow-coded dot board (none on other boards). spec.code is the board as you look at it (row 0 the
+// top row, column 0 on the left, '1' = ring); board x points to the operator's left, so the columns are mirrored.
+export function boardHoles(b) {
+  if (b.type !== 'dotgrid' || !b.spec || !b.spec.code) return [];
+  const { cols, hole, code } = b.spec;
+  return b.points.filter((_, k) => code[Math.floor(k / cols)][cols - 1 - (k % cols)] === '1').map((c) => disc(c, hole / 2));
+}
+
 function boardTiles(b) {
+  if (b.type === 'dotgrid' && b.spec) return b.points.map((c) => disc(c, b.spec.dot / 2));
   if (b.type === 'chessboard' && b.spec) {
     const { cols, rows, square: q } = b.spec;
     const tiles = [];
@@ -227,7 +251,7 @@ export function prep(d, vid = d.variant) {
   return {
     raw: d, vid, s, n, hz, dur: d.duration_s, first, first100, reach: d.coverage.metric_reach,
     nReach: d.coverage.metric_reach.reduce((a, b) => a + (b ? 1 : 0), 0), R_CI: d.camera.R_CI, p_I_C,
-    gmax: rng('gyro'), amax: rng('accel'), segs, K, path, key, runs, tags: boardTiles(d.board),
+    gmax: rng('gyro'), amax: rng('accel'), segs, K, path, key, runs, tags: boardTiles(d.board), holes: boardHoles(d.board),
     outline: d.board.outline.map(toD), center: toD(d.board.center), cams: null, soFar: null,
   };
 }
@@ -299,8 +323,8 @@ export function camFrame(c, t) {
 }
 
 // The card note: one line of fixed form, so the card never changes height while the take plays.
-export const cardNote = ({ n, pct, soFar }) =>
-  `${n ? `${n} corners` : 'no corners this frame'} · ${Math.round(pct)} % of the image · ${soFar.toLocaleString('en-US')} so far`;
+export const cardNote = ({ n, pct, soFar, noun = 'corners' }) =>
+  `${n ? `${n} ${noun}` : `no ${noun} this frame`} · ${Math.round(pct)} % of the image · ${soFar.toLocaleString('en-US')} so far`;
 
 // Share (%) of a sidecar camera's reachable 100 px cells with a detected corner by time t; at the end it is the
 // index's cov_cam0 for cam0.
@@ -620,6 +644,7 @@ export function mount(root) {
     const nb = [0, 0, 1];
     return {
       uv: det.uv.map((q, k) => (q ? [q[0], q[1], det.det[k]] : null)).filter(Boolean), n: det.n,
+      noun: raw.board.type === 'dotgrid' ? 'dots' : 'corners',
       outline: o && o.every(Boolean) ? order.map((j) => o[j]) : null, pct: (100 * got) / Math.max(1, d.nReach),
       soFar: d.soFar ? d.soFar[i] : 0, dist: Math.abs(dot(nb, sub(p, raw.board.center))) * 100,
       off: (Math.acos(Math.min(1, Math.abs(R[2][2]))) * 180) / Math.PI,
@@ -836,7 +861,10 @@ export function mount(root) {
       [Math.max(...xs) + m, Math.min(...ys) - m, 0], [Math.min(...xs) - m, Math.min(...ys) - m, 0]];
     path(plate, true);
     ctx.fillStyle = th.board; ctx.fill(); ctx.strokeStyle = th.line; ctx.lineWidth = px; ctx.stroke();
-    if (dot(sub(eye, d.center), [0, 0, 1]) > 0) for (const t of d.tags) { path(t, true); ctx.fillStyle = th.tag; ctx.fill(); }
+    if (dot(sub(eye, d.center), [0, 0, 1]) > 0) {
+      for (const t of d.tags) { path(t, true); ctx.fillStyle = th.tag; ctx.fill(); }
+      for (const t of d.holes) { path(t, true); ctx.fillStyle = th.board; ctx.fill(); }
+    }
     line([[d.center[0], Math.min(...ys) - m, -0.01], [d.center[0], fy, -0.01]], th.line, 2);
     // 3. whole path in move colours: ahead faint, behind solid; 4. look-ahead 1.5 s with an arrowhead
     const i = idx(st.t);

@@ -98,7 +98,8 @@ def slim(d):
     s = d["samples"]
     for k in DROP:
         s.pop(k, None)
-    s["outline_px"] = [[[round(x, 1), round(y, 1)] for x, y in f] for f in s["outline_px"]]
+    # a point of the outline is None while it is behind the camera or far outside the image (a wide board, close up)
+    s["outline_px"] = [[p and [round(p[0], 1), round(p[1], 1)] for p in f] for f in s["outline_px"]]
     m = d.get("metrics") or {}
     d["metrics"] = {k: m[k] for k in ("hand_peaks", "metrics") if k in m}
     add_beats(d)

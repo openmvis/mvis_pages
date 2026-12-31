@@ -3,7 +3,7 @@
 // operator, camera cards (drawn board and detected corners, never a camera image), transport, move chips, sensor traces.
 // Code: src/scripts/calib-motion.js. Data: public/data/calib-motion/{v4,v3,real_takes,real_chess}/ (anim v1 with segment
 // beats; the real examples also <variant>.cams.json, loaded when opened), written by site/scripts/export_calib_motion.py.
-// mode = 'main' (guide motion, chessboard version) or 'real' (the AprilGrid and the chessboard example).
+// mode = 'main' (the guide motions: hollow-coded dots, AprilGrid, chessboard) or 'real' (the AprilGrid and the chessboard example).
 interface Props { mode?: 'main' | 'real' }
 const { mode = 'main' } = Astro.props;
 const main = mode === 'main';
@@ -45,7 +45,7 @@ const main = mode === 'main';
       <div class="cm-over cm-start" data-role="start">
         <button type="button" class="cm-bigplay" data-role="startbtn">
           <span class="cm-bigic" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-          <span class="cm-biglab" data-role="startlab">{main ? 'Start the AprilGrid motion · 60 s' : 'Play the real recording'}</span>
+          <span class="cm-biglab" data-role="startlab">{main ? 'Start the hollow-coded motion · 60 s' : 'Play the real recording'}</span>
         </button>
         <p class="cm-steps3" data-role="steps3">{main
           ? <><span><b>1</b> Watch it once</span><span><b>2</b> Practise each move</span><span><b>3</b> Follow along with your rig</span></>

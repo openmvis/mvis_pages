@@ -151,3 +151,14 @@ def test_left_right_beats_count_two_sweeps_and_name_the_direction():
     assert b["beats"][0]["t"] == 0 and b["beats"][1]["t"] == pytest.approx(T / 4, abs=0.1)
     rest = X.seg_beats({"role": "rest", "t0": 1.0, "t1": 4.0}, s, hz, [0, 0, 0])
     assert rest == {"unit": "Rest", "nbeat": 1, "beats": [{"t": 1.0, "word": "Count 3", "i": 1}]}
+
+
+def test_the_published_hollow_guide_keeps_frames_whose_outline_leaves_the_view():
+    """A wide board close up: an outline point behind the camera is None in the demo export; the copy keeps it as null
+    (the player then draws no outline in that frame) and rounds the rest."""
+    d = json.loads((SCRIPT.parents[1] / "public/data/calib-motion/v6/guideH_60.json").read_text())
+    frames = d["samples"]["outline_px"]
+    gone = [f for f in frames if any(p is None for p in f)]
+    assert 0 < len(gone) < 0.05 * len(frames)
+    assert all(len(p) == 2 for f in frames for p in f if p is not None)
+    assert d["board"]["type"] == "dotgrid" and len(d["board"]["points"]) == 84 and "description" not in d
