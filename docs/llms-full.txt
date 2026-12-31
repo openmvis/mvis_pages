@@ -1900,8 +1900,8 @@ Hollow-coded dots motion: the four moves of the AprilGrid motion, in front of th
 so close up only part of it is in view. That is fine: each dot counts on its own. With a size-coded dot board,
 follow the same motion. Reading these boards needs the next toolbox release.
 
-Its twin check is still running: the dot on its chip stays grey until the verdict is in. The check also has
-one limit. The twin tests that the motion pins down every parameter from the dot centres. It does not simulate
+It passes the twin, with one limit. The twin tests that the motion pins down every parameter from the dot
+centres. It does not simulate
 reading rings and solid dots, so it does not show how fast you may move before the detector loses the code. Our
 two real takes with this board are in the example below.
 
@@ -12562,8 +12562,8 @@ time offset and error.
 - New chip: the motion player in Record the dataset now starts on
 Hollow-coded dots: the four moves of the AprilGrid motion in front of the hollow-coded board 12 × 7.
 
-- Not judged yet: its digital-twin check is still running, so the chip shows no verdict. The twin tests the
-motion from the dot centres only; it does not simulate reading the code.
+- Twin verdict: good on all 22 parameters (added later the same day). The twin tests the motion from the dot
+centres only; it does not simulate reading the code.
 
 ## Recording guide: an example with the hollow-coded board (2026-12-30)
 
