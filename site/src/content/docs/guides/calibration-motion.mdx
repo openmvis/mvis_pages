@@ -37,7 +37,8 @@ its uncertainty.
 
 <CalibMotionPlayer />
 
-Pick the chip for your board, then follow the **Now** panel. It names the move, says what to do, counts down
+Pick the chip for your board, then follow the **Now** panel. With a coded dot board, follow the AprilGrid
+motion: both boards may run partly off the image. It names the move, says what to do, counts down
 and shows what comes next. The camera card on the right shows what the camera sees, and which parts of the
 image are still empty.
 
@@ -59,7 +60,8 @@ Do the moves in order and blend each into the next. Keep a comfortable hand pace
 | 5 | Rest | 57–60 s | Hold still and count to 3. |
 
 - **Vary the speed** on every sweep: push through the middle, brake into the ends.
-- **Keep most of the board in view.** An AprilGrid may run partly off the edge; a chessboard may not.
+- **Keep most of the board in view.** An AprilGrid or a coded dot board may run partly off the edge; a chessboard
+  may not.
 - **Do not add shake.** The natural wobble of a hand is all the motion needs.
 
 ## 4. The running example's recordings
@@ -90,6 +92,32 @@ one frame off. Give Kalibr a trimmed copy of the bag.
    [step 3: camera-only calibration](/guides/camera-calibration/).
 3. Calibrate cameras and IMUs together and read the result:
    [step 4: camera–IMU calibration](/guides/camera-imu-calibration/#5-read-the-result).
+
+## Example: a hollow-coded board
+
+The hollow-coded dot board is the [first pick in step 1](/guides/board-setup/#which-to-pick). It needs the next
+toolbox release; with MVIS 0.5.2, record with an AprilGrid. This is how we record with it on a monitor.
+
+1. **Get the board.** Download the 12 × 7 image and its config from
+   [step 1](/guides/board-setup/#board-hollow12x7).
+2. **Show it at 100 %,** full screen, with no display scaling. Turn the screen brightness up and keep lamps and
+   windows from reflecting in it.
+3. **Check its size with a ruler:** dot centre to dot centre, across and down, as the
+   [board block](/guides/board-setup/#example-a-hollow-coded-board) says. Put your numbers in the block if they
+   differ.
+4. **Record the moves of section 3:** rest, left–right, up–down, in–out, loop, rest. Parts of the board may leave
+   the image.
+5. **Solve** as in [step 3](/guides/camera-calibration/) and [step 4](/guides/camera-imu-calibration/), with this
+   board block in the config.
+
+- **What we measured:** two hand-held takes of about 70 s with a wide-angle stereo camera and its colour camera,
+  0.22 to 0.67 m from a 2560 × 1440 monitor, mostly under 0.5 m/s. Both solved, with a reprojection error of
+  0.20 and 0.26 px.
+- **How large the dots were:** 16 to 48 px wide in the stereo cameras and 36 to 112 px in the colour camera.
+- **From rendered images, not measured on a camera:** a ring breaks when the blur is longer than about half a
+  dot, and very large dots shift the result. So use a short exposure, move steadily, and do not stay very close.
+- **Not tested:** glare, a printed hollow-coded board, and other sizes of it. The takes mixed the moves; they did
+  not follow the 60 s order above.
 
 ## Real examples
 
