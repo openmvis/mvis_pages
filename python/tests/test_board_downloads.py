@@ -14,7 +14,7 @@ GUIDE = ROOT / "site/src/content/docs/guides/board-setup.mdx"
 
 
 def tree(tmp, skip=()):
-    for _, _, stem, page, _, _ in D.BOARDS:
+    for _, _, stem, page, _, _ in D.BOARDS + D.MORE:
         for role, name in D.files(stem, page).items():
             if "kalibr" in role and "chess" not in stem:
                 continue
@@ -27,12 +27,14 @@ def test_export_copies_the_listed_files_and_writes_the_list(tmp_path):
     (tmp_path / "src").mkdir()
     src = tree(tmp_path / "src")
     rows = D.export(src, tmp_path / "out", tmp_path / "data/downloads.json")
-    assert [r["board"] for r in rows] == [b[0] for b in D.BOARDS] and json.loads((tmp_path / "data/downloads.json").read_text()) == rows
+    assert [r["board"] for r in rows] == [b[0] for b in D.BOARDS + D.MORE] and json.loads((tmp_path / "data/downloads.json").read_text()) == rows
     chess = next(r for r in rows if r["board"] == "chessboard")
     assert set(chess["files"]) == {"image", "config", "kalibr", "print", "print_config", "print_kalibr"}
     assert "kalibr" not in rows[0]["files"]                         # no such file in the source: no link
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == sorted(n for r in rows for n in r["files"].values())
-    assert rows[-1]["make"].startswith("mvis board make coded_dotboard --code own:12x7 --code-kind hollow") and rows[-1]["since"] is None
+    last = [r for r in rows if r["tested"]][-1]
+    assert last["make"].startswith("mvis board make coded_dotboard --code own:12x7 --code-kind hollow") and last["since"] is None
+    assert [r["board"] for r in rows if not r["tested"]] == [b[0] for b in D.MORE]     # the untested boards come last, marked
 
 
 def test_a_missing_file_stops_the_export(tmp_path):
@@ -41,16 +43,18 @@ def test_a_missing_file_stops_the_export(tmp_path):
 
 
 def test_committed_list_matches_the_files_the_guide_and_the_comparison():
-    rows = json.loads(DATA.read_text())
-    assert [(r["board"], r["label"]) for r in rows] == [(b[0], b[1]) for b in D.BOARDS]
+    listed = json.loads(DATA.read_text())
+    assert [(r["board"], r["label"], r["tested"]) for r in listed] == [(b[0], b[1], b in D.BOARDS) for b in D.BOARDS + D.MORE]
+    assert not {b[0] for b in D.MORE} & {b[0] for b in board_compare.BOARDS}         # an untested board has no comparison row
+    rows = [r for r in listed if r["tested"]]
     assert [(r["board"], r["label"]) for r in rows] == [(b[0], b[1]) for b in sorted(board_compare.BOARDS, key=lambda b: [x[0] for x in D.BOARDS].index(b[0]))]
-    for r in rows:
+    for r in listed:
         for name in r["files"].values():
             assert (FILES / name).is_file(), name
         text = (FILES / r["files"]["config"]).read_text()
         assert "board_type:" in text and not re.search(r"/home/|/Users/|internal", text), r["files"]["config"]
     guide = GUIDE.read_text()
-    assert guide.count('<BoardDownloads part=') == 3
+    assert guide.count('<BoardDownloads part=') == 4 and guide.count('<BoardDownloads part="more" />') == 1
     # the guide's pick table says what the comparison data says
     sets = json.loads((ROOT / "site/src/data/boards/boards.json").read_text())["sets"]
     i9 = {r["board"]: r["status"] for r in sets["i9"]["rows"]}

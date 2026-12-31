@@ -30,6 +30,20 @@ BOARDS = (
      "coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 "
      f"--name coded_dotboard_hollow_12x7_{SCREEN}", None),
 )
+# Boards the toolbox also ships that we have not recorded with a camera: checked on rendered images only.
+MORE = (
+    ("coded15x8", "Size-coded dots 15×8", "coded_dotboard_15x8", "A3",
+     "coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68", None),
+    ("hollow20x11", "Hollow-coded dots 20×11", "coded_dotboard_hollow_20x11", "A3",
+     "coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 "
+     f"--name coded_dotboard_hollow_20x11_{SCREEN}", None),
+    ("hollow15x8", "Hollow-coded dots 15×8", "coded_dotboard_hollow_15x8", "A3",
+     "coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 "
+     f"--name coded_dotboard_hollow_15x8_{SCREEN}", None),
+    ("hollow10x6", "Hollow-coded dots 10×6", "coded_dotboard_hollow_10x6", "A3",
+     "coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 "
+     f"--name coded_dotboard_hollow_10x6_{SCREEN}", None),
+)
 
 
 def files(stem: str, page: str) -> dict:
@@ -40,14 +54,15 @@ def files(stem: str, page: str) -> dict:
 
 
 def build(src: Path) -> list[dict]:
-    """The list for the page; stops when a board's image, board file or print file is missing in `src`."""
+    """The list for the page, tested boards first; stops when a board's image, board file or print file is missing in `src`."""
     out = []
-    for bid, label, stem, page, args, since in BOARDS:
+    for bid, label, stem, page, args, since in BOARDS + MORE:
         have = {role: name for role, name in files(stem, page).items() if (Path(src) / name).is_file()}
         missing = {"image", "config", "print", "print_config"} - set(have)
         if missing:
             raise SystemExit(f"{label}: no {', '.join(sorted(missing))} file in {src}")
-        out.append({"board": bid, "label": label, "page": page, "since": since, "make": MAKE.format(args), "files": have,
+        out.append({"board": bid, "label": label, "tested": (bid, label, stem, page, args, since) in BOARDS,
+                    "page": page, "since": since, "make": MAKE.format(args), "files": have,
                     "image_kb": round((Path(src) / have["image"]).stat().st_size / 1024)})
     return out
 

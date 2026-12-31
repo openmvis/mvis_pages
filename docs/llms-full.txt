@@ -1667,6 +1667,38 @@ board, the same points were found with and without it; the largest shift of a po
 
 - “Next release”: the coded dot boards are not in a toolbox release yet.
 
+### More boards, not tested with a camera
+
+The toolbox ships four more coded dot boards in other sizes. We have not recorded them with a camera: each
+was only checked on rendered images, where the detector found every dot. They are not in
+Calibration boards compared.
+
+Size-coded dots 15×8
+
+Hollow-coded dots 20×11
+
+Hollow-coded dots 15×8
+
+Hollow-coded dots 10×6
+
+Board | For a screen (2560 × 1440) | To print | Toolbox version |
+Size-coded dots 15×8 | image (PNG, 62 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Hollow-coded dots 20×11 | image (PNG, 95 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Hollow-coded dots 15×8 | image (PNG, 81 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+Hollow-coded dots 10×6 | image (PNG, 72 KB) · MVIS config | PDF (A3) · MVIS config | next release |
+
+Board | Command that draws its screen image and config |
+Size-coded dots 15×8 | mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875 |
+Hollow-coded dots 20×11 | mvis board make coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 --name coded_dotboard_hollow_20x11_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+Hollow-coded dots 15×8 | mvis board make coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 --name coded_dotboard_hollow_15x8_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+Hollow-coded dots 10×6 | mvis board make coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 --name coded_dotboard_hollow_10x6_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875 |
+
+- Which size: more dots give more points per frame, and smaller dots that a camera has to see from closer.
+Pick the size whose dots stay clearly visible at your working distance.
+
+- Same fields: the config that comes with each board has the same fields as the
+size-coded and hollow-coded examples above.
+
 ### Draw a board yourself
 
 mvis board make draws the same images, or a board for your own screen or paper size, and writes the config
@@ -12404,6 +12436,12 @@ is 1.00 to 1.01, not 1.05 to 1.06. If you downloaded the recordings before this 
 - Colour camera: Calibration boards compared now shows what each board gives for the
 stereo camera’s rolling-shutter colour camera: focal length, principal point, distance to the left camera,
 time offset and error.
+
+## Board guide: four more coded dot boards to download (2026-12-30)
+
+- More sizes: Set up the calibration board adds
+size-coded dots 15×8 and hollow-coded dots 20×11, 15×8 and 10×6, each with a screen image, a print file and its
+config. We have not recorded these four with a camera; they were checked on rendered images only.
 
 ## Board guide: a figure for every board type (2026-12-30)
 

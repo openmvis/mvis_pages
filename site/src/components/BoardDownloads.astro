@@ -1,14 +1,17 @@
 ---
 // The tested calibration boards of the board guide: pictures, the downloads table and the generator commands.
 // Data: src/data/boards/downloads.json, written by scripts/copy_boards.py (python/mvis_site/board_downloads.py).
-import rows from '../data/boards/downloads.json';
+import all from '../data/boards/downloads.json';
 
-interface Props { part: 'pictures' | 'downloads' | 'commands' }
+// part="more": the boards not recorded with a camera, as pictures, downloads and commands in one block
+interface Props { part: 'pictures' | 'downloads' | 'commands' | 'more' }
 const { part } = Astro.props;
+const more = part === 'more';
+const rows = all.filter((r) => r.tested !== more);
 const url = (name: string) => `/downloads/boards/${name}`;
 const NEXT = 'next release';
 ---
-{part === 'pictures' && (
+{(part === 'pictures' || more) && (
   <div class="bdl-pics">
     {rows.map((r) => (
       <figure>
@@ -18,7 +21,7 @@ const NEXT = 'next release';
     ))}
   </div>
 )}
-{part === 'downloads' && (
+{(part === 'downloads' || more) && (
   <div class="bdl-wrap">
     <table class="bdl">
       <thead>
@@ -43,7 +46,7 @@ const NEXT = 'next release';
     </table>
   </div>
 )}
-{part === 'commands' && (
+{(part === 'commands' || more) && (
   <div class="bdl-wrap">
     <table class="bdl">
       <thead><tr><th scope="col">Board</th><th scope="col">Command that draws its screen image and config</th></tr></thead>
