@@ -1,0 +1,11 @@
+---
+// Local origin at the optical centre, camera looking up in the drawing.
+interface Props { pixel?: boolean }
+const { pixel = false } = Astro.props;
+---
+<path class="gd thin" d="M0 0L-21 -35M0 0L16 -40" />
+<path class="ln" d="M-16 -22L0 0L21 -27" />
+<path class="ln fb" d="M-21 -35L16 -40L21 -27L-16 -22Z" />
+<path class="fal" d="M-21 -35L16 -40L21 -27L-16 -22Z" />
+{pixel && <circle class="fa" cy="-31" r="2.5" />}
+<circle class="dot" r="3.6" />

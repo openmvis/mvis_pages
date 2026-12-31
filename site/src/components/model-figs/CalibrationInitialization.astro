@@ -1,0 +1,93 @@
+---
+import ModelFigure from './ModelFigure.astro';
+
+// The same 8 × 6 board seen through one pinhole camera. Rotate about x,
+// then about y, then translate along z. Each view uses the same focal length.
+function board(pitch: number, yaw: number, depth = 12) {
+  const a = pitch * Math.PI / 180;
+  const b = yaw * Math.PI / 180;
+  function project(x: number, y: number) {
+    const X = x * Math.cos(b) + y * Math.sin(a) * Math.sin(b);
+    const Y = y * Math.cos(a);
+    const Z = depth - x * Math.sin(b) + y * Math.sin(a) * Math.cos(b);
+    return (110 * X / Z).toFixed(2) + ',' + (110 * Y / Z).toFixed(2);
+  }
+  const quad = (x: number, y: number, w: number, h: number) =>
+    [project(x, y), project(x + w, y), project(x + w, y + h), project(x, y + h)].join(' ');
+  const squares = Array.from({ length: 24 }, (_, n) => {
+    const row = Math.floor(n / 4);
+    return quad(2 * (n % 4) + row % 2 - 4, row - 3, 1, 1);
+  });
+  return { outline: quad(-4, -3, 8, 6), squares };
+}
+const boards = [
+  { x: 170, y: 44, ...board(0, 0, 11) },
+  { x: 56, y: 157, ...board(-10, 38) },
+  { x: 170, y: 157, ...board(39, 0) },
+  { x: 284, y: 157, ...board(-21, -36) },
+];
+
+// A circular arc through the two vanishing points and its midpoint.
+// The signed sagitta is the midpoint's displacement from the common chord.
+const half = 126;
+const rows = [-62, -20, 20, 62].map(sag => {
+  const r = (half ** 2 + sag ** 2) / (2 * Math.abs(sag));
+  const sweep = sag < 0 ? 1 : 0;
+  const arc = 'M-126 0 A' + r + ' ' + r + ' 0 0 ' + sweep + ' 126 0';
+  const samples = [-74, -52, -27, 0, 27, 52, 74].map(x => ({
+    x, y: sag + Math.sign(sag) * (Math.sqrt(r * r - x * x) - r),
+  }));
+  return { arc, samples };
+});
+const caption = 'Each view of the board gives a homography $\\mathbf H_j$ that constrains the same ' +
+  '$\\mathbf K$. For a fisheye lens, the distance $d$ between the two vanishing points gives a ' +
+  'starting estimate of the focal length.';
+---
+
+<ModelFigure title="Initialising the intrinsics" caption={caption}
+  labelA="Pinhole · Zhang’s method" labelB="Fisheye · Vanishing points">
+  <svg slot="geometry" viewBox="0 0 340 230" role="img"
+    aria-label="Three tilted views of the same flat board give three homographies. All three constrain one intrinsic matrix K. The blue dot marks the same corner in each view.">
+    <text class="t te" x="112" y="48">Board B</text>
+    <text class="ts" x="228" y="48">Z = 0</text>
+    {boards.map(({ x, y, outline, squares }) => (
+      <g transform={'translate(' + x + ' ' + y + ')'}>
+        <polygon class="ln thin" points={outline} />
+        {squares.map(points => <polygon class="dot" opacity="0.78" points={points} />)}
+        <circle class="fb" r="5" />
+        <circle class="fa" r="3.4" />
+      </g>
+    ))}
+    <path class="ac" d="M120 68L56 113M65 112L56 113L60 105
+      M170 82V117M165 110L170 117L175 110
+      M220 68L284 113M275 112L284 113L280 105" />
+    <text class="ta tm" x="76" y="82">H₁</text>
+    <text class="ta" x="179" y="103">H₂</text>
+    <text class="ta tm" x="264" y="82">H₃</text>
+    <text class="t tm" x="170" y="216">Shared camera matrix K</text>
+  </svg>
+
+  <svg slot="plot" viewBox="0 0 340 230" role="img"
+    aria-label="Four circles fitted to parallel rows of board corners meet at vanishing points v₁ and v₂. Their separation d in pixels gives the initial focal length d divided by pi.">
+    <circle class="fa" cx="62" cy="19" r="3" />
+    <text class="ts" x="72" y="23">Board corners</text>
+    <path class="ref" d="M189 19H214" />
+    <text class="ts" x="221" y="23">Circle fits</text>
+    <g transform="translate(170 100)">
+      {rows.map(({ arc, samples }) => (
+        <g>
+          <path class="ref" d={arc} />
+          {samples.map(({ x, y }) => <circle class="fa" cx={x} cy={y} r="3.3" />)}
+        </g>
+      ))}
+      <path class="gd thin" d="M-126 6V88M126 6V88" />
+      <circle class="dot" cx="-126" r="3.6" />
+      <circle class="dot" cx="126" r="3.6" />
+      <text class="t te" x="-135" y="4">v₁</text>
+      <text class="t" x="135" y="4">v₂</text>
+      <path class="ac" d="M-126 81H126M-119 77L-126 81L-119 85M119 77L126 81L119 85" />
+      <text class="ta tm hl ti" y="85">d</text>
+    </g>
+    <text class="t tm" x="170" y="216">f₀ ≈ d / π</text>
+  </svg>
+</ModelFigure>

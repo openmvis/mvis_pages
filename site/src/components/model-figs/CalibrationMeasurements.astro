@@ -1,0 +1,51 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import CalibrationBoard from './CalibrationBoard.astro';
+
+const caption = 'The ring is the predicted pixel. The detector places corner $k$ four pixels to the right ' +
+  'and three pixels lower. The residual is $[4,3]^\\top$ px and its length is $5$ px.';
+---
+
+<ModelFigure title="Reprojecting one corner" caption={caption}
+  labelA="From board to image" labelB="Image detail in pixels">
+  <svg slot="geometry" viewBox="0 0 340 230" role="img"
+    aria-label="A ray runs from the camera centre through a ring on the image plane to corner k on the board. The blue dot is the measured pixel.">
+    <g transform="translate(260 62) matrix(.80 .33 -.12 .88 0 0)">
+      <CalibrationBoard />
+    </g>
+    <text class="t te" x="198" y="31">Board B</text>
+    <path class="gd thin" d="M40 182L108 78L180 108L170 178L98 148Z M40 182L98 148M40 182L180 108M40 182L170 178" />
+    <path class="ln fb" d="M108 78L180 108L170 178L98 148Z" />
+    <path class="fal" d="M108 78L180 108L170 178L98 148Z" />
+    <text class="ts tm" x="135" y="65">Image plane</text>
+    <path class="ac" d="M40 182L260 62" />
+    <circle class="dot" cx="40" cy="182" r="4" />
+    <text class="t" x="16" y="205">Camera Cᵢ</text>
+    <circle class="ln fb" cx="139" cy="128" r="4.5" />
+    <circle class="fa" cx="149" cy="139" r="3.8" />
+    <circle class="fb" cx="260" cy="62" r="5.5" />
+    <circle class="fa" cx="260" cy="62" r="3.5" />
+    <path class="gd thin" d="M267 69L292 117V132" />
+    <text class="ta tm" x="292" y="148">Corner k</text>
+  </svg>
+  <svg slot="plot" viewBox="0 0 340 230" role="img"
+    aria-label="Image coordinates increase to the right and down. The arrow points from the predicted pixel to the detection, four pixels right and three down.">
+    {Array.from({length: 9}, (_, n) => <line class="grid" x1={42 + n*32} x2={42 + n*32} y1="35" y2="195" />)}
+    {Array.from({length: 6}, (_, n) => <line class="grid" x1="42" x2="298" y1={35 + n*32} y2={35 + n*32} />)}
+    <path class="ax" d="M42 203V35H306" />
+    <path class="hdg" d="M313 35L305 31V39ZM42 211L38 203H46Z" />
+    <text class="t ti" x="318" y="39">u</text>
+    <text class="t ti" x="23" y="209">v</text>
+    <path class="gd dash" d="M74 67H202V163" />
+    <path class="gd thin" d="M196 67V73H202" />
+    <text class="ts tm hl" x="138" y="58">4 px</text>
+    <text class="ts hl" x="212" y="119">3 px</text>
+    <line class="ac" x1="74" y1="67" x2="195.6" y2="158.2" />
+    <path class="hda" d="M0 0L-10 -4V4Z" transform="translate(197.2 159.4) rotate(36.87)" />
+    <text class="ta tm hl" x="125" y="137">5 px</text>
+    <circle class="ln fb" cx="74" cy="67" r="5" />
+    <text class="t hl" x="50" y="107">Predicted</text>
+    <circle class="fa" cx="202" cy="163" r="4.5" />
+    <text class="ta hl" x="215" y="168">Detected</text>
+  </svg>
+</ModelFigure>

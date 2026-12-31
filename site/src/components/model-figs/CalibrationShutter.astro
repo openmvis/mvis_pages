@@ -1,0 +1,78 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import { height, interval, readout, rowDelay as delay, angle } from './calibrationExample.ts';
+
+const x = (ms: number) => 70 + 230 * ms / interval;
+const y = (row: number) => 35 + 96 * row / height;
+const rows = [0, 120, 360];
+const guides = Array.from({ length: 17 }, (_, i) => i * height / 16);
+const poses = [0, delay(120), delay(360), interval];
+const camera = (ms: number) => 'translate(' + x(ms) + ' 169) rotate(' + angle(ms / interval) + ')';
+
+const caption = 'Here $M=480$, the frame starts at $t_C=t_a$, and $t_b-t_a=20$ ms. ' +
+  'In (a), all three corners use pose $a$. In (b), a 16 ms readout places rows 0, 120 and 360 at ' +
+  '$\\lambda=0$, $0.2$ and $0.6$ along the same motion.';
+---
+
+<ModelFigure title="From image row to camera pose" caption={caption}
+  labelA="Global shutter" labelB="Rolling shutter">
+  <svg slot="geometry" viewBox="0 0 340 230" role="img"
+    aria-label="Rows 0, 120 and 360 are captured together at 0 ms. Each uses pose a at the start of the 20 ms interval.">
+    <text class="ts te" x="53" y="21">Row m</text>
+    <text class="ts te" x="300" y="21">All rows at once</text>
+    {guides.map(row => <line class="grid" x1="70" x2="300" y1={y(row)} y2={y(row)} />)}
+    <line class="ac" x1="70" x2="70" y1={y(0)} y2={y(height)} />
+    {rows.map(row => (
+      <g>
+        <text class="t te" x="53" y={y(row) + 4}>{row}</text>
+        <line class="gd thin" x1="60" x2="300" y1={y(row)} y2={y(row)} />
+        <circle class="fa" cx="70" cy={y(row)} r="4" />
+      </g>
+    ))}
+    <path class="ac thin dash" d="M70 131V169" />
+    <path class="ax" d="M70 169H318" />
+    <path class="hdg" d="M324 169L317 166V172Z" />
+    {[0, interval].map(ms => (
+      <g>
+        <g transform={camera(ms)}>
+          <path class={ms === 0 ? 'fal' : 'fg'} d="M0 0L-10 -18H10Z" />
+          <path class={ms === 0 ? 'ac' : 'ln'} d="M0 0L-10 -18H10Z" />
+          <circle class={ms === 0 ? 'fa' : 'dot'} r="3.3" />
+        </g>
+        <text class="t tm" x={x(ms)} y="191">{ms} ms</text>
+        <text class="ts tm" x={x(ms)} y="212">Pose {ms === 0 ? 'a' : 'b'}</text>
+      </g>
+    ))}
+  </svg>
+
+  <svg slot="plot" viewBox="0 0 340 230" role="img"
+    aria-label="With a 16 ms readout, rows 0, 120 and 360 are captured at 0, 4 and 12 ms. The latter two use poses 20 and 60 percent of the way from pose a to pose b.">
+    <text class="ts te" x="53" y="21">Row m</text>
+    <text class="ts te" x="300" y="21">{readout} ms readout</text>
+    {guides.map(row => <line class="grid" x1="70" x2="300" y1={y(row)} y2={y(row)} />)}
+    <line class="ac" x1="70" x2={x(readout)} y1={y(0)} y2={y(height)} />
+    {rows.map(row => (
+      <g>
+        <text class="t te" x="53" y={y(row) + 4}>{row}</text>
+        <line class="gd thin" x1="60" x2="300" y1={y(row)} y2={y(row)} />
+        <line class="ac thin dash" x1={x(delay(row))} x2={x(delay(row))} y1={y(row)} y2="169" />
+        <circle class="fa" cx={x(delay(row))} cy={y(row)} r="4" />
+      </g>
+    ))}
+    <path class="ax" d="M70 169H318" />
+    <path class="hdg" d="M324 169L317 166V172Z" />
+    {poses.map(ms => (
+      <g>
+        <g transform={camera(ms)}>
+          <path class={ms < interval ? 'fal' : 'fg'} d="M0 0L-10 -18H10Z" />
+          <path class={ms < interval ? 'ac' : 'ln'} d="M0 0L-10 -18H10Z" />
+          <circle class={ms < interval ? 'fa' : 'dot'} r="3.3" />
+        </g>
+        <text class="t tm" x={x(ms)} y="191">{ms} ms</text>
+        <text class="ts tm" x={x(ms)} y="212">
+          {ms === 0 ? 'Pose a' : ms === interval ? 'Pose b' : 'λ = ' + ms / interval}
+        </text>
+      </g>
+    ))}
+  </svg>
+</ModelFigure>

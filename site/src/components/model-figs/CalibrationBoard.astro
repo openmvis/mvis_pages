@@ -1,0 +1,13 @@
+---
+// The central corner of the 8 × 6 target is at the local origin.
+const square = 13;
+---
+<g transform="translate(-52 -39)">
+  <rect class="ln fb thin" x="-4" y="-4" width="112" height="86" rx="1" />
+  {Array.from({ length: 6 }, (_, row) =>
+    Array.from({ length: 4 }, (_, pair) => (
+      <rect class="dot" opacity="0.78" x={(2 * pair + row % 2) * square}
+        y={row * square} width={square} height={square} />
+    ))
+  )}
+</g>
