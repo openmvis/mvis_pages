@@ -1903,7 +1903,7 @@ follow the same motion. Reading these boards needs the next toolbox release.
 It passes the twin, with one limit. The twin tests that the motion pins down every parameter from the dot
 centres. It does not simulate
 reading rings and solid dots, so it does not show how fast you may move before the detector loses the code. Our
-two real takes with this board are in the example below.
+three real takes with this board are in the example below.
 
 Chessboard motion: the same four moves, built from our chessboard example. It swings less, comes in only
 to 0.28 m and turns only a little in the loop, so the whole board stays in view. It also passes the twin.
@@ -1981,9 +1981,10 @@ chip in section 2 plays them. Parts of the board may leave the image.
 - Solve as in step 3 and step 4, with this
 board block in the config.
 
-- What we measured: two hand-held takes of about 70 s with a wide-angle stereo camera and its colour camera,
-0.22 to 0.67 m from a 2560 × 1440 monitor, mostly under 0.5 m/s. Both solved, with a reprojection error of
-0.20 and 0.26 px.
+- What we measured: three hand-held takes of 68 to 78 s with a wide-angle stereo camera and its colour camera,
+0.22 to 0.67 m from a 2560 × 1440 monitor, mostly under 0.5 m/s. All three solved, with a reprojection error of
+0.20, 0.23 and 0.26 px. The 0.23 px take follows the hollow-coded motion; it is the first card under
+Real examples.
 
 - How large the dots were: 16 to 48 px wide in the stereo cameras and 36 to 112 px in the colour camera.
 
@@ -1995,12 +1996,19 @@ not follow the 60 s order above.
 
 ## Real examples
 
-Two hand-held recordings of our Looper Insight 9, solved with MVIS. Both pass the twin. The cards show the
-corners MVIS detected in each of the three cameras, drawn without the camera images.
+Three hand-held recordings of our Looper Insight 9, solved with MVIS. The cards show the points MVIS detected in
+each of the three cameras (dot centres or corners), drawn without the camera images.
+
+- AprilGrid and chessboard examples: both pass the twin.
+
+- Hollow-coded example: it passes the twin on 21 of the 22 parameters and fails on one. The principal point
+cx lands more than three times its stated uncertainty away on two of the three noise draws (about 0.17 px).
+This take stays 30 cm or more from the board and goes in and out twice; the guide motion goes in to 22 cm, three
+times, and passes.
 
 More detail
 
-Watch the path and the corners each camera detected
+Watch the path and the points each camera detected
 
 Done. Did your board reach every corner?
 
@@ -2013,7 +2021,7 @@ Space play · ←/→ move · R repeat · F full screen
 Sensor traces (gyro, accelerometer)
 IMU x y z
 
-Both move faster than the guide motion. At a comfortable pace, follow the 60 s guide.
+All three move faster than the guide motion at their peaks. At a comfortable pace, follow the 60 s guide.
 
 ## Motions that fail
 
@@ -12542,6 +12550,15 @@ commit history has every change.
 
 - Site changes: see the
 site repository.
+
+## Recording guide: a real example with the hollow-coded board (2026-12-31)
+
+- What is new: a third card under Real examples: our 78 s
+hand-held take in front of the hollow-coded dot board 12 × 7, recorded to follow the hollow-coded motion. It shows
+the path and the dot centres each camera read, without camera images.
+
+- Twin verdict: it fails on one of 22 parameters (the principal point cx, on two of three noise draws). The
+take stays farther from the board than the guide motion and goes in and out twice, not three times.
 
 ## Hampo 3436: IMU data corrected (2026-12-30)
 
