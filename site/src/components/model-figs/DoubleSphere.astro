@@ -49,14 +49,10 @@ const peakDeg = Math.round(radiusPeak('double_sphere')! / DEG);   // 126°
 const r90 = unitRadius('double_sphere', 90 * DEG) ?? 0;
 
 const caption =
-  'Going from a pixel back to a ray is slow with kb4: it needs trigonometry and a numerical search for $\\theta$, ' +
-  'and tracking and SLAM do that for every point in every frame. Double sphere was made for that: two shape parameters, ' +
-  '$\\xi$ and $\\alpha$, are its whole distortion model, and both directions are direct formulas with only square roots, ' +
-  'while it fits most fisheye lenses about as well as kb4 (in our fisheye comparison it ties kb4 on 12 of 17 lenses). ' +
-  'The ray meets sphere 1 at $S_1$, moves onto a second unit sphere at $S_2$, and is projected from $C$, ' +
-  `$\\alpha/(1-\\alpha) = ${shift}$ behind the centre of sphere 2; the second sphere is a second shape knob, like EUCM's ` +
-  `$\\beta$, and here $\\xi = ${xiLabel}$ puts its centre 0.18 towards the scene, so $S_1 \\approx S_2$. ` +
-  `Past ${peakDeg}° the radius shrinks again and two rays share a pixel.`;
+  'The ray meets the first sphere at $S_1$ and the second at $S_2$. Here $\\xi = ' + xiLabel +
+  '$ puts the second centre 0.18 units towards the scene, so $S_1 \\approx S_2$. ' +
+  'The final centre $C$ lies ' + shift + ' units behind the second centre. ' +
+  'Beyond ' + peakDeg + '° the radius decreases and two rays can share a pixel.';
 
 const ariaA =
   'Side view of the double sphere model with two 3D points, at 45 and 100 degrees from the optical axis. Two unit ' +

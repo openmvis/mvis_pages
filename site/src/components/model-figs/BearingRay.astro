@@ -1,0 +1,97 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import M from '../M.astro';
+import { arc, DEG, rayAt } from './geometry.ts';
+
+// Match the ideal pinhole view in CameraProjection. The optical axis points up.
+const angle = 60 * DEG;
+const [bx, , bz] = rayAt(angle);
+const scale = 33;
+const range = 5;
+const x = range * bx;
+const z = range * bz;
+const un = bx / bz;
+const u = Math.round(320 + 150 * un);
+const caption = 'Changing $r_f$ moves the corner along the 60° ray. ' +
+  'The ratio $u_n$ stays constant, so the blue dot stays fixed. ' +
+  'This ideal pinhole camera has $f_u=f_v=150$ px and $(c_u,c_v)=(320,240)$. Pixel values are rounded.';
+---
+
+<ModelFigure title="One pixel, many possible ranges" caption={caption}>
+  <div class="bearing" slot="panels" data-bearing data-bx={bx} data-bz={bz} data-scale={scale}>
+    <svg viewBox="0 0 320 212" role="img"
+      aria-label="Side view of a fixed 60° ray from the camera centre. The 3D corner moves along the ray. Its intersection with the normalised plane stays fixed.">
+      <g transform="translate(54 183)">
+        <path class="ax" d="M0 0V-157" />
+        <path class="hdg" d="M0 -163L-3 -155H3Z" />
+        <text class="ts" x="10" y="-154">optical axis</text>
+        <path class="gd" d={'M-32 -' + scale + 'H250'} />
+        <text class="ts te" x="250" y={-scale - 6}>normalised plane</text>
+        <path class="ref" d={'M0 0L248 ' + (-248 / un)} />
+        <path class="ac" d={'M0 0L' + (scale * un) + ' ' + (-scale)} />
+        <path class="ax" d={arc(0, 0, 16, 0, angle)} />
+        <text class="ts tm" x="20" y="-20">60°</text>
+        <circle class="dot" r="3.5" />
+        <text class="t tm" y="18">camera centre</text>
+        <circle class="fa" cx={scale * un} cy={-scale} r="4.5" />
+        <text class="ta" x={scale * un + 5} y={-scale + 17}>(uₙ, vₙ)</text>
+        <g data-depth-line transform={'translate(0 ' + (-scale * z) + ')'}>
+          <line class="gd dash thin" x2={scale * x} />
+          <path class="ln" d="M-3 0H3" />
+          <text class="ts te" x="-8" y="4">depth</text>
+        </g>
+        <g data-corner transform={'translate(' + scale * x + ' ' + (-scale * z) + ')'}>
+          <circle class="ln fb" r="5" />
+          <text class="t te" x="-6" y="-9">3D corner</text>
+        </g>
+      </g>
+    </svg>
+    <div class="values">
+      <label>
+        <span class="row">Range <M tex="r_f" /><strong data-range>{range.toFixed(1)} m</strong></span>
+        <input type="range" min="3" max="8" step="0.1" value={range} hidden aria-label="Range in metres" />
+      </label>
+      <div class="row">Depth <M tex={'{}^C z_f'} /><span data-depth>{z.toFixed(2)} m</span></div>
+      <div class="row">Horizontal offset <M tex={'{}^C x_f'} /><span data-offset>{x.toFixed(2)} m</span></div>
+      <div class="row">Ratio <M tex={'u_n={}^C x_f/{}^C z_f'} /><span>{un.toFixed(3)}</span></div>
+      <div class="row pixel">Pixel <M tex="(u,v)" /><strong>({u}, 240)</strong></div>
+    </div>
+  </div>
+</ModelFigure>
+
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-bearing]')) {
+    const slider = panel.querySelector('input')!;
+    const bx = Number(panel.dataset.bx);
+    const bz = Number(panel.dataset.bz);
+    const scale = Number(panel.dataset.scale);
+    const depth = panel.querySelector('[data-depth-line]')!;
+    const corner = panel.querySelector('[data-corner]')!;
+    const update = () => {
+      const range = slider.valueAsNumber;
+      const x = range * bx, z = range * bz;
+      panel.querySelector('[data-range]')!.textContent = range.toFixed(1) + ' m';
+      panel.querySelector('[data-depth]')!.textContent = z.toFixed(2) + ' m';
+      panel.querySelector('[data-offset]')!.textContent = x.toFixed(2) + ' m';
+      depth.setAttribute('transform', 'translate(0 ' + (-scale * z) + ')');
+      depth.querySelector('line')!.setAttribute('x2', String(scale * x));
+      corner.setAttribute('transform', 'translate(' + scale * x + ' ' + (-scale * z) + ')');
+      slider.setAttribute('aria-valuetext', range.toFixed(1) + ' metres, depth ' + z.toFixed(2) + ' metres');
+    };
+    slider.addEventListener('input', update);
+    update();
+    slider.hidden = false;
+  }
+</script>
+
+<style>
+  .bearing { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.4rem; align-items: center; }
+  .values { font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 0.35rem; align-items: baseline; padding: 0.3rem 0; }
+  .row > :last-child { margin-inline-start: auto; white-space: nowrap; }
+  .pixel { border-top: 1px solid var(--sl-color-hairline); margin-top: 0.25rem; color: var(--sl-color-text-accent); }
+  input { width: 100%; margin: 0; accent-color: var(--sl-color-accent); cursor: pointer; }
+  @container (max-width: 34rem) {
+    .bearing { grid-template-columns: minmax(0, 22rem); justify-content: center; gap: 0.55rem; }
+  }
+</style>

@@ -41,11 +41,9 @@ const peakDeg = (radiusPeak('omni_radtan') ?? Math.PI) / DEG;     // 123.8°
 const r90 = unitRadius('omni_radtan', 90 * DEG) ?? 0;
 
 const caption =
-  'Omni-radtan is UCM in $\\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is ' +
-  `projected from a centre $C$ moved back along the axis by $\\xi$, so a ray past 90° reaches the image (a); ` +
-  `$\\xi = ${xiLabel}$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° ` +
-  `pixel by ${fmt(radtanPx, 1)} px), but going back from a pixel to a ray needs a numerical search. Past ` +
-  `${fmt(peakDeg, 0)}° the radius shrinks again and two rays share a pixel.`;
+  'For this lens, $\\xi = ' + xiLabel + '$ moves the projection centre behind the sphere centre. ' +
+  'The radtan correction shifts the 100° point by ' + fmt(radtanPx, 1) + ' px. ' +
+  'The radius starts decreasing beyond ' + fmt(peakDeg, 0) + '°. Back-projection requires a numerical search.';
 ---
 
 <ModelFigure title="omni-radtan" caption={caption} labelA={"A unit sphere seen from a centre $\\xi$ behind it"}>

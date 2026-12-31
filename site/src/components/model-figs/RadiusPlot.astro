@@ -6,15 +6,17 @@
 // `note` (fold or peak past the plot) and gets its label left of the 90° line with a leader up to the curve; pinhole
 // gives `labelXY` and `noPixel`. Extra marks go in the default slot. Put it in ModelFigure with slot="plot".
 import { DEG, fmt, plotFrame, sampleCurve, tanRadius, unitRadius } from './geometry.ts';
-import type { ModelName } from './geometry.ts';
+import type { ModelName, Params } from './geometry.ts';
 
 interface Props {
   aria: string;
   model: ModelName;
+  /** Override the representative fit for an illustrative curve. */
+  params?: Params;
   label: string;
   /** right end of the light band, degrees, and its label */
-  bandTo: number;
-  bandLabel: string;
+  bandTo?: number;
+  bandLabel?: string;
   /** the thin θ line (fisheye figures) */
   theta?: boolean;
   /** a gray 'no pixel' zone from 90° (pinhole) */
@@ -25,26 +27,26 @@ interface Props {
   /** band label at the top of the frame instead of the bottom (pinhole: its curve runs along the bottom) */
   bandLabelTop?: boolean;
 }
-const { aria, model, label, bandTo, bandLabel, theta = false, noPixel = false, labelXY, note, bandLabelTop = false } = Astro.props;
+const { aria, model, params, label, bandTo, bandLabel, theta = false, noPixel = false, labelXY, note, bandLabelTop = false } = Astro.props;
 
 const F = plotFrame();
 const b = F.clip;
 const H = b.y1 - b.y0;
 const tanPath = F.curve(sampleCurve(tanRadius));
 const thetaPath = F.curve(sampleCurve((t) => t));
-const modelPath = F.curve(sampleCurve((t) => unitRadius(model, t)));
+const modelPath = F.curve(sampleCurve((t) => unitRadius(model, t, params)));
 // the pinhole label sits left of the dashed curve: at the top, or lower where the band label takes the top
 const tanY = bandLabelTop ? F.sy(1.5) : b.y0 + 14;
 const tanX = F.sx(Math.atan(bandLabelTop ? 1.5 : 2.5) / DEG) - 10;
 const x90 = F.sx(90);
 const LABEL_Y = 160;
 const leadX = F.sx(80);
-const leadTop = F.sy(unitRadius(model, 80 * DEG) ?? 0) + 5;
+const leadTop = F.sy(unitRadius(model, 80 * DEG, params) ?? 0) + 5;
 ---
 
 <svg viewBox="0 0 320 260" role="img" aria-label={aria}>
   {/* light band: the field the lens covers; gray zone with no pixel */}
-  <rect class="fal" x={fmt(b.x0)} y={fmt(b.y0)} width={fmt(F.sx(bandTo) - b.x0)} height={fmt(H)} />
+  {bandTo !== undefined && <rect class="fal" x={fmt(b.x0)} y={fmt(b.y0)} width={fmt(F.sx(bandTo) - b.x0)} height={fmt(H)} />}
   {noPixel && <rect class="fg" x={fmt(x90)} y={fmt(b.y0)} width={fmt(b.x1 - x90)} height={fmt(H)} />}
   {F.yTicks.map((v) => <line class="grid" x1={fmt(b.x0)} y1={fmt(F.sy(v))} x2={fmt(b.x1)} y2={fmt(F.sy(v))} />)}
   {F.xTicks.map((d) => <line class="grid" x1={fmt(F.sx(d))} y1={fmt(b.y0)} x2={fmt(F.sx(d))} y2={fmt(b.y1)} />)}
@@ -53,7 +55,7 @@ const leadTop = F.sy(unitRadius(model, 80 * DEG) ?? 0) + 5;
   {F.xTicks.map((d) => <text class="ts tm" x={fmt(F.sx(d))} y={fmt(b.y1 + 15)}>{d}</text>)}
   <text class="ts tm" x={fmt((b.x0 + b.x1) / 2)} y="251"><tspan class="ti">θ</tspan> (°)</text>
   <text class="ts" x={fmt(b.x0 + 2)} y="11"><tspan class="ti">r</tspan> / <tspan class="ti">f</tspan></text>
-  <text class="ts tm hl" x={fmt((b.x0 + F.sx(bandTo)) / 2)} y={fmt(bandLabelTop ? b.y0 + 14 : b.y1 - 8)}>{bandLabel}</text>
+  {bandTo !== undefined && bandLabel && <text class="ts tm hl" x={fmt((b.x0 + F.sx(bandTo)) / 2)} y={fmt(bandLabelTop ? b.y0 + 14 : b.y1 - 8)}>{bandLabel}</text>}
   {noPixel && <text class="ts tm" x={fmt((x90 + b.x1) / 2)} y="112">no</text>}
   {noPixel && <text class="ts tm" x={fmt((x90 + b.x1) / 2)} y="126">pixel</text>}
   {/* 90° marker */}

@@ -33,6 +33,30 @@ test('every projection matches MVIS, and has no pixel exactly where MVIS has non
   console.log(`# max relative difference from MVIS: ${worst.toExponential(2)}`);
 });
 
+test('the same 60 degree ray lands on the three comparison pixels', () => {
+  const ray = [Math.sqrt(3), 0, 1];
+  for (const [model, params, expectedRadius, u] of [
+    ['pinhole_radtan', { k1: 0, k2: 0, p1: 0, p2: 0 }, Math.sqrt(3), 580],
+    ['kb4', { k1: 0, k2: 0, k3: 0, k4: 0 }, Math.PI / 3, 477],
+    ['eucm', { alpha: 0.5, beta: 1 }, 2 / Math.sqrt(3), 493],
+  ]) {
+    const [x, y] = project(model, ray, params);
+    assert.ok(Math.abs(x - expectedRadius) < 1e-12);
+    assert.deepEqual([Math.round(x * 150 + 320), y * 150 + 240], [u, 240]);
+  }
+});
+
+test('FOV preserves direction, has a pinhole limit and rejects points behind the camera', () => {
+  const omega = 1.4, a = Math.atan(2 * Math.tan(omega / 2)) / omega;
+  const [x, y] = project('fov', [3, 4, 5], { omega });
+  assert.ok(Math.hypot(x - 0.6 * a, y - 0.8 * a) < 1e-12);
+  assert.deepEqual(project('fov', [3, 4, 5], { omega: 0 }), [0.6, 0.8]);
+  assert.deepEqual(project('fov', [0, 0, 1]), [0, 0]);
+  assert.equal(project('fov', [1, 0, 0]), null);
+  assert.equal(project('fov', [1, 0, -1]), null);
+  assert.ok(Math.abs(unitRadius('fov', 1e-6) / 1e-6 - 1) < 1e-9);
+});
+
 test('the kb4 fold matches MVIS _kb_fold', () => {
   for (const f of REF.folds) assert.ok(Math.abs(kbFold(f.k) - f.fold) < 1e-10, `${JSON.stringify(f.k)}: ${kbFold(f.k)} vs ${f.fold}`);
 });

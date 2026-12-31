@@ -39,16 +39,12 @@ const foldDeg = kbFold(KB4) / DEG;             // 121.3° on this fit, past the 
 const r90 = unitRadius('kb4', 90 * DEG) ?? 0;
 
 const caption =
-  'A fisheye lens is built so that the image radius grows about in step with the angle, $r \\approx f\\theta$. ' +
-  'The kb4 model uses the angle itself: the arc (length $\\theta$) is laid flat, then the polynomial ' +
-  '$\\theta_d = \\theta(1 + k_1\\theta^2 + k_2\\theta^4 + k_3\\theta^6 + k_4\\theta^8)$ moves it to $\\theta_d$, ' +
-  'and the pixel sits at radius $f\\theta_d$. So a ray at or past 90° still gets a pixel, and the four ' +
-  'coefficients bend the straight line $r = f\\theta$ to the real lens. The equidistant model uses the same ' +
-  'polynomial but goes through the flat image first, so it stops at 90°.';
+  'The 45° ray reaches the image with either model. Only KB4 can also follow the 100° ray shown here. ' +
+  'The thin line in (b) is the ideal equidistant radius $f\\theta$. The blue curve shows the fitted radius $f\\theta_d$.';
 ---
 
 <ModelFigure
-  title="kb4"
+  title="KB4 and equidistant"
   caption={caption}
   labelA="The angle becomes the radius"
 >
