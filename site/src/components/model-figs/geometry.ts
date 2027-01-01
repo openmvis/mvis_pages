@@ -313,14 +313,6 @@ export type Construction = {
   m: number | null;
 };
 
-/** Pinhole: centre at the origin, plane z = 1, hit tan(theta); null at and past 90°. radtan then rescales the hit. */
-export function pinholeConstruction(theta: number, k: Radtan = RADTAN): Construction | null {
-  if (!(Math.cos(theta) > 0)) return null;
-  const hit = Math.tan(theta);
-  const [mx, my] = radtan(hit, 0, k);
-  return { surface: [], centre: [0, 0], planeZ: 1, hit, m: Math.hypot(mx, my) };
-}
-
 /** kb4: the ray meets the unit sphere at angle theta; the image radius is theta_d, the arc length theta bent by the
  *  polynomial (equidistant ideal: radius = arc length). No perspective step: centre is the origin, hit = theta_d. */
 export function kbConstruction(theta: number, k: Kb = KB4): Construction {
