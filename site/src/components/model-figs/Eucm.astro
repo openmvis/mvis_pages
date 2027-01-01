@@ -6,13 +6,13 @@
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, EUCM, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, eucmConstruction, fmt, hitOnPlane, plotFrame, radiusPeak, svgId,
+  DEG, EUCM, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, UCM, arc, eucmConstruction, fmt, hitOnPlane, plotFrame, radiusPeak, svgId,
   unitRadius,
 } from './geometry.ts';
 
 interface Props { ucm?: boolean }
 const { ucm = false } = Astro.props;
-const params = ucm ? { alpha: 0.5, beta: 1 } : EUCM;
+const params = ucm ? UCM : EUCM;
 const model = ucm ? 'UCM' : 'EUCM';
 const shape = ucm ? 'unit sphere' : 'ellipsoid';
 

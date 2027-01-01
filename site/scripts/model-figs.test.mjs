@@ -7,8 +7,9 @@ import { readFileSync } from 'node:fs';
 import {
   DEG, PARAMS, project, radius, unitRadius, slope0, kbFold, radiusPeak, tanRadius, sampleCurve,
   kbConstruction, hitOnPlane, eucmConstruction, dsConstruction, omniConstruction,
-  KB4, EUCM, DS, OMNI, KB4_FX, DS_FX, OMNI_FX, fmt, path, svgId,
+  KB4, EUCM, UCM, DS, OMNI, KB4_FX, DS_FX, OMNI_FX, fmt, path, svgId,
 } from '../src/components/model-figs/geometry.ts';
+import * as EX from '../src/components/model-figs/calibrationExample.ts';
 
 const REF = JSON.parse(readFileSync(new URL('./fixtures/model-figs-ref.json', import.meta.url), 'utf8'));
 const point = ([th, phi, d]) => {
@@ -38,7 +39,7 @@ test('the same 60 degree ray lands on the three comparison pixels', () => {
   for (const [model, params, expectedRadius, u] of [
     ['pinhole_radtan', { k1: 0, k2: 0, p1: 0, p2: 0 }, Math.sqrt(3), 580],
     ['kb4', { k1: 0, k2: 0, k3: 0, k4: 0 }, Math.PI / 3, 477],
-    ['eucm', { alpha: 0.5, beta: 1 }, 2 / Math.sqrt(3), 493],
+    ['eucm', UCM, 2 / Math.sqrt(3), 493],
   ]) {
     const [x, y] = project(model, ray, params);
     assert.ok(Math.abs(x - expectedRadius) < 1e-12);
@@ -76,6 +77,29 @@ test('the constructions land where the models put the pixel', () => {
     near(o.hit, Math.sin(t) / (Math.cos(t) + OMNI.xi), 'omni plane');
     if (s.m !== null) near(hitOnPlane(s, s.planeZ), s.hit, 'hitOnPlane on its own plane');
     near(hitOnPlane(e, 1 + (1 - e.centre[1])), 2 * e.hit, 'hitOnPlane scales with distance');
+  }
+});
+
+test('the UCM figure values are the stereographic projection, not the EUCM fit', () => {
+  for (const d of [45, 90, 100]) {
+    const t = d * DEG, want = 2 * Math.tan(t / 2);
+    assert.ok(Math.abs(hitOnPlane(eucmConstruction(t, UCM), 1) - want) < 1e-12, `construction at ${d}°`);
+    assert.ok(Math.abs(unitRadius('eucm', t, UCM) - want) < 1e-12, `radius at ${d}°`);
+    assert.ok(Math.abs(unitRadius('eucm', t) - want) > 1e-3, `differs from the EUCM fit at ${d}°`);
+  }
+});
+
+test('the timing example: row delay, clock offset and a rigid pair', () => {
+  assert.equal(EX.rowDelay(0), 0);
+  assert.equal(EX.rowDelay(EX.height), EX.readout);
+  assert.equal(EX.start, EX.frame + EX.offset);
+  assert.equal(EX.angle(0), -EX.angle(1));
+  for (const f of [0, 0.3, 1]) {
+    const pose = EX.rigPose(f);
+    const [x0, y0, , , x1, y1] = pose.rays.match(/-?[\d.]+(?:e-?\d+)?/g).map(Number);
+    assert.ok(Math.abs(Math.hypot(x1 - x0, y1 - y0) - EX.baseline) < 1e-9, `baseline at ${f}`);
+    assert.ok(pose.transform.endsWith(`rotate(${EX.angle(f)})`));
+    assert.deepEqual(pose.labels, [`rotate(${-EX.angle(f)})`, `rotate(${-EX.angle(f)} ${EX.baseline} 0)`]);
   }
 });
 

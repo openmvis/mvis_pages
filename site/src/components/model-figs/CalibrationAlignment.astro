@@ -1,0 +1,65 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import CalibrationBoard from './CalibrationBoard.astro';
+import CalibrationCamera from './CalibrationCamera.astro';
+import { frame, offset } from './calibrationExample.ts';
+import { path } from './geometry.ts';
+
+// One illustrative angular speed signal, recorded on two clocks 20 ms apart.
+const x = (t: number) => 30 + 2.8 * t;
+const signal = (shift: number) => path(Array.from({ length: 201 }, (_, n) => {
+  const t = n / 2;
+  const pulse = (centre: number, width: number) => Math.exp(-0.5 * ((t - shift - centre) / width) ** 2);
+  return [x(t), 178 - 100 * pulse(frame, 6.2) - 47 * pulse(69, 4.4)] as const;
+}));
+const caption = 'The same turn peaks at 40 ms on $C_1$ and 60 ms on $C_0$, so $t_{d,1}=+20$ ms. ' +
+  'At a common time, the two poses relative to board $B$ determine the transform from $C_1$ to $C_0$.';
+---
+
+<ModelFigure title="Matching the same motion" caption={caption}
+  labelA="Align the clocks" labelB="Recover the relative pose">
+  <svg slot="geometry" viewBox="0 0 340 230" role="img"
+    aria-label="The angular speed of camera 1 peaks at 40 milliseconds. The same peak on camera 0 is at 60 milliseconds. Add 20 milliseconds to the camera 1 timestamps.">
+    <text class="ts" x="30" y="22">Angular speed</text>
+    <path class="ac" d="M194 18H216" />
+    <text class="t" x="223" y="22">C₀</text>
+    <path class="ref" d="M263 18H285" />
+    <text class="t" x="292" y="22">C₁</text>
+    {[0,20,40,60,80,100].map(ms => (
+      <g>
+        <line class="grid" x1={x(ms)} x2={x(ms)} y1="81" y2="184" />
+        <text class="ts tm" x={x(ms)} y="199">{ms}</text>
+      </g>
+    ))}
+    <path class="ax" d="M30 42V184H315" />
+    <path class="hdg" d="M30 35L26 43H34ZM322 184L314 180V188Z" />
+    <text class="ts tm" x="170" y="220">Camera timestamp (ms)</text>
+    <path class="ref" d={signal(0)} />
+    <path class="ac" d={signal(offset)} />
+    <path class="gd thin" d="M142 55V74M198 55V74" />
+    <circle class="dot" cx="142" cy="78" r="3.8" />
+    <circle class="fa" cx="198" cy="78" r="3.8" />
+    <path class="ac" d="M142 55H198M191 51L198 55L191 59" />
+    <text class="ta tm" x="170" y="44">+20 ms</text>
+  </svg>
+
+  <svg slot="plot" viewBox="0 0 340 230" role="img"
+    aria-label="Cameras C₀ and C₁ see board B at the same time. The blue arrow maps coordinates from C₁ to C₀, by going through B.">
+    <g transform="translate(170 53) matrix(.83 -.08 .13 .78 0 0)">
+      <CalibrationBoard />
+    </g>
+    <text class="t te" x="107" y="36">Board B</text>
+    <path class="gd dash" d="M61 170L170 53L279 170" />
+    <text class="ts te" x="93" y="108">Pose of C₀</text>
+    <text class="ts" x="247" y="108">Pose of C₁</text>
+    <g transform="translate(61 170) rotate(43)"><CalibrationCamera pixel /></g>
+    <g transform="translate(279 170) rotate(-43)"><CalibrationCamera pixel /></g>
+    <circle class="fb" cx="170" cy="53" r="6" />
+    <circle class="fa" cx="170" cy="53" r="4" />
+    <path class="ac" d="M272 170H68M75 166L68 170L75 174" />
+    <text class="ta tm" x="170" y="160">C₁ to C₀</text>
+    <text class="t tm" x="61" y="193">C₀</text>
+    <text class="t tm" x="279" y="193">C₁</text>
+    <text class="ts tm" x="170" y="213">Fixed rotation and translation</text>
+  </svg>
+</ModelFigure>

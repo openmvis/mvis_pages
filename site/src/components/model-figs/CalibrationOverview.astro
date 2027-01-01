@@ -1,0 +1,85 @@
+---
+import CalibrationBoard from './CalibrationBoard.astro';
+import CalibrationCamera from './CalibrationCamera.astro';
+import ModelFigure from './ModelFigure.astro';
+
+// The same corner, four squares across and three down, in both views.
+const corner = { x: 170, y: 58 };
+const poses = [
+  { x: 50, y: 154, label: 'C(t₁)', dx: -9 },
+  { x: 163, y: 195, label: 'C(t₂)', dx: 0 },
+  { x: 290, y: 145, label: 'C(t₃)', dx: 9 },
+];
+const rig = [
+  { x: 76, y: 155, label: 'C₀ (reference)', dx: 0 },
+  { x: 264, y: 155, label: 'C₁', dx: 0 },
+];
+function cameraAt({ x, y }: { x: number; y: number }) {
+  const angle = Math.atan2(corner.x - x, y - corner.y) * 180 / Math.PI;
+  return 'translate(' + x + ' ' + y + ') rotate(' + angle + ')';
+}
+const views = [
+  {
+    label: '(a) Single-camera calibration',
+    cameras: poses,
+    description: 'One camera at three successive poses observes the same corner on board B. The dashed curve traces its motion.',
+  },
+  {
+    label: '(b) Multi-camera calibration',
+    cameras: rig,
+    description: 'Cameras C₀ and C₁ observe the same corner. Adding the clock offset to the time on C₁ gives the time on C₀.',
+  }
+];
+const caption = 'In (a), one camera observes the same corner at three different times. ' +
+  'In (b), two cameras share a fixed relative pose, even if their clocks differ.';
+---
+
+<ModelFigure title="One board corner seen from several viewpoints" caption={caption}>
+  <div slot="panels" class="views">
+    {views.map(({ label, description, cameras }) => (
+      <div>
+        <p>{label}</p>
+        <svg viewBox="0 0 340 230" role="img" aria-label={description}>
+          <g transform="translate(170 58) matrix(1 -.12 .18 .91 0 0)">
+            <CalibrationBoard />
+          </g>
+          <text class="t te" x="95" y="33">Board B</text>
+          <path class="fb" stroke="var(--sl-color-bg)" stroke-width="3.5" d="M170 58H247" />
+          <path class="ac thin" d="M170 58H247" />
+          <text class="ta" x="253" y="62">Corner k</text>
+
+          {cameras === poses ? (
+            <path class="ref" d="M50 154Q100 195 163 195T290 145" />
+          ) : (
+            <g>
+              <path class="ln" d="M76 155H264" />
+              <text class="ts tm" x="170" y="147">Fixed extrinsics</text>
+              <text class="ts tm" x="76" y="209">Time on C₀</text>
+              <text class="ts tm" x="264" y="209">Time on C₁</text>
+              <path class="ac" d="M218 205H190M150 205H122M128 201L122 205L128 209" />
+              <text class="ta tm" x="170" y="208">+ t<tspan baseline-shift="sub" font-size="10">d,1</tspan></text>
+            </g>
+          )}
+
+          {cameras.map(pose => (
+            <g>
+              <line class="ac" x1={pose.x} y1={pose.y} x2={corner.x} y2={corner.y} />
+              <g transform={cameraAt(pose)}>
+                <CalibrationCamera pixel />
+              </g>
+              <text class="t tm" x={pose.x + pose.dx} y={pose.y + 22}>{pose.label}</text>
+            </g>
+          ))}
+          <circle class="fb" cx={corner.x} cy={corner.y} r="6" />
+          <circle class="fa" cx={corner.x} cy={corner.y} r="4" />
+        </svg>
+      </div>
+    ))}
+  </div>
+</ModelFigure>
+
+<style>
+  .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .views p { margin: 0 0 0.3rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  @container (max-width: 29rem) { .views { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,99 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import CalibrationBoard from './CalibrationBoard.astro';
+import CalibrationCamera from './CalibrationCamera.astro';
+import M from '../M.astro';
+import { frame, offset, height, start, interval, baseline, rowDelay, rigPose } from './calibrationExample.ts';
+
+const row = 360;
+const delay = rowDelay(row);
+const active = rigPose(delay / interval);
+const caption = 'The grey pairs show the rig at the ends of the interval. ' +
+  'The blue rays show the views of the same board corner at the selected time. ' +
+  'The cameras keep the same relative pose as the rig moves.';
+---
+
+<ModelFigure title="Two cameras on one trajectory" caption={caption}>
+  <div slot="panels" class="joint" data-joint>
+    <svg viewBox="0 0 340 230" role="img"
+      aria-label="A rigid pair moves past a fixed board. The reference camera travels from its pose at 60 ms to its pose at 80 ms. Both cameras move together as the observation time changes.">
+      <g transform="translate(170 54) matrix(.93 -.08 .13 .83 0 0)">
+        <CalibrationBoard />
+      </g>
+      <text class="t te" x="103" y="38">Board B</text>
+      <path class="ref" d="M48 154H248" />
+      <path class="ac thin" data-rays d={active.rays} />
+      <circle class="fb" cx="170" cy="54" r="5" />
+      <circle class="fa" cx="170" cy="54" r="3.5" />
+      {[rigPose(0), rigPose(1), active].map(pose => (
+        <g transform={pose.transform} data-active-pair={pose === active || undefined} opacity={pose === active ? 1 : .3}>
+          <line class={pose === active ? 'ac' : 'ln'} x2={baseline} />
+          {[0, baseline].map(x => (
+            <g transform={'translate(' + x + ' 0) scale(.65)'}>
+              <CalibrationCamera />
+            </g>
+          ))}
+          {pose === active && (
+            <g>
+              <text class="ta tm hl" y="19" data-label transform={pose.labels[0]}>C₀</text>
+              <text class="ta tm hl" x={baseline} y="19" data-label transform={pose.labels[1]}>C₁</text>
+            </g>
+          )}
+        </g>
+      ))}
+      <path class="ax" d="M48 198V204M48 201H294M248 198V204" />
+      <path class="hdg" d="M301 201L293 197V205Z" />
+      <text class="ts tm" x="48" y="220">{start} ms</text>
+      <text class="ts tm" x="248" y="220">{start + interval} ms</text>
+    </svg>
+
+    <div class="timing">
+      <label>
+        <span class="entry">Row <M tex="v" /> on <M tex="C_1" /> <strong data-row>{row}</strong></span>
+        <input type="range" min="0" max={height - 1} value={row} hidden aria-label="Measured row on camera 1" />
+      </label>
+      <div class="entry">Frame time on <M tex="C_1" /> <span>{frame} ms</span></div>
+      <div class="entry">Clock offset <M tex="t_{d,1}" /><span>+{offset} ms</span></div>
+      <div class="entry">Row delay <M tex={'(v/H)t_{r,1}'} /><span data-delay>+{delay.toFixed(2)} ms</span></div>
+      <div class="entry total">Capture time on <M tex="C_0" /> <strong data-time>{(start + delay).toFixed(2)} ms</strong></div>
+    </div>
+  </div>
+</ModelFigure>
+
+<script>
+  import { start, interval, rowDelay, rigPose } from './calibrationExample.ts';
+
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-joint]')) {
+    const slider = panel.querySelector('input')!;
+    const pair = panel.querySelector<SVGGElement>('[data-active-pair]')!;
+    const rays = panel.querySelector<SVGPathElement>('[data-rays]')!;
+    const labels = panel.querySelectorAll<SVGTextElement>('[data-label]');
+    const update = () => {
+      const delay = rowDelay(slider.valueAsNumber);
+      const time = (start + delay).toFixed(2);
+      const pose = rigPose(delay / interval);
+      pair.setAttribute('transform', pose.transform);
+      rays.setAttribute('d', pose.rays);
+      labels.forEach((label, i) => label.setAttribute('transform', pose.labels[i]));
+      panel.querySelector('[data-row]')!.textContent = slider.value;
+      panel.querySelector('[data-delay]')!.textContent = '+' + delay.toFixed(2) + ' ms';
+      panel.querySelector('[data-time]')!.textContent = time + ' ms';
+      slider.setAttribute('aria-valuetext', 'Row ' + slider.value + ', capture time ' + time + ' ms');
+    };
+    slider.addEventListener('input', update);
+    update();
+    slider.hidden = false;
+  }
+</script>
+
+<style>
+  .joint { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 1.4rem; }
+  .timing { font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
+  .entry { display: flex; gap: 0.3rem; align-items: baseline; padding: 0.3rem 0; }
+  .entry > :last-child { margin-inline-start: auto; white-space: nowrap; }
+  .total { border-top: 1px solid var(--sl-color-hairline); margin-top: 0.2rem; color: var(--sl-color-text-accent); }
+  input { width: 100%; margin: 0; accent-color: var(--sl-color-accent); cursor: pointer; }
+  @container (max-width: 34rem) {
+    .joint { grid-template-columns: minmax(0, 22rem); justify-content: center; gap: 0.5rem; }
+  }
+</style>

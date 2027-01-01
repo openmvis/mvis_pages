@@ -2,8 +2,9 @@
 import ModelFigure from './ModelFigure.astro';
 import ProjectionGrid from './ProjectionGrid.astro';
 import M from '../M.astro';
+import { UCM } from './geometry.ts';
 
-const alpha = 0.5;
+const alpha = UCM.alpha;
 const panels = [
   { model: 'pinhole_radtan', label: '(a) Pinhole', radius: 'f\\tan\\theta' },
   { model: 'kb4', label: '(b) Equidistant', radius: 'f\\theta' },

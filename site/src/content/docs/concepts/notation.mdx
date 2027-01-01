@@ -97,6 +97,8 @@ The cost that acts on it is in [Camera–IMU calibration math](/concepts/camera-
 state $k$ to $k+1$), $f$ frame, $m$ board corner.
 On the [Camera model](/concepts/camera-model/) page a subscript $f$ marks the
 observed corner (a feature), as in ${}^{C}\mathbf{p}_f$.
+On the [Camera calibration algorithm](/concepts/camera-calibration-algorithm/) page
+$j$ is the frame and $k$ the board corner.
 
 ## Measurements
 
@@ -114,10 +116,12 @@ What the sensors report, and the terms we build from those readings:
 | $\mathbf{z}_{i,m}$ | pixel observation of board corner $m$ in camera $i$ |
 | $\Pi(\cdot)$ | camera projection: point in $\{C_i\}$ to pixel ([Camera model](/concepts/camera-model/)) |
 | $\mathbf{z}_C = \mathbf{h}_C(\mathbf{x}) + \mathbf{n}_C$ | the same pixel observation written from the full state: $\mathbf{h}_C$ is $\Pi$ after the pose transform, $\mathbf{n}_C$ the pixel noise ([Forward projection](/concepts/camera-model/#forward-projection)) |
+| $\mathbf{z}_{C_i}^{j,k}$ | the pixel observation of board corner $k$ in frame $j$ of camera $i$ ([Camera calibration algorithm](/concepts/camera-calibration-algorithm/)) |
 | $\mathbf{z}_n = [u_n\ v_n]^\top$ | normalised image coordinates, before distortion |
 | ${}^{C}\mathbf{p}_f,\ {}^{C}\mathbf{b}_f,\ r_f$ | the observed corner in $\{C\}$: position, unit bearing and range, ${}^{C}\mathbf{p}_f = r_f\,{}^{C}\mathbf{b}_f$ |
 | $\mathbf{r}$ | residual (subscripted by factor type) |
 | $\boldsymbol{\Sigma}$ | measurement covariance |
+| $\mathbf{Q}_{C_i}$ | the measurement covariance of a pixel observation of camera $i$ (pixel noise) |
 | $\mathbf{P}_k$ | covariance of the IMU preintegration over interval $k$ ([Base IMU factor](/concepts/camera-imu-math/base-imu/)) |
 
 ## Time
@@ -143,6 +147,11 @@ The sign convention matters.
 $t_d$ is **added to** the sensor's own stamp to reach base-IMU time.
 A positive $t_d$ means the camera stamps run early: the image was captured later than its stamp says.
 `mvis apply-calib` re-stamps each message as stamp + $t_d$.
+
+A camera-only run has no IMU clock. The reference camera $C_0$ is the reference:
+$t_{C_0} = t_{C_i} + t_{d,i}$, so $t_{d,i}$ is there the camera-to-camera offset of camera $i$,
+and $t_{r,i}$ is its readout as above
+([Camera calibration algorithm](/concepts/camera-calibration-algorithm/#temporal-alignment)).
 
 ## Names in files, config and code
 

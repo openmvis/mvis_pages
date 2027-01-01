@@ -1,0 +1,71 @@
+---
+import ModelFigure from './ModelFigure.astro';
+
+// Axis units are δ horizontally and δ² vertically. At 4δ, the two losses are 8δ² and 3.5δ².
+const columns = [86, 128, 170, 212, 254];
+const rows = [68, 106, 144];
+// Illustrative offsets in the image, one per inner corner of the board.
+const offsets = [
+  [[2, -1], [-2, 2], [2, 2], [1, -2], [2, 0]],
+  [[2, 1], [0, -2], [63, -21], [-2, 1], [2, 2]],
+  [[-2, 2], [2, 1], [-1, 2], [2, -2], [-2, 0]],
+];
+
+const caption = 'Beyond $\\delta$, the Huber loss grows linearly, so a large residual has less influence on the fit. ' +
+  'If MVIS rejects that corner, the next solve omits its observation.';
+---
+
+<ModelFigure title="Downweighting and rejection" caption={caption}
+  labelA="Squared loss and Huber loss" labelB="A corner with a large residual">
+  <svg slot="geometry" viewBox="0 0 340 230" role="img"
+    aria-label="Squared loss and Huber loss coincide up to the threshold δ. Beyond δ, the dashed squared loss grows quadratically and the blue Huber loss grows linearly.">
+    <text class="ts" x="34" y="20">Loss / δ²</text>
+    {[0, 2, 4, 6, 8].map(v => (
+      <g>
+        <line class="grid" x1="34" x2="306" y1={184 - 19 * v} y2={184 - 19 * v} />
+        <text class="ts te" x="25" y={188 - 19 * v}>{v}</text>
+      </g>
+    ))}
+    {['0', 'δ', '2δ', '3δ', '4δ'].map((label, i) => (
+      <g>
+        <line class={i === 1 ? 'mk' : 'grid'} x1={34 + 68 * i} x2={34 + 68 * i} y1="32" y2="184" />
+        <text class="ts tm" x={34 + 68 * i} y="200">{label}</text>
+      </g>
+    ))}
+    <path class="ax" d="M34 32V184H306" />
+    {/* Exact quadratic Béziers for e²/2, with a tangent line after the Huber threshold. */}
+    <path class="ref" d="M34 184Q170 184 306 32" />
+    <path class="ac" d="M34 184Q68 184 102 174.5L306 117.5" />
+    <circle class="fa" cx="102" cy="174.5" r="3.5" />
+    <text class="ts hl" x="110" y="53">Threshold</text>
+    <path class="gd thin" d="M265 61H277L288 53" />
+    <text class="t te hl" x="258" y="65">Squared loss</text>
+    <text class="ta te hl" x="298" y="160">Huber loss</text>
+    <text class="ts tm" x="170" y="220">Whitened residual norm <tspan class="ti">e</tspan></text>
+  </svg>
+
+  <svg slot="plot" viewBox="0 0 340 230" role="img"
+    aria-label="A checkerboard with predicted corners shown as rings and detections as blue dots. One arrow runs from the predicted centre corner to a displaced detection above and to the right.">
+    <rect class="gd thin" x="44" y="30" width="252" height="152" />
+    {Array.from({ length: 4 }, (_, row) =>
+      Array.from({ length: 3 }, (_, pair) => (
+        <rect class="dot" opacity="0.12" x={44 + (2 * pair + row % 2) * 42} y={30 + row * 38}
+          width="42" height="38" />
+      ))
+    )}
+    {rows.map((y, j) => columns.map((x, k) => (
+      <g>
+        <circle class="ln fb" cx={x} cy={y} r="4.8" />
+        <circle class="fa" cx={x + offsets[j][k][0]} cy={y + offsets[j][k][1]} r="3.2" />
+      </g>
+    )))}
+    <path class="ac" d="M176 104L225 87.67" />
+    <path class="hda" d="M228.5 86.5L219 86L221.2 92.6Z" />
+    <path class="gd thin" d="M233 24V78" />
+    <text class="ta tm" x="233" y="18">Large residual</text>
+    <circle class="ln fb" cx="76" cy="207" r="4.8" />
+    <text class="t" x="88" y="211">Predicted</text>
+    <circle class="fa" cx="195" cy="207" r="3.2" />
+    <text class="t" x="207" y="211">Detected</text>
+  </svg>
+</ModelFigure>
