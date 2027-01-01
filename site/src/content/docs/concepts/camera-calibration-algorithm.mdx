@@ -354,6 +354,11 @@ and projects the corner with camera $C_i$'s own lens model. A single
 pixel residual can therefore constrain the timing, the relative pose
 and the lens parameters together.
 
+When the clock offset is not estimated, a frame of $C_i$ within 8 ms of a
+reference frame uses that reference frame's time in place of its own stamp,
+so only the row term moves the pose. A frame with no reference frame that
+close is normally left out of the joint solve.
+
 ### Joint objective
 
 The solve combines the observations from all cameras with a robust
