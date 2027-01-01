@@ -1,0 +1,81 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import M from '../M.astro';
+import { FOV, path, projectFov, projectKb4, projectPinholeRadtan, type Pt, type Vec3 } from './geometry.ts';
+
+// Each panel changes one coefficient. The angular panel starts from an ideal
+// equidistant image of the board, so the overlay isolates the KB polynomial.
+type Projection = (p: Vec3) => Pt | null;
+const pinhole: Projection = ([x, y, z]) => [x / z, y / z];
+const equidistant: Projection = (p) => projectKb4(p, { k1: 0, k2: 0, k3: 0, k4: 0 });
+const panels = [
+  {
+    heading: '(a) Radial', parameter: 'k_1=-0.17',
+    reference: pinhole, project: (p: Vec3) => projectPinholeRadtan(p, { k1: -0.17, k2: 0, p1: 0, p2: 0 }),
+    alt: 'Barrel distortion pulls the corners of the pinhole grid towards the centre.',
+  },
+  {
+    heading: '(b) Tangential', parameter: 'p_2=0.06',
+    reference: pinhole, project: (p: Vec3) => projectPinholeRadtan(p, { k1: 0, k2: 0, p1: 0, p2: 0.06 }),
+    alt: 'Decentring shifts both sides to the right. The right side expands and the left contracts.',
+  },
+  {
+    heading: '(c) Angular', parameter: 'k_1=0.35',
+    reference: equidistant, project: (p: Vec3) => projectKb4(p, { k1: 0.35, k2: 0, k3: 0, k4: 0 }),
+    alt: 'The angular correction moves the corners outwards from the dashed ideal equidistant grid.',
+  },
+  {
+    heading: '(d) FOV', parameter: '\\omega=' + FOV.omega,
+    reference: pinhole, project: (p: Vec3) => projectFov(p, FOV),
+    alt: 'FOV expands the innermost grid cells slightly and compresses the outer ones.',
+  },
+];
+
+// A front-facing board at Z = 1. Use the same scale in every panel.
+function grid(project: Projection) {
+  const point = (x: number, y: number): Pt => {
+    const [u, v] = project([x / 4, y / 4, 1])!;
+    return [122 + 90 * u, 94 + 90 * v];
+  };
+  let lines = '';
+  for (let col = -4; col <= 4; col++)
+    lines += path(Array.from({ length: 37 }, (_, i) => point(col, i / 6 - 3)));
+  for (let row = -3; row <= 3; row++)
+    lines += path(Array.from({ length: 49 }, (_, i) => point(i / 6 - 4, row)));
+  return lines;
+}
+---
+
+<ModelFigure title="One coefficient at a time"
+  caption="Dashed lines show the reference projection. Blue lines show the effect of the coefficient below each grid. In (c) the reference is already curved because it is equidistant. The other three start from a pinhole grid.">
+  <div slot="panels" class="distortion">
+    <div class="examples">
+      {panels.map(({ heading, parameter, reference, project, alt }) => (
+        <div>
+          <p>{heading}</p>
+          <svg viewBox="0 0 244 188" role="img" aria-label={alt}>
+            <path class="ref" d={grid(reference)} />
+            <path class="ac" d={grid(project)} />
+            <circle class="ln fb" cx="122" cy="94" r="4" />
+          </svg>
+          <M tex={parameter} />
+        </div>
+      ))}
+    </div>
+  </div>
+</ModelFigure>
+
+<style>
+  .distortion { container-type: inline-size; }
+  .examples {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;
+    text-align: center; font-size: var(--sl-text-sm);
+  }
+  .examples p { margin: 0 0 0.45rem; color: var(--sl-color-gray-2); }
+  .examples svg { margin-bottom: 0.4rem; }
+  .examples path.ac { stroke-width: 1.8; }
+  .examples path.ref { stroke-width: 1.35; }
+  @container (max-width: 38rem) {
+    .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+  }
+</style>

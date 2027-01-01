@@ -3,6 +3,7 @@
 // conventions and the same "no pixel" rules (null where MVIS returns None / NaN):
 //   pinhole + radtan  src/mvis/camera/pinhole_radtan.py (GTSAM Cal3DS2)
 //   equidistant       src/mvis/camera/pinhole_equidistant.py (GTSAM Cal3Fisheye)
+//   fov               src/mvis/camera/fov_model.py
 //   kb4, fold         src/mvis/calibration/factors/custom_projections.py project_kb, _kb_fold
 //   eucm              project_eucm
 //   double sphere     project_double_sphere
@@ -10,8 +11,7 @@
 // scripts/model-figs.test.mjs checks them against values MVIS itself wrote (scripts/fixtures/model-figs-ref.json).
 // Plain erasable TypeScript, no imports, so node --test can load this file directly.
 //
-// How the figures are drawn (one hand for all five; each figure sits in its model's subsection of "Projection equations" on
-// /concepts/camera-model/). Each figure is ModelFigure.astro with two 320 x 260 SVG panels and a caption:
+// The detailed figures on /concepts/camera-model/ each use ModelFigure.astro with two 320 x 260 SVG panels:
 //   (a) side view, x right = off the axis, z up = the optical axis. The four fisheye figures use one scale, SIDE_U px
 //       per unit of the unit sphere, with the centre O at x = SIDE_OX; the image plane is drawn at z = 1 (double
 //       sphere: its own plane z = 1 - xi, tangent to sphere 2) and the pixel placed with hitOnPlane(). Shared marks:
@@ -19,7 +19,7 @@
 //       left end above the plane, upright 'O' left below the centre, the moved-back centre C as an accent dot with an
 //       italic 'C' to its right, the shift as a gray dimension line left of the axis with its label below the sphere.
 //       Every panel (a) follows two example rays, RAY_NEAR_DEG = 45° and RAY_WIDE_DEG = 100° off the axis, one style per
-//       ray in all five: the scene part (3D point to O, with a gray arrowhead) in gray, the model's own steps in the
+//       ray in the side views: the scene part (3D point to O, with a gray arrowhead) in gray, the model's own steps in the
 //       accent, 45° solid and 100° dashed. Each 3D point is labelled '3D point, 45°' / '3D point, 100°' and each pixel
 //       an accent dot tagged '45°' / '100°' just above the plane. The 45° point sits beyond the image plane (a scene
 //       point beyond the virtual plane is normal); its gray ray crosses the plane line, the accent dot is the pixel.
@@ -35,18 +35,19 @@
 export type Vec3 = readonly [number, number, number];
 export type Pt = readonly [number, number];
 
-export type ModelName = 'pinhole_radtan' | 'equidistant' | 'kb4' | 'eucm' | 'double_sphere' | 'omni_radtan';
+export type ModelName = 'pinhole_radtan' | 'equidistant' | 'kb4' | 'eucm' | 'double_sphere' | 'omni_radtan' | 'fov';
 export type Radtan = { k1: number; k2: number; p1: number; p2: number };
 export type Kb = { k1: number; k2: number; k3: number; k4: number };
 export type Eucm = { alpha: number; beta: number };
 export type Ds = { xi: number; alpha: number };
 export type Omni = { xi: number } & Radtan;
-export type Params = Radtan | Kb | Eucm | Ds | Omni;
+export type Fov = { omega: number };
+export type Params = Radtan | Kb | Eucm | Ds | Omni | Fov;
 
 export const DEG = Math.PI / 180;
 
 // ---------------------------------------------------------------------------------------------------------------
-// Representative parameters. All but radtan are one lens fitted by every model: TUM-VI cam1 (195° Lensagon
+// Representative parameters. KB4, EUCM, DS and OMNI use fits of one lens: TUM-VI cam1 (195° Lensagon
 // BF2M2020S23, 1024 px images), MVIS fisheye-model refresh 2026-12-25, case TUMVI_cam1_c0 (openmvis-internal
 // results/fisheye_model_comparison/refresh_20261225/scores/TUMVI_cam1_c0.json, "new" rows). Median error of all four
 // 0.103–0.109 px on the held-out recordings, so the four curves describe the same lens. fx is per model: the
@@ -54,6 +55,7 @@ export const DEG = Math.PI / 180;
 // radtan: EuRoC MAV cam0 published calibration (about 90° horizontal field of view), the usual normal-lens example.
 // ---------------------------------------------------------------------------------------------------------------
 export const RADTAN: Radtan = { k1: -0.28340811, k2: 0.07395907, p1: 0.00019359, p2: 1.76187114e-5 };
+export const FOV: Fov = { omega: 1.4 }; // illustrative, not a calibration
 export const KB4: Kb = { k1: 0.005157208369243967, k2: -0.002569042351842715, k3: 0.00013625566186870584, k4: -0.00024717734003479303 };
 export const KB4_FX = 382.14546831228216;
 export const EUCM: Eucm = { alpha: 0.628819726181914, beta: 1.045555345592091 };
@@ -76,6 +78,7 @@ export const SIDE_U = 70;
 export const SIDE_OX = 100;
 
 export const PARAMS: Record<ModelName, Params> = {
+  fov: FOV,
   pinhole_radtan: RADTAN, equidistant: KB4, kb4: KB4, eucm: EUCM, double_sphere: DS, omni_radtan: OMNI,
 };
 
@@ -94,6 +97,17 @@ export function projectPinholeRadtan(P: Vec3, k: Radtan): Pt | null {
   const [X, Y, Z] = P;
   if (!(Z > 0)) return null;
   return radtan(X / Z, Y / Z, k);
+}
+
+/** Devernay–Faugeras FOV, in normalised coordinates. Use the scale limit on the optical axis. No pixel for
+ *  Z <= 1e-8, as in MVIS project_fov. */
+export function projectFov([X, Y, Z]: Vec3, { omega }: Fov): Pt | null {
+  if (!(Z > 1e-8)) return null;
+  const x = X / Z, y = Y / Z, r = Math.hypot(x, y);
+  if (omega === 0) return [x, y];
+  const t = 2 * Math.tan(omega / 2);
+  const scale = r === 0 ? t / omega : Math.atan(t * r) / (omega * r);
+  return [x * scale, y * scale];
 }
 
 function kbP(theta: number, k: Kb): { p: number; dp: number } {
@@ -198,6 +212,7 @@ export function projectOmniRadtan(P: Vec3, o: Omni): Pt | null {
 export function project(model: ModelName, P: Vec3, params: Params = PARAMS[model]): Pt | null {
   switch (model) {
     case 'pinhole_radtan': return projectPinholeRadtan(P, params as Radtan);
+    case 'fov': return projectFov(P, params as Fov);
     case 'equidistant': return projectEquidistant(P, params as Kb);
     case 'kb4': return projectKb4(P, params as Kb);
     case 'eucm': return projectEucm(P, params as Eucm);
@@ -221,10 +236,14 @@ export function radius(model: ModelName, theta: number, params: Params = PARAMS[
   return m ? Math.hypot(m[0], m[1]) : null;
 }
 
-/** d|m| / d theta at the axis. 1 for every model but double sphere and omni-radtan, 1 / (1 + xi): those two keep
+/** d|m| / d theta at the axis. Double sphere and omni-radtan have slope 1 / (1 + xi): those two keep
  *  part of the focal length in xi, which is why their fx differs (DS_FX / (1 + xi) and OMNI_FX / (1 + xi) are both
  *  about KB4_FX on the TUM-VI lens). */
 export function slope0(model: ModelName, params: Params = PARAMS[model]): number {
+  if (model === 'fov') {
+    const { omega } = params as Fov;
+    return omega === 0 ? 1 : 2 * Math.tan(omega / 2) / omega;
+  }
   return model === 'double_sphere' || model === 'omni_radtan' ? 1 / (1 + (params as Ds).xi) : 1;
 }
 
@@ -293,14 +312,6 @@ export type Construction = {
   /** normalised radius m of the model (= hit, or radtan(hit) for omni-radtan, theta_d for kb4) */
   m: number | null;
 };
-
-/** Pinhole: centre at the origin, plane z = 1, hit tan(theta); null at and past 90°. radtan then rescales the hit. */
-export function pinholeConstruction(theta: number, k: Radtan = RADTAN): Construction | null {
-  if (!(Math.cos(theta) > 0)) return null;
-  const hit = Math.tan(theta);
-  const [mx, my] = radtan(hit, 0, k);
-  return { surface: [], centre: [0, 0], planeZ: 1, hit, m: Math.hypot(mx, my) };
-}
 
 /** kb4: the ray meets the unit sphere at angle theta; the image radius is theta_d, the arc length theta bent by the
  *  polynomial (equidistant ideal: radius = arc length). No perspective step: centre is the origin, hit = theta_d. */

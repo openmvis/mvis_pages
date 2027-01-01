@@ -1,0 +1,47 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import ProjectionGrid from './ProjectionGrid.astro';
+import M from '../M.astro';
+
+const alpha = 0.5;
+const panels = [
+  { model: 'pinhole_radtan', label: '(a) Pinhole', radius: 'f\\tan\\theta' },
+  { model: 'kb4', label: '(b) Equidistant', radius: 'f\\theta' },
+  { model: 'ucm', label: '(c) UCM', radius: '\\dfrac{f\\sin\\theta}{\\alpha+(1-\\alpha)\\cos\\theta}' },
+] as const;
+
+const caption =
+  'The blue dot marks the same board point, 60° to the right of the optical axis. ' +
+  'The ring marks $(c_u,c_v)=(320,240)$. Each image is $640\\times480$ pixels with ' +
+  '$f_u=f_v=150$ px. In (a) and (b) the radtan and KB4 coefficients are zero. In (c) $\\alpha=' + alpha + '$.';
+---
+
+<ModelFigure title="One board, three projections" caption={caption}>
+  <div slot="panels" class="comparison">
+    <div class="views">
+      {panels.map(({ model, label, radius }) => (
+        <div class="view">
+          <p class="label">{label}</p>
+          <div class="formula"><M tex={'f\\,r_d=' + radius} /></div>
+          <ProjectionGrid model={model} alpha={alpha} />
+        </div>
+      ))}
+    </div>
+  </div>
+</ModelFigure>
+
+<style>
+  .comparison { container-type: inline-size; }
+  .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .view { text-align: center; }
+  .label { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  .formula { display: grid; place-items: center; min-height: 3.5rem; font-size: var(--sl-text-sm); }
+  @container (max-width: 34rem) {
+    .views { gap: 0.5rem; }
+    .formula { font-size: 0.8rem; }
+  }
+  @container (max-width: 28rem) {
+    .views { grid-template-columns: minmax(0, 19rem); justify-content: center; gap: 1.4rem; }
+    .formula { font-size: var(--sl-text-sm); min-height: 3rem; }
+  }
+</style>

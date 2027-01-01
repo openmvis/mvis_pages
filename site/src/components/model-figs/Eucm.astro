@@ -1,14 +1,20 @@
 ---
-// EUCM figure for /concepts/camera-model/ (conventions: geometry.ts header). The unified-sphere motivation is in
-// the page's ucm text; this one says what EUCM adds. (a) Side view, rays at 45° and 100°: ray → ellipsoid point →
+// UCM and EUCM share the same construction. Setting beta = 1 gives the UCM unit sphere.
+// (a) Side view, rays at 45° and 100°: ray → surface point →
 // perspective step from the centre C moved back along the axis → image plane z = 1. (b) Image radius against incidence angle.
 // Every coordinate comes from geometry.ts (eucmConstruction, unitRadius).
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, EUCM, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, eucmConstruction, fmt, hitOnPlane, radiusPeak, svgId,
+  DEG, EUCM, LENS_EDGE_DEG, LENS_FOV_DEG, RAY_NEAR_DEG, RAY_WIDE_DEG, SIDE_OX, SIDE_U, arc, eucmConstruction, fmt, hitOnPlane, plotFrame, radiusPeak, svgId,
   unitRadius,
 } from './geometry.ts';
+
+interface Props { ucm?: boolean }
+const { ucm = false } = Astro.props;
+const params = ucm ? { alpha: 0.5, beta: 1 } : EUCM;
+const model = ucm ? 'UCM' : 'EUCM';
+const shape = ucm ? 'unit sphere' : 'ellipsoid';
 
 // ---- panel (a): side view, O (the ellipsoid centre) at (SIDE_OX, 110), z up the page
 const U = SIDE_U, OX = SIDE_OX, OY = 110;
@@ -18,7 +24,7 @@ const planeY = Y(1);
 // one ray at angle deg: its 3D point `dist` units out, the arrowhead `at` of the way to O, the ellipsoid point S and
 // the pixel where the line from C through S meets the plane z = 1 (radius = the normalised radius)
 const ray = (deg: number, dist: number, at: number) => {
-  const th = deg * DEG, c = eucmConstruction(th), [sxN, szN] = c.surface[0];
+  const th = deg * DEG, c = eucmConstruction(th, params), [sxN, szN] = c.surface[0];
   const P = { x: X(dist * Math.sin(th)), y: Y(dist * Math.cos(th)) };
   const r = hitOnPlane(c, 1);
   return {
@@ -29,36 +35,47 @@ const ray = (deg: number, dist: number, at: number) => {
 const near = ray(RAY_NEAR_DEG, 1.9, 0.2);     // beyond the image plane
 const wide = ray(RAY_WIDE_DEG, 1.6, 0.25);
 const C = { x: X(wide.c.centre[0]), y: Y(wide.c.centre[1]) };
-const ell = { rx: U / Math.sqrt(EUCM.beta), ry: U };   // β x² + z² = 1
+const ell = { rx: U / Math.sqrt(params.beta), ry: U };   // β x² + z² = 1
 const shift = (-wide.c.centre[1]).toFixed(2);          // α / (1 − α)
 const dimX = OX - 20;
 const lead = { x: OX + ell.rx * Math.cos(45 * DEG), y: OY + ell.ry * Math.sin(45 * DEG) };   // ellipse, lower right
-const thLbl = { x: OX + 33 * Math.sin(72 * DEG), y: OY - 33 * Math.cos(72 * DEG) + 4 };
-const arrow = svgId('eucm', 'arrow');
+// UCM (alpha 0.5) puts C on the sphere outline, so its labels move clear of the outline and the lines from C:
+// theta left of the 45° ray, the shift label and 'C' below the sphere.
+const thDeg = ucm ? 25 : 72;
+const thLbl = { x: OX + 33 * Math.sin(thDeg * DEG), y: OY - 33 * Math.cos(thDeg * DEG) + 4 };
+const shiftY = ucm ? C.y + 14 : C.y - 24;
+const arrow = svgId('eucm', ucm ? 'ucm-arrow' : 'arrow');
 
 // ---- panel (b)
-const peak = radiusPeak('eucm');
-const peakDeg = fmt((peak ?? Math.PI) / DEG, 0);       // 127°
-const r90 = (unitRadius('eucm', 90 * DEG) ?? 0).toFixed(2);
+const frame = plotFrame();
+const peakDeg = ucm ? null : fmt(radiusPeak('eucm')! / DEG, 0);
+const r90 = (unitRadius('eucm', 90 * DEG, params) ?? 0).toFixed(2);
 
-const ariaA = `Side view of EUCM with two 3D points, at ${RAY_NEAR_DEG} and ${RAY_WIDE_DEG} degrees from the optical `
-  + `axis. Each ray meets the ellipsoid, a nearly round sphere. The lines from the projection centre C, ${shift} behind `
+const ariaA = `Side view of ${model} with two 3D points, at ${RAY_NEAR_DEG} and ${RAY_WIDE_DEG} degrees from the optical `
+  + `axis. Each ray meets the ${shape}. The lines from the projection centre C, ${shift} behind `
   + `the centre O, through those points reach the image plane at radius ${near.r.toFixed(2)} f for the 45 degree ray `
   + `and ${wide.r.toFixed(2)} f for the 100 degree ray, past 90 degrees, which a pinhole cannot image.`;
 const ariaB = `Image radius r over f against incidence angle theta, 0 to 110 degrees. The dashed tan theta reference `
-  + `leaves the plot near 68 degrees. The EUCM curve stays close to the thin r equals theta line and ends a little `
-  + `below it at 90 degrees (${r90}). It peaks at ${peakDeg} degrees, off the plot. The light band up to `
-  + `${LENS_EDGE_DEG} degrees is the lens field of view (${LENS_FOV_DEG} degrees).`;
+  + 'leaves the plot near 68 degrees. '
+  + (ucm
+    ? `The UCM curve rises through ${near.r.toFixed(2)} at 45 degrees, ${r90} at 90 degrees and ${wide.r.toFixed(2)} at 100 degrees.`
+    : `The EUCM curve stays close to the thin equidistant line and falls a little `
+      + `below it at 90 degrees (${r90}). It peaks at ${peakDeg} degrees, off the plot. The light band up to `
+      + `${LENS_EDGE_DEG} degrees is the lens field of view (${LENS_FOV_DEG} degrees).`);
 
-const caption = 'EUCM keeps the sphere and the moved-back centre but drops radtan: its two shape parameters, '
-  + '$\\alpha$ and $\\beta$, are its whole distortion model, so going from a pixel back to a ray is a direct formula, '
-  + 'not a numerical search. $\\beta$ stretches the sphere into an ellipsoid $\\beta x^2 + z^2 = 1$, a second shape knob '
-  + `next to how far the centre moves back. Here $\\alpha = ${EUCM.alpha.toFixed(2)}$ moves $C$ back by `
-  + `$\\alpha/(1-\\alpha) = ${shift}$, and $\\beta = ${EUCM.beta.toFixed(2)}$ barely changes the sphere on this lens. `
-  + `Past ${peakDeg}° the radius shrinks again and two rays share a pixel.`;
+const caption = ucm
+  ? `For $\\alpha = ${params.alpha}$, the projection centre $C$ sits one sphere radius behind $O$. `
+    + 'A line from $C$ through each point on the sphere meets the image plane. '
+    + `The marked rays land at $${near.r.toFixed(2)}f$ and $${wide.r.toFixed(2)}f$. `
+    + 'This example gives the stereographic projection $r = 2f\\tan(\\theta/2)$.'
+  : `On the 195° lens, $\\alpha = ${params.alpha.toFixed(2)}$ moves $C$ back by `
+    + `$\\alpha/(1-\\alpha) = ${shift}$. The second parameter $\\beta = ${params.beta.toFixed(2)}$ `
+    + 'changes the unit sphere into a slightly narrower ellipsoid $\\beta x^2 + z^2 = 1$. '
+    + 'These two parameters give a closed-form back-projection. '
+    + `Past ${peakDeg}° the radius shrinks again and two rays share a pixel.`;
 ---
 
-<ModelFigure title="EUCM" caption={caption} labelA="Ellipsoid, then a centre moved back">
+<ModelFigure title={model} caption={caption} labelA={ucm ? 'Unit sphere and shifted centre' : 'Ellipsoid, then a centre moved back'}>
   <svg slot="geometry" viewBox="0 0 320 260" role="img" aria-label={ariaA}>
     <defs>
       <marker id={arrow} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -72,8 +89,8 @@ const caption = 'EUCM keeps the sphere and the moved-back centre but drops radta
     <line class="mk" x1={OX} y1={OY} x2="306" y2={OY} />
     <text class="ts te" x="306" y={OY - 6}>90°</text>
     <line class="gd thin" x1={fmt(lead.x + 3)} y1={fmt(lead.y + 3)} x2="176" y2="190" />
-    <text class="ts" x="178" y="202">ellipsoid <tspan class="ti">β</tspan> = {EUCM.beta.toFixed(2)},</text>
-    <text class="ts" x="178" y="216">nearly the unit sphere</text>
+    <text class="ts" x="178" y="202">{shape}{!ucm && <tspan> β = {params.beta.toFixed(2)},</tspan>}</text>
+    {!ucm && <text class="ts" x="178" y="216">nearly the unit sphere</text>}
     <!-- image plane z = 1 -->
     <line class="ln" x1="14" y1={fmt(planeY)} x2="306" y2={fmt(planeY)} />
     <text class="ts" x="14" y={fmt(planeY - 6)}>image plane</text>
@@ -91,8 +108,8 @@ const caption = 'EUCM keeps the sphere and the moved-back centre but drops radta
     <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
     <!-- α: from O back to C, a dimension line left of the axis -->
     <path class="gd thin" d={`M${dimX},${OY}V${fmt(C.y)}M${dimX - 4},${OY}H${dimX + 4}M${dimX - 4},${fmt(C.y)}H${dimX + 4}`} />
-    <text class="t te" x={dimX - 6} y={fmt(C.y - 24)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
-    <text class="t te" x={dimX - 6} y={fmt(C.y - 8)}>= {shift}</text>
+    <text class="t te hl" x={dimX - 6} y={fmt(shiftY)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
+    <text class="t te hl" x={dimX - 6} y={fmt(shiftY + 16)}>= {shift}</text>
     <!-- perspective step: C through each ellipsoid point to the plane, 45° solid, 100° dashed -->
     <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(near.pix.x)} y2={fmt(near.pix.y)} />
     <line class="ac dash" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(wide.pix.x)} y2={fmt(wide.pix.y)} />
@@ -102,13 +119,23 @@ const caption = 'EUCM keeps the sphere and the moved-back centre but drops radta
     <circle class="dot" cx={OX} cy={OY} r="2.6" />
     <text class="t te" x={OX - 7} y={OY + 16}>O</text>
     <circle class="fa" cx={fmt(C.x)} cy={fmt(C.y)} r="3.5" />
-    <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + 5)}>C</text>
+    <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + (ucm ? 15 : 5))}>C</text>
     <circle class="fa" cx={fmt(near.pix.x)} cy={fmt(near.pix.y)} r="4" />
     <circle class="fa" cx={fmt(wide.pix.x)} cy={fmt(wide.pix.y)} r="4" />
     <text class="ta tm" x={fmt(near.pix.x)} y={fmt(planeY - 8)}>45°</text>
     <text class="ta tm" x={fmt(wide.pix.x)} y={fmt(planeY - 8)}>100°</text>
   </svg>
 
-  <RadiusPlot slot="plot" model="eucm" label="EUCM" theta bandTo={LENS_EDGE_DEG}
-    bandLabel={`lens field of view (${LENS_FOV_DEG}°)`} note={`peak at ${peakDeg}°, off the plot`} aria={ariaB} />
+  <RadiusPlot slot="plot" model="eucm" params={params} label={model} theta={!ucm}
+    bandTo={ucm ? undefined : LENS_EDGE_DEG} bandLabel={`lens field of view (${LENS_FOV_DEG}°)`}
+    note={ucm ? undefined : `peak at ${peakDeg}°, off the plot`} aria={ariaB}>
+    {ucm && [near, wide].map(({ th, r }) => {
+      const deg = Math.round(th / DEG);
+      const x = frame.sx(deg), y = frame.sy(r);
+      return <>
+        <circle class="fa" cx={fmt(x)} cy={fmt(y)} r="3.5" />
+        <text class="ta tm hl" x={fmt(x + (deg < 90 ? 17 : 7))} y={fmt(y + (deg < 90 ? 15 : 23))}>{deg}°</text>
+      </>;
+    })}
+  </RadiusPlot>
 </ModelFigure>

@@ -1,0 +1,86 @@
+---
+// Keep the board, pose, camera intrinsics and image scale fixed across all three views.
+import { DEG, fmt, path, projectEucm, projectKb4, projectPinholeRadtan, type Pt, type Vec3 } from './geometry.ts';
+import M from '../M.astro';
+
+interface Props {
+  model: 'pinhole_radtan' | 'kb4' | 'ucm';
+  alpha: number;
+}
+
+const { model, alpha } = Astro.props;
+const views = {
+  pinhole_radtan: {
+    name: 'Pinhole',
+    project: (p: Vec3) => projectPinholeRadtan(p, { k1: 0, k2: 0, p1: 0, p2: 0 }),
+  },
+  kb4: {
+    name: 'Equidistant KB4',
+    project: (p: Vec3) => projectKb4(p, { k1: 0, k2: 0, k3: 0, k4: 0 }),
+  },
+  ucm: {
+    name: 'Unified camera model',
+    // With beta = 1 the EUCM ellipsoid is the UCM unit sphere.
+    project: (p: Vec3) => projectEucm(p, { alpha, beta: 1 }),
+  },
+};
+const { name, project } = views[model];
+const f = 150, cu = 320, cv = 240;
+const step = Math.tan(60 * DEG) / 4; // eight columns, six rows, Z = 1
+function imagePoint(col: number, row: number): Pt {
+  const [ud, vd] = project([col * step, row * step, 1])!;
+  return [cu + f * ud, cv + f * vd];
+}
+
+// The pinhole maps edges to straight lines. Sample the curved edges in the other views.
+const n = model === 'pinhole_radtan' ? 1 : 8;
+function edge(i: number, j: number, dx: number, dy: number) {
+  return Array.from({ length: n }, (_, k) => imagePoint(i + dx * k / n, j + dy * k / n));
+}
+let tiles = '', lines = '';
+for (let i = -4; i < 4; i++) {
+  for (let j = -3; j < 3; j++) {
+    if ((i + j) % 2 === 0) {
+      tiles += path([
+        ...edge(i, j, 1, 0), ...edge(i + 1, j, 0, 1),
+        ...edge(i + 1, j + 1, -1, 0), ...edge(i, j + 1, 0, -1),
+      ]) + 'Z';
+    }
+  }
+}
+for (let i = -4; i <= 4; i++) {
+  lines += path(Array.from({ length: 6 * n + 1 }, (_, k) => imagePoint(i, k / n - 3)));
+}
+for (let j = -3; j <= 3; j++) {
+  lines += path(Array.from({ length: 8 * n + 1 }, (_, k) => imagePoint(k / n - 4, j)));
+}
+
+const [u, v] = imagePoint(4, 0);
+const radius = Math.hypot(u - cu, v - cv);
+const description = name + ' view of a flat checkerboard. The midpoint of its right edge projects to pixel (' +
+  fmt(u, 0) + ', ' + fmt(v, 0) + '), about ' + fmt(radius, 0) + ' pixels to the right of the principal point.';
+---
+
+<div class="image">
+  <svg viewBox="0 0 640 480" role="img" aria-label={description}>
+    <path class="fal" d={tiles} />
+    <path class="sph" d={lines} vector-effect="non-scaling-stroke" />
+    <path class="ac" d={path([[cu, cv], [u, v]])} vector-effect="non-scaling-stroke" />
+    <circle class="ln fb" cx={cu} cy={cv} r="9" vector-effect="non-scaling-stroke" />
+    <circle class="fa" cx={u} cy={v} r="12" />
+  </svg>
+  <span class="radius" aria-hidden="true" style={{ left: ((cu + u) / 2) * 100 / 640 + '%' }}>
+    {fmt(radius, 0)} px
+  </span>
+</div>
+<div class="pixel"><M tex={'(u,v)\\approx(' + fmt(u, 0) + ',' + fmt(v, 0) + ')'} /></div>
+
+<style>
+  .image { position: relative; }
+  .radius {
+    position: absolute; bottom: calc(50% + 0.35rem); transform: translateX(-50%);
+    padding-inline: 0.15rem; white-space: nowrap; background: var(--sl-color-bg);
+    color: var(--sl-color-accent); font-size: var(--sl-text-xs); font-weight: 600;
+  }
+  .pixel { margin-top: 0.45rem; font-size: var(--sl-text-sm); }
+</style>

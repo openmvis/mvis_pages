@@ -1,0 +1,31 @@
+/* On a phone, read each camera model and its parameters together. */
+.camera-models { container-type: inline-size; }
+.camera-models table { display: table; }
+.camera-models :is(th, td) { padding: 0.55rem 0.65rem; vertical-align: middle; }
+.camera-models td:first-child a { font-weight: 600; text-underline-offset: 0.18em; }
+.camera-models code { padding: 0; background: transparent; color: inherit; white-space: normal; }
+.camera-models td:first-child code { white-space: nowrap; }
+@container (max-width: 42rem) {
+  .camera-models table { font-size: 0.82rem; }
+  .camera-models :is(th, td) { padding: 0.45rem 0.35rem; }
+}
+@container (max-width: 29rem) {
+  .camera-models table, .camera-models tbody { display: block; font-size: var(--sl-text-sm); }
+  .camera-models thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .camera-models tr {
+    display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 0.65rem;
+    border: none; line-height: 1.5;
+  }
+  .sl-markdown-content .camera-models :is(tr, tbody, td) { margin: 0; }
+  .camera-models td { padding: 0.1rem 0.5rem; border: none; }
+  .camera-models :is(td:first-child, td:last-child) {
+    grid-row: 1; background: var(--sl-color-gray-6); padding-block: 0.35rem; margin-bottom: 0.2rem;
+    align-content: center;
+  }
+  .camera-models td:last-child { text-align: right; }
+  .camera-models td:nth-child(n+2):nth-child(-n+4) { grid-column: 1 / -1; }
+  .camera-models td::before { display: inline-block; width: 38%; color: var(--sl-color-gray-2); }
+  .camera-models td:nth-child(2)::before { content: "Projection"; }
+  .camera-models td:nth-child(3)::before { content: "Distortion"; }
+  .camera-models td:nth-child(4)::before { content: "Parameters"; }
+}

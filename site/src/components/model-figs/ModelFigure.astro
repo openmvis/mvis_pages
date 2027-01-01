@@ -2,7 +2,8 @@
 // The frame of one camera-model figure (model-figs/<Name>.astro): panel (a), the geometric construction, and panel
 // (b), image radius against incidence angle, side by side on wide screens and stacked on narrow ones, then a caption
 // that may hold $…$ math. Each panel is one inline SVG passed in a named slot (slot="geometry", slot="plot"), drawn
-// with the classes below only, so it follows the light and dark theme. Maths and path helpers: ./geometry.ts.
+// with the classes below only, so it follows the light and dark theme. The optional "panels" slot replaces the
+// pair for comparisons with more than two images. Maths and path helpers: ./geometry.ts.
 //   lines   ln = text colour, gd = gray guide, ac = accent (the model), ref = gray dashed (perspective tan θ reference),
 //           ax = axis, grid = faint grid, sph = sphere / ellipsoid outline, mk = 90° marker (gray dash-dot),
 //           dash = dashed modifier, thin = thinner modifier
@@ -21,27 +22,29 @@ interface Props {
   labelA?: string;
   labelB?: string;
 }
-const { title, caption, labelA = 'How two rays reach the image', labelB = 'Image radius against incidence angle' } = Astro.props;
+const { title, caption, labelA = 'How two rays reach the image', labelB = 'Radius vs. incidence angle' } = Astro.props;
 ---
 
 <figure class="not-content mfig">
-  <div class="mfig-panels">
-    <div class="mfig-panel">
-      <p class="mfig-plabel" set:html={`(a) ${renderPlain(labelA)}`} />
-      <slot name="geometry" />
+  <slot name="panels">
+    <div class="mfig-panels">
+      <div class="mfig-panel">
+        <p class="mfig-plabel" set:html={`(a) ${renderPlain(labelA)}`} />
+        <slot name="geometry" />
+      </div>
+      <div class="mfig-panel">
+        <p class="mfig-plabel" set:html={`(b) ${renderPlain(labelB)}`} />
+        <slot name="plot" />
+      </div>
     </div>
-    <div class="mfig-panel">
-      <p class="mfig-plabel" set:html={`(b) ${renderPlain(labelB)}`} />
-      <slot name="plot" />
-    </div>
-  </div>
+  </slot>
   <figcaption><strong set:html={renderPlain(title)} />. <span set:html={renderPlain(caption)} /></figcaption>
 </figure>
 
 <style>
-  .mfig { margin: 1.25rem 0 2rem; max-width: 46rem; }
-  .mfig-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  @media (max-width: 40rem) { .mfig-panels { grid-template-columns: 1fr; } }
+  .mfig { margin: 1.25rem 0 2rem; max-width: 46rem; container-type: inline-size; }
+  .mfig-panels { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 0.75rem; }
+  @container (max-width: 29rem) { .mfig-panels { grid-template-columns: 1fr; } }
   .mfig-panel { min-width: 0; }
   .mfig-plabel { margin: 0 0 0.3rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
   .mfig :global(svg) {
