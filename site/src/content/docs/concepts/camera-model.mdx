@@ -25,7 +25,8 @@ different models.
 <span id="camera-projection-model"></span>Suppose a camera observes a corner of a calibration board.
 The prediction depends on the corner position, the camera pose and the
 intrinsics. The state $\mathbf x$ holds the ones being estimated (the corner
-position only in [feature mode](/datasets/virig-4imus-3cams-aruco/)).
+position only in [feature mode](/datasets/virig-4imus-3cams-aruco/); with
+[board shape](/why/board-shape/) estimation, each corner's height).
 The model $\mathbf h_C$ predicts a pixel $[u,v]^\top$ from this state.
 The observation $\mathbf z_C$ also includes measurement noise $\mathbf n_C$.
 
@@ -289,7 +290,7 @@ In each figure, **(a)** traces rays at 45° and 100° and **(b)** plots
 the image radius divided by the focal length at the axis. The dashed curve
 is the pinhole reference. KB4, Omni + radtan, EUCM and Double Sphere use
 fits to the same 195° lens. FOV and UCM use illustrative parameters.
-Radtan uses a published calibration of a normal lens, about 90° field of view.
+Radtan uses a published calibration of a normal lens, about 90° horizontal field of view.
 
 <details>
 <summary>How MVIS handles points outside the valid domain</summary>
