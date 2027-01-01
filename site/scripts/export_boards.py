@@ -2,7 +2,7 @@
 
   PYTHONNOUSERSITE=1 python3 site/scripts/export_boards.py <results folder> [--out FILE] [--figure FILE] [--thumbs <pattern images folder>]
 
-The results folder holds the run folders named in mvis_site/board_compare.py (SETS and LATER), each with
+The results folder holds the run folders named in mvis_site/board_compare.py (SETS), each with
 cam_imu/cam_imu.json. It is private: only rounded numbers and board ids leave
 it, and the export refuses when the output holds a path or a banned word. --thumbs also writes the 480 px board
 pictures from the generated pattern images (needs Pillow).

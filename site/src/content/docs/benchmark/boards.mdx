@@ -1,6 +1,6 @@
 ---
 title: Calibration boards compared
-description: Eight board patterns on one stereo camera, one recording each, and a ninth recorded later. Focal length within 1.1 px of 330, baseline within 0.40 mm, gyro–accel time offset within 0.23 ms. On a 360° camera three of eight boards agree, one disagrees and four have no valid result.
+description: Eleven board patterns on a stereo camera and a 360° camera, one recording each. On the stereo camera, seven boards of one session give a focal length within 1.1 px of 330, baseline within 0.22 mm, gyro–accel time offset within 0.23 ms, and four boards recorded later lie inside those ranges. On the 360° camera the eight coded boards lie together and the three boards without a code read off.
 pageType: example
 wide: true
 ---
@@ -14,33 +14,38 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 
 **The answer first:**
 
-- **On the stereo camera the board hardly matters.** All 8 boards of the first session solve. The left focal length spans 1.09 px of
-  330 (0.33 %), the baseline (the distance between the two stereo cameras) 0.40 mm of 99.4, and the
-  [gyro–accel time offset](/why/tga/) $t_{ga}$ 0.23 ms.
+- **On the stereo camera the board hardly matters.** All 11 boards solve. Over the 7 boards of the first session
+  the left focal length spans 1.09 px of 330 (0.33 %), the baseline (the distance between the two stereo
+  cameras) 0.22 mm of 99.4, and the [gyro–accel time offset](/why/tga/) $t_{ga}$ 0.23 ms.
+- **Four boards recorded later lie inside those ranges.** The three hollow-coded boards, three days later: their
+  left focal length is 330.41, 330.63 and 330.52 px and their baseline 99.39, 99.45 and 99.45 mm. Size-coded
+  dots 15×8, four days later: 330.37 px and 99.42 mm.
 - **That spread includes take-to-take scatter.** Each board is one recording, so the differences between boards
-  include the scatter between takes. We cannot separate the board from the take.
-- **A ninth board, recorded two days later, lands close by.** The hollow-coded dot board gives a left focal
-  length of 330.22 px and a baseline of 99.10 mm, 0.03 mm below the range of the eight. Its $t_{ga}$ is −0.69 ms,
-  0.13 ms above their range. It is another take on another day, so it is not part of the spreads above.
-- **On the 360° camera, three boards agree.** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7: the
-  distance between the two lenses is 32.15, 31.07 and 31.37 mm (1.08 mm apart), and the focal length of the first
-  lens is within 0.66 px. Their RMS errors are 1.04, 0.93 and 0.71 px.
-- **The chessboard solves there, but disagrees.** Its error is low (RMS 0.32 px), yet its lens distance is
-  28.78 mm and its focal length 1043.38 px, about 3 mm and 5 px away from the other three. We do not trust this
-  row.
-- **Four boards have no valid result on the 360° camera.** The AprilGrid, both circle grids and the size-coded
-  dots 12×7 end with an error above 5 px or do not solve. We have not found the cause.
+  include the scatter between takes. We cannot separate the board from the take. One board has a second take:
+  the hollow-coded dots 12×7, one day earlier, differs from its row by 0.19 px, 0.29 mm and 0.27 ms. That is as
+  much as one board differs from another.
+- **On the 360° camera the eight coded boards lie together.** The distance between the two lenses is 31.07 to
+  32.52 mm (1.45 mm apart), and the focal length of the first lens is within 3.16 px. Their RMS errors are 0.71
+  to 2.68 px.
+- **The three boards without a code read off there.** The chessboard and the two circle grids give a lens
+  distance of 26.38 to 28.78 mm and a first-lens focal length of 1043.38 to 1048.09 px, although two of them
+  have a low error (RMS 0.32 and 0.49 px). These boards are found only when the whole board is in view, so
+  their points never reach the image edge of a fisheye lens. We do not trust these three rows.
+- **Four 360° rows are second takes.** In the first takes a second copy of the board was in view or a few
+  points were far off, and the solves failed. See [section 3](#3-360-camera).
 
 ## Which board to use
 
-- **On this stereo camera:** all eight boards of the first session gave the same calibration within the spreads
-  above, and the hollow board recorded later lands close to them. That is one
-  camera with wide lenses (about 150°) and one take per board, not a rule for a class of cameras.
-- **On this 360° camera:** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7 gave results that agree.
-  The other five are not ruled out: we do not know yet if the board, the recording or the solve is the cause.
+- **Start with the hollow-coded dot board 12×7 on a screen.** Hollow-coded 15×8 and 20×11 work too: more dots
+  per frame, for a camera close to the board.
+- **The size-coded boards 12×7, 15×8 and 20×11 stay supported.**
+- **What this rests on:** a stereo camera and a 360° camera, boards on a screen, one take per size and camera.
+  The hollow-coded boards are not shown to be more accurate than the other boards.
+- **On the stereo camera** all eleven boards gave the same calibration within the spreads above. That is one
+  camera with wide lenses (about 150°), not a rule for a class of cameras.
+- **On the 360° camera** the eight coded boards gave results that lie together, and the chessboard and the
+  circle grids did not.
 - **Coded dot boards need a development build.** They are not in a release yet.
-- **The board guide lists hollow-coded dots first.** That is our pick for its design. This page does not show it
-  to be more accurate.
 - **How to make and measure a board:** [Board setup](/guides/board-setup/).
 
 ## The setup
@@ -48,19 +53,23 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 - **Stereo camera:** two global-shutter cameras (the stereo pair), one rolling-shutter colour camera and one IMU.
 - **360° camera:** two back-to-back fisheye lenses, rolling shutter, one IMU.
 - **Boards:** shown full-screen on one 2560×1440 monitor. The camera was moved by hand, one recording per board.
-- **Recordings:** the stereo camera takes are 65 to 76 s, stereo pair at 20 Hz and colour camera at 10 Hz. The
-  360° clips are 120 to 127 s, and we took frames from them at 10 Hz.
+- **Recording days, stereo camera:** 7 boards on 2026-12-28 (the first session), the 3 hollow-coded boards on
+  2026-12-31 and size-coded dots 15×8 on 2027-01-01.
+- **Recording days, 360° camera:** 3 boards on 2026-12-28, 1 on 2026-12-30, 2 on 2026-12-31 and 5 on 2027-01-01.
+  Each table row shows its date.
+- **Recordings:** the stereo camera takes of the first session are 65 to 76 s, stereo pair at 20 Hz and colour
+  camera at 10 Hz. The 360° clips of the first session are 120 to 127 s, and we took frames from them at
+  10 Hz.
 - **Detection, both cameras:** with
   [edge views](/why/image-edge/#4-finding-the-board-at-the-edge-edge-views), which also look for the board in
   views turned toward the image edge. A detection that lies far from where the rest of the board puts it is
   dropped before the solve.
-- **The hollow board** was recorded two days after the other boards, on the same monitor, one take per camera
-  on this page.
 - **Solve:** camera-IMU calibration with the same settings for every board. Only the board definition and the
   recording change. Camera intrinsics are free, $t_{ga}$ is estimated, the rolling-shutter readout time is
   estimated, and the board shape is estimated on the stereo camera. Each solve starts from a camera-only fit of
   each camera.
-- **Version:** run with development builds of the calibration toolbox newer than 0.5.2. The coded dot board is
+- **Version:** run with development builds of the calibration toolbox newer than 0.5.2. The rows of 2026-12-28
+  were solved with an earlier build than the later rows. The coded dot board is
   not in a release yet. Edge views for boards other than the AprilGrid, and the dropping of detections that do
   not fit the board, are not in a release yet either.
 
@@ -72,10 +81,12 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/chessboard.png" alt="Chessboard, 10 × 7 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Chessboard 10×7</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot.png" alt="Circle grid, 35 dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot_big.png" alt="Circle grid, 35 larger dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7, big dots</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded10x6.png" alt="Coded dot board, 10 × 6 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 10×6</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 12×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded15x8.png" alt="Coded dot board, 15 × 8 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 15×8</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 20×11</figcaption></figure>
   <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow12x7.png" alt="Hollow-coded dot board, 12 × 7 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 12×7</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow15x8.png" alt="Hollow-coded dot board, 15 × 8 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 15×8</figcaption></figure>
+  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow20x11.png" alt="Hollow-coded dot board, 20 × 11 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 20×11</figcaption></figure>
 </figure>
 
 | Board | Points | What is measured | Coded |
@@ -85,27 +96,32 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 | Chessboard 10×7 | 54 | corners | no |
 | Circle grid 5×7 | 35 | dot centres | no |
 | Circle grid 5×7, big dots | 35 | dot centres | no |
-| Size-coded dots 10×6 (not in a release yet) | 60 | dot centres | yes |
 | Size-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
+| Size-coded dots 15×8 (not in a release yet) | 120 | dot centres | yes |
 | Size-coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
 | Hollow-coded dots 12×7 (not in a release yet) | 84 | dot centres | yes |
+| Hollow-coded dots 15×8 (not in a release yet) | 120 | dot centres | yes |
+| Hollow-coded dots 20×11 (not in a release yet) | 220 | dot centres | yes |
 
 - **Downloads:** every board as a screen image and a print file, with its config, is in the
   [board guide](/guides/board-setup/#5-no-printer-use-a-screen-board).
 - **Coded:** each point carries its identity, so a frame that shows only part of the board can still be used.
-- **Corner boards and dot-centre boards:** the first three measure corners, the other six the centres of dots.
-- **Two ways to code a dot board:** the first three coded dot boards mark each dot by its size. The hollow board
-  uses dots of one size, and a dot with a white hole in its centre is the other code value.
-- **Size-coded dots 10×6** was not recorded with the 360° camera, so that camera has eight boards.
+  A board without a code is found only when the whole board is in view.
+- **Corner boards and dot-centre boards:** the first three measure corners, the other eight the centres of dots.
+- **Two ways to code a dot board:** the three size-coded boards mark each dot by its size. The three hollow-coded
+  boards use dots of one size, and a dot with a white hole in its centre is the other code value.
 
-## 2. Stereo camera: eight boards and a later ninth
+## 2. Stereo camera
 
-![Three dot plots, one mark per board. Left focal length: 329.92 to 331.01 px, a span of 1.09 px. Stereo baseline: 99.13 to 99.53 mm, a span of 0.40 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms.](/media/benchmark/boards-insight9.svg)
+![Three dot plots, one mark per board, the boards of each recording date side by side. First session: left focal length 329.92 to 331.01 px, a span of 1.09 px. Stereo baseline: 99.31 to 99.53 mm, a span of 0.22 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms. The four boards of the two later dates lie inside these ranges.](/media/benchmark/boards-insight9.svg)
 
-Each mark is one recording. Circles are corner boards, squares are dot-centre boards, and the grey line is the
-mean of the eight. The hollow board, recorded two days later, is in the table and not in the figure.
+Each mark is one recording. Circles are corner boards, squares are dot-centre boards. The boards of one
+recording date stand together under the date (month-day), and the grey line is their mean. A date with one board
+has no line.
 
 <BoardCompare part="stereo" />
+
+The first seven bullets are about the seven boards of the first session.
 
 - **Focal length:** the right camera spans 0.97 px, the colour camera 2.35 px of 770 (0.31 %).
 - **Principal point of the stereo pair:** within 0.31 px.
@@ -121,9 +137,18 @@ mean of the eight. The hollow board, recorded two days later, is in the table an
 - **Part of it was wrongly placed detections:** the solve drops detections that do not fit the board (see
   [The setup](#the-setup)). With the same detection and without that step, these two boards read 1.32 and 0.70 px. The rest is not
   explained.
-- **The hollow board, two days later:** RMS 0.195 px and median 0.109 px, the lowest in the table. A second take
-  of it the same day reads 0.260 and 0.138 px, so the difference to the other boards is within what one more
-  take changes. The numbers above (spans, medians, points) are over the eight boards of the first session.
+- **The three hollow-coded boards, three days later:** the left focal length is 330.41 to 330.63 px, a span of
+  0.22 px; the baseline 99.39 to 99.45 mm, a span of 0.06 mm; $t_{ga}$ −0.96 to −0.89 ms, a span of 0.07 ms.
+  All three lie inside the ranges of the first session. Their RMS error is 0.238, 0.185 and 0.194 px and their
+  median 0.123, 0.103 and 0.099 px, for 12×7, 15×8 and 20×11. Hollow-coded dots 20×11 uses 437,989 points.
+- **Size-coded dots 15×8, four days later:** a left focal length of 330.37 px, a baseline of 99.42 mm and
+  $t_{ga}$ −0.93 ms, inside the ranges of the first session. Its RMS error is 0.229 px and its median 0.126 px,
+  from 200,876 points.
+- **The same board on another day:** a take of the hollow-coded dots 12×7 on 2026-12-30 gives a left focal
+  length of 330.22 px, a baseline of 99.10 mm and $t_{ga}$ −0.69 ms, with an RMS error of 0.195 px. That is
+  0.19 px, 0.29 mm and 0.27 ms from its row in the table. The baseline and $t_{ga}$ differences are larger than
+  the spans over the seven boards of the first session (0.22 mm and 0.23 ms). So a difference of this size
+  between two boards is not more than what one more take changes.
 
 ### The colour camera
 
@@ -132,49 +157,69 @@ board gives for it:
 
 <BoardCompare part="colour" />
 
-- **Focal length:** 769.10 to 771.45 px over the eight boards, a span of 2.35 px (0.31 %). As on the stereo
-  pair, the dot-centre boards read higher than the corner boards.
+- **Focal length:** 769.10 to 771.45 px over the seven boards of the first session, a span of 2.35 px (0.31 %).
+  As on the stereo pair, the dot-centre boards read higher than the corner boards. The hollow-coded boards read
+  770.46 to 771.07 px.
 - **Principal point:** within 1.04 px across and 1.02 px down, against 0.31 px on the stereo pair.
 - **Distance to the left camera:** 49.70 to 50.01 mm, a span of 0.31 mm.
 - **Time offset $t_d$:** −5.76 to −5.31 ms, a span of 0.45 ms. The stereo pair spans 0.13 ms.
-- **Error:** the RMS error is 0.34 to 0.55 px on six boards, and 1.13 and 1.37 px on the AprilGrid and the
-  chessboard. On every board it is at least twice the stereo pair's. We have not separated the rolling shutter from
-  the lower frame rate (10 Hz against 20 Hz) as the cause.
+- **Error:** the RMS error is 0.34 to 0.55 px on five boards, and 1.13 and 1.37 px on the AprilGrid and the
+  chessboard. The hollow-coded boards read 0.27 to 0.35 px. On every board it is at least 1.9 times the stereo
+  pair's. We have not separated the rolling shutter from the lower frame rate (10 Hz against 20 Hz) as the cause.
 
-## 3. 360° camera: four of eight boards solve
+## 3. 360° camera
 
 <BoardCompare part="two-lens" />
 
-- **Three boards agree:** ChArUco, size-coded dots 20×11 and the hollow-coded dots 12×7. Lens distance 32.15, 31.07
-  and 31.37 mm; focal length 1038.86, 1038.54 and 1038.20 px on the first lens and 1037.05, 1038.40 and
-  1038.57 px on the second; $t_{ga}$ 0.56, 0.55 and 0.59 ms.
-- **Their errors are larger than on the stereo camera:** RMS 1.04, 0.93 and 0.71 px, median 0.431, 0.354 and
-  0.320 px.
-- **The lens distance is not settled:** the three values are 1.08 mm apart, more than the 0.40 mm the stereo
-  baseline spans over eight boards.
-- **The chessboard disagrees:** RMS 0.32 px, but lens distance 28.78 mm and focal lengths 1043.38 and
-  1043.93 px. A low error does not make a solve right. A chessboard carries no identity, and we have not checked
-  whether that is what goes wrong here.
-- **No valid result:** the AprilGrid ends at RMS 17.2 px with a median of 0.58 px, and the size-coded dots 12×7
-  at 290 px with a median of 0.43 px. In both, a few points are off by thousands of pixels and the rest fit. The
-  circle grid ends at 88.5 px, and the big-dot circle grid does not solve.
-- **The hollow row is a different recording day**, like on the stereo camera. It is one clip.
-- **No figure here:** three boards that agree do not make a plot.
+- **The eight coded boards lie together:** lens distance 31.07 to 32.52 mm; focal length 1036.70 to 1039.86 px
+  on the first lens and 1036.93 to 1040.46 px on the second.
+- **Their errors are larger than on the stereo camera:** RMS 0.71 to 2.68 px, median 0.31 to 0.43 px.
+- **The lens distance is not settled:** the eight values span 1.45 mm, more than the 0.22 mm the stereo
+  baseline spans over seven boards.
+- **The three boards without a code read off:** the chessboard gives 1043.38 px and 28.78 mm, the circle grid
+  1046.79 px and 27.52 mm, the big-dot circle grid 1048.09 px and 26.38 mm. That is 3.52 to 8.23 px above and
+  2.29 to 4.69 mm below the range of the eight coded boards. Their RMS errors are 0.32, 1.99 and 0.49 px: a low
+  error does not make a solve right.
+- **Why they read off:** a chessboard or a circle grid is found only when the whole board is in view. So its
+  points never reach the image edge of a fisheye lens. A fit with points near the lens axis only puts the lens
+  too far in and makes the focal length too long, with a small error: see
+  [Why take the board to the image edge](/why/image-edge/). The shift here has that direction. We have not
+  tested whether it is the whole cause.
+- **Hollow-coded dots 15×8 has one wrongly read dot:** its RMS error is 1.50 px, 1.87 px on the first lens and
+  0.78 px on the second. On the first lens one dot at the image rim, with the board very close, was read with a
+  wrong identity and lies far from its place. The row is shown as solved, with that point in it.
+- **Size-coded dots 15×8 has two wrongly read dots:** its RMS error is 2.68 px, 1.68 px on the first lens and
+  3.87 px on the second, with a median of 0.31 px. Two frames, one on each lens, each hold one dot that was read
+  with a wrong identity, and they carry most of the error. The row is shown as solved, with those points in it.
+- **Two more rows are uneven between the lenses:** size-coded dots 12×7 reads 1.24 px on the first lens and
+  0.80 px on the second, the circle grid 2.38 and 0.46 px. We have not found the cause.
+- **$t_{ga}$ follows the recording day, not the board:** it is 0.49 to 0.59 ms in the 9 rows of 2026-12-28,
+  2026-12-30 and 2027-01-01, and 2.91 and 2.92 ms in the 2 rows of 2026-12-31. The settings are the same. We do
+  not know what changed in the camera, so this page gives no $t_{ga}$ spread for this camera.
+
+**One copy of the board in view.** Four rows of this table are second takes, recorded on 2027-01-01: the
+AprilGrid, both circle grids and the size-coded dots 12×7. In the first takes of the three dot boards a second,
+small copy of the board was in view (for example a phone that shows the camera's live preview). The detector read
+points on that copy, the points were wrong, and the solves failed. The first take of the AprilGrid failed on a few
+points that were far off; we have not shown that a copy was the cause there. We recorded the four boards again
+with no second copy in view, and the table shows those takes. The detector has no rule yet that keeps one copy
+of the board per frame.
 
 ## What we cannot say yet
 
 <div class="not-content rp-honest">
   <ul>
-    <li><b>One recording per board.</b> There is no repeat, so this page cannot say which board is more
-      accurate.</li>
-    <li><b>Dot-centre boards read higher.</b> The left focal length is 330.28 to 331.01 px on the five dot-centre
-      boards of the first session (330.22 px on the hollow board two days later) and 329.92 to 330.15 px on the three corner boards. Whether that is the pattern or the take is not
+    <li><b>One recording per board and camera.</b> Only one board has a second take, so this page cannot say
+      which board is more accurate.</li>
+    <li><b>Dot-centre boards read higher.</b> The left focal length is 330.28 to 331.01 px on the four dot-centre
+      boards of the first session and 330.41 to 330.63 px on the three hollow-coded boards, against 329.92 to 330.15 px on the three corner boards. Whether that is the pattern or the take is not
       tested.</li>
-    <li><b>The open 360° rows are unexplained.</b> Four boards have no valid result and the chessboard
-      disagrees with the rest. We do not know if the board, the recording or the solve is the cause.</li>
-    <li><b>The hollow board is not shown to be better than the size-coded 12×7.</b> On the 360° camera one
-      solves and the other does not, but they are different recordings on different days. Fast motion and glare
-      are not tested for it.</li>
+    <li><b>The 360° rows are from four recording days.</b> The boards without a code read off, and we have
+      not tested that the missing image edge is the whole cause. Four rows hold a few large errors.</li>
+    <li><b>The hollow-coded boards are not shown to be better than the size-coded boards.</b> Hollow-coded 15×8
+      and 20×11 have one take per camera. Fast motion, glare and a printed hollow-coded board are not tested.</li>
+    <li><b>Two toolbox builds.</b> The rows of 2026-12-28 were solved with an earlier development build than the
+      later rows. We have not solved them again with the later build.</li>
     <li><b>One unit of each camera, one monitor, one room.</b> There is no independent reference for either
       camera.</li>
     <li><b>Who ran it:</b> we recorded and solved everything.</li>
@@ -183,8 +228,8 @@ board gives for it:
 
 ## Data
 
-- **Recordings:** [Looper Insight 9](/devices/looper-insight9/), 9 recordings, and
-  [Insta360 X6](/devices/insta360-x6/), 8 recordings. The recordings are not on the Hub.
+- **Recordings:** [Looper Insight 9](/devices/looper-insight9/), 11 recordings, and
+  [Insta360 X6](/devices/insta360-x6/), 11 recordings. The recordings are not on the Hub.
 - **Not affiliated with or endorsed by Looper Robotics or Insta360.**
 
 ## Related

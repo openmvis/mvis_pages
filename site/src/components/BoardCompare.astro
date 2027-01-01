@@ -2,8 +2,8 @@
 // /benchmark/boards/: one row per board pattern, from site/src/data/boards/boards.json (written by
 // site/scripts/export_boards.py). part="stereo" is the stereo camera, part="colour" its colour camera,
 // part="two-lens" the 360° camera.
-// A board without a valid solve shows its status in place of numbers. A row with "later" was recorded two days
-// after the others of its camera.
+// A board without a valid solve shows its status in place of numbers. Each row shows its recording date; on the
+// 360° camera an uncoded board also says that it needs the whole board in view.
 import data from '../data/boards/boards.json';
 import M from './M.astro';
 
@@ -34,7 +34,7 @@ const span = stereo ? 8 : 7;
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
+          <th scope="row">{r.label}<span class="bcp-u bcp-later">recorded {r.date}</span></th>
           {r.status === 'solved'
             ? <><td class="bcp-num">{r.fx[2].toFixed(2)}</td>
                 <td class="bcp-num">{r.cx[2].toFixed(2)}, {r.cy[2].toFixed(2)}</td>
@@ -71,7 +71,7 @@ const span = stereo ? 8 : 7;
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
+          <th scope="row">{r.label}<span class="bcp-u bcp-later">recorded {r.date}</span>{!stereo && !r.coded && <span class="bcp-u bcp-later">needs the whole board in view</span>}</th>
           {r.status === 'solved'
             ? <>{r.fx.map((v: number) => <td class="bcp-num">{v.toFixed(2)}</td>)}
                 <td class="bcp-num">{r.baseline_mm.toFixed(2)}</td>

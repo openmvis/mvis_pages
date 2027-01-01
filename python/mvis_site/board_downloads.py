@@ -18,10 +18,16 @@ BOARDS = (
     ("hollow12x7", "Hollow-coded dots 12×7", "coded_dotboard_hollow_12x7", "A3",
      "coded_dotboard --code own:12x7 --code-kind hollow --spacing-px 180 --dot-px 116 --hole-px 58 "
      f"--name coded_dotboard_hollow_12x7_{SCREEN}", None),
-    ("coded10x6", "Size-coded dots 10×6", "coded_dotboard_10x6", "A3",
-     "coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98", None),
+    ("hollow15x8", "Hollow-coded dots 15×8", "coded_dotboard_hollow_15x8", "A3",
+     "coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 "
+     f"--name coded_dotboard_hollow_15x8_{SCREEN}", None),
+    ("hollow20x11", "Hollow-coded dots 20×11", "coded_dotboard_hollow_20x11", "A3",
+     "coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 "
+     f"--name coded_dotboard_hollow_20x11_{SCREEN}", None),
     ("coded12x7", "Size-coded dots 12×7", "coded_dotboard_12x7", "A3",
      "coded_dotboard --code own:12x7 --spacing-px 205 --large-px 136 --small-px 84", None),
+    ("coded15x8", "Size-coded dots 15×8", "coded_dotboard_15x8", "A3",
+     "coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68", None),
     ("coded20x11", "Size-coded dots 20×11", "coded_dotboard_20x11", "A3",
      "coded_dotboard --code own:20x11 --spacing-px 120 --large-px 76 --small-px 48", None),
     ("aprilgrid", "AprilGrid 6×6", "aprilgrid_6x6", "A3", "apriltag --cols 6 --rows 6", "0.1.0"),
@@ -32,19 +38,7 @@ BOARDS = (
      f"dotboard --cols 5 --rows 7 --spacing-px 191 --dot-px 172 --bold-marks --name dotboard_5x7_big_{SCREEN}", "0.5.0"),
 )
 # Boards the toolbox also ships that we have not recorded with a camera: checked on rendered images only.
-MORE = (
-    ("hollow20x11", "Hollow-coded dots 20×11", "coded_dotboard_hollow_20x11", "A3",
-     "coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 "
-     f"--name coded_dotboard_hollow_20x11_{SCREEN}", None),
-    ("hollow15x8", "Hollow-coded dots 15×8", "coded_dotboard_hollow_15x8", "A3",
-     "coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 "
-     f"--name coded_dotboard_hollow_15x8_{SCREEN}", None),
-    ("hollow10x6", "Hollow-coded dots 10×6", "coded_dotboard_hollow_10x6", "A3",
-     "coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 "
-     f"--name coded_dotboard_hollow_10x6_{SCREEN}", None),
-    ("coded15x8", "Size-coded dots 15×8", "coded_dotboard_15x8", "A3",
-     "coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68", None),
-)
+MORE = ()  # none today: every shipped board is recorded
 
 
 def files(stem: str, page: str) -> dict:
