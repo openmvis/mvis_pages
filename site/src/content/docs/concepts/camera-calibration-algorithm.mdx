@@ -132,6 +132,11 @@ board-to-camera rotation, and $\mathbf t$ is its translation. Tilting the
 board changes $\mathbf H_j$ while the [intrinsic matrix](/concepts/camera-model/#intrinsic-matrix)
 $\mathbf K$ stays the same. The different views constrain that one matrix.
 
+The fold-out gives the textbook closed form. OpenCV starts from a simpler
+one (principal point at the image centre, focal length from the
+homographies) and then refines every value, distortion included, in its own
+least-squares fit.
+
 <details>
 <summary>How to recover the intrinsic matrix from several views</summary>
 
