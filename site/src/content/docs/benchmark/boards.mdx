@@ -50,8 +50,10 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 
 ## The setup
 
-- **Stereo camera:** two global-shutter cameras (the stereo pair), one rolling-shutter colour camera and one IMU.
-- **360° camera:** two back-to-back fisheye lenses, rolling shutter, one IMU.
+- **Stereo camera:** a [Looper Insight 9](/devices/looper-insight9/). Two global-shutter cameras (the stereo
+  pair), one rolling-shutter colour camera and one IMU.
+- **360° camera:** an [Insta360 X6](/devices/insta360-x6/). Two back-to-back fisheye lenses, rolling shutter,
+  one IMU.
 - **Boards:** shown full-screen on one 2560×1440 monitor. The camera was moved by hand, one recording per board.
 - **Recording days, stereo camera:** 7 boards on 2026-12-28 (the first session), the 3 hollow-coded boards on
   2026-12-31 and size-coded dots 15×8 on 2027-01-01.
@@ -75,19 +77,29 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
 
 ## 1. The boards
 
-<figure style="display:flex;gap:1rem;flex-wrap:wrap;margin:0">
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/aprilgrid.png" alt="AprilGrid, 6 × 6 tags" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>AprilGrid 6×6</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/charuco.png" alt="ChArUco board, 14 × 9 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>ChArUco 14×9</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/chessboard.png" alt="Chessboard, 10 × 7 squares" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Chessboard 10×7</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot.png" alt="Circle grid, 35 dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/dot_big.png" alt="Circle grid, 35 larger dots in staggered rows" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Circle grid 5×7, big dots</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 12×7</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded15x8.png" alt="Coded dot board, 15 × 8 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 15×8</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Size-coded dots 20×11</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow12x7.png" alt="Hollow-coded dot board, 12 × 7 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 12×7</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow15x8.png" alt="Hollow-coded dot board, 15 × 8 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 15×8</figcaption></figure>
-  <figure style="margin:0;flex:1 1 180px"><img src="/media/benchmark/boards/hollow20x11.png" alt="Hollow-coded dot board, 20 × 11 dots of one size, some with a white hole" style="width:100%;border:1px solid var(--sl-color-gray-5)" /><figcaption>Hollow-coded dots 20×11</figcaption></figure>
-</figure>
+<p style="margin:1.1rem 0 0.4rem;font-weight:600">Hollow-coded dot boards</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem;margin:0">
+  <figure style="margin:0"><img src="/media/benchmark/boards/hollow12x7.png" alt="Hollow-coded dot board, 12 × 7 dots of one size, some with a white hole" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Hollow-coded dots 12×7</strong><br />84 dot centres</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/hollow15x8.png" alt="Hollow-coded dot board, 15 × 8 dots of one size, some with a white hole" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Hollow-coded dots 15×8</strong><br />120 dot centres</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/hollow20x11.png" alt="Hollow-coded dot board, 20 × 11 dots of one size, some with a white hole" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Hollow-coded dots 20×11</strong><br />220 dot centres</figcaption></figure>
+</div>
+<p style="margin:1.1rem 0 0.4rem;font-weight:600">Size-coded dot boards</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem;margin:0">
+  <figure style="margin:0"><img src="/media/benchmark/boards/coded12x7.png" alt="Coded dot board, 12 × 7 dots of three sizes" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Size-coded dots 12×7</strong><br />84 dot centres</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/coded15x8.png" alt="Coded dot board, 15 × 8 dots of three sizes" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Size-coded dots 15×8</strong><br />120 dot centres</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/coded20x11.png" alt="Coded dot board, 20 × 11 dots of three sizes" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Size-coded dots 20×11</strong><br />220 dot centres</figcaption></figure>
+</div>
+<p style="margin:1.1rem 0 0.4rem;font-weight:600">Corner boards</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem;margin:0">
+  <figure style="margin:0"><img src="/media/benchmark/boards/aprilgrid.png" alt="AprilGrid, 6 × 6 tags" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>AprilGrid 6×6</strong><br />144 tag corners</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/charuco.png" alt="ChArUco board, 14 × 9 squares" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>ChArUco 14×9</strong><br />104 corners</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/chessboard.png" alt="Chessboard, 10 × 7 squares" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Chessboard 10×7</strong><br />54 corners</figcaption></figure>
+</div>
+<p style="margin:1.1rem 0 0.4rem;font-weight:600">Circle grids</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem;margin:0">
+  <figure style="margin:0"><img src="/media/benchmark/boards/dot.png" alt="Circle grid, 35 dots in staggered rows" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Circle grid 5×7</strong><br />35 dot centres</figcaption></figure>
+  <figure style="margin:0"><img src="/media/benchmark/boards/dot_big.png" alt="Circle grid, 35 larger dots in staggered rows" style="width:100%;display:block;border:1px solid var(--sl-color-gray-5)" /><figcaption style="font-size:0.85rem;line-height:1.3;margin-top:0.3rem"><strong>Circle grid 5×7, big dots</strong><br />35 dot centres</figcaption></figure>
+</div>
 
 | Board | Points | What is measured | Coded |
 |---|---|---|---|
@@ -112,6 +124,11 @@ Data: our recordings of a [Looper Insight 9](/devices/looper-insight9/) and an
   boards use dots of one size, and a dot with a white hole in its centre is the other code value.
 
 ## 2. Stereo camera
+
+The stereo camera is the [Looper Insight 9](/devices/looper-insight9/): a global-shutter stereo pair, a
+rolling-shutter colour camera and an IMU. Every solve in this section uses all three cameras and the IMU together.
+The figure and the first table show the stereo pair; the colour camera has its own table,
+[The colour camera](#the-colour-camera), at the end of the section.
 
 ![Three dot plots, one mark per board, the boards of each recording date side by side. First session: left focal length 329.92 to 331.01 px, a span of 1.09 px. Stereo baseline: 99.31 to 99.53 mm, a span of 0.22 mm. Gyro–accel time offset: −1.06 to −0.83 ms, a span of 0.23 ms. The four boards of the two later dates lie inside these ranges.](/media/benchmark/boards-insight9.svg)
 
@@ -163,16 +180,24 @@ board gives for it:
 - **Principal point:** within 1.04 px across and 1.02 px down, against 0.31 px on the stereo pair.
 - **Distance to the left camera:** 49.70 to 50.01 mm, a span of 0.31 mm.
 - **Time offset $t_d$:** −5.76 to −5.31 ms, a span of 0.45 ms. The stereo pair spans 0.13 ms.
+- **Readout time:** 31.77 to 32.26 ms over all 11 boards, a span of 0.49 ms. The readout time is how long a
+  rolling shutter takes from the first image row to the last; every solve estimates it. The chessboard reads
+  lowest. The stereo pair has a global shutter, so it has no readout time.
 - **Error:** the RMS error is 0.34 to 0.55 px on five boards, and 1.13 and 1.37 px on the AprilGrid and the
   chessboard. The hollow-coded boards read 0.27 to 0.35 px. On every board it is at least 1.9 times the stereo
   pair's. We have not separated the rolling shutter from the lower frame rate (10 Hz against 20 Hz) as the cause.
 
 ## 3. 360° camera
 
+The 360° camera is the [Insta360 X6](/devices/insta360-x6/): two back-to-back fisheye lenses with a rolling
+shutter and one IMU. Every solve uses both lenses and the IMU together.
+
 <BoardCompare part="two-lens" />
 
 - **The eight coded boards lie together:** lens distance 31.07 to 32.52 mm; focal length 1036.70 to 1039.86 px
   on the first lens and 1036.93 to 1040.46 px on the second.
+- **Readout time:** every solve estimates it for both lenses. The eight coded boards read 14.41 to 14.65 ms,
+  a span of 0.24 ms. The three boards without a code read 14.21 to 14.54 ms; the circle grid is the lowest.
 - **Their errors are larger than on the stereo camera:** RMS 0.71 to 2.68 px, median 0.31 to 0.43 px.
 - **The lens distance is not settled:** the eight values span 1.45 mm, more than the 0.22 mm the stereo
   baseline spans over seven boards.

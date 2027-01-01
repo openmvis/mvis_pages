@@ -10,6 +10,8 @@ import json
 import math
 from pathlib import Path
 
+import yaml
+
 from . import lint
 
 VERSION = 2  # 2: each row carries its recording date, and the spreads are per recording date
@@ -46,8 +48,8 @@ SETS = {
         "repeats": {}},
 }
 REQUIRED = "i9"  # every board of this set must be solved, or nothing is written
-DECIMALS = {"fx": 2, "cx": 2, "cy": 2, "baseline_mm": 2, "colour_mm": 2, "t_ga_ms": 3, "td_ms": 3, "median_px": 3, "rms_px": 3, "cam_rms_px": 3}
-PER_CAM = ("fx", "cx", "cy", "td_ms", "cam_rms_px")
+DECIMALS = {"fx": 2, "cx": 2, "cy": 2, "baseline_mm": 2, "colour_mm": 2, "t_ga_ms": 3, "td_ms": 3, "readout_ms": 2, "median_px": 3, "rms_px": 3, "cam_rms_px": 3}
+PER_CAM = ("fx", "cx", "cy", "td_ms", "readout_ms", "cam_rms_px")
 # figure panels: (key, camera index or None, title)
 PANELS = (("fx", 0, "Left focal length (px)"), ("baseline_mm", None, "Stereo baseline (mm)"), ("t_ga_ms", None, "Gyro–accel time offset (ms)"))
 COLOUR = {"corner": "#2a78d6", "dot": "#eb6834"}
@@ -61,9 +63,15 @@ def run_dir(root: Path, set_id: str, board: str) -> Path:
 
 
 def read_run(path: Path) -> dict | None:
-    """One cam_imu.json as a dict; None when the board has no result file."""
+    """One cam_imu.json as a dict; None when the board has no result file. The rolling-shutter readout time of each
+    camera is not in that file: it comes from cam_imu_calib.yaml next to it, as readout_ms (0 for a global shutter)."""
     path = Path(path)
-    return json.loads(path.read_text()) if path.is_file() else None
+    if not path.is_file():
+        return None
+    run, calib = json.loads(path.read_text()), path.with_name("cam_imu_calib.yaml")
+    if calib.is_file():
+        run["readout_ms"] = [1e3 * float(c["rolling_shutter_readout"]) for c in yaml.safe_load(calib.read_text())["cameras"]]
+    return run
 
 
 def status(run: dict | None) -> str:
@@ -90,7 +98,7 @@ def board_values(run: dict) -> dict:
     third = {"colour_mm": math.dist(cams[0]["p_CinI_mm"], cams[2]["p_CinI_mm"])} if len(cams) > 2 else {}
     return {**third, "fx": [c["intr"][0] for c in cams], "cx": [c["intr"][2] for c in cams], "cy": [c["intr"][3] for c in cams],
             "baseline_mm": math.dist(cams[0]["p_CinI_mm"], cams[1]["p_CinI_mm"]), "t_ga_ms": run["t_ga_ms"],
-            "td_ms": [c["td_ms"] for c in cams], "median_px": run["reproj_median_px"], "rms_px": run["reproj_rms_px"],
+            "td_ms": [c["td_ms"] for c in cams], "readout_ms": [run["readout_ms"][i] for i in range(len(cams))], "median_px": run["reproj_median_px"], "rms_px": run["reproj_rms_px"],
             "cam_rms_px": [c["reproj"] for c in cams], "n_corners": run["reproj_n_corners"]}
 
 

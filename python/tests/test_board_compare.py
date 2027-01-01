@@ -20,7 +20,8 @@ def run(i=0, n_cam=3, **kw):
     cams = [{"intr": [400.0 + 0.1 * i + c, 400.5, 320.004 + c, 240.0], "p_CinI_mm": [50.0 * c, 0.01 * i, 0.0],
              "td_ms": 2.0 + 0.01 * i, "reproj": 0.3 + 0.1 * c} for c in range(n_cam)]
     return {"ok": True, "reproj_rms_px": 0.3, "reproj_median_px": 0.1504, "reproj_n_corners": 1000 + i, "t_ga_ms": -1.0 + 0.02 * i,
-            "cams": cams, "input": {"path": "/home/someone/take"}, "mvisdb": "/home/someone/db", **kw}
+            "cams": cams, "input": {"path": "/home/someone/take"}, "mvisdb": "/home/someone/db",
+            "readout_ms": [30.0 + 0.1 * c if c > 1 else 1e-10 for c in range(n_cam)], **kw}  # make_tree moves it to the calibration file
 
 
 def make_tree(tmp, i9=None, x6=None):
@@ -30,7 +31,9 @@ def make_tree(tmp, i9=None, x6=None):
     dirs = [B.run_dir(tmp, sid, b) for sid, runs in (("i9", i9), ("x6", x6)) for b in runs]
     for d, r in zip(dirs + [tmp / f for f, _ in B.SETS["i9"]["repeats"].values()], [*i9.values(), *x6.values(), run(20)]):
         (d / "cam_imu").mkdir(parents=True)
-        (d / "cam_imu/cam_imu.json").write_text(json.dumps(r))
+        (d / "cam_imu/cam_imu.json").write_text(json.dumps({k: v for k, v in r.items() if k != "readout_ms"}))
+        (d / "cam_imu/cam_imu_calib.yaml").write_text("cameras:\n" + "".join(  # seconds, as the toolbox writes them
+            f"- id: {c}\n  rolling_shutter_readout: {v / 1e3!r}\n" for c, v in enumerate(r["readout_ms"])))
     return tmp
 
 
@@ -38,6 +41,12 @@ def test_read_run_missing_is_none(tmp_path):
     assert B.read_run(tmp_path / "cam_imu.json") is None
     make_tree(tmp_path)
     assert B.read_run(B.run_dir(tmp_path, "i9", "charuco") / "cam_imu/cam_imu.json")["ok"] is True
+    d = B.run_dir(tmp_path, "i9", "charuco") / "cam_imu"
+    assert B.read_run(d / "cam_imu.json")["readout_ms"] == pytest.approx([1e-10, 1e-10, 30.2])   # from the calibration file, in ms
+    assert B.rounded(B.board_values(B.read_run(d / "cam_imu.json")))["readout_ms"] == [0.0, 0.0, 30.2]
+    assert B.status({**B.read_run(d / "cam_imu.json"), "readout_ms": [0.0, 0.0]}) == "no valid solve"   # one camera has none
+    (d / "cam_imu_calib.yaml").unlink()                                                    # no readout time: not shown as a result
+    assert B.status(B.read_run(d / "cam_imu.json")) == "no valid solve"
     # the run folders are named in the module, board by board, each with its recording date
     assert B.run_dir(tmp_path, "x6", "charuco") == tmp_path / "board_comparison_20261228/x6_main/charuco"
     assert B.SETS["x6"]["runs"]["aprilgrid"] == ("board_retakes_20270101/x6_aprilgrid", "2027-01-01")   # a second take
@@ -280,6 +289,8 @@ def test_stereo_text_matches_the_data():
                  f'{two(td[2]["min"])} to {two(td[2]["max"])} ms, a span of {two(td[2]["range"])} ms. The stereo pair spans {two(max(td[i]["range"] for i in (0, 1)))} ms',
                  f'{two(rms2[0])} to {two(rms2[4])} px on five boards, and {two(rms2[5])} and {two(rms2[6])} px',
                  f'The hollow-coded boards read {_lo_hi(r["cam_rms_px"][2] for r in hol)} px. On every board it is at least 1.9 times',
+                 f'**Readout time:** {_lo_hi(r["readout_ms"][2] for r in i9["rows"])} ms over all {len(i9["rows"])} boards, a span of '
+                 f'{two(max(r["readout_ms"][2] for r in i9["rows"]) - min(r["readout_ms"][2] for r in i9["rows"]))} ms',
                  # what we cannot say yet
                  f'{_lo_hi(r["fx"][0] for r in first if r["kind"] == "dot")} px on the four dot-centre boards of the first session and '
                  f'{_lo_hi(r["fx"][0] for r in hol)} px on the three hollow-coded boards, against {_lo_hi(r["fx"][0] for r in first if r["kind"] == "corner")} px',
@@ -306,6 +317,10 @@ def test_360_text_matches_the_data():
     assert len(coded) == 8 and [r["board"] for r in rows if not r["coded"]] == [r["board"] for r in plain]
     dist = lambda rs: [r["baseline_mm"] for r in rs]
     fx = lambda rs, i=0: [r["fx"][i] for r in rs]
+    ro = lambda rs: [v for r in rs for v in r["readout_ms"]]
+    assert (f"The eight coded boards read {_lo_hi(ro(coded))} ms,  a span of {two(max(ro(coded)) - min(ro(coded)))} ms. The three boards "
+            f"without a code read {_lo_hi(ro(plain))} ms; the circle grid is the lowest.").replace("  ", " ") in flat
+    assert min(ro(plain)) == min(row["dot"]["readout_ms"])
     wide = lambda vals: two(max(vals) - min(vals))
     h15, c12, c15, dot = row["hollow15x8"], row["coded12x7"], row["coded15x8"], row["dot"]
     late = [r for r in rows if r["date"] == "2026-12-31"]
