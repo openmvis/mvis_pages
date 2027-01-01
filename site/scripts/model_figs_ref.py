@@ -15,6 +15,7 @@ import numpy as np
 from mvis.calibration.factors.custom_projections import _kb_fold
 from mvis.camera.double_sphere import DoubleSphere
 from mvis.camera.eucm import EUCM
+from mvis.camera.fov_model import FOVModel
 from mvis.camera.kb4 import KannalaBrandt4
 from mvis.camera.omni_radtan import OmniRadtan
 from mvis.camera.pinhole_equidistant import PinholeEquidistant
@@ -28,6 +29,7 @@ TUMVI_KB4 = [0.005157208369243967, -0.002569042351842715, 0.00013625566186870584
 CASES = [
     ("pinhole_radtan", PinholeRadtan, ["k1", "k2", "p1", "p2"],
      [[-0.28340811, 0.07395907, 0.00019359, 1.76187114e-5], [0.1, -0.02, 0.003, -0.002]]),
+    ("fov", FOVModel, ["omega"], [[1.4], [0.5]]),
     ("equidistant", PinholeEquidistant, ["k1", "k2", "k3", "k4"], [TUMVI_KB4, [-0.3, 0.0, 0.0, 0.0]]),
     ("kb4", KannalaBrandt4, ["k1", "k2", "k3", "k4"],
      [TUMVI_KB4, [-0.3, 0.0, 0.0, 0.0], [0.02, -0.01, 0.002, -0.0003], [0.0, 0.0, 0.0, 0.0]]),

@@ -99,9 +99,10 @@ export function projectPinholeRadtan(P: Vec3, k: Radtan): Pt | null {
   return radtan(X / Z, Y / Z, k);
 }
 
-/** Devernay–Faugeras FOV, in normalised coordinates. Use the scale limit on the optical axis. */
+/** Devernay–Faugeras FOV, in normalised coordinates. Use the scale limit on the optical axis. No pixel for
+ *  Z <= 1e-8, as in MVIS project_fov. */
 export function projectFov([X, Y, Z]: Vec3, { omega }: Fov): Pt | null {
-  if (!(Z > 0)) return null;
+  if (!(Z > 1e-8)) return null;
   const x = X / Z, y = Y / Z, r = Math.hypot(x, y);
   if (omega === 0) return [x, y];
   const t = 2 * Math.tan(omega / 2);
