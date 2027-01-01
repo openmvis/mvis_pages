@@ -216,10 +216,11 @@ Given a camera model, the **perspective-n-point (PnP)** algorithm estimates the
 board-to-camera transform from the 3D–2D matches in one frame. Its inverse
 is the camera pose ${}^B_C\mathbf T$ used here.
 
-For Radtan, RANSAC fits candidate poses to small subsets of corners and
-checks how many of the remaining observations agree. For wide-angle models such as KB4,
-MVIS [back-projects](/concepts/camera-model/#back-projection) pixels to
-bearing rays for the pose estimate. Frames with too few usable corners or
+For every model, RANSAC fits candidate poses to small subsets of corners and
+checks how many of the remaining observations agree. Radtan runs this on the
+pixels. For wide-angle models such as KB4,
+MVIS first [back-projects](/concepts/camera-model/#back-projection) the pixels to
+bearing rays. Frames with too few usable corners or
 unreliable poses can drop out before refinement.
 
 ## Single-camera optimisation
