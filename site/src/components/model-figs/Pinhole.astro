@@ -3,7 +3,7 @@
 import ModelFigure from './ModelFigure.astro';
 import RadiusPlot from './RadiusPlot.astro';
 import {
-  DEG, FOV, RADTAN, RAY_NEAR_DEG, RAY_WIDE_DEG, arc, fmt, plotFrame, radius, rayAt, svgId,
+  DEG, FOV, RADTAN, RAY_NEAR_DEG, RAY_WIDE_DEG, arc, fmt, plotFrame, radius, rayAt, slope0, svgId,
 } from './geometry.ts';
 
 interface Props { fov?: boolean }
@@ -45,7 +45,9 @@ const cross = { x: F.sx(CROSS_DEG), y: F.sy(Math.tan(CROSS_DEG * DEG)) };
 
 const caption = fov
   ? 'With $\\omega = ' + FOV.omega + '$, the 45° ray moves from a normalised radius of 1 to ' +
-    fmt(projected, 2) + '. The radius stays finite near 90°, but the initial pinhole step still requires $Z\\gt 0$.'
+    fmt(projected, 2) + '. The radius stays finite near 90°, but the initial pinhole step still requires $Z\\gt 0$. ' +
+    'Panel (b) divides by the slope at the axis, ' + fmt(slope0('fov'), 2) + ', so the same ray reads ' +
+    fmt(projected / slope0('fov'), 2) + ' there.'
   : 'The open circle marks the pinhole position. Radial and tangential distortion move the point to the blue dot. ' +
     'The shaded band reaches the image corner at ' + FIELD_DEG + '°. Beyond the fitted range the curve crosses ' +
     '$\\tan\\theta$ at ' + fmt(CROSS_DEG, 0) + '°.';
