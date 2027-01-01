@@ -289,6 +289,7 @@ In each figure, **(a)** traces rays at 45° and 100° and **(b)** plots
 the image radius divided by the focal length at the axis. The dashed curve
 is the pinhole reference. KB4, Omni + radtan, EUCM and Double Sphere use
 fits to the same 195° lens. FOV and UCM use illustrative parameters.
+Radtan uses a published calibration of a normal lens, about 90° field of view.
 
 <details>
 <summary>How MVIS handles points outside the valid domain</summary>
@@ -398,7 +399,7 @@ As $\omega \to 0$, the projection approaches a plain pinhole.
 
 ### UCM
 
-The unified camera model was developed for cameras that look into a curved
+The unified camera model (Mei), here in the $\alpha$ form, was developed for cameras that look into a curved
 mirror. The parameter $\alpha$ moves the projection centre along the optical
 axis, allowing rays beyond 90° to reach the image. This is the same model as
 [EUCM](#eucm) with $\beta=1$.
@@ -429,7 +430,7 @@ $$
 ### Omni radtan (experimental)
 
 <span id="omni_radtan-experimental"></span>This model applies radial and tangential
-distortion to a [unified sphere projection](#ucm). The parameter $\xi$
+distortion to a [unified sphere projection](#ucm) (Mei). The parameter $\xi$
 sets the position of the projection centre.
 
 <OmniRadtan />
@@ -447,7 +448,7 @@ to these $u_n,v_n$ to get $u_d,v_d$. The expected range is $\xi\in[0,5]$.
 
 ### EUCM
 
-The extended unified camera model replaces the sphere with an ellipsoid.
+The extended unified camera model (Khomutenko et al.) replaces the sphere with an ellipsoid.
 $\beta$ controls its shape and $\alpha$ sets the position of the projection
 centre.
 
@@ -467,8 +468,8 @@ $$
 
 ### Double Sphere
 
-<span id="double_sphere"></span>The Double Sphere model maps a ray onto two
-spheres in succession. $\xi$ moves the centre of the second sphere and
+<span id="double_sphere"></span>The Double Sphere model (Usenko et al., as
+in Basalt) maps a ray onto two spheres in succession. $\xi$ moves the centre of the second sphere and
 $\alpha$ sets the final projection centre.
 Both projection and back-projection have closed-form solutions, useful
 when a tracker needs a ray for every feature in each frame.
