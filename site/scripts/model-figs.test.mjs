@@ -6,8 +6,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   DEG, PARAMS, project, radius, unitRadius, slope0, kbFold, radiusPeak, tanRadius, sampleCurve,
-  pinholeConstruction, kbConstruction, hitOnPlane, eucmConstruction, dsConstruction, omniConstruction,
-  RADTAN, KB4, EUCM, DS, OMNI, KB4_FX, DS_FX, OMNI_FX, fmt, path, svgId,
+  kbConstruction, hitOnPlane, eucmConstruction, dsConstruction, omniConstruction,
+  KB4, EUCM, DS, OMNI, KB4_FX, DS_FX, OMNI_FX, fmt, path, svgId,
 } from '../src/components/model-figs/geometry.ts';
 
 const REF = JSON.parse(readFileSync(new URL('./fixtures/model-figs-ref.json', import.meta.url), 'utf8'));
@@ -65,9 +65,6 @@ test('the constructions land where the models put the pixel', () => {
   for (let d = 1; d <= 175; d += 2) {
     const t = d * DEG;
     const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-12 * Math.max(1, Math.abs(b)), `${msg} at ${d}°: ${a} vs ${b}`);
-    const p = pinholeConstruction(t, RADTAN);
-    if (d < 90) near(p.m, radius('pinhole_radtan', t, RADTAN), 'pinhole');
-    else assert.equal(p, null);
     const k = kbConstruction(t, KB4);
     if (k.m !== null) near(k.hit, k.m, 'kb4');
     const e = eucmConstruction(t, EUCM);

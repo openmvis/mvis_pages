@@ -71,6 +71,7 @@ The **Per** column says whether a quantity exists once per camera, per rolling-s
 |---|---|---|---|
 | $\mathbf{f}_i = [f_u\ f_v\ c_u\ c_v]$ | camera intrinsics (focal lengths, principal point; `fx fy cx cy` in files) | 4 | camera |
 | $\mathbf{d}_i$ | distortion coefficients | 1 to 5, by [camera model](/concepts/camera-model/) | camera |
+| $\mathbf{x}_{C_{in}}$ | one camera's intrinsics stacked into one vector ($\mathbf{f}_i$, $\mathbf{d}_i$) | 5 to 9 | camera |
 | ${}^{I}_{C_i}\mathbf{T}$ | camera extrinsics | 6 | camera |
 | $t_{d,i}$ | camera–IMU time offset | 1 | camera |
 | $t_{r,i}$ | rolling-shutter readout | 1 | RS camera |
@@ -94,6 +95,8 @@ The cost that acts on it is in [Camera–IMU calibration math](/concepts/camera-
 
 **Indices:** $i$ camera, $j$ auxiliary IMU, $k$ IMU state (or the interval from
 state $k$ to $k+1$), $f$ frame, $m$ board corner.
+On the [Camera model](/concepts/camera-model/) page a subscript $f$ marks the
+observed corner (a feature), as in ${}^{C}\mathbf{p}_f$.
 
 ## Measurements
 
@@ -110,6 +113,9 @@ What the sensors report, and the terms we build from those readings:
 | $\mathbf{n}_{bg},\ \mathbf{n}_{ba}$ | bias random-walk noise (densities `sigma_bg`, `sigma_ba`) |
 | $\mathbf{z}_{i,m}$ | pixel observation of board corner $m$ in camera $i$ |
 | $\Pi(\cdot)$ | camera projection: point in $\{C_i\}$ to pixel ([Camera model](/concepts/camera-model/)) |
+| $\mathbf{z}_C = \mathbf{h}_C(\mathbf{x}) + \mathbf{n}_C$ | the same pixel observation written from the full state: $\mathbf{h}_C$ is $\Pi$ after the pose transform, $\mathbf{n}_C$ the pixel noise ([Forward projection](/concepts/camera-model/#forward-projection)) |
+| $\mathbf{z}_n = [u_n\ v_n]^\top$ | normalised image coordinates, before distortion |
+| ${}^{C}\mathbf{p}_f,\ {}^{C}\mathbf{b}_f,\ r_f$ | the observed corner in $\{C\}$: position, unit bearing and range, ${}^{C}\mathbf{p}_f = r_f\,{}^{C}\mathbf{b}_f$ |
 | $\mathbf{r}$ | residual (subscripted by factor type) |
 | $\boldsymbol{\Sigma}$ | measurement covariance |
 | $\mathbf{P}_k$ | covariance of the IMU preintegration over interval $k$ ([Base IMU factor](/concepts/camera-imu-math/base-imu/)) |

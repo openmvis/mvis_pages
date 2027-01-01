@@ -99,9 +99,10 @@ export function projectPinholeRadtan(P: Vec3, k: Radtan): Pt | null {
   return radtan(X / Z, Y / Z, k);
 }
 
-/** Devernay–Faugeras FOV, in normalised coordinates. Use the scale limit on the optical axis. */
+/** Devernay–Faugeras FOV, in normalised coordinates. Use the scale limit on the optical axis. No pixel for
+ *  Z <= 1e-8, as in MVIS project_fov. */
 export function projectFov([X, Y, Z]: Vec3, { omega }: Fov): Pt | null {
-  if (!(Z > 0)) return null;
+  if (!(Z > 1e-8)) return null;
   const x = X / Z, y = Y / Z, r = Math.hypot(x, y);
   if (omega === 0) return [x, y];
   const t = 2 * Math.tan(omega / 2);
@@ -311,14 +312,6 @@ export type Construction = {
   /** normalised radius m of the model (= hit, or radtan(hit) for omni-radtan, theta_d for kb4) */
   m: number | null;
 };
-
-/** Pinhole: centre at the origin, plane z = 1, hit tan(theta); null at and past 90°. radtan then rescales the hit. */
-export function pinholeConstruction(theta: number, k: Radtan = RADTAN): Construction | null {
-  if (!(Math.cos(theta) > 0)) return null;
-  const hit = Math.tan(theta);
-  const [mx, my] = radtan(hit, 0, k);
-  return { surface: [], centre: [0, 0], planeZ: 1, hit, m: Math.hypot(mx, my) };
-}
 
 /** kb4: the ray meets the unit sphere at angle theta; the image radius is theta_d, the arc length theta bent by the
  *  polynomial (equidistant ideal: radius = arc length). No perspective step: centre is the origin, hit = theta_d. */

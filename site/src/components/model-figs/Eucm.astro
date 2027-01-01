@@ -39,7 +39,11 @@ const ell = { rx: U / Math.sqrt(params.beta), ry: U };   // β x² + z² = 1
 const shift = (-wide.c.centre[1]).toFixed(2);          // α / (1 − α)
 const dimX = OX - 20;
 const lead = { x: OX + ell.rx * Math.cos(45 * DEG), y: OY + ell.ry * Math.sin(45 * DEG) };   // ellipse, lower right
-const thLbl = { x: OX + 33 * Math.sin(72 * DEG), y: OY - 33 * Math.cos(72 * DEG) + 4 };
+// UCM (alpha 0.5) puts C on the sphere outline, so its labels move clear of the outline and the lines from C:
+// theta left of the 45° ray, the shift label and 'C' below the sphere.
+const thDeg = ucm ? 25 : 72;
+const thLbl = { x: OX + 33 * Math.sin(thDeg * DEG), y: OY - 33 * Math.cos(thDeg * DEG) + 4 };
+const shiftY = ucm ? C.y + 14 : C.y - 24;
 const arrow = svgId('eucm', ucm ? 'ucm-arrow' : 'arrow');
 
 // ---- panel (b)
@@ -104,8 +108,8 @@ const caption = ucm
     <text class="ts" x={fmt(wide.P.x + 6)} y={fmt(wide.P.y + 4)}>3D point, 100°</text>
     <!-- α: from O back to C, a dimension line left of the axis -->
     <path class="gd thin" d={`M${dimX},${OY}V${fmt(C.y)}M${dimX - 4},${OY}H${dimX + 4}M${dimX - 4},${fmt(C.y)}H${dimX + 4}`} />
-    <text class="t te hl" x={dimX - 6} y={fmt(C.y - 24)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
-    <text class="t te hl" x={dimX - 6} y={fmt(C.y - 8)}>= {shift}</text>
+    <text class="t te hl" x={dimX - 6} y={fmt(shiftY)}><tspan class="ti">α</tspan>/(1−<tspan class="ti">α</tspan>)</text>
+    <text class="t te hl" x={dimX - 6} y={fmt(shiftY + 16)}>= {shift}</text>
     <!-- perspective step: C through each ellipsoid point to the plane, 45° solid, 100° dashed -->
     <line class="ac" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(near.pix.x)} y2={fmt(near.pix.y)} />
     <line class="ac dash" x1={fmt(C.x)} y1={fmt(C.y)} x2={fmt(wide.pix.x)} y2={fmt(wide.pix.y)} />
@@ -115,7 +119,7 @@ const caption = ucm
     <circle class="dot" cx={OX} cy={OY} r="2.6" />
     <text class="t te" x={OX - 7} y={OY + 16}>O</text>
     <circle class="fa" cx={fmt(C.x)} cy={fmt(C.y)} r="3.5" />
-    <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + 5)}>C</text>
+    <text class="t ti" x={fmt(C.x + 8)} y={fmt(C.y + (ucm ? 15 : 5))}>C</text>
     <circle class="fa" cx={fmt(near.pix.x)} cy={fmt(near.pix.y)} r="4" />
     <circle class="fa" cx={fmt(wide.pix.x)} cy={fmt(wide.pix.y)} r="4" />
     <text class="ta tm" x={fmt(near.pix.x)} y={fmt(planeY - 8)}>45°</text>
