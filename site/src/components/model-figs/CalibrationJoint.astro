@@ -35,8 +35,8 @@ const caption = 'The grey pairs show the rig at the ends of the interval. ' +
           ))}
           {pose === active && (
             <g>
-              <text class="ta tm hl" y="19">C₀</text>
-              <text class="ta tm hl" x={baseline} y="19">C₁</text>
+              <text class="ta tm hl" y="19" data-label transform={pose.labels[0]}>C₀</text>
+              <text class="ta tm hl" x={baseline} y="19" data-label transform={pose.labels[1]}>C₁</text>
             </g>
           )}
         </g>
@@ -67,12 +67,14 @@ const caption = 'The grey pairs show the rig at the ends of the interval. ' +
     const slider = panel.querySelector('input')!;
     const pair = panel.querySelector<SVGGElement>('[data-active-pair]')!;
     const rays = panel.querySelector<SVGPathElement>('[data-rays]')!;
+    const labels = panel.querySelectorAll<SVGTextElement>('[data-label]');
     const update = () => {
       const delay = rowDelay(slider.valueAsNumber);
       const time = (start + delay).toFixed(2);
       const pose = rigPose(delay / interval);
       pair.setAttribute('transform', pose.transform);
       rays.setAttribute('d', pose.rays);
+      labels.forEach((label, i) => label.setAttribute('transform', pose.labels[i]));
       panel.querySelector('[data-row]')!.textContent = slider.value;
       panel.querySelector('[data-delay]')!.textContent = '+' + delay.toFixed(2) + ' ms';
       panel.querySelector('[data-time]')!.textContent = time + ' ms';

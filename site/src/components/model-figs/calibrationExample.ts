@@ -11,6 +11,7 @@ export const angle = (fraction: number) => 15 - 30 * fraction;
 
 // Draw the reference camera's straight path in SVG units. Rotate the rigid
 // baseline with the reference pose, so the second camera follows the first.
+// `labels` turns the two camera labels back, about their own camera, so the text stays upright.
 export const baseline = 56;
 export function rigPose(fraction: number) {
   const x = 48 + 200 * fraction;
@@ -22,5 +23,6 @@ export function rigPose(fraction: number) {
   return {
     transform: `translate(${x} ${y}) rotate(${degrees})`,
     rays: `M${x} ${y}L170 54L${x1} ${y1}`,
+    labels: [`rotate(${-degrees})`, `rotate(${-degrees} ${baseline} 0)`],
   };
 }
