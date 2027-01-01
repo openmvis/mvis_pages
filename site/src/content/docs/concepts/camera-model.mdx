@@ -23,7 +23,9 @@ different models.
 ### Forward projection
 
 <span id="camera-projection-model"></span>Suppose a camera observes a corner of a calibration board.
-The state $\mathbf x$ includes the corner position, camera pose and intrinsics.
+The prediction depends on the corner position, the camera pose and the
+intrinsics. The state $\mathbf x$ holds the ones being estimated (the corner
+position only in [feature mode](/datasets/virig-4imus-3cams-aruco/)).
 The model $\mathbf h_C$ predicts a pixel $[u,v]^\top$ from this state.
 The observation $\mathbf z_C$ also includes measurement noise $\mathbf n_C$.
 
