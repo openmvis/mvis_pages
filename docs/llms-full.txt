@@ -6092,17 +6092,17 @@ Under each card: outside visits to its page since the page went live, one per br
 
 ## Tracking modules
 
-- Intel RealSense T265 Tracking camera: global-shutter fisheye stereo with a Bosch BMI055 IMU OmniVision OV9282 ×2 Bosch BMI055 Global shutter 2 cameras 200 Hz IMU 15 visits · since 2026-11-13
+- Intel RealSense T265 Tracking camera: global-shutter fisheye stereo with a Bosch BMI055 IMU OmniVision OV9282 ×2 Bosch BMI055 Global shutter 2 cameras 200 Hz IMU 16 visits · since 2026-11-13
 
 - RealSense D455 Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU OmniVision OV9782 ×3 Bosch BMI055 / BMI085 Global shutter 3 cameras 400 Hz IMU 19 visits · since 2026-11-13
 
 - RealSense D456 Depth camera: global-shutter infrared stereo and RGB with a 6-axis IMU OmniVision OV9782 ×3 Bosch BMI085 Global shutter 3 cameras 400 Hz IMU 13 visits · since 2026-11-13
 
-- RealSense D435i Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU OmniVision OV2740 OmniVision OV9282 ×2 Bosch BMI055 / BMI085 Global + rolling shutter 3 cameras 200 Hz IMU 22 visits · since 2026-11-14
+- RealSense D435i Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU OmniVision OV2740 OmniVision OV9282 ×2 Bosch BMI055 / BMI085 Global + rolling shutter 3 cameras 200 Hz IMU 23 visits · since 2026-11-14
 
 - Orbbec Gemini 2 Depth camera: global-shutter infrared stereo, rolling-shutter RGB and a 6-axis IMU Camera not known ×2 Camera not known IMU not known Global + rolling shutter 3 cameras 200 Hz IMU 3 visits · since 2026-12-02
 
-- RoboBaton Neo VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU SmartSens SC132GS TDK InvenSense ICM-42670-P Global shutter 1 camera 200 Hz IMU 61 visits · since 2026-11-19
+- RoboBaton Neo VIO module: global-shutter fisheye camera with a TDK ICM-42670-P IMU SmartSens SC132GS TDK InvenSense ICM-42670-P Global shutter 1 camera 200 Hz IMU 62 visits · since 2026-11-19
 
 - RoboBaton 4P Four-camera colour fisheye unit with a 6-axis IMU SmartSens SC132 ×4 TDK InvenSense ICM-42688-P 4 cameras 800 Hz IMU 4 visits · since 2026-12-17
 
@@ -6138,7 +6138,7 @@ Under each card: outside visits to its page since the page went live, one per br
 
 - Valve Index VR headset with a global-shutter fisheye stereo pair and a 1 kHz IMU Camera not known ×2 TDK InvenSense ICM-20602 Global shutter 2 cameras 1 kHz IMU 3 visits · since 2026-11-13
 
-- HP Reverb G2 VR headset with four tracking cameras and a 1 kHz IMU OmniVision OV7251 ×4 TDK InvenSense ICM-20602 4 cameras 1 kHz IMU 4 visits · since 2026-11-13
+- HP Reverb G2 VR headset with four tracking cameras and a 1 kHz IMU OmniVision OV7251 ×4 TDK InvenSense ICM-20602 4 cameras 1 kHz IMU 5 visits · since 2026-11-13
 
 - Samsung Odyssey+ VR headset with two tracking cameras and a 1 kHz IMU OmniVision OV7251 ×2 TDK InvenSense ICM-20602 2 cameras 1 kHz IMU 6 visits · since 2026-11-13
 
@@ -6146,7 +6146,7 @@ Under each card: outside visits to its page since the page went live, one per br
 
 - Insta360 ONE RS 1-Inch 360 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Sony IMX283 ×2 TDK InvenSense ICM-40609 Rolling shutter 2 cameras 1 kHz IMU 7 visits · since 2026-11-13
 
-- Insta360 X6 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 1 kHz IMU 22 visits · since 2026-11-29
+- Insta360 X6 360° camera: two back-to-back rolling-shutter fisheye lenses with a 1 kHz IMU Camera not known ×2 IMU not known Rolling shutter 2 cameras 1 kHz IMU 23 visits · since 2026-11-29
 
 ## Handheld scanners
 
@@ -6156,7 +6156,7 @@ Under each card: outside visits to its page since the page went live, one per br
 
 - XGRIDS Lixel K2 Handheld LiDAR scanner: two rolling-shutter fisheyes, a centre camera, 200 Hz IMU Camera not known ×2 Camera not known IMU not known Rolling shutter 3 cameras 200 Hz IMU 1 visit · since 2026-12-24
 
-- Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU 20 visits · since 2026-11-13
+- Dibuli Prism-A4L Multi-sensor synchronised capture device: 1–4 global-shutter cameras, 6-axis IMU SmartSens SC130GS ×4 TDK InvenSense ICM-45686 Global shutter 4 cameras 798 Hz IMU 21 visits · since 2026-11-13
 
 What these pages show
 Each page shows what MVIS solved, and any repeatability we have. It says when no independent source exists. The pages have no scores, and they aren’t part of the results tables.
@@ -8352,241 +8352,40 @@ estimate.board_points: true, MVIS solves one height $h_m$ per corner.
 
 URL: https://openmvis.com/concepts/camera-model/
 
-A camera model maps a 3D point in the camera frame to a pixel.
-Compare the eight models or
-choose one for your lens. Cameras in the same rig can use
-different models.
+Use this page to pick the camera model for each camera in your rig, and to see
+the exact equations MVIS uses.
 
-### Forward projection
+A camera model $\Pi$ maps a 3D point $\mathbf{P} = [X\ Y\ Z]^\top$ in the camera
+frame $\{C_i\}$ to a pixel $[u\ v]^\top$: a projection plus a lens distortion.
+Symbols follow Notation & glossary.
 
-Suppose a camera observes a corner of a calibration board.
-The state $\mathbf x$ includes the corner position, camera pose and intrinsics.
-The model $\mathbf h_C$ predicts a pixel $[u,v]^\top$ from this state.
-The observation $\mathbf z_C$ also includes measurement noise $\mathbf n_C$.
+Each model lives in one class under
+src/mvis/camera/.
+The class holds the projection, its Jacobians (the derivatives the optimiser
+uses) and the unprojection. So every model works:
 
-$\mathbf z_C=\mathbf h_C(\mathbf x)+\mathbf n_C$
-All eight models share this observation equation. For a pinhole camera,
-the prediction combines projection $\mathbf h_p$ with distortion and
-pixel mapping $\mathbf h_d$.
+- in camera-only and camera–IMU calibration;
 
-$\begin{aligned}
-\mathbf h_C(\mathbf x)
-&= \mathbf h_d(\mathbf z_n,\mathbf x_{C_{in}})\\
-&= \mathbf h_d\big(\mathbf h_p({}^{C}\mathbf p_f),\mathbf x_{C_{in}}\big)
-\end{aligned}$
-Evaluate these functions from the 3D corner to the pixel.
+- with a calibration board of known corner positions, and in feature mode,
+where the corners’ 3D positions are not given and are solved as well
+(example: VI-Rig 4 IMUs + 3 cams, ArUco);
 
--
-Transform. Express the global point ${}^{G}\mathbf p_f$ in the camera frame.
+- mixed across cameras in one rig.
 
-$\begin{aligned}
-{}^{C}\mathbf p_f
-&=\mathbf h_t({}^{C}_{G}\mathbf R,{}^{G}\mathbf p_C,{}^{G}\mathbf p_f)\\
-&={}^{C}_{G}\mathbf R\big({}^{G}\mathbf p_f-{}^{G}\mathbf p_C\big)
-\end{aligned}$
-Here ${}^{G}\mathbf p_C$ is the camera centre and ${}^{C}_{G}\mathbf R$
-rotates vectors from the global frame into the camera frame.
+## The eight models
 
--
-Project. For a point
-${}^{C}\mathbf p_f=[{}^{C}x_f,{}^{C}y_f,{}^{C}z_f]^\top$ in front of the
-camera, divide by its depth ${}^{C}z_f>0$ to obtain normalised coordinates.
+Model | Config value | Origin | Distortion coefficients, in file order | Suits |
+Pinhole + radial-tangential | radtan | Brown–Conrady | k1 k2 p1 p2 | Normal lenses |
+Kannala–Brandt KB4 | kb4 (also fisheye, kannala_brandt) | Kannala–Brandt, $\theta$ from atan2 | k1 k2 k3 k4 | Fisheye, including corners past 90° |
+Equidistant | equidistant | Kannala–Brandt on $X/Z, Y/Z$ | k1 k2 k3 k4 | Fisheye with every corner under 90° |
+FOV | fov | Devernay–Faugeras | omega | Wide-angle, one parameter |
+UCM | ucm | Unified model (Mei), $\alpha$ form | alpha | Very wide field of view; Kalibr omni / none |
+Omni + radtan | omni_radtan | Mei, experimental | xi k1 k2 p1 p2 | Catadioptric, ultra-wide |
+EUCM | eucm | Khomutenko et al. | alpha beta | Very wide field of view |
+Double Sphere | double_sphere | Usenko et al. (Basalt) | xi alpha | Very wide field of view |
 
-$\mathbf z_n=\mathbf h_p({}^{C}\mathbf p_f)
-=\begin{bmatrix}u_n\\v_n\end{bmatrix}
-=\frac{1}{{}^{C}z_f}\begin{bmatrix}{}^{C}x_f\\{}^{C}y_f\end{bmatrix}$
-
--
-Map to pixels. Using the intrinsics
-$\mathbf x_{C_{in}}$, $\mathbf h_d$ applies lens distortion
-to get $(u_d,v_d)$, then scales and shifts these coordinates to $(u,v)$.
-
-The division by depth is specific to the pinhole step. A KB4
-fisheye camera uses the ray angle directly. UCM first maps the ray
-to a unit sphere.
-
-### Back-projection
-
-Where the calibrated model has a unique inverse, a single pixel determines
-a direction. Moving the corner along that ray leaves the pixel unchanged.
-In the camera frame, the corner position is the unit bearing
-${}^{C}\mathbf b_f$ multiplied by the range $r_f$.
-
-${}^{C}\mathbf p_f=r_f\,{}^{C}\mathbf b_f,\qquad
-\lVert{}^{C}\mathbf b_f\rVert=1,\quad r_f>0$
-The range $r_f$ is the distance from the camera centre. The depth
-${}^{C}z_f$ is the component of this displacement along the optical axis.
-
-Range $r_f$5.0 m Depth ${}^C z_f$2.50 m
-Horizontal offset ${}^C x_f$4.33 m
-Ratio $u_n={}^C x_f/{}^C z_f$1.732
-Pixel $(u,v)$(580, 240)
-
-One pixel, many possible ranges. Changing $r_f$ moves the corner along the 60° ray. The ratio $u_n$ stays constant, so the blue dot stays fixed. This ideal pinhole camera has $f_u=f_v=150$ px and $(c_u,c_v)=(320,240)$. Pixel values are rounded.
-
-How do we recover the bearing? For any of the eight models, first
-undo the pixel scaling and shift.
-
-$u_d=\frac{u-c_u}{f_u},\qquad v_d=\frac{v-c_v}{f_v}$
-For pinhole + Radtan, undo distortion to recover $(u_n,v_n)$.
-These coordinates give the ratios of the first two components of the
-3D point to its depth. Normalising the vector cancels the unknown depth
-and gives the unit bearing.
-
-$\begin{aligned}
-{}^{C}\mathbf p_f &= {}^{C}z_f [u_n,v_n,1]^\top \\[4pt]
-{}^{C}\mathbf b_f &= \frac{[u_n,v_n,1]^\top}{\sqrt{u_n^2+v_n^2+1}}
-\end{aligned}$
-For KB4, recover the ray angle $\theta$ from
-$\theta_d=\sqrt{u_d^2+v_d^2}$ on the valid branch of the polynomial.
-For UCM, lift the point back to the unit sphere.
-
-## Projection model
-
-A projection model maps a ray to a reference position $\mathbf z_n$
-in normalised image coordinates, before any distortion. For fixed
-projection parameters, only the ray direction ${}^{C}\mathbf b_f$ matters.
-
-$\mathbf z_n
-=\begin{bmatrix}u_n\\v_n\end{bmatrix}
-=\mathbf h_p({}^{C}\mathbf b_f)$
-The eight models differ in how $\mathbf h_p$
-maps a ray to the image. The three examples below use the same board,
-camera pose and focal length.
-
-Where does the same ray land? Let $\theta$ be its angle from the optical
-axis in radians. With $f_u=f_v=f$, the radius $r_d$ is the distance in
-pixels from the principal point to the blue dot.
-
-(a) Pinhole
-$r_d=f\tan\theta$
-260 px
-
-$(u,v)\approx(580,240)$
-
-(b) Equidistant
-$r_d=f\theta$
-157 px
-
-$(u,v)\approx(477,240)$
-
-(c) UCM
-$r_d=\dfrac{f\sin\theta}{\alpha+(1-\alpha)\cos\theta}$
-173 px
-
-$(u,v)\approx(493,240)$
-
-One board, three projections. The blue dot marks the same board point, 60° to the right of the optical axis. The ring marks $(c_u,c_v)=(320,240)$. Each image is $640\times480$ pixels with $f_u=f_v=150$ px. In (a) and (b) the radtan and KB4 coefficients are zero. In (c) $\alpha=0.5$.
-
-- Pinhole. The radius is proportional to $\tan\theta$.
-Straight lines stay straight.
-
-- Equidistant. Equal steps in angle give equal
-steps in radius. The outer grid lines curve even with all four KB4
-coefficients set to zero.
-
-- Sphere or ellipsoid. UCM projects the ray onto a unit sphere
-and views it from a shifted centre. EUCM uses an ellipsoid and
-Double Sphere uses two spheres.
-
-The three blue dots correspond to the same 60° ray. The different radii
-come from the choice of projection alone.
-
-## Distortion model
-
-Distortion describes how
-a lens shifts a point relative to its reference projection.
-The function $\mathbf h_d(\mathbf z_n,\mathbf x_{C_{in}})$ combines
-lens distortion with the final pixel mapping.
-
-$\mathbf z_n
-\xrightarrow{\text{distort}}
-\begin{bmatrix}u_d\\v_d\end{bmatrix}
-\xrightarrow{\text{scale and shift}}
-\begin{bmatrix}u\\v\end{bmatrix}$
-UCM, EUCM and Double Sphere use their
-shape parameters in the projection itself. They skip the distortion step, so
-$(u_d,v_d)=(u_n,v_n)$.
-
-For the other five models, compare the dashed and blue grids within
-each panel to see what one coefficient changes.
-
-(a) Radial
-$k_1=-0.17$
-(b) Tangential
-$p_2=0.06$
-(c) Angular
-$k_1=0.35$
-(d) FOV
-$\omega=1.4$
-
-One coefficient at a time. Dashed lines show the reference projection. Blue lines show the effect of the coefficient below each grid. In (c) the reference is already curved because it is equidistant. The other three start from a pinhole grid.
-
-- Radial and tangential. Radial distortion pulls points towards the
-centre (barrel) or pushes them outwards (pincushion). Tangential
-distortion shifts points asymmetrically when lens elements are off-centre.
-Radtan applies both effects after pinhole projection.
-Omni + radtan applies them after sphere projection.
-
-- Angular. KB4 and equidistant use the same
-four coefficients to adjust $\theta$ to $\theta_d$. The dashed grid
-in (c) uses the ideal equidistant projection, where $\theta_d=\theta$.
-
-- FOV. The parameter $\omega$ controls how the image radius
-changes with distance from the optical axis.
-
-## Intrinsic matrix
-
-All eight models use the same final step. The
-focal lengths $f_u,f_v$ scale
-the two coordinates into pixels. The
-principal point $(c_u,c_v)$
-sets the pixel where the optical axis meets the image.
-
-$\begin{bmatrix}u\\v\end{bmatrix}
-=
-\begin{bmatrix}f_u&0\\0&f_v\end{bmatrix}
-\begin{bmatrix}u_d\\v_d\end{bmatrix}
-+\begin{bmatrix}c_u\\c_v\end{bmatrix}$
-This is the final step of $\mathbf h_d$. In homogeneous coordinates,
-the intrinsic matrix $\mathbf K$ performs the same operation.
-
-$\begin{bmatrix}u\\v\\1\end{bmatrix}
-=
-\underbrace{\begin{bmatrix}
-f_u & 0 & c_u\\
-0 & f_v & c_v\\
-0 & 0 & 1
-\end{bmatrix}}_{\mathbf{K}}
-\begin{bmatrix}u_d\\v_d\\1\end{bmatrix}$
-The full intrinsic vector $\mathbf x_{C_{in}}$ also includes the lens
-parameters. For Radtan it is
-
-$\mathbf x_{C_{in}} =
-[f_u,f_v,c_u,c_v,k_1,k_2,p_1,p_2]^\top$
-In the pinhole example, $u_d=\tan(60°)$ and $v_d=0$. With $f_u=f_v=150$
-and $(c_u,c_v)=(320,240)$, the blue dot lands at
-$u=150\tan(60°)+320\approx580$ and $v=240$.
-
-## The eight camera models
-
-Set distortion_model for each camera.
-This one setting selects the complete model. Follow a name to see its
-equations, diagrams and valid domain.
-
-Model | Projection | Distortion | Parameters | Suits |
-radtan | Pinhole | Radial + tangential | k1 k2 p1 p2 | Normal lenses |
-kb4 | Direct angle | KB polynomial | k1 k2 k3 k4 | Fisheye, even past 90° |
-equidistant | Pinhole to angle | KB polynomial | k1 k2 k3 k4 | Fisheye below 90° |
-fov | Pinhole | FOV | omega | Wide angle |
-ucm | Unit sphere | None | alpha | Ultra-wide |
-omni_radtan | Unit sphere | Radial + tangential | xi k1 k2 p1 p2 | Mirror systems |
-eucm | Ellipsoid | None | alpha beta | Ultra-wide |
-double_sphere | Two spheres | None | xi alpha | Ultra-wide |
-
-Parameters appear in file order after fx fy cx cy. None means the
-shape parameters control the projection without a separate distortion step.
-omni_radtan is experimental. Both fisheye and kannala_brandt select kb4.
+Every model shares the four intrinsics $f_u, f_v, c_u, c_v$ (fx fy cx cy).
+The distortion coefficients follow them.
 
 config.yaml
 cameras :
@@ -8595,227 +8394,170 @@ cameras :
 
 distortion_model : kb4
 
-Reading the equations. To keep the
-eight formulas short, write $(X,Y,Z)=({}^{C}x_f,{}^{C}y_f,{}^{C}z_f)$.
-Each model gives $(u_d,v_d)$ for the same pixel mapping.
+## Projection equations
 
-$u=f_u u_d+c_u,\qquad v=f_v v_d+c_v$
-Notation and configuration parameters
-The site notation uses $\Pi$ for the mapping from
-a camera-frame point to a pixel. The forward model
-$\mathbf h_C$ also accounts for the pose when the point is given in
-the global frame.
-In a configuration file, fx fy cx cy correspond to $f_u,f_v,c_u,c_v$.
-The model-specific parameters below follow the file names and order.
-For kb4 and equidistant, k1 through k4 are angular coefficients.
-For radtan and omni_radtan, k1 and k2 are radial coefficients,
-and p1 and p2 are tangential coefficients.
+A pinhole’s image radius $f\tan\theta$ runs off to infinity as $\theta$ nears 90°, so a ray at or past 90° gets no
+pixel. kb4 makes the radius a polynomial in the angle. omni_radtan, eucm and double_sphere put the ray on a sphere
+and project it from a centre moved back along the axis.
 
-In each figure, (a) traces rays at 45° and 100° and (b) plots
-the image radius divided by the focal length at the axis. The dashed curve
-is the pinhole reference. KB4, Omni + radtan, EUCM and Double Sphere use
-fits to the same 195° lens. FOV and UCM use illustrative parameters.
+In each model’s figure, (a) follows two rays, 45° and 100° off the axis, to the image and (b) shows the image
+radius, over the focal length at the axis, against the angle off the axis. The thin $\theta$ line in (b) is the
+equidistant ideal $r = f\theta$. We draw radtan with a normal lens and the fisheye models with their fits to one
+195° lens. Up to the lens edge their (b) curves nearly overlap: they differ in how they get there (a) and past the
+data.
 
-How MVIS handles points outside the valid domain
-A point outside the model’s domain has no pixel. MVIS excludes that corner
-from error statistics and from the camera–IMU cost. To keep a low error
-from hiding lost observations, it counts the dropped corners.
+Each model ends with the same affine step from a normalised point
+$[m_x\ m_y]^\top$ to pixels:
 
-- past_fold records a Kannala–Brandt corner past the fold.
+$u = f_u\, m_x + c_u, \qquad v = f_v\, m_y + c_v$
+What differs is how $[m_x\ m_y]$ comes from $\mathbf{P}$.
+A point outside a model’s valid domain has no pixel. That corner is left out
+of the error statistics and, in camera–IMU, out of the cost. Left uncounted,
+it would make the error look smaller than it is. So the result counts dropped
+corners:
 
-- other_invalid covers other cases, such as $Z\leq 0$ for equidistant.
+- past_fold: a Kannala–Brandt corner past the fold;
 
-### Radtan
+- other_invalid: anything else, such as $Z \le 0$ under equidistant.
 
-The Brown–Conrady model starts with a pinhole projection. The radial
-coefficients $k_1,k_2$ scale both coordinates by the same factor.
-The tangential coefficients $p_1,p_2$ add a direction-dependent shift.
+### radtan
 
 (a) How two rays reach the image
 
-(b) Radius vs. incidence angle
+(b) Image radius against incidence angle
 
-Pinhole + radtan. The open circle marks the pinhole position. Radial and tangential distortion move the point to the blue dot. The shaded band reaches the image corner at 54°. Beyond the fitted range the curve crosses $\tan\theta$ at 63°.
+pinhole + radtan. A pinhole sends every ray through one centre onto a flat image, so a ray at angle $\theta$ lands at radius $f\tan\theta$ and straight lines stay straight. That radius runs off to infinity at 90°, so a ray at or past 90° gets no pixel (a). The radtan part scales the pinhole point by $1 + k_1 r^2 + k_2 r^4$ for a lens that bends lines a little, and $p_1, p_2$ shift it for lens elements slightly off centre. It holds only inside the field it was fitted on, here to the image corner at 54°; past it the curve runs away and crosses $\tan\theta$ at 63°.
 
-$u_n = \frac{X}{Z},\quad v_n = \frac{Y}{Z},\quad r^2 = u_n^2+v_n^2$
+Source: src/mvis/camera/pinhole_radtan.py (GTSAM Cal3DS2).
+
+$x = \frac{X}{Z},\quad y = \frac{Y}{Z},\quad r^2 = x^2 + y^2$
 $\begin{aligned}
-d &= 1+k_1r^2+k_2r^4 \\
-u_d &= d u_n + 2p_1u_nv_n + p_2(r^2+2u_n^2) \\
-v_d &= d v_n + p_1(r^2+2v_n^2) + 2p_2u_nv_n
+m_x &= x\,(1 + k_1 r^2 + k_2 r^4) + 2 p_1 x y + p_2\,(r^2 + 2x^2) \\
+m_y &= y\,(1 + k_1 r^2 + k_2 r^4) + p_1\,(r^2 + 2y^2) + 2 p_2 x y
 \end{aligned}$
-Valid domain $Z>0$.
+Valid: $Z > 0$.
 
-Back to the comparison · pinhole_radtan.py (GTSAM Cal3DS2).
-
-### KB4 and equidistant
-
-Both models use the same Kannala–Brandt polynomial. KB4 measures the
-angle directly from the ray. equidistant first divides by $Z$ to get
-a point on the pinhole plane. This limits it to rays in front of the camera.
+### kb4 and equidistant
 
 (a) The angle becomes the radius
 
-(b) Radius vs. incidence angle
+(b) Image radius against incidence angle
 
-KB4 and equidistant. The 45° ray reaches the image with either model. Only KB4 can also follow the 100° ray shown here. The thin line in (b) is the ideal equidistant radius $f\theta$. The blue curve shows the fitted radius $f\theta_d$.
+kb4. A fisheye lens is built so that the image radius grows about in step with the angle, $r \approx f\theta$. The kb4 model uses the angle itself: the arc (length $\theta$) is laid flat, then the polynomial $\theta_d = \theta(1 + k_1\theta^2 + k_2\theta^4 + k_3\theta^6 + k_4\theta^8)$ moves it to $\theta_d$, and the pixel sits at radius $f\theta_d$. So a ray at or past 90° still gets a pixel, and the four coefficients bend the straight line $r = f\theta$ to the real lens. The equidistant model uses the same polynomial but goes through the flat image first, so it stops at 90°.
 
-Let $\rho=\sqrt{X^2+Y^2}$ be the distance from the optical axis. Each
-$k_i$ weights a successively higher odd power of $\theta$.
+Both use the Kannala–Brandt odd polynomial in the incidence angle $\theta$
+(the angle of the ray off the optical axis):
 
 $\theta_d = \theta\,(1 + k_1\theta^2 + k_2\theta^4 + k_3\theta^6 + k_4\theta^8)$
-$u_d = \frac{\theta_d}{\rho}\, X, \qquad v_d = \frac{\theta_d}{\rho}\, Y$
-On the optical axis ($\rho=0$, $Z>0$), both give $(u_d,v_d)=(0,0)$.
+$m_x = \frac{\theta_d}{\rho}\, X, \qquad m_y = \frac{\theta_d}{\rho}\, Y, \qquad \rho = \sqrt{X^2 + Y^2}$
+The two differ only in how they get $\theta$:
 
 Model | $\theta$ | Valid domain |
 kb4 | $\theta = \operatorname{atan2}(\rho, Z)$ | $0 \le \theta < \pi$ and $\theta$ below the first fold $\theta_f$ |
 equidistant | $\theta = \arctan(\rho / Z)$, after dividing by $Z$ | $Z > 0$, so $\theta < 90°$ |
 
-The first fold $\theta_f$ is the smallest positive angle where
-$\mathrm{d}\theta_d/\mathrm{d}\theta=0$. If there is no such angle below
-$\pi$, use $\theta_f=\pi$. Once the radius starts decreasing, two different
-rays can reach the same pixel and back-projection becomes ambiguous.
+The first fold $\theta_f$ is the smallest $\theta > 0$ where
+$\mathrm{d}\theta_d / \mathrm{d}\theta = 1 + 3k_1\theta^2 + 5k_2\theta^4 + 7k_3\theta^6 + 9k_4\theta^8 = 0$
+($\pi$ when there is none). Past it, $\theta_d$ falls again and two rays share
+one pixel, so the inverse is no longer unique.
 
-- Below 90°, the same parameters give the same pixel wherever both models are valid.
+- Below 90° the two models give the same pixels for the same coefficients.
 
-- At or past 90°, only KB4 can project the ray, up to its first fold.
+- At or past 90° only kb4 has a pixel. This is why fisheye means kb4
+(Why kb4 for fisheye).
 
-- After a solve, MVIS logs the fold angle and the radius in pixels where
-the valid domain ends. It warns when that radius lies inside the image.
+- After a solve MVIS logs the fold angle and the radius in pixels where the
+valid domain ends. It warns when that radius lies inside the image.
 
-Back to the comparison · kb4.py,
-kb_domain.py,
-pinhole_equidistant.py (GTSAM Cal3Fisheye).
+Source: src/mvis/camera/kb4.py,
+src/mvis/camera/kb_domain.py,
+src/mvis/camera/pinhole_equidistant.py (GTSAM Cal3Fisheye).
 
-### FOV
+### fov
 
-The Devernay–Faugeras model changes the radius of a pinhole point
-while keeping its direction. The single parameter $\omega$ controls
-how strongly the outer part of the image is compressed.
+Source: src/mvis/camera/fov_model.py.
 
-(a) How two rays reach the image
+$x = \frac{X}{Z},\quad y = \frac{Y}{Z},\quad r_u = \sqrt{x^2 + y^2},\quad
+r_d = \frac{1}{\omega}\arctan\!\Big(2\, r_u \tan\frac{\omega}{2}\Big)$
+$m_x = \frac{r_d}{r_u}\, x, \qquad m_y = \frac{r_d}{r_u}\, y$
+On the optical axis the scale $r_d / r_u$ is its limit $2\tan(\omega/2)/\omega$.
+As $\omega \to 0$ the model becomes a plain pinhole.
+Valid: $Z > 0$.
 
-(b) Radius vs. incidence angle
+### ucm
 
-Pinhole + FOV. With $\omega = 1.4$, the 45° ray moves from a normalised radius of 1 to 0.74. The radius stays finite near 90°, but the initial pinhole step still requires $Z\gt 0$.
+The unified sphere model was made for cameras that look into a curved mirror. The ray goes onto a unit sphere
+and is projected from a centre moved back along the axis, which stands in for the mirror’s shape. Moving the
+centre back lets a ray past 90° reach the image. UCM has no figure of its own; see the EUCM figure.
 
-Here $r_u$ and $r_d$ are radii in normalised coordinates, before
-the conversion to pixels.
+Source: src/mvis/camera/ucm.py.
+UCM is EUCM with $\beta = 1$:
 
-$u_n=\frac{X}{Z},\quad v_n=\frac{Y}{Z},\quad r_u=\sqrt{u_n^2+v_n^2}$
-$\begin{aligned}
-r_d &= \frac{1}{\omega}\arctan\!\Big(2\,r_u\tan\frac{\omega}{2}\Big)\\
-(u_d,v_d) &= \frac{r_d}{r_u}(u_n,v_n)
-\end{aligned}$
-On the optical axis use the limiting scale $2\tan(\omega/2)/\omega$.
-As $\omega \to 0$, the projection approaches a plain pinhole.
+$d = \lVert \mathbf{P} \rVert, \qquad
+w = \alpha\, d + (1 - \alpha) Z, \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
+Valid: $Z > -w_f\, d$, with
+$w_f = (1-\alpha)/\alpha$ for $\alpha > 0.5$, else $w_f = \alpha/(1-\alpha)$.
+Past that bound the image folds back. Expected range: $\alpha \in [0, 1)$.
 
-Valid domain $Z>0$.
-
-Back to the comparison · fov_model.py.
-
-### UCM
-
-The unified camera model was developed for cameras that look into a curved
-mirror. The parameter $\alpha$ moves the projection centre along the optical
-axis, allowing rays beyond 90° to reach the image. This is the same model as
-EUCM with $\beta=1$.
-
-(a) Unit sphere and shifted centre
-
-(b) Radius vs. incidence angle
-
-UCM. For $\alpha = 0.5$, the projection centre $C$ sits one sphere radius behind $O$. A line from $C$ through each point on the sphere meets the image plane. The marked rays land at $0.83f$ and $2.38f$. This example gives the stereographic projection $r = 2f\tan(\theta/2)$.
-
-$\begin{aligned}
-d &= r_f = \lVert {}^{C}\mathbf p_f \rVert \\
-w &= \alpha d+(1-\alpha)Z \\
-(u_d,v_d) &= (X/w,Y/w)
-\end{aligned}$
-Valid domain $Z > -w_f\,d$, with $w_f=(1-\alpha)/\alpha$ for
-$\alpha>0.5$ and $w_f=\alpha/(1-\alpha)$ otherwise. The expected range is
-$\alpha\in[0,1)$. Beyond the domain boundary the image folds back.
-
-Kalibr represents this model as omni with distortion
-none. MVIS converts the shape parameter and focal length on import and export.
+Kalibr’s omni camera with distortion none is the same model in $\xi$ form.
+MVIS converts on import and export only:
 
 $\xi = \frac{\alpha}{1 - \alpha}, \qquad \gamma = \frac{f}{1 - \alpha}$
-Back to the comparison · ucm.py.
 
-### Omni radtan (experimental)
-
-This model applies radial and tangential
-distortion to a unified sphere projection. The parameter $\xi$
-sets the position of the projection centre.
+### omni_radtan (experimental)
 
 (a) A unit sphere seen from a centre $\xi$ behind it
 
-(b) Radius vs. incidence angle
+(b) Image radius against incidence angle
 
-omni-radtan. For this lens, $\xi = 1.8$ moves the projection centre behind the sphere centre. The radtan correction shifts the 100° point by 2.8 px. The radius starts decreasing beyond 124°. Back-projection requires a numerical search.
+omni-radtan. Omni-radtan is UCM in $\xi$ form with radtan added on the image plane. The ray goes onto the unit sphere and is projected from a centre $C$ moved back along the axis by $\xi$, so a ray past 90° reaches the image (a); $\xi = 1.8$ on this lens. The radtan part then takes up the lens and small misalignments (here it moves the 100° pixel by 2.8 px), but going back from a pixel to a ray needs a numerical search. Past 124° the radius shrinks again and two rays share a pixel.
 
-$u_n=\frac{X}{Z+\xi r_f},\qquad v_n=\frac{Y}{Z+\xi r_f}$
-Here $r_f=\lVert{}^{C}\mathbf p_f\rVert$. Apply the Radtan distortion
-to these $u_n,v_n$ to get $u_d,v_d$. The expected range is $\xi\in[0,5]$.
+Source: src/mvis/camera/omni_radtan.py.
+A projection onto the unit sphere with the UCM shape parameter in $\xi$ form, then radtan
+distortion on the normalised plane:
 
-Valid domain $Z+\xi r_f>0$.
+$d = \lVert \mathbf{P} \rVert, \qquad
+x = \frac{X}{Z + \xi d}, \quad y = \frac{Y}{Z + \xi d}$
+then $m_x, m_y$ from $x, y$ exactly as in radtan.
+Valid: $Z + \xi d > 0$. Expected range: $\xi \in [0, 5]$.
+This is Kalibr’s omni / radtan.
 
-Back to the comparison · omni_radtan.py.
-
-### EUCM
-
-The extended unified camera model replaces the sphere with an ellipsoid.
-$\beta$ controls its shape and $\alpha$ sets the position of the projection
-centre.
+### eucm
 
 (a) Ellipsoid, then a centre moved back
 
-(b) Radius vs. incidence angle
+(b) Image radius against incidence angle
 
-EUCM. On the 195° lens, $\alpha = 0.63$ moves $C$ back by $\alpha/(1-\alpha) = 1.69$. The second parameter $\beta = 1.05$ changes the unit sphere into a slightly narrower ellipsoid $\beta x^2 + z^2 = 1$. These two parameters give a closed-form back-projection. Past 127° the radius shrinks again and two rays share a pixel.
+EUCM. EUCM keeps the sphere and the moved-back centre but drops radtan: its two shape parameters, $\alpha$ and $\beta$, are its whole distortion model, so going from a pixel back to a ray is a direct formula, not a numerical search. $\beta$ stretches the sphere into an ellipsoid $\beta x^2 + z^2 = 1$, a second shape knob next to how far the centre moves back. Here $\alpha = 0.63$ moves $C$ back by $\alpha/(1-\alpha) = 1.69$, and $\beta = 1.05$ barely changes the sphere on this lens. Past 127° the radius shrinks again and two rays share a pixel.
 
-$\begin{aligned}
-d &= \sqrt{\beta(X^2+Y^2)+Z^2} \\
-w &= \alpha d+(1-\alpha)Z \\
-(u_d,v_d) &= (X/w,Y/w)
-\end{aligned}$
-Valid domain $w>0$. The expected ranges are $\alpha\in[0,1]$ and $\beta>0$.
+Source: src/mvis/camera/eucm.py.
 
-Back to the comparison · eucm.py.
+$d = \sqrt{\beta\,(X^2 + Y^2) + Z^2}, \qquad
+w = \alpha\, d + (1 - \alpha) Z, \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
+Valid: $w > 0$. Expected ranges: $\alpha \in [0, 1]$, $\beta > 0$.
 
-### Double Sphere
-
-The Double Sphere model maps a ray onto two
-spheres in succession. $\xi$ moves the centre of the second sphere and
-$\alpha$ sets the final projection centre.
-Both projection and back-projection have closed-form solutions, useful
-when a tracker needs a ray for every feature in each frame.
+### double_sphere
 
 (a) Two spheres, then a centre moved back
 
-(b) Radius vs. incidence angle
+(b) Image radius against incidence angle
 
-double sphere. The ray meets the first sphere at $S_1$ and the second at $S_2$. Here $\xi = −0.18$ puts the second centre 0.18 units towards the scene, so $S_1 \approx S_2$. The final centre $C$ lies 1.45 units behind the second centre. Beyond 126° the radius decreases and two rays can share a pixel.
+double sphere. Going from a pixel back to a ray is slow with kb4: it needs trigonometry and a numerical search for $\theta$, and tracking and SLAM do that for every point in every frame. Double sphere was made for that: two shape parameters, $\xi$ and $\alpha$, are its whole distortion model, and both directions are direct formulas with only square roots, while it fits most fisheye lenses about as well as kb4 (in our fisheye comparison it ties kb4 on 12 of 17 lenses). The ray meets sphere 1 at $S_1$, moves onto a second unit sphere at $S_2$, and is projected from $C$, $\alpha/(1-\alpha) = 1.45$ behind the centre of sphere 2; the second sphere is a second shape knob, like EUCM's $\beta$, and here $\xi = −0.18$ puts its centre 0.18 towards the scene, so $S_1 \approx S_2$. Past 126° the radius shrinks again and two rays share a pixel.
 
-$\begin{aligned}
-d_1 &= r_f = \lVert {}^{C}\mathbf p_f \rVert \\
-d_2 &= \sqrt{X^2+Y^2+(\xi d_1+Z)^2} \\
-w &= \alpha d_2+(1-\alpha)(\xi d_1+Z) \\
-(u_d,v_d) &= (X/w,Y/w)
-\end{aligned}$
-Valid domain $w>0$. The expected ranges are $\xi\in[-1,1]$ and
-$\alpha\in[0,1]$.
+Source: src/mvis/camera/double_sphere.py.
 
-Double Sphere tied KB4 on 12 of 17 lenses in the fisheye comparison.
+$d_1 = \lVert \mathbf{P} \rVert, \qquad
+d_2 = \sqrt{X^2 + Y^2 + (\xi d_1 + Z)^2}$
+$w = \alpha\, d_2 + (1 - \alpha)(\xi d_1 + Z), \qquad
+m_x = \frac{X}{w}, \quad m_y = \frac{Y}{w}$
+Valid: $w > 0$. Expected ranges: $\xi \in [-1, 1]$, $\alpha \in [0, 1]$.
 
-Back to the comparison · double_sphere.py.
+How it compares with kb4 on 17 real lenses: Five fisheye models compared.
 
-Calibration modes and implementation
-All eight models work in camera-only and camera–IMU calibration, both
-with known board corners and in feature mode,
-where the optimiser also estimates the 3D corner positions.
-Each class in src/mvis/camera/
-provides projection, its Jacobians and back-projection. The models outside
-GTSAM use custom projections
+All projection kernels outside GTSAM are in
+src/mvis/calibration/factors/custom_projections.py,
 with analytical Jacobians.
 
 ## Choosing one
@@ -8897,39 +8639,35 @@ double_sphere | ds / none |
 
 ## Rolling shutter
 
-A rolling-shutter camera exposes its rows one after another. Let $t_C$
-be the frame timestamp, $t_d$ the camera–IMU time offset and $t_r$ the
-frame readout time. For a corner in row $m$ of an image with $M$ rows,
-the frame time $t_I$ and the corner’s capture time $t$ on the IMU clock are
+A rolling-shutter camera exposes its rows one after another, so one image
+spans a range of times. The readout $t_r$ is the time from the first row to
+the last.
 
-$t_I = t_C + t_d,\qquad t = t_I + \eta(m)\,t_r$
-OpenMVIS adds $t_d$ to the camera timestamp to obtain the frame time
-on the IMU clock. Use the same sign convention
-in your configuration file.
+A corner observed in row $v$ of an image of height $H$ was captured at
 
-The row factor $\eta(m)$ depends on which row the driver stamps.
-In a camera–IMU config, set camera_input.rolling_mode (default 0) or
-camera_input.cameras[i].rolling_mode for one camera.
-Camera-only runs always use the top row.
+$t_I = t_C + t_d + \eta(v)\, t_r$
+The row factor $\eta(v)$ depends on which row the driver stamps.
+In a camera–IMU config, set it with camera_input.rolling_mode (default 0), or per camera with camera_input.cameras[i].rolling_mode.
+A camera-only run has no such key and always uses the top row, $\eta(v) = v/H$.
 
-rolling_mode | Frame stamp at | $\eta(m)$ |
-0 | top row | $m / M$ |
-1 | middle row | $m / M - 0.5$ |
-2 | bottom row | $(m - M) / M$ |
+rolling_mode | Frame stamp at | $\eta(v)$ |
+0 | top row | $v / H$ |
+1 | middle row | $v / H - 0.5$ |
+2 | bottom row | $(v - H) / H$ |
 
-The row offset function
-uses the measured row coordinate, counting from zero at the top.
-For a global shutter, $t_r=0$ and all corners share one time.
+Source: src/mvis/core/shutter.py.
+For a global-shutter camera $t_r = 0$, so every corner of a frame shares one time.
 
-The camera–IMU vision factor evaluates the base IMU pose at $t$ and
-applies the camera extrinsics to obtain ${}^{C}\mathbf p_f(t)$ for
-each board corner. It then predicts the pixel using the same
-measurement model.
+The camera–IMU vision factor uses that per-corner time directly. It takes the
+pose of $\{I\}$ at $t_I$ from the base IMU, composes the extrinsics, and then
+projects:
 
-$\mathbf z_C = \mathbf h_C\big(\mathbf x(t)\big)+\mathbf n_C$
-This lets the optimiser estimate $t_d$ and $t_r$ together with the
-extrinsics when enabled. The HTML report uses the same projection code
-to compute residuals.
+$\mathbf{z}_{i,m} = \Pi\big({}^{C_i}\mathbf{p}_{m}(t_I)\big) + \mathbf{n}$
+where ${}^{C_i}\mathbf{p}_m(t_I)$ is board corner $m$ in the camera frame at
+the corner’s capture time. Projection, time offset, readout and extrinsics sit
+in one factor, so $t_d$ and $t_r$ get Jacobians and are solved with everything
+else, not corrected afterwards. The HTML report uses the same projection code,
+so the residuals it shows are the ones the optimiser minimised.
 
 Turn it on per camera:
 
@@ -14699,398 +14437,6 @@ Observation Quality Matters: Robust Multi-Fisheye Calibration via Failure-Orient
 - Comparison vs Kalibr / Basalt
 
 - Why the image edge
-
-
----
-
-# Camera calibration algorithm | OpenMVIS
-
-URL: https://openmvis.com/concepts/camera-calibration-algorithm/
-
-## Calibration overview
-
-Camera-only calibration uses time-stamped images of a board with known dimensions.
-From views taken at different angles and distances, MVIS estimates each camera’s
-intrinsics and its pose relative to the board. With multiple cameras, it also
-estimates the fixed rotation and translation between them. No IMU data is needed.
-
-(a) Single-camera calibration
-
-(b) Multi-camera calibration
-
-One board corner seen from several viewpoints. In (a), one camera observes the same corner at three different times. In (b), two cameras share a fixed relative pose, even if their clocks differ.
-
-### What parameters are estimated?
-
-Let $B$ be the board frame and $C_0$ the reference camera.
-Each camera has one set of intrinsics for the whole recording.
-
-Parameter | Symbol | Meaning |
-Camera intrinsics | $\mathbf x_{C_{in}}$ | Focal lengths, principal point and model-specific distortion parameters. |
-Camera pose | ${}^{B}_{C}\mathbf T(t)$ | Position and orientation of camera $C$ in the board frame at time $t$. |
-Camera extrinsics | ${}^{C_0}_{C_i}\mathbf T$ | Fixed transform from camera $C_i$ to the reference camera $C_0$. |
-Time offset | $t_{d,i}$ | Time added to a timestamp on $C_i$ to express it on the reference clock. |
-Readout time | $t_{r,i}$ | Time to read one frame of a rolling-shutter camera. |
-
-Camera-to-camera extrinsics and clock offsets apply only to multi-camera rigs.
-Estimating clock offsets, readout times and board shape is optional.
-
-### Calibration objective
-
-The camera model predicts where
-each board corner should appear in the image. The difference between the
-detected and predicted pixel positions is the reprojection error.
-
-MVIS starts with an initial estimate and refines the parameters over all
-observed corners. The basic visual objective is a weighted nonlinear
-least-squares problem.
-
-$\hat{\mathbf x} =
-\underset{\mathbf x}{\arg\min}
-\sum_{i,j,k}
-\left\|
-\mathbf z_{C_i}^{j,k} - \mathbf h_{C_i}^{j,k}(\mathbf x)
-\right\|_{\mathbf Q_{C_i}^{-1}}^2$
-
-- $\mathbf x$ contains the camera poses and calibration parameters being estimated.
-
-- $\mathbf z_{C_i}^{j,k}$ is the detected pixel of corner $k$ in frame $j$ of camera $i$.
-
-- $\mathbf h_{C_i}^{j,k}(\mathbf x)$ predicts that pixel from the current estimate.
-
-- $\mathbf Q_{C_i}$ is the pixel noise covariance. Its inverse weights the error.
-
-MVIS also uses a Huber loss to reduce the influence of outliers and
-priors to constrain the solution.
-
-## Visual measurements
-
-### Feature extraction
-
-Each detected corner has an ID. On an AprilGrid or an ArUco grid, the tag ID
-and the corner’s position on that tag identify a single point on the
-board.
-On a chessboard, the row and column serve the same purpose.
-
-The board layout gives the 3D coordinates of corner $k$. The detector gives
-its pixel coordinates in frame $j$ of camera $C_i$.
-
-${}^B\mathbf p_k =
-\begin{bmatrix}X_k\\Y_k\\Z_k\end{bmatrix}
-\;\longleftrightarrow\;
-\mathbf z_{C_i}^{j,k} =
-\begin{bmatrix}u_{i,j,k}\\v_{i,j,k}\end{bmatrix}$
-The same corner can appear at a different pixel in every frame. The known
-spacing between corners sets the physical scale of the calibration.
-
-### Reprojection error
-
-The current pose places the corner in the camera frame. The
-forward model then predicts its
-pixel position. Subtract that prediction from the detection to get a
-two-dimensional residual.
-
-$\mathbf r_{C_i}^{j,k} =
-\mathbf z_{C_i}^{j,k} - \mathbf h_{C_i}^{j,k}(\mathbf x)$
-The residual points from the predicted pixel to the detected pixel.
-Its length $e_{i,j,k}=\lVert\mathbf r_{C_i}^{j,k}\rVert_2$ is the error in pixels.
-
-(a) From board to image
-
-(b) Image detail in pixels
-
-Reprojecting one corner. The ring is the predicted pixel. The detector places corner $k$ four pixels to the right and three pixels lower. The residual is $[4,3]^\top$ px and its length is $5$ px.
-
-## Camera initialisation
-
-MVIS first estimates each camera’s intrinsics, then uses them to find a
-starting pose for each frame. The lens model determines how the first
-estimate is obtained.
-
-### Pinhole cameras
-
-For Radtan, MVIS uses OpenCV’s implementation
-of Zhang’s method. Consider a flat board with $Z_k=0$. In the ideal pinhole
-model, a single matrix, the homography $\mathbf H_j$, maps board
-coordinates to image coordinates up to a scale $s$.
-
-$s\begin{bmatrix}u\\v\\1\end{bmatrix}
-=
-\underbrace{\mathbf K
-\begin{bmatrix}\mathbf r_1 & \mathbf r_2 & \mathbf t\end{bmatrix}}_{\mathbf H_j}
-\begin{bmatrix}X_k\\Y_k\\1\end{bmatrix}$
-Here $\mathbf r_1$ and $\mathbf r_2$ are the first two columns of the
-board-to-camera rotation, and $\mathbf t$ is its translation. Tilting the
-board changes $\mathbf H_j$ while the intrinsic matrix
-$\mathbf K$ stays the same. The different views constrain that one matrix.
-
-How to recover the intrinsic matrix from several views
-Fit one homography per view. For each matched pair, write
-$\mathbf q=[X_k,Y_k,1]^\top$ and $\mathbf u=[u,v,1]^\top$.
-The cross product $\mathbf u\times(\mathbf H_j\mathbf q)=\mathbf 0$
-eliminates $s$ and gives two independent linear equations. Stack the
-equations for the view and use the right singular vector with the smallest
-singular value to recover $\mathbf H_j$ up to scale.
-Use the rotation constraints. Let $\mathbf h_1,\mathbf h_2,\mathbf h_3$
-be the columns of one homography. Define the symmetric matrix
-$\mathbf B=\mathbf K^{-\top}\mathbf K^{-1}$. The first two rotation columns
-are perpendicular and have equal length, so each view gives two constraints.
-$\begin{aligned}
-\mathbf h_1^\top\mathbf B\mathbf h_2 &= 0,\\
-\mathbf h_1^\top\mathbf B\mathbf h_1 &=
-\mathbf h_2^\top\mathbf B\mathbf h_2.
-\end{aligned}$Recover the intrinsics. Collect the six independent entries of $\mathbf B$
-in $\mathbf b$. Stacking both constraints from each view gives a linear
-system $\mathbf V\mathbf b=\mathbf 0$. With at least three sufficiently
-different board orientations, the right singular vector for the smallest
-singular value of $\mathbf V$ determines $\mathbf B$ up to scale. Choose the sign that makes
-$\mathbf B$ positive definite. A Cholesky factorisation $\mathbf B=\mathbf U^\top\mathbf U$ gives
-$\mathbf K$ from $\mathbf U^{-1}$ after normalising $K_{33}$ to one.
-Recover a pose. The columns of $\mathbf K^{-1}\mathbf H_j$ give
-$\mathbf r_1$, $\mathbf r_2$ and $\mathbf t$ up to a common scale.
-Normalise the rotation columns, choose the sign that puts the board in
-front of the camera and form $\mathbf r_3=\mathbf r_1\times\mathbf r_2$.
-With noisy data, project the resulting matrix onto the nearest rotation.
-The subsequent fit accounts for lens distortion.
-
-### Wide-angle cameras
-
-MVIS uses the same vanishing-point method to initialise the focal length for
-KB4 and equidistant,
-FOV, Double Sphere,
-EUCM and UCM.
-
-It fits circles to the images of parallel rows or columns of board corners.
-Two fitted circles can intersect at two vanishing points
-$\mathbf v_1$ and $\mathbf v_2$.
-
-The two points represent opposite directions along the same line.
-Under the equidistant approximation, their angular separation of $\pi$
-radians gives a focal length estimate in pixels.
-
-$f_0 \approx \frac{\lVert\mathbf v_1-\mathbf v_2\rVert_2}{\pi}$
-MVIS takes the median of valid estimates and starts the principal point
-at the image centre. The remaining initial values depend on the lens model.
-
-(a) Pinhole · Zhang’s method
-
-(b) Fisheye · Vanishing points
-
-Initialising the intrinsics. Each view of the board gives a homography $\mathbf H_j$ that constrains the same $\mathbf K$. For a fisheye lens, the distance $d$ between the two vanishing points gives a starting estimate of the focal length.
-
-For Omni-Radtan,
-MVIS also estimates $\xi$, which sets the position of the projection centre.
-It uses singular value decomposition (SVD) to fit a conic to each visible
-row of board corners and takes the median of the resulting focal length
-estimates. If none are valid, it uses the vanishing-point estimate when available.
-
-For each candidate value of $\xi$, MVIS adjusts the focal length, back-projects
-the corners to estimate the board pose and reprojects them into the image.
-It keeps the pair of values with the lowest mean reprojection error.
-
-### Camera pose from board corners
-
-Given a camera model, the perspective-n-point (PnP) algorithm estimates the
-board-to-camera transform from the 3D–2D matches in one frame. Its inverse
-is the camera pose ${}^B_C\mathbf T$ used here.
-
-For Radtan, RANSAC fits candidate poses to small subsets of corners and
-checks how many of the remaining observations agree. For wide-angle models such as KB4,
-MVIS back-projects pixels to
-bearing rays for the pose estimate. Frames with too few usable corners or
-unreliable poses can drop out before refinement.
-
-## Single-camera optimisation
-
-### One lens, many poses
-
-PnP estimates each pose separately. MVIS now fits all views of one camera
-together. With $N$ frames, the basic state is
-
-$\mathbf x =
-\left\{\mathbf x_{C_{in}},\
-{}^B_C\mathbf T(t_1),\ldots,{}^B_C\mathbf T(t_N)\right\}.$
-A change in focal length affects every view. A change in one pose affects
-only observations that use that pose. The Levenberg–Marquardt (LM)
-algorithm iteratively adjusts the lens parameters and poses to reduce the
-reprojection error. If board shape estimation is
-enabled, the fit also refines each corner’s height above or below the
-nominal board plane.
-
-### Rolling-shutter calibration
-
-A global shutter exposes all rows at the same time. With a
-rolling shutter, the camera can
-move between the first and last rows. In a camera-only run, the frame
-timestamp $t_C$ refers to the top row. A corner measured at row $m$,
-counting from zero in an image of height $M$, has capture time
-
-$t=t_C+\frac{m}{M}t_r.$
-Given two poses at $t_a$ and $t_b$ that bracket $t$, the fraction of the
-interval elapsed is $\lambda=(t-t_a)/(t_b-t_a)$. MVIS interpolates the
-rotation on $\mathrm{SO}(3)$ and the camera position along a straight line.
-
-$\begin{aligned}
-\mathbf R(t) &= \mathbf R_a\,\mathrm{Exp}\!\left(
-\lambda\,\mathrm{Log}(\mathbf R_a^\top\mathbf R_b)\right),\\
-\mathbf p(t) &= (1-\lambda)\mathbf p_a+\lambda\mathbf p_b.
-\end{aligned}$
-(a) Global shutter
-
-(b) Rolling shutter
-
-From image row to camera pose. Here $M=480$, the frame starts at $t_C=t_a$, and $t_b-t_a=20$ ms. In (a), all three corners use pose $a$. In (b), a 16 ms readout places rows 0, 120 and 360 at $\lambda=0$, $0.2$ and $0.6$ along the same motion.
-
-MVIS can estimate $t_r$ along with the intrinsics and poses. Changing $t_r$
-moves the sampling time of every row below the first. If the camera and
-board stay still, all these poses coincide and the images cannot constrain
-the readout time.
-
-For a single camera, the solve ends here. For multiple cameras,
-each camera’s refined trajectory provides the starting point for alignment.
-
-## Multi-camera initialisation
-
-Each camera on a rigid rig records the motion in its own coordinate frame
-and on its own clock. The reference camera $C_0$ sets the spatial and time
-origins for the rig.
-
-### Temporal alignment
-
-For the same physical instant, the two clocks satisfy
-
-$t_{C_0}=t_{C_i}+t_{d,i}.$
-Time offset estimation is optional. When enabled, MVIS compares angular speed
-signals from the individual pose tracks. It can also derive a rotation
-signal from homographies between successive images. Cross-correlation
-finds the shift that brings the motion peaks into alignment.
-
-A nearly constant signal gives little evidence for a particular shift.
-Repeating the same motion can produce several equally plausible shifts.
-For synchronised cameras, the offset can stay fixed at zero.
-
-### Spatial alignment
-
-At a common time $t$, the board provides a shared coordinate frame.
-The transform from $C_i$ to $C_0$ is
-
-${}^{C_0}_{C_i}\mathbf T =
-\left({}^{B}_{C_0}\mathbf T(t)\right)^{-1}
-{}^B_{C_i}\mathbf T(t).$
-Each matched pair of poses gives an estimate of the same rigid transform.
-MVIS combines estimates across the recording, first fitting the relative
-rotation and then the translation, while rejecting inconsistent matches.
-
-(a) Align the clocks
-
-(b) Recover the relative pose
-
-Matching the same motion. The same turn peaks at 40 ms on $C_1$ and 60 ms on $C_0$, so $t_{d,1}=+20$ ms. At a common time, the two poses relative to board $B$ determine the transform from $C_1$ to $C_0$.
-
-## Joint optimisation
-
-### Shared trajectory
-
-After alignment, one reference trajectory describes the motion of the
-whole rig. Combining it with the fixed extrinsics gives the pose of
-any camera at time $t$.
-
-${}^B_{C_i}\mathbf T(t)=
-{}^B_{C_0}\mathbf T(t)\,{}^{C_0}_{C_i}\mathbf T$
-
-### Multi-camera reprojection
-
-For a corner on row $m$ of camera $C_i$, first express its capture time
-on the reference clock.
-
-$t=t_{C_i}+t_{d,i}+\frac{m}{M}t_{r,i}$
-The clock offset shifts every row by the same amount. The readout
-term varies within the frame. A global shutter has $t_{r,i}=0$,
-and the reference camera has $t_{d,0}=0$.
-
-In this example, the timestamp on $C_1$ is 40 ms. Adding the 20 ms clock
-offset places the first row at 60 ms on $C_0$. The camera reads 480 rows
-in 16 ms. Move the slider to see which pose MVIS uses for each row.
-
-Row $m$ on $C_1$ 360 Frame time on $C_1$ 40 ms
-Clock offset $t_{d,1}$+20 ms
-Row delay $(m/M)t_{r,1}$+12.00 ms
-Capture time on $C_0$ 72.00 ms
-
-Two cameras on one trajectory. The grey pairs show the rig at the ends of the interval. The blue rays show the views of the same board corner at the selected time. The cameras keep the same relative pose as the rig moves.
-
-MVIS interpolates the reference pose at $t$, applies the fixed extrinsics
-and projects the corner with camera $C_i$‘s own lens model. A single
-pixel residual can therefore constrain the timing, the relative pose
-and the lens parameters together.
-
-### Joint objective
-
-The solve combines the observations from all cameras with a robust
-loss $\rho$ and a cost $E_{\mathrm{prior}}$ for the priors.
-
-$\min_{\mathbf x}
-\sum_{i,j,k}\rho\!\left(
-\left\|\mathbf r_{C_i}^{j,k}\right\|^2_{\mathbf Q_{C_i}^{-1}}
-\right)+E_{\mathrm{prior}}$
-
-Quantity | How it enters the solve |
-Intrinsics and distortion | One set per camera, shared across frames. |
-Extrinsics | One fixed transform per non-reference camera. |
-Clock offset | One per non-reference camera, if enabled. |
-Readout time | One per rolling-shutter camera, estimated or held fixed. |
-Trajectory | One sequence of reference poses for the entire rig. |
-Board shape | Optional corner heights shared across all views and cameras. |
-
-The calibration graph
-shows when each quantity enters the solve.
-
-## Robustness and outlier rejection
-
-### Robust loss
-
-A misplaced corner can pull the entire fit towards it. During both
-single-camera and joint optimisation, MVIS applies a Huber loss to
-each corner’s two-dimensional residual.
-
-Let $e=\lVert\mathbf r\rVert_{\mathbf Q^{-1}}$ be the residual length
-after accounting for pixel noise. With threshold $\delta$, the loss is
-
-$L_\delta(e)=
-\begin{cases}
-\tfrac12 e^2 & e\le\delta,\\[3pt]
-\delta(e-\tfrac12\delta) & e>\delta.
-\end{cases}$
-In the joint objective, $\rho(e^2)=L_\delta(e)$. A large residual still
-contributes to the fit, but its influence is limited.
-
-(a) Squared loss and Huber loss
-
-(b) A corner with a large residual
-
-Downweighting and rejection. Beyond $\delta$, the Huber loss grows linearly, so a large residual has less influence on the fit. If MVIS rejects that corner, the next solve omits its observation.
-
-### Outlier rejection and re-optimisation
-
-After the first multi-camera joint solve, MVIS can remove unreliable
-observations and solve again.
-
-- Check frames. For each camera, reject frames with an unusually high
-median reprojection error.
-
-- Check corners. In the remaining frames, discard individual observations
-with excessive errors or invalid projections. Drop frames left with too
-few usable corners.
-
-- Refit. Start from the first joint solution and optimise the retained
-observations.
-
-- Validate. Keep the first solution if too little data remains, the
-intrinsics become implausible or the fit deteriorates substantially.
-
-The camera-only calibration guide
-shows how to read the final reprojection errors alongside the motion and
-image coverage in the recording.
 
 
 ---
@@ -28876,7 +28222,7 @@ URL: https://openmvis.com/devices/xgrids-lixel-k2/
 
 ## Demo and values
 
-Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Four hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
+Handheld LiDAR scanner from XGRIDS with a LiDAR under a dome, two back-to-back fisheye cameras, a third camera that looks out between them and a 200 Hz IMU. Five hand-held recordings in front of an AprilGrid shown on a TV, solved as all three cameras + IMU in one solve, with MVIS's fisheye edge views reaching about 100° from each fisheye's axis. The three cameras fire together at about 3 Hz; in about half of the frames with the board, two or more of them see it at once. Each tab is one recording.
 The 3D scene MVIS recovered from set 4, 30 s from 54 s, played at 2×. The live image is the camera with the most of the board in view. Frames are as recorded.
 
 Reprojection median 0.55 px
@@ -28898,6 +28244,11 @@ Reprojection median 0.52 px
 cam0–cam1 baseline 52.2 mm
 cam0 $t_d$, first row −11.28 ms +4.88 ms at mid-frame
 cam0 lever arm 28.9 mm
+
+Reprojection median 0.53 px
+cam0–cam1 baseline 52.0 mm
+cam0 $t_d$, first row −11.28 ms +4.89 ms at mid-frame
+cam0 lever arm 29.1 mm
 
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
@@ -28961,37 +28312,51 @@ cam0 | +1.1, +15.5, −24.4 | 28.9 | [−1.563, −0.017, −0.008] | −11.28 |
 cam1 | +40.0, −19.3, −24.5 | 50.7 | [−1.203, +1.205, −1.206] | −11.41 | 97° × 78° |
 cam2 | +1.0, −53.4, −24.8 | 58.9 | [+0.005, −2.223, +2.217] | −11.30 | past the fit × ~212° |
 
+From above
+
+From the front
+
+Dashed: past the fit, drawn to the corners' reach, so the lens sees at least this much.
+
+Camera | Lever x, y, z (mm) | Distance (mm) | log(R) (rad) | $t_d$ (ms) | Field of view |
+cam0 | +1.0, +15.6, −24.5 | 29.1 | [−1.563, −0.016, −0.009] | −11.28 | past the fit × ~213° |
+cam1 | +39.5, −19.2, −24.7 | 50.5 | [−1.203, +1.205, −1.206] | −11.53 | 97° × 78° |
+cam2 | +1.0, −53.1, −25.2 | 58.8 | [+0.005, −2.223, +2.217] | −11.26 | past the fit × ~212° |
+
 Solved by MVIS. Lever arms (camera–IMU position offsets) are in the IMU frame. Rotation is log(R), camera in the IMU frame.
 
-### The four recordings compared
+### The five recordings compared
 
-All four recordings are solved the same way. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye.
+All five recordings are solved the same way. Set 5 was recorded six days after the others. Lever arms are in the IMU frame; cam0 is the left fisheye, cam1 the centre camera and cam2 the right fisheye.
 Camera | Recording | Lever arm (mm) | Focal length (px) | Centre (px) | Time offset (ms) | Corners |
 Left fisheye | Set 4 (605 s) | (0.80, 15.83, -24.62) | 789.26 / 789.03 | (2002.4, 1494.7) | -11.42 | 62,568 |
 Left fisheye | Set 3 (610 s) | (1.53, 15.47, -24.76) | 789.91 / 789.67 | (2002.9, 1494.5) | -11.31 | 56,072 |
 Left fisheye | Set 2 (582 s) | (1.18, 15.19, -24.26) | 790.86 / 790.48 | (2002.9, 1494.5) | -11.16 | 75,420 |
 Left fisheye | Set 1 (679 s) | (1.07, 15.49, -24.41) | 789.94 / 789.63 | (2002.1, 1494.9) | -11.28 | 78,664 |
+Left fisheye | Set 5 (645 s) | (0.96, 15.59, -24.50) | 790.41 / 790.00 | (2002.3, 1494.3) | -11.28 | 57,480 |
 Centre | Set 4 (605 s) | (39.95, -19.17, -24.76) | 1907.42 / 1905.66 | (2074.8, 1386.6) | -11.38 | 53,576 |
 Centre | Set 3 (610 s) | (40.58, -19.21, -24.91) | 1907.62 / 1905.97 | (2074.5, 1386.8) | -11.66 | 44,300 |
 Centre | Set 2 (582 s) | (40.23, -19.39, -24.41) | 1907.86 / 1906.16 | (2076.9, 1386.5) | -11.28 | 40,356 |
 Centre | Set 1 (679 s) | (40.04, -19.26, -24.50) | 1905.95 / 1904.03 | (2075.6, 1386.7) | -11.41 | 48,552 |
+Centre | Set 5 (645 s) | (39.55, -19.23, -24.73) | 1906.64 / 1904.96 | (2076.4, 1386.3) | -11.53 | 26,848 |
 Right fisheye | Set 4 (605 s) | (0.66, -54.00, -25.16) | 787.55 / 787.24 | (1994.3, 1505.2) | -11.35 | 62,800 |
 Right fisheye | Set 3 (610 s) | (1.33, -53.49, -25.30) | 787.86 / 787.59 | (1994.0, 1505.0) | -11.27 | 74,300 |
 Right fisheye | Set 2 (582 s) | (0.95, -53.59, -24.73) | 787.58 / 787.25 | (1993.9, 1504.8) | -11.20 | 57,264 |
 Right fisheye | Set 1 (679 s) | (1.03, -53.40, -24.79) | 788.81 / 788.44 | (1994.0, 1504.7) | -11.30 | 94,392 |
+Right fisheye | Set 5 (645 s) | (0.96, -53.15, -25.24) | 789.28 / 788.88 | (1993.7, 1504.7) | -11.26 | 80,852 |
 
-Lever arms agree within 0.8 mm per axis, focal lengths within 2.2 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.3° and sit 69.83, 68.96, 68.78 and 68.89 mm apart; the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.7 ms in every camera and recording. IMU scale and misalignment repeat to about 0.06 %. Set 1 has the lowest median error (0.52 px) and the most corners; set 4 has the closest centre-camera fit (1.14 px) and is shown first.
+Lever arms agree within 1.1 mm per axis, focal lengths within 2.2 px and image centres within 2.4 px. The two fisheyes face opposite ways to within 0.4° and sit 69.83, 68.96, 68.78, 68.89 and 68.74 mm apart (sets 4, 3, 2, 1 and 5); the centre camera is at 90.1° to the left fisheye. Readout is 32.1–32.8 ms in every camera and recording. IMU scale and misalignment repeat to about 0.1 %. Set 1 has the lowest median error (0.52 px) and the most corners. Set 5 has the lowest RMS error (1.77 px) but the fewest centre-camera corners. Set 4 has the closest centre-camera fit (1.14 px) and is shown first.
 
 ### Against the calibration stored in the scanner
 
-The scanner's file carries its own calibration: the Kannala-Brandt model (kb4) for the two fisheyes and a pinhole model with four distortion coefficients for the centre camera, which we read as radial-tangential. We do not know how it was made. The table sets it against the four solves on this page; the gap column is solved minus stored.
-Quantity | Stored in the scanner | Solved here, four sets | Gap |
+The scanner's file carries its own calibration: the Kannala-Brandt model (kb4) for the two fisheyes and a pinhole model with four distortion coefficients for the centre camera, which we read as radial-tangential. We do not know how it was made. The table sets it against the five solves on this page; the gap column is solved minus stored.
+Quantity | Stored in the scanner | Solved here, five sets | Gap |
 Left fisheye focal length (px) | 789.6 / 786.3 | 789.3–790.9 / 789.0–790.5 | -0.3 to 1.3 / 2.7 to 4.2 |
-Right fisheye focal length (px) | 792.0 / 792.4 | 787.5–788.8 / 787.2–788.4 | -4.5 to -3.2 / -5.1 to -3.9 |
+Right fisheye focal length (px) | 792.0 / 792.4 | 787.5–789.3 / 787.2–788.9 | -4.5 to -2.7 / -5.1 to -3.5 |
 Centre camera focal length (px) | 1904.7 / 1897.3 | 1906.0–1907.9 / 1904.0–1906.2 | 1.3 to 3.2 / 6.8 to 8.9 |
-Distance between the fisheyes (mm) | 74.2 | 68.8–69.8 | -5.4 to -4.3 |
-Rotation between the fisheyes | 179.69° between the lens axes | 0.15–0.18° from the stored rotation | |
-Centre camera to left fisheye (mm) | 52.6 | 52.2–52.5 | -0.4 to -0.1 |
+Distance between the fisheyes (mm) | 74.2 | 68.7–69.8 | -5.4 to -4.3 |
+Rotation between the fisheyes | 179.69° between the lens axes | 0.15–0.19° from the stored rotation | |
+Centre camera to left fisheye (mm) | 52.6 | 52.0–52.5 | -0.6 to -0.1 |
 Rotation, centre camera to left fisheye | 90.45° | 0.35–0.40° from the stored rotation | |
 Centre camera field of view | 98.2° × 78.5° | 97.4° × 78.3° | -0.8° × -0.2° |
 Same ray in the image, left fisheye | | about 2 px apart at 30° from the axis, 4–6 px at 90° | |
@@ -29012,10 +28377,12 @@ Calibrated field of view, horizontal × vertical. cam0: past the fit × ~213°, 
 
 Calibrated field of view, horizontal × vertical. cam0: past the fit × ~212°, corners reach 101° from the axis · cam1: 97° × 78°, corners reach 57° from the axis · cam2: past the fit × ~212°, corners reach 100° from the axis
 
+Calibrated field of view, horizontal × vertical. cam0: past the fit × ~213°, corners reach 101° from the axis · cam1: 97° × 78°, corners reach 57° from the axis · cam2: past the fit × ~212°, corners reach 101° from the axis
+
 cam0 cam1 cam2
 We read these from the calibrated lens fit at the image edges, through the principal point (where the optical axis meets the image). ~ marks an axis past where the corners reached, so the fit is extrapolated there. Past the fit means an edge lies beyond where the fit holds, so we give no value.
 
-IMU Gyro–accel time offset $t_{ga}$ +0.09 ms Gyro–accel time offset $t_{ga}$ +0.23 ms Gyro–accel time offset $t_{ga}$ +0.12 ms Gyro–accel time offset $t_{ga}$ +0.12 ms
+IMU Gyro–accel time offset $t_{ga}$ +0.09 ms Gyro–accel time offset $t_{ga}$ +0.23 ms Gyro–accel time offset $t_{ga}$ +0.12 ms Gyro–accel time offset $t_{ga}$ +0.12 ms Gyro–accel time offset $t_{ga}$ +0.14 ms
 Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.09 ± 0.10 ms.
 Gyro scale x+0.10 %
 Gyro scale y+0.07 %
@@ -29052,7 +28419,16 @@ Accel scale y−0.17 %
 Accel scale z−0.21 %
 −8 %0+8 %
 
-Timing cam0 $t_d$, first row −11.42 ms cam0 $t_d$, first row −11.31 ms cam0 $t_d$, first row −11.16 ms cam0 $t_d$, first row −11.28 ms
+Each bar shows a scale as its deviation from 1. IMU model: calyx. $t_{ga}$, the time offset between the gyroscope and accelerometer channels: +0.14 ± 0.08 ms.
+Gyro scale x+0.09 %
+Gyro scale y+0.16 %
+Gyro scale z+0.27 %
+Accel scale x−0.13 %
+Accel scale y−0.13 %
+Accel scale z−0.18 %
+−8 %0+8 %
+
+Timing cam0 $t_d$, first row −11.42 ms cam0 $t_d$, first row −11.31 ms cam0 $t_d$, first row −11.16 ms cam0 $t_d$, first row −11.28 ms cam0 $t_d$, first row −11.28 ms
 The time offsets, to scale. $t_d$ is the camera–IMU time offset, with $t_I = t_C + t_d$. For a rolling-shutter camera $t_d$ is the time of the first image row; the middle row is $t_d + t_r/2$, which is what a global-shutter calibration reports.
 cam0 $t_d$−11.42 ms
 cam1 $t_d$−11.38 ms
@@ -29076,6 +28452,12 @@ cam0 $t_d$−11.28 ms
 cam1 $t_d$−11.41 ms
 cam2 $t_d$−11.30 ms
 IMU $t_{ga}$+0.12 ms
+−20 ms0+20 ms
+
+cam0 $t_d$−11.28 ms
+cam1 $t_d$−11.53 ms
+cam2 $t_d$−11.26 ms
+IMU $t_{ga}$+0.14 ms
 −20 ms0+20 ms
 
 Full results Every solved parameter
@@ -29288,13 +28670,65 @@ Readout ms | +32.30 |
 IMU |
 $t_{ga}$ ms | +0.12 ± 0.08 |
 
+Parameter | MVIS |
+cam0 |
+fx px | 790.41 |
+fy px | 790.00 |
+cx px | 2002.26 |
+cy px | 1494.31 |
+k1 | 0.08072 |
+k2 | −0.00779 |
+k3 | −0.00557 |
+k4 | 0.00046 |
+Lever x mm | +0.96 |
+Lever y mm | +15.59 |
+Lever z mm | −24.50 |
+log(R) rad | [−1.5631, −0.0161, −0.0086] |
+$t_d$ ms | −11.281 |
+Reprojection px | 1.459 |
+Readout ms | +32.34 |
+cam1 |
+fx px | 1906.64 |
+fy px | 1904.96 |
+cx px | 2076.36 |
+cy px | 1386.32 |
+k1 | 0.32105 |
+k2 | 0.03805 |
+k3 | −0.14009 |
+k4 | 0.12178 |
+Lever x mm | +39.55 |
+Lever y mm | −19.23 |
+Lever z mm | −24.73 |
+log(R) rad | [−1.2034, +1.2052, −1.2063] |
+$t_d$ ms | −11.533 |
+Reprojection px | 3.067 |
+Readout ms | +32.75 |
+cam2 |
+fx px | 789.28 |
+fy px | 788.88 |
+cx px | 1993.75 |
+cy px | 1504.69 |
+k1 | 0.07603 |
+k2 | −0.00197 |
+k3 | −0.00839 |
+k4 | 0.00093 |
+Lever x mm | +0.96 |
+Lever y mm | −53.15 |
+Lever z mm | −25.24 |
+log(R) rad | [+0.0052, −2.2227, +2.2172] |
+$t_d$ ms | −11.259 |
+Reprojection px | 1.327 |
+Readout ms | +32.34 |
+IMU |
+$t_{ga}$ ms | +0.14 ± 0.08 |
+
 ## Limits
 
 - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-- Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with the other three sets (see the table) and are shown for comparison only.
+- Set 2 ends at 2.007 px RMS, just over the 2 px limit of its config, so MVIS marks that solve failed. Its values agree with the other four sets (see the table) and are shown for comparison only.
 - The centre camera fits worse than the fisheyes: median 1.1–1.6 px against 0.4–0.5 px. Its focal length is 2.4 times longer, so the same motion blur covers more pixels. We fit it as kb4. Refitting set 4 with the radial-tangential model, started from the values stored in the scanner, fits worse: centre-camera median 1.59 px against 1.14 px, and the solve ends at 2.004 px RMS, over the limit.
-- The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these four. Every distance on this page scales with the tag size.
-- The distance between the two fisheyes comes out at 68.8–69.8 mm, against 74.2 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap.
+- The tag size (65 mm) and the place (Wuhan) are taken from our other recordings on the same TV and were not checked for these five. Every distance on this page scales with the tag size.
+- The distance between the two fisheyes comes out at 68.7–69.8 mm, against 74.2 mm in the calibration stored in the scanner. We do not know how the stored calibration was made, and we have not found the cause of the gap.
 - The cameras run at about 3 Hz and many frames show motion blur, which raises the P95 error. The board is shown on a TV.
 - Not affiliated with or endorsed by XGRIDS.
 
@@ -29306,26 +28740,26 @@ Stored in the scanner's calibration files |
 Left fisheye | focal length 789.6 / 786.3 px, centre (2000.7, 1494.8) px (set 4: 789.26 / 789.03 px, (2002.4, 1494.7)) |
 Right fisheye | focal length 792.0 / 792.4 px, centre (1993.1, 1507.2) px (set 4: 787.55 / 787.24 px, (1994.3, 1505.2)) |
 Centre camera | pinhole with radial-tangential distortion, focal length 1904.7 / 1897.3 px, centre (2080.9, 1388.7) px (set 4, as kb4: 1907.42 / 1905.66 px, (2074.8, 1386.6)) |
-Distance between the fisheyes | 74.2 mm (solved here: 69.83, 68.96, 68.78 and 68.89 mm) |
-Centre camera to left fisheye | 52.6 mm at 90.45° (solved here: 52.2–52.5 mm at 90.1°) |
+Distance between the fisheyes | 74.2 mm (solved here: 68.7–69.8 mm) |
+Centre camera to left fisheye | 52.6 mm at 90.45° (solved here: 52.0–52.5 mm at 90.1°) |
 From the seller's listing |
 Cameras | Two fisheye cameras and one forward-facing camera |
 LiDAR | 200,000 points per second; not used here |
 Measured in these recordings |
 Images in these recordings | 3 × 4000×3000 grey at about 3 Hz, stored by the scanner as H.264; the three cameras fire within 0.04 ms |
 Lenses | 2 fisheye lenses, back to back, with the board seen out to about 100° from each lens axis; the third camera looks out at 90° to both |
-Shutter | Rolling; readout 32.1–32.7 ms top to bottom in all three cameras, solved here |
+Shutter | Rolling; readout 32.1–32.8 ms top to bottom in all three cameras, solved here |
 IMU | 6-axis, 200 Hz (198.6 Hz in these files) |
 Calibrated field of view | cam0 past the fit × ~212° · cam1 97° × 78° · cam2 past the fit |
 
 ## How it was run
 
-- All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 (set 1: 2026-12-25) on the MVIS main branch from the hosted bags.
+- All three cameras with the IMU in one solve over the whole recording. Kannala-Brandt model (kb4) for all three, the centre camera included, seeded from earlier solves of set 2 and left free; rolling-shutter readout, a time offset per camera, IMU scale and misalignment and the gyro-to-accel offset $t_{ga}$ estimated. Gravity for Wuhan, 9.7936 $\mathrm{m/s^2}$. Board corners are found in the full image and, for the two fisheyes, in virtual pinhole views at 55°, 72° and 89° from each lens axis (MVIS edge views, default layout). Camera states at 30 Hz; no camera-only stage. Solved 2026-12-24 (set 1: 2026-12-25, set 5: 2026-12-31) on the MVIS main branch from the hosted bags.
 
 ## Dataset
 
-Recordings | 4 recordings, hand-held in front of the board: 679 s (2,035 frames per camera, 135,000 IMU samples), 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples) |
-Format | ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (8.6, 7.4, 7.8 and 7.8 GB) |
+Recordings | 5 recordings, hand-held in front of the board. Sets 1 to 4, recorded 2026-12-22: 679 s (2,035 frames per camera, 135,000 IMU samples), 582 s (1,745 frames per camera, 115,600 IMU samples), 610 s (1,830 frames per camera, 121,200 IMU samples) and 605 s (1,815 frames per camera, 120,200 IMU samples). Set 5, recorded 2026-12-28: 645 s (1,935 frames per camera, 128,200 IMU samples) |
+Format | ROS1 bags converted from the scanner's own file, every frame, grey JPEG 95 (8.6, 7.4, 7.8, 7.8 and 8.2 GB) |
 Board | AprilGrid 6×6, tag 65 mm, spacing 0.3, family t36h11, shown on a TV |
 Data | Calibench-VI community, xgrids-lixel-k2/data/. Recorded for this project; frames as recorded |
 Configs | Served from this site (see Calibrate it yourself) |
