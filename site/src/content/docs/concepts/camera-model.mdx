@@ -541,21 +541,25 @@ You recognise a diverged fit by an implausible focal length or very large
 distortion coefficients, not by a large residual.
 :::
 
-Camera-only calibration runs two passes: a first solve, then a second one
-after outlier rejection. A **guardrail** keeps the first-pass result if the
-second pass lands on any of these
+With more than one camera, camera-only calibration runs the joint solve
+twice: a first solve, then a second one after outlier rejection. A
+**guardrail** keeps the first-pass result if the second pass lands on any of
+these
 ([`src/mvis/calibration/pipeline_cam.py`](https://github.com/openmvis/openmvis/blob/main/src/mvis/calibration/pipeline_cam.py)):
 
 - a focal length of 1 px or less;
 - $f_u$ and $f_v$ more than 30 % apart;
 - a distortion coefficient above 2 in magnitude (for `ucm`: $\alpha$ outside
-  $[0, 1)$; for `omni_radtan`: $\xi$ outside $[0, 5]$);
+  $[0, 1)$; for `omni_radtan`: $\xi$ outside $[0, 5]$, and $k_1, k_2$ are
+  judged by whether the radius still grows out to the widest used corner);
+- a camera that had observations in the first pass has none in the second;
 - a 95th-percentile reprojection error more than 1.5 times the first pass's,
   on a camera whose $f_u$ moved less than 5 %;
 - a mean RMS reprojection error over all cameras more than 1.5 times the first
   pass's.
 
 It is a backstop, not a substitute for picking the right model.
+A one-camera run has no second pass, so it has no guardrail.
 
 ## Kalibr export
 
