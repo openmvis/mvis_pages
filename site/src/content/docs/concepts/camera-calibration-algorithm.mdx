@@ -204,6 +204,12 @@ For each candidate value of $\xi$, MVIS adjusts the focal length, back-projects
 the corners to estimate the board pose and reprojects them into the image.
 It keeps the pair of values with the lowest mean reprojection error.
 
+Double Sphere and Omni-Radtan have more than one solution, so MVIS does not
+fit them directly from these start values. It first fits KB4, converts that
+curve to the target model, and then runs one fit with every parameter free.
+The start values above only seed the board poses and the KB4 fit. With fewer
+than eight frames, MVIS skips the KB4 step and fits the model in two phases.
+
 ### Camera pose from board corners
 
 Given a camera model, the **perspective-n-point (PnP)** algorithm estimates the
