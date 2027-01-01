@@ -49,12 +49,12 @@ const caption = 'The grey pairs show the rig at the ends of the interval. ' +
 
     <div class="timing">
       <label>
-        <span class="entry">Row <M tex="m" /> on <M tex="C_1" /> <strong data-row>{row}</strong></span>
+        <span class="entry">Row <M tex="v" /> on <M tex="C_1" /> <strong data-row>{row}</strong></span>
         <input type="range" min="0" max={height - 1} value={row} hidden aria-label="Measured row on camera 1" />
       </label>
       <div class="entry">Frame time on <M tex="C_1" /> <span>{frame} ms</span></div>
       <div class="entry">Clock offset <M tex="t_{d,1}" /><span>+{offset} ms</span></div>
-      <div class="entry">Row delay <M tex={'(m/M)t_{r,1}'} /><span data-delay>+{delay.toFixed(2)} ms</span></div>
+      <div class="entry">Row delay <M tex={'(v/H)t_{r,1}'} /><span data-delay>+{delay.toFixed(2)} ms</span></div>
       <div class="entry total">Capture time on <M tex="C_0" /> <strong data-time>{(start + delay).toFixed(2)} ms</strong></div>
     </div>
   </div>

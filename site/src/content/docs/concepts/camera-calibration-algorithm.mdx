@@ -241,11 +241,11 @@ nominal board plane.
 A global shutter exposes all rows at the same time. With a
 [rolling shutter](/concepts/camera-model/#rolling-shutter), the camera can
 move between the first and last rows. In a camera-only run, the frame
-timestamp $t_C$ refers to the top row. A corner measured at row $m$,
-counting from zero in an image of height $M$, has capture time
+timestamp $t_C$ refers to the top row. A corner measured at row $v$,
+counting from zero in an image of height $H$, has capture time
 
 $$
-t=t_C+\frac{m}{M}t_r.
+t=t_C+\frac{v}{H}t_r.
 $$
 
 Given two poses at $t_a$ and $t_b$ that bracket $t$, the fraction of the
@@ -325,11 +325,11 @@ $$
 
 ### Multi-camera reprojection
 
-For a corner on row $m$ of camera $C_i$, first express its capture time
+For a corner on row $v$ of camera $C_i$, first express its capture time
 on the reference clock.
 
 $$
-t=t_{C_i}+t_{d,i}+\frac{m}{M}t_{r,i}
+t=t_{C_i}+t_{d,i}+\frac{v}{H}t_{r,i}
 $$
 
 The clock offset shifts **every row** by the same amount. The readout
