@@ -72,6 +72,7 @@ Open-source camera–IMU calibration tools include Kalibr, Basalt and OpenMVIS. 
 
 - [Notation & glossary](https://openmvis.com/concepts/notation/): symbol table and frame conventions used across every theory page
 - [Camera model](https://openmvis.com/concepts/camera-model/): the projection and distortion models MVIS supports
+- [Camera calibration algorithm](https://openmvis.com/concepts/camera-calibration-algorithm/): how the camera-only solve finds start values, fits each camera and joins the cameras by minimising reprojection error
 - [Atlas camera input and RICE](https://openmvis.com/concepts/atlas-rice/): whether an OpenMVIS calibration can supply the rays and poses World Labs' Atlas takes, lens by lens and on 19 calibrated cameras
 - [IMU model](https://openmvis.com/concepts/imu-model/): measurement model, intrinsics conventions (kalibr, rpng, calyx) and t_ga
 - [Camera–IMU calibration math](https://openmvis.com/concepts/camera-imu-math/): the cost, the reprojection factor with time offset and rolling-shutter row time
