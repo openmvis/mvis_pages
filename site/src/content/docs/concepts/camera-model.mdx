@@ -576,39 +576,38 @@ The camchain written for Kalibr uses these names:
 
 A rolling-shutter camera exposes its rows one after another. Let $t_C$
 be the frame timestamp, $t_d$ the camera–IMU time offset and $t_r$ the
-frame readout time. For a corner in row $m$ of an image with $M$ rows,
-the frame time $t_I$ and the corner's capture time $t$ on the IMU clock are
+frame readout time. For a corner in row $v$ of an image of height $H$,
+the corner's capture time $t_I$ on the IMU clock is
 
 $$
-t_I = t_C + t_d,\qquad t = t_I + \eta(m)\,t_r
+t_I = t_C + t_d + \eta(v)\,t_r
 $$
 
-OpenMVIS **adds** $t_d$ to the camera timestamp to obtain the frame time
-on the IMU clock. Use the same [sign convention](/concepts/notation/)
-in your configuration file.
+MVIS **adds** $t_d$ to the camera timestamp to obtain the frame time
+on the IMU clock ([sign convention](/concepts/notation/#time)).
 
-The row factor $\eta(m)$ depends on which row the driver stamps.
+The row factor $\eta(v)$ depends on which row the driver stamps.
 In a camera–IMU config, set `camera_input.rolling_mode` (default 0) or
 `camera_input.cameras[i].rolling_mode` for one camera.
 Camera-only runs always use the top row.
 
-| `rolling_mode` | Frame stamp at | $\eta(m)$ |
+| `rolling_mode` | Frame stamp at | $\eta(v)$ |
 |---|---|---|
-| 0 | top row | $m / M$ |
-| 1 | middle row | $m / M - 0.5$ |
-| 2 | bottom row | $(m - M) / M$ |
+| 0 | top row | $v / H$ |
+| 1 | middle row | $v / H - 0.5$ |
+| 2 | bottom row | $(v - H) / H$ |
 
 The [row offset function](https://github.com/openmvis/openmvis/blob/main/src/mvis/core/shutter.py)
 uses the measured row coordinate, counting from zero at the top.
 For a global shutter, $t_r=0$ and all corners share one time.
 
-The camera–IMU vision factor evaluates the base IMU pose at $t$ and
-applies the camera extrinsics to obtain ${}^{C}\mathbf p_f(t)$ for
+The camera–IMU vision factor evaluates the base IMU pose at $t_I$ and
+applies the camera extrinsics to obtain ${}^{C}\mathbf p_f(t_I)$ for
 each board corner. It then predicts the pixel using the same
 [measurement model](#forward-projection).
 
 $$
-\mathbf z_C = \mathbf h_C\big(\mathbf x(t)\big)+\mathbf n_C
+\mathbf z_C = \mathbf h_C\big(\mathbf x(t_I)\big)+\mathbf n_C
 $$
 
 This lets the optimiser estimate $t_d$ and $t_r$ together with the
