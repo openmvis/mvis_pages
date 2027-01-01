@@ -43,8 +43,10 @@ The [camera model](/concepts/camera-model/#forward-projection) predicts where
 each board corner should appear in the image. The difference between the
 detected and predicted pixel positions is the **reprojection error**.
 
-MVIS starts with an initial estimate and refines the parameters over all
-observed corners. The basic visual objective is a weighted nonlinear
+MVIS starts with an initial estimate and refines the parameters over the
+corners it keeps. On tag boards the solves keep two corners per tag by
+default (`corner_subsample: two_anti`); the start values use every corner.
+The basic visual objective is a weighted nonlinear
 least-squares problem.
 
 $$
@@ -240,8 +242,8 @@ A change in focal length affects every view. A change in one pose affects
 only observations that use that pose. The Levenberg–Marquardt (LM)
 algorithm iteratively adjusts the lens parameters and poses to reduce the
 [reprojection error](#reprojection-error). If board shape estimation is
-enabled, the fit also refines each corner's height above or below the
-nominal board plane.
+enabled, the fit also refines the height of each corner it keeps, above or
+below the nominal board plane.
 
 ### Rolling-shutter calibration
 
