@@ -2,8 +2,8 @@
 // /benchmark/boards/: one row per board pattern, from site/src/data/boards/boards.json (written by
 // site/scripts/export_boards.py). part="stereo" is the stereo camera, part="colour" its colour camera,
 // part="two-lens" the 360° camera.
-// A board without a valid solve shows its status in place of numbers. A row with "later" was recorded two days
-// after the others of its camera.
+// A board without a valid solve shows its status in place of numbers. Each row shows its recording date; on the
+// 360° camera an uncoded board also says that it needs the whole board in view.
 import data from '../data/boards/boards.json';
 import M from './M.astro';
 
@@ -14,8 +14,8 @@ const colour = part === 'colour';
 const rows: any[] = (data as any).sets[stereo || colour ? 'i9' : 'x6'].rows;
 const num = (v: number, dec: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(dec);
 const STATUS: Record<string, string> = { 'no valid solve': 'no valid solve', 'no result': 'no result yet' };
-// the status cell spans every column after the board name: 8 of 9 (stereo), 7 of 8 (two-lens)
-const span = stereo ? 8 : 7;
+// the status cell spans every column after the board name: 8 of 9 (stereo), 8 of 9 (two-lens)
+const span = 8;
 ---
 {colour ? (
 <div class="bcp-wrap not-content">
@@ -27,6 +27,7 @@ const span = stereo ? 8 : 7;
         <th scope="col" class="bcp-num">Principal point <span class="bcp-u">(px)</span></th>
         <th scope="col" class="bcp-num">Distance to the left camera <span class="bcp-u">(mm)</span></th>
         <th scope="col" class="bcp-num"><M tex="t_d" /> <span class="bcp-u">(ms)</span></th>
+        <th scope="col" class="bcp-num">Readout time <span class="bcp-u">(ms)</span></th>
         <th scope="col" class="bcp-num">RMS error, colour <span class="bcp-u">(px)</span></th>
         <th scope="col" class="bcp-num">RMS error, left and right <span class="bcp-u">(px)</span></th>
       </tr>
@@ -34,15 +35,16 @@ const span = stereo ? 8 : 7;
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
+          <th scope="row">{r.label}<span class="bcp-u bcp-later">recorded {r.date}</span></th>
           {r.status === 'solved'
             ? <><td class="bcp-num">{r.fx[2].toFixed(2)}</td>
                 <td class="bcp-num">{r.cx[2].toFixed(2)}, {r.cy[2].toFixed(2)}</td>
                 <td class="bcp-num">{r.colour_mm.toFixed(2)}</td>
                 <td class="bcp-num">{num(r.td_ms[2], 2)}</td>
+                <td class="bcp-num">{r.readout_ms[2].toFixed(2)}</td>
                 <td class="bcp-num">{r.cam_rms_px[2].toFixed(3)}</td>
                 <td class="bcp-num">{r.cam_rms_px[0].toFixed(3)}, {r.cam_rms_px[1].toFixed(3)}</td></>
-            : <td class="bcp-none" colspan="6">{STATUS[r.status]}</td>}
+            : <td class="bcp-none" colspan="7">{STATUS[r.status]}</td>}
         </tr>
       ))}
     </tbody>
@@ -61,7 +63,8 @@ const span = stereo ? 8 : 7;
               <th scope="col" class="bcp-num">Baseline <span class="bcp-u">(mm)</span></th></>
           : <><th scope="col" class="bcp-num">Focal length, first lens <span class="bcp-u">(px)</span></th>
               <th scope="col" class="bcp-num">Focal length, second lens <span class="bcp-u">(px)</span></th>
-              <th scope="col" class="bcp-num">Lens distance <span class="bcp-u">(mm)</span></th></>}
+              <th scope="col" class="bcp-num">Lens distance <span class="bcp-u">(mm)</span></th>
+              <th scope="col" class="bcp-num">Readout time, first and second lens <span class="bcp-u">(ms)</span></th></>}
         <th scope="col" class="bcp-num"><M tex="t_{ga}" /> <span class="bcp-u">(ms)</span></th>
         <th scope="col" class="bcp-num">Median reprojection error <span class="bcp-u">(px)</span></th>
         <th scope="col" class="bcp-num">RMS error <span class="bcp-u">(px)</span></th>
@@ -71,10 +74,11 @@ const span = stereo ? 8 : 7;
     <tbody>
       {rows.map((r) => (
         <tr>
-          <th scope="row">{r.label}{r.later && <span class="bcp-u bcp-later">recorded two days later</span>}</th>
+          <th scope="row">{r.label}<span class="bcp-u bcp-later">recorded {r.date}</span>{!stereo && !r.coded && <span class="bcp-u bcp-later">needs the whole board in view</span>}</th>
           {r.status === 'solved'
             ? <>{r.fx.map((v: number) => <td class="bcp-num">{v.toFixed(2)}</td>)}
                 <td class="bcp-num">{r.baseline_mm.toFixed(2)}</td>
+                {!stereo && <td class="bcp-num">{r.readout_ms[0].toFixed(2)}, {r.readout_ms[1].toFixed(2)}</td>}
                 <td class="bcp-num">{num(r.t_ga_ms, 2)}</td>
                 <td class="bcp-num">{r.median_px.toFixed(3)}</td>
                 <td class="bcp-num">{r.rms_px.toFixed(3)}</td>

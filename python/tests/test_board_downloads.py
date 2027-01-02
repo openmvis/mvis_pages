@@ -55,7 +55,11 @@ def test_committed_list_matches_the_files_the_guide_and_the_comparison():
         text = (FILES / r["files"]["config"]).read_text()
         assert "board_type:" in text and not re.search(r"/home/|/Users/|internal", text), r["files"]["config"]
     guide = GUIDE.read_text()
-    assert guide.count('<BoardDownloads part=') == 4 and guide.count('<BoardDownloads part="more" />') == 1
+    # every shipped board is recorded now: no "more boards" block, and the old section's address still lands on the page
+    assert guide.count('<BoardDownloads part=') == 3 and '<BoardDownloads part="more"' not in guide and D.MORE == ()
+    assert '<a id="more-boards-not-tested-with-a-camera"></a>' in guide and all(r["tested"] for r in listed)
+    assert "10x6" not in DATA.read_text() and "10×6" not in guide and not list(FILES.glob("*10x6*"))   # both 10×6 boards are gone
+    assert "These are the eleven boards we tested." in guide and len(rows) == 11
     # the guide's pick table says what the comparison data says
     sets = json.loads((ROOT / "site/src/data/boards/boards.json").read_text())["sets"]
     i9 = {r["board"]: r["status"] for r in sets["i9"]["rows"]}
@@ -63,9 +67,10 @@ def test_committed_list_matches_the_files_the_guide_and_the_comparison():
     for r in rows:
         line = next(l for l in guide.splitlines() if l.startswith(f"| {r['label']} |"))
         cells = [c.strip() for c in line.strip("|").split("|")]
-        assert cells[4] == i9[r["board"]] == "solved"
-        want = {"solved": "solved", "no valid solve": "no valid result", "not recorded": "not recorded"}[x6.get(r["board"], "not recorded")]
-        assert cells[5].startswith(want), line
+        assert cells[4] == i9[r["board"]] == "solved" and x6[r["board"]] == "solved"
+        coded = next(b[5] for b in board_compare.BOARDS if b[0] == r["board"])
+        # on the 360° camera a board that must be whole in view reads off; the page says so for exactly those
+        assert cells[5] == ("solved" if coded else "solved, reads off") and cells[1] == ("yes" if coded else "no"), line
         points = next(b[3] for b in board_compare.BOARDS if b[0] == r["board"])
         assert cells[2].startswith(f"{points} "), line
 
@@ -103,4 +108,9 @@ def test_the_pick_order_is_the_same_everywhere_on_the_guide():
         [next(o for o in order if t.startswith(o)) for t in table], key=order.index) and table[0].startswith(order[0])
     heads = re.findall(r"(?m)^#### (.+)$", guide)
     assert heads == ["Hollow-coded dots", "Size-coded dots", "AprilGrid", "ChArUco", "ArUco grid", "Chessboard", "Circle grid"]
-    assert [r["board"] for r in json.loads(DATA.read_text())][:5] == ["hollow12x7", "coded10x6", "coded12x7", "coded20x11", "aprilgrid"]
+    assert [r["board"] for r in json.loads(DATA.read_text())] == [
+        "hollow12x7", "hollow15x8", "hollow20x11", "coded12x7", "coded15x8", "coded20x11", "aprilgrid", "charuco", "chessboard", "dot", "dot_big"]
+    # the recommendation, worded once: hollow 12×7 first, the two other hollow sizes, size-coded supported, its limits
+    for line in ("Hollow-coded dots 12×7, on a screen: our first pick.", "hollow-coded 15×8 and 20×11 work too",
+                 "Size-coded dots 12×7, 15×8 and 20×11: supported.", "one take per size and camera", "Not shown to be more accurate"):
+        assert line in re.sub(r"\s+", " ", pick), line

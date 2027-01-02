@@ -25,49 +25,56 @@ ELP stereo pair. You can download it from the Hub,
 
 <BoardDownloads part="pictures" />
 
-These are the nine boards we tested. Each calibrated the same stereo camera to nearly the same result, and a
-360° camera separates them: see [Calibration boards compared](/benchmark/boards/) for the numbers. You can
+These are the eleven boards we tested. Each calibrated the same stereo camera to nearly the same result. On a
+360° camera the boards that work when partly in view lie together and the other three read off: see
+[Calibration boards compared](/benchmark/boards/) for the numbers. You can
 download every one in [section 5](#5-no-printer-use-a-screen-board), or draw your own with one command. Full
 configs are shown below for a [hollow-coded board](#example-a-hollow-coded-board) and a
 [ChArUco board](#example-a-charuco-board).
 
 | Board | Works when partly in view | Points | Kalibr and Basalt can read it | On the stereo camera | On the 360° camera |
 |---|---|---|---|---|---|
-| Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved, agrees |
-| Size-coded dots 10×6 | yes | 60 dot centres | no | solved | not recorded |
-| Size-coded dots 12×7 | yes | 84 dot centres | no | solved | no valid result |
-| Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved, agrees |
-| AprilGrid 6×6 | yes | 144 tag corners | yes | solved | no valid result |
-| ChArUco 14×9 | yes | 104 chessboard corners | no | solved | solved, agrees |
-| Chessboard 10×7 | no | 54 corners | yes | solved | solved, disagrees |
-| Circle grid 5×7 | no | 35 dot centres | no | solved | no valid result |
-| Circle grid 5×7, big dots | no | 35 dot centres | no | solved | no valid result |
+| Hollow-coded dots 12×7 | yes | 84 dot centres | no | solved | solved |
+| Hollow-coded dots 15×8 | yes | 120 dot centres | no | solved | solved |
+| Hollow-coded dots 20×11 | yes | 220 dot centres | no | solved | solved |
+| Size-coded dots 12×7 | yes | 84 dot centres | no | solved | solved |
+| Size-coded dots 15×8 | yes | 120 dot centres | no | solved | solved |
+| Size-coded dots 20×11 | yes | 220 dot centres | no | solved | solved |
+| AprilGrid 6×6 | yes | 144 tag corners | yes | solved | solved |
+| ChArUco 14×9 | yes | 104 chessboard corners | no | solved | solved |
+| Chessboard 10×7 | no | 54 corners | yes | solved | solved, reads off |
+| Circle grid 5×7 | no | 35 dot centres | no | solved | solved, reads off |
+| Circle grid 5×7, big dots | no | 35 dot centres | no | solved | solved, reads off |
 
-- **One recording per board and camera.** "No valid result" means that one recording did not give a usable
-  calibration. We have not found out whether the board, the recording or the solve is the cause.
+- **One recording per board and camera.**
+- **"Reads off"** means the solve ends with a low or normal error, but its focal length and lens distance lie
+  away from those of the other eight boards. These three boards are found only when the whole board is in view,
+  so on a fisheye lens their points never reach the image edge.
 - **Coded dot boards need the next toolbox release.** The other boards work with the versions in the
   downloads table.
-- **The row order is our pick, see below. It does not follow the 360° column.** On that camera the size-coded
-  12×7 and the AprilGrid gave no valid result in the one recording we have, and the size-coded 10×6 was not
-  recorded there.
+- **The row order is our pick, see below.** It is not a ranking by these two columns.
 
 ### Which to pick
 
-**The order below is our pick, not a measured ranking.** Where we have a second take of a board, it changes the
-result as much as a change of board does: see [Calibration boards compared](/benchmark/boards/).
+**The order below is our pick, not a measured ranking.** One board has takes on two days with the same stereo camera.
+They differ in baseline and time offset about as much as the eleven boards differ from each other: see
+[Calibration boards compared](/benchmark/boards/).
 
 1. **Hollow-coded dots 12×7, on a screen: our first pick.**
    - **Why:** every dot has the same size, so the board has no step between two kinds of dot. It works when
      only part of the board is in view.
    - **Needs the next toolbox release.** With MVIS 0.5.2, use an AprilGrid.
    - **Kalibr and Basalt cannot read it.**
-   - **Tested on a screen only,** in this one size. A printed one is not tested.
+   - **Other sizes:** hollow-coded 15×8 and 20×11 work too. They have more dots per frame, for a camera close
+     to the board.
+   - **What we recorded:** a stereo camera and a 360° camera, on a screen, one take per size and camera. A
+     printed one is not tested.
    - **From rendered images, not measured on a camera:** move steadily, use a short exposure and keep the dots
      small in the image. Blur can break a ring, and a bright reflection in a solid dot can read as a hole.
    - **Not shown to be more accurate** than the other boards.
-2. **Size-coded dots.** Two dot sizes carry the code. Take it if you cannot move steadily or the screen has glare
-   (from rendered images, not measured on a camera). It needs the next toolbox release too, and Kalibr and Basalt
-   cannot read it.
+2. **Size-coded dots 12×7, 15×8 and 20×11: supported.** Two dot sizes carry the code. Take one if you cannot move
+   steadily or the screen has glare (from rendered images, not measured on a camera). It needs the next toolbox
+   release too, and Kalibr and Basalt cannot read it.
 3. **AprilGrid.** It works in every released version, still gives corners when part of it is out of view, and
    Kalibr and Basalt read it. Take it today on MVIS 0.5.2, to compare tools, or if you own a printed one.
 4. **ChArUco, then an ArUco grid:** the other tag boards. A ChArUco board is a chessboard with a marker in each
@@ -302,19 +309,14 @@ and as a PDF to print, with its MVIS config and, where Kalibr can read the board
   board, the same points were found with and without it; the largest shift of a point was 0.05 px.
 - **The sizes in a screen config are for our monitor** (0.2717 mm per pixel). Measure yours as below.
 - **"Next release":** the coded dot boards are not in a toolbox release yet.
+- **Keep one copy of the board in view.** A second screen that shows the board, for example a phone with the
+  camera's live preview, gives wrong points. Three of our takes with such a copy in view did not solve.
 
-### More boards, not tested with a camera
+<a id="more-boards-not-tested-with-a-camera"></a>
 
-The toolbox ships four more coded dot boards in other sizes. We have **not recorded them with a camera**: each
-was only checked on rendered images, where the detector found every dot. They are not in
-[Calibration boards compared](/benchmark/boards/).
-
-<BoardDownloads part="more" />
-
-- **Which size:** more dots give more points per frame, and smaller dots that a camera has to see from closer.
-  Pick the size whose dots stay clearly visible at your working distance.
-- **Same fields:** the config that comes with each board has the same fields as the
-  [size-coded](#size-coded-dots) and [hollow-coded](#hollow-coded-dots) examples above.
+- **Which size of a coded dot board:** more dots give more points per frame, and smaller dots that a camera has
+  to see from closer. Pick the size whose dots stay clearly visible at your working distance.
+- **Every board above is recorded with both cameras** of [Calibration boards compared](/benchmark/boards/).
 
 ### Draw a board yourself
 

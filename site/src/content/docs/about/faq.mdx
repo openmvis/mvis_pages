@@ -340,16 +340,19 @@ with a 3 mm prior. It is off by default; our VI-Rig runs turn it on. See
 
 ### Which board should I use: AprilGrid, chessboard, ChArUco or circle grid?
 
-**Answer:** our first pick is the hollow-coded dot board, shown on a screen, then the size-coded dot board, then
-an AprilGrid. That order is our pick for the boards' design, not a measured ranking. Coded dot boards need the
+**Answer:** our first pick is the hollow-coded dot board 12×7, shown on a screen. Hollow-coded 15×8 and 20×11
+work too, with more dots per frame for a camera close to the board. The size-coded dot boards 12×7, 15×8 and 20×11 stay
+supported, and then comes an AprilGrid. That order is our pick for the boards' design, not a measured ranking. Coded dot boards need the
 next toolbox release: **with MVIS 0.5.2, use an AprilGrid.** Kalibr and Basalt read an AprilGrid and cannot read
 the coded dot boards. All three may run partly off the image, so you can fill the corners; a chessboard must stay
 whole in view.
 
-- **Boards compared:** on one wide-angle stereo camera, the eight boards of one session and a ninth recorded
-  later, from AprilGrid and ChArUco to chessboard, circle grids and coded dots, gave the same calibration within
-  the take-to-take spread. On the 360° camera ChArUco, size-coded dots 20×11 and hollow-coded dots 12×7 agree; the
-  AprilGrid has no valid result there in the one recording we have. See [Boards compared](/benchmark/boards/).
+- **Boards compared:** on one wide-angle stereo camera, eleven boards, from AprilGrid and ChArUco to chessboard,
+  circle grids and coded dots, gave nearly the same calibration: the left focal length within 0.2 % and the
+  baseline within 0.4 mm. On the 360° camera the eight boards that work when partly in view lie together; the
+  chessboard and the two circle grids read off. Those three are found only when the whole board is in view, so
+  their points never reach the image edge. One take per board and camera; the hollow-coded boards are
+  not shown to be more accurate than the others. See [Boards compared](/benchmark/boards/).
 - **Extras:** `apriltag` for an AprilGrid, `aruco` for ChArUco; a chessboard
   needs none. Circle grids need MVIS 0.5.0 or later; coded dot boards need the next release.
 - **Making and measuring a board:** [Board setup](/guides/board-setup/).

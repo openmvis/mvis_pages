@@ -15,19 +15,34 @@
   "image_kb": 67
  },
  {
-  "board": "coded10x6",
-  "label": "Size-coded dots 10×6",
+  "board": "hollow15x8",
+  "label": "Hollow-coded dots 15×8",
   "tested": true,
   "page": "A3",
   "since": null,
-  "make": "mvis board make coded_dotboard --code own:10x6 --spacing-px 240 --large-px 158 --small-px 98 --screen 2560x1440 --mm-per-px 0.2716875",
+  "make": "mvis board make coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 --name coded_dotboard_hollow_15x8_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
   "files": {
-   "image": "coded_dotboard_10x6_2560x1440.png",
-   "config": "coded_dotboard_10x6_2560x1440_mvis.yaml",
-   "print": "coded_dotboard_10x6_A3.pdf",
-   "print_config": "coded_dotboard_10x6_A3_mvis.yaml"
+   "image": "coded_dotboard_hollow_15x8_2560x1440.png",
+   "config": "coded_dotboard_hollow_15x8_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_hollow_15x8_A3.pdf",
+   "print_config": "coded_dotboard_hollow_15x8_A3_mvis.yaml"
   },
-  "image_kb": 57
+  "image_kb": 81
+ },
+ {
+  "board": "hollow20x11",
+  "label": "Hollow-coded dots 20×11",
+  "tested": true,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 --name coded_dotboard_hollow_20x11_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_hollow_20x11_2560x1440.png",
+   "config": "coded_dotboard_hollow_20x11_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_hollow_20x11_A3.pdf",
+   "print_config": "coded_dotboard_hollow_20x11_A3_mvis.yaml"
+  },
+  "image_kb": 95
  },
  {
   "board": "coded12x7",
@@ -41,6 +56,21 @@
    "config": "coded_dotboard_12x7_2560x1440_mvis.yaml",
    "print": "coded_dotboard_12x7_A3.pdf",
    "print_config": "coded_dotboard_12x7_A3_mvis.yaml"
+  },
+  "image_kb": 62
+ },
+ {
+  "board": "coded15x8",
+  "label": "Size-coded dots 15×8",
+  "tested": true,
+  "page": "A3",
+  "since": null,
+  "make": "mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875",
+  "files": {
+   "image": "coded_dotboard_15x8_2560x1440.png",
+   "config": "coded_dotboard_15x8_2560x1440_mvis.yaml",
+   "print": "coded_dotboard_15x8_A3.pdf",
+   "print_config": "coded_dotboard_15x8_A3_mvis.yaml"
   },
   "image_kb": 62
  },
@@ -137,65 +167,5 @@
    "print_config": "dotboard_5x7_big_A4_mvis.yaml"
   },
   "image_kb": 50
- },
- {
-  "board": "hollow20x11",
-  "label": "Hollow-coded dots 20×11",
-  "tested": false,
-  "page": "A3",
-  "since": null,
-  "make": "mvis board make coded_dotboard --code own:20x11 --code-kind hollow --spacing-px 120 --dot-px 76 --name coded_dotboard_hollow_20x11_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
-  "files": {
-   "image": "coded_dotboard_hollow_20x11_2560x1440.png",
-   "config": "coded_dotboard_hollow_20x11_2560x1440_mvis.yaml",
-   "print": "coded_dotboard_hollow_20x11_A3.pdf",
-   "print_config": "coded_dotboard_hollow_20x11_A3_mvis.yaml"
-  },
-  "image_kb": 95
- },
- {
-  "board": "hollow15x8",
-  "label": "Hollow-coded dots 15×8",
-  "tested": false,
-  "page": "A3",
-  "since": null,
-  "make": "mvis board make coded_dotboard --code own:15x8 --code-kind hollow --spacing-px 165 --dot-px 108 --name coded_dotboard_hollow_15x8_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
-  "files": {
-   "image": "coded_dotboard_hollow_15x8_2560x1440.png",
-   "config": "coded_dotboard_hollow_15x8_2560x1440_mvis.yaml",
-   "print": "coded_dotboard_hollow_15x8_A3.pdf",
-   "print_config": "coded_dotboard_hollow_15x8_A3_mvis.yaml"
-  },
-  "image_kb": 81
- },
- {
-  "board": "hollow10x6",
-  "label": "Hollow-coded dots 10×6",
-  "tested": false,
-  "page": "A3",
-  "since": null,
-  "make": "mvis board make coded_dotboard --code own:10x6 --code-kind hollow --spacing-px 240 --dot-px 158 --name coded_dotboard_hollow_10x6_2560x1440 --screen 2560x1440 --mm-per-px 0.2716875",
-  "files": {
-   "image": "coded_dotboard_hollow_10x6_2560x1440.png",
-   "config": "coded_dotboard_hollow_10x6_2560x1440_mvis.yaml",
-   "print": "coded_dotboard_hollow_10x6_A3.pdf",
-   "print_config": "coded_dotboard_hollow_10x6_A3_mvis.yaml"
-  },
-  "image_kb": 72
- },
- {
-  "board": "coded15x8",
-  "label": "Size-coded dots 15×8",
-  "tested": false,
-  "page": "A3",
-  "since": null,
-  "make": "mvis board make coded_dotboard --code own:15x8 --spacing-px 165 --large-px 108 --small-px 68 --screen 2560x1440 --mm-per-px 0.2716875",
-  "files": {
-   "image": "coded_dotboard_15x8_2560x1440.png",
-   "config": "coded_dotboard_15x8_2560x1440_mvis.yaml",
-   "print": "coded_dotboard_15x8_A3.pdf",
-   "print_config": "coded_dotboard_15x8_A3_mvis.yaml"
-  },
-  "image_kb": 62
  }
 ]
