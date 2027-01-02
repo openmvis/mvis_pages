@@ -221,8 +221,10 @@ shutter and one IMU. Every solve uses both lenses and the IMU together.
   0.80 px on the second, the circle grid 2.38 and 0.46 px. We have not found the cause.
 - **$t_{ga}$ comes in two groups, and the board does not explain them:** it is 0.49 to 0.59 ms in 8 rows and
   2.92 to 2.93 ms in 3 rows: the chessboard and the hollow-coded dots 15×8 and 20×11. These three were recorded
-  together, later on 2027-01-01 than the other five rows of that date. The settings are the same. We do not
-  know what changed in the camera, so this page gives no $t_{ga}$ spread for this camera.
+  together, later on 2027-01-01 than the other five rows of that date. The accelerometer of this camera was in
+  another state then: the same three boards recorded again on 2027-01-02 read 0.57 to 0.60 ms, see
+  [Two accelerometer states](/devices/insta360-x6/#solved-rig). So this page gives no $t_{ga}$ spread for this
+  camera.
 
 ### Rows recorded again
 
@@ -252,7 +254,7 @@ Seven rows of this table are second takes, all recorded on 2027-01-01.
       take is not tested.</li>
     <li><b>The rows of each camera are from three recording days.</b> On the 360° camera the boards without a
       code read off, and we have not tested that the missing image edge is the whole cause. Four 360° rows hold
-      a few large errors, and the gyro–accel time offset has two values that we cannot explain.</li>
+      a few large errors, and the gyro–accel time offset has two values, one for each state of the accelerometer.</li>
     <li><b>The hollow-coded boards are not shown to be better than the size-coded boards.</b> Hollow-coded 15×8
       and 20×11 have one take per camera. Fast motion, glare and a printed hollow-coded board are not tested.</li>
     <li><b>One unit of each camera, one monitor, one room.</b> There is no independent reference for either
