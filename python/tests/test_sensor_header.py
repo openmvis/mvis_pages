@@ -294,6 +294,20 @@ def test_discussion_blocks_are_escaped_and_optional():
     assert "<p>Turn on <code>a: {b: &lt;c&gt;}</code>.</p>" in c and c.endswith("<p><code>d</code></p>")
 
 
+def test_a_highlight_is_its_own_section_after_the_demo(variant):
+    from mvis_site.sensor_parts import parts_for
+    from mvis_site import site_files as S
+    plain = F.pub_entry("photo")
+    assert H.header_sections(plain) == H.HEADER_PARTS and "highlight" not in S.mdx("rig", plain)
+    p = dict(plain, highlight={"title": "Two states", "blocks": [{"text": ["first <b>"]}, {"title": "More", "text": ["then"]}]})
+    assert H.header_sections(p)[:3] == [("Demo and values", "glance"), ("Two states", "highlight"), ("Calibration process", "process")]
+    m = S.mdx("rig", p)
+    assert m.index("## Demo and values") < m.index('## Two states\n\n<SensorPage sensor="rig" part="highlight" />') < m.index("## Calibration process")
+    parts = H.header_parts("rig", p, [variant], parts_for("rig", p, {"board": {"rows": 2, "cols": 2, "tag_mm": 30, "spacing": 0.3}}, [variant], [], "https://d", "/m", {str(i): ["1" * 6] * 6 for i in range(4)}))
+    assert parts["highlight"] == "<p>first &lt;b&gt;</p><h3 class=rig-h>More</h3><p>then</p>" and "Two states" not in parts["rig"]
+    assert "highlight" in S.sensor_json("rig", p, parts, [variant])["parts"]
+
+
 NEO = {"visits": 49, "since": "2026-11-20", "weekly": [21, 12, 8, 8], "counted_from": "2026-11-13", "counted_to": "2026-12-16"}
 
 

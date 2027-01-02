@@ -115,7 +115,8 @@ def test_rows_and_spread_skip_unsolved_boards(tmp_path):
     assert x6["spread"]["2026-12-28"]["fx"][1]["n"] == 2 and len(x6["spread"]["2026-12-28"]["fx"]) == 2
     assert d["sets"]["x6"]["camera"] == "360° camera"
     # a repeat take is kept apart from the rows
-    assert [(r["board"], r["date"], r["fx"][0]) for r in i9["repeats"]] == [("hollow12x7", "2026-12-30", 402.0)] and x6["repeats"] == []
+    assert [(r["board"], r["date"], r["fx"][0]) for r in i9["repeats"]] == [("hollow12x7", "2026-12-30", 402.0)]
+    assert [(r["board"], r["status"]) for r in x6["repeats"]] == [(b, "no result") for b in ("chessboard", "hollow15x8", "hollow20x11")]
     rows = B.load_set(tmp_path, "x6")
     assert list(B.by_date(rows)) == sorted({r["date"] for r in rows}) and sum(map(len, B.by_date(rows).values())) == len(rows)
     with pytest.raises(SystemExit, match="no x6 folder under the results folder"):
@@ -228,11 +229,13 @@ def test_committed_data_is_public_and_has_the_rows_of_the_page():
         **{b: "2027-01-01" for b in ("aprilgrid", "charuco", "chessboard", "dot", "dot_big", "coded15x8", "coded20x11")},
         **{b: "2026-12-31" for b in ("hollow12x7", "hollow15x8", "hollow20x11")}, "coded12x7": "2026-12-28"}
     assert {r["board"]: r["date"] for r in x6["rows"]} == {
-        **{b: "2027-01-01" for b in ("aprilgrid", "chessboard", "dot", "dot_big", "coded12x7", "coded15x8", "hollow15x8", "hollow20x11")},
+        **{b: "2027-01-01" for b in ("aprilgrid", "dot", "dot_big", "coded12x7", "coded15x8")},
+        **{b: "2027-01-02" for b in ("chessboard", "hollow15x8", "hollow20x11")},
         "charuco": "2026-12-28", "coded20x11": "2026-12-28", "hollow12x7": "2026-12-30"}
     assert list(i9["spread"]) == ["2026-12-31", "2027-01-01"]        # size-coded 12×7 is alone on 2026-12-28: no spread, no mean line
     assert "Mean, 2026-12-28" not in FIGURE.read_text() and FIGURE.read_text().count("Mean, ") == 6
-    assert [(r["board"], r["date"], r["status"]) for r in i9["repeats"]] == [("hollow12x7", "2026-12-30", "solved")] and x6["repeats"] == []
+    assert [(r["board"], r["date"], r["status"]) for r in i9["repeats"]] == [("hollow12x7", "2026-12-30", "solved")]
+    assert [(r["board"], r["date"], r["status"]) for r in x6["repeats"]] == [(b, "2027-01-01", "solved") for b in ("chessboard", "hollow15x8", "hollow20x11")]
     page = PAGE.read_text()
     for b in B.BOARDS:                                         # a picture and a table line per board, and no other
         assert f'/media/benchmark/boards/{b[0]}.png' in page and re.search(rf"(?m)^\| {re.escape(b[1])}( \(not in a release yet\))? \| {b[3]} \|", page), b[0]
@@ -320,7 +323,7 @@ def test_stereo_text_matches_the_data():
                  f'{_lo_hi(r["fx"][2] for r in dots)} px on the eight dot-centre boards against {_lo_hi(r["fx"][2] for r in corners)} px on the three corner boards',
                  f'the groups overlap: {_lo_hi(r["fx"][0] for r in dots)} px against {_lo_hi(r["fx"][0] for r in corners)} px',
                  "Recording days, stereo camera:** size-coded dots 12×7 on 2026-12-28, the 3 hollow-coded boards on 2026-12-31 and the other 7 boards on 2027-01-01",
-                 f'Seven 360° rows and six stereo rows were recorded again on 2027-01-01',
+                 'Seven 360° rows were recorded again, on 2027-01-01 and 2027-01-02, and six stereo rows on 2027-01-01',
                  "six rows are second takes, recorded on 2027-01-01 so that the recordings can be published: the AprilGrid, the ChArUco board, "
                  "the chessboard, both circle grids and the size-coded dots 20×11",
                  f'Looper Insight 9](/devices/looper-insight9/), {len(rows)} recordings'):
@@ -330,7 +333,7 @@ def test_stereo_text_matches_the_data():
     from datetime import date
     gap = lambda r: (date.fromisoformat("2027-01-01") - date.fromisoformat(r["date"])).days
     assert {gap(r) for r in hol} == {1} and gap(c12) == 4 and gap(rep) == 2            # "one day earlier", "four days earlier"; the repeat is one day before its row
-    assert all(len({r["date"] for r in s["rows"]}) == 3 for s in _page()[:2])          # "from three days", "three recording days" on each camera
+    assert [len({r["date"] for r in s["rows"]}) for s in _page()[:2]] == [3, 4]         # "from three days"; "three for the stereo camera and four for the 360° camera"
     assert all(base["min"] <= r["baseline_mm"] <= base["max"] for r in others)          # "inside that range"
     assert all(tga["min"] <= r["t_ga_ms"] <= tga["max"] for r in hol) and c12["t_ga_ms"] < tga["min"]   # hollow inside, 12×7 below
     assert [r["board"] for r in above] == ["coded12x7", "hollow15x8", "hollow20x11"] and hol[0]["fx"][0] <= fx0["max"]   # "three of them"
@@ -364,9 +367,8 @@ def test_360_text_matches_the_data():
     assert (f"The eight coded boards read {_lo_hi(ro(coded))} ms,  a span of {_span(ro(coded))} ms. The three boards "
             f"without a code read {_lo_hi(ro(plain))} ms; the circle grid is the lowest.").replace("  ", " ") in flat
     assert min(ro(plain)) == min(row["dot"]["readout_ms"])
-    h15, h20, c12, c15, dot = row["hollow15x8"], row["hollow20x11"], row["coded12x7"], row["coded15x8"], row["dot"]
-    high = [r for r in rows if r["t_ga_ms"] > 1.5]                   # the two groups of t_ga
-    low = [r for r in rows if r["t_ga_ms"] <= 1.5]
+    c12, c15, dot = row["coded12x7"], row["coded15x8"], row["dot"]
+    tga = [r["t_ga_ms"] for r in rows]
     days = {d: sum(r["date"] == d for r in rows) for d in sorted({r["date"] for r in rows})}
     i9_all_b = _span(r["baseline_mm"] for r in _page()[0]["rows"])
     for want in (f'lenses is {_lo_hi(dist(coded))} mm ({_span(dist(coded))} mm apart)',
@@ -383,28 +385,29 @@ def test_360_text_matches_the_data():
                  f'Their RMS errors are {_list(r["rms_px"] for r in plain)} px',
                  f'its RMS error is {two(c15["rms_px"])} px, {two(c15["cam_rms_px"][0])} px on the first lens and {two(c15["cam_rms_px"][1])} px on the second, '
                  f'with a median of {two(c15["median_px"])} px',
-                 f'Hollow-coded dots 20×11 has large errors on the second lens:** its RMS error is {two(h20["rms_px"])} px, {two(h20["cam_rms_px"][0])} px on the '
-                 f'first lens and {two(h20["cam_rms_px"][1])} px on the second, with a median of {two(h20["median_px"])} px',
                  f'size-coded dots 12×7 reads {two(c12["cam_rms_px"][0])} px on the first lens and {two(c12["cam_rms_px"][1])} px on the second, '
                  f'the circle grid {two(dot["cam_rms_px"][0])} and {two(dot["cam_rms_px"][1])} px',
-                 f'it is {_lo_hi(r["t_ga_ms"] for r in low)} ms in {len(low)} rows and {_lo_hi(r["t_ga_ms"] for r in high)} ms in {len(high)} rows: '
-                 f'the chessboard and the hollow-coded dots 15×8 and 20×11',
-                 "later on 2027-01-01 than the other five rows of that date",
+                 f'The [gyro–accel time offset](/why/tga/) $t_{{ga}}$ is {_lo_hi(tga)} ms over all {len(rows)} boards',
+                 f'$t_{{ga}}$ is {_lo_hi(tga)} ms over all {len(rows)} boards, a span of {_span(tga)} ms',
                  "Recording days, 360° camera:** " + ", ".join(f"{n} {'boards ' if i == 0 else ''}on {d}" for i, (d, n) in enumerate(days.items())).replace(
-                     ", 8 on 2027-01-01", " and 8 on 2027-01-01"),
-                 "Seven rows of this table are second takes, all recorded on 2027-01-01.",
+                     ", 3 on 2027-01-02", " and 3 on 2027-01-02"),
+                 "Seven rows of the 360° table are later takes: four recorded on 2027-01-01 and three on 2027-01-02.",
                  f'Insta360 X6](/devices/insta360-x6/), {len(rows)} recordings'):
         assert want in flat, want
     assert min(fx(plain)) > max(fx(coded)) and max(dist(plain)) < min(dist(coded))       # why the page says they read off
-    new = [r["board"] for r in rows if r["date"] == "2027-01-01"]
-    assert new == ["aprilgrid", "chessboard", "dot", "dot_big", "coded12x7", "coded15x8", "hollow15x8", "hollow20x11"]   # seven second takes and one first take (size-coded 15×8)
-    assert len([b for b in new if b != "coded15x8"]) == 7                              # "Seven 360° rows ... were recorded again"
-    # the three rows with the high t_ga are the three takes of the later sitting of that day, which have their own run folders
-    assert [r["board"] for r in high] == [b for b in IDS if "/x6e_" in B.SETS["x6"]["runs"][b][0]] == ["chessboard", "hollow15x8", "hollow20x11"]
-    assert len([b for b in new if b not in {r["board"] for r in high}]) == 5 and max(r["t_ga_ms"] for r in low) < 1 < 2 < min(r["t_ga_ms"] for r in high)
+    new, third = ([r["board"] for r in rows if r["date"] == d] for d in ("2027-01-01", "2027-01-02"))
+    assert new == ["aprilgrid", "dot", "dot_big", "coded12x7", "coded15x8"]            # four second takes and one first take (size-coded 15×8)
+    assert third == ["chessboard", "hollow15x8", "hollow20x11"] == [r["board"] for r in x6["repeats"]]
+    assert max(tga) < 1 < 2 < min(r["t_ga_ms"] for r in x6["repeats"])                 # every row in one accelerometer state, the earlier takes in the other
+    pairs = [(row[r["board"]], r) for r in x6["repeats"]]
+    for now, old in pairs:                                                             # the table of "The same board twice"
+        assert (f'| {now["label"]} | {two(now["baseline_mm"])} and {two(old["baseline_mm"])} | {two(now["fx"][0])} and {two(old["fx"][0])} '
+                f'| {two(now["t_ga_ms"])} and {two(old["t_ga_ms"])} |') in flat, now["board"]
+    moved = [round(now["baseline_mm"] - old["baseline_mm"], 2) for now, old in pairs]
+    assert f'differs by {_lo_hi(map(abs, moved))} mm between the two takes' in flat and [m < 0 for m in moved] == [True, True, False]
+    assert f'focal length by {_lo_hi(abs(now["fx"][0] - old["fx"][0]) for now, old in pairs)} px' in flat
     uneven = [r["board"] for r in rows if max(r["cam_rms_px"]) > 1.5 * min(r["cam_rms_px"])]
-    assert uneven == ["dot", "coded12x7", "coded15x8", "hollow20x11"]                    # "Four 360° rows hold a few large errors"; hollow 15×8 is even now
-    assert max(h15["cam_rms_px"]) < 1.1 * min(h15["cam_rms_px"]) and h20["cam_rms_px"][1] > 4 * h20["cam_rms_px"][0] and h20["rms_px"] > 5 * h20["median_px"]
+    assert uneven == ["dot", "coded12x7", "coded15x8"]                                   # "Three 360° rows hold a few large errors"
     assert c15["rms_px"] == max(r["rms_px"] for r in rows) > 5 * c15["median_px"] and max(c15["cam_rms_px"]) <= B.MAX_RMS_PX   # solved by the rule, error in a few points
     # the page's own honesty lines, the neutral notes on the rows recorded again, and words it must not use
     for line in ("Each board is one recording, so the differences between boards include the scatter between takes.",
@@ -413,7 +416,6 @@ def test_360_text_matches_the_data():
                  "in its first take a second copy of the board was in view. The row is a take with one copy in view, and it still reads off",
                  "**Hollow-coded dots 15×8 and 20×11:** recorded again so that the recordings can be published.",
                  "the seven takes recorded again have no second copy in view",
-                 "We have not checked whether they are wrongly read dots.",
                  "found only when the whole board is in view", "never reach the image edge of a fisheye lens",
                  "The hollow-coded boards are not shown to be more accurate than the other boards.",
                  "The recordings are not on the Hub."):
