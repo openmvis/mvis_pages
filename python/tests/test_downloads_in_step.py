@@ -105,3 +105,10 @@ def test_no_page_and_no_list_names_a_recording_at_its_old_path():
     texts = {p: p.read_text(encoding="utf-8") for p in [*DOCS.rglob("*.mdx"), *DATA.glob("public_*.yaml"), SITE / "public/llms.txt"]}
     assert not {p.name: is_old(t) for p, t in texts.items() if is_old(t)}
     assert not is_old("\n".join(PATHS))
+
+
+def test_every_include_takes_one_pattern():
+    """hf reads a second pattern after one --include as a file name and then ignores every --include: no recording comes."""
+    two = re.compile(r'--(?:include|exclude)[ =]"[^"]*"\s+"')
+    assert two.search('--include "a/*.bag" "a/b.yaml"') and not two.search('--include "a/*.bag" \\\n  --include "a/b.yaml"')
+    assert [p.name for p in DOCS.rglob("*.mdx") if two.search(p.read_text(encoding="utf-8"))] == []

@@ -57,7 +57,8 @@ mvis datasets download --dataset vi_sensor_rigs_5imus_full         # all 7 full 
 ```bash
 # with the Hugging Face CLI: the 7 lite recordings and the board file
 hf download calibench-vi/datasets --repo-type dataset \
-  --include "virig-5imus-4cams/5imus_4cams_??_lite.bag*" "virig-5imus-4cams/april.yaml" \
+  --include "virig-5imus-4cams/5imus_4cams_??_lite.bag*" \
+  --include "virig-5imus-4cams/april.yaml" \
   --local-dir ./calibench
 ```
 
