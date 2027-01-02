@@ -1,0 +1,171 @@
+---
+import { renderMath, renderPlain } from '../scripts/math.js';
+
+const pipeCap = 'Inverse correction order inside the solver: accelerometer samples are corrected first to obtain ${}^{I}\\mathbf{a}$, which then feeds the gyroscope g-sensitivity term $\\mathbf{T}_g\\,{}^{I}\\mathbf{a}$ before multiplying by $\\mathbf{D}_w$.';
+const convCap = 'All three conventions parameterize the same $24$ intrinsic degrees of freedom ($\\mathbf{D}_w$, $\\mathbf{D}_a$, $\\mathbf{T}_g$, and inter-triad rotation). <code>calyx</code> folds the triad rotation into a full $3\\times 3$ matrix $\\mathbf{D}_w$, keeping solver updates purely additive and recovering ${}^{I}_{w}\\mathbf{R}\\,\\mathbf{U}_w$ afterward via QR decomposition.';
+
+const convs = [
+  {
+    name: 'calyx (default)',
+    frame: '$\\{I\\} = \\{a\\}$',
+    dwLabel: 'Full $3\\times 3$ ($9$)',
+    daLabel: 'Upper-tri ($6$)',
+    rot: 'Rotation folded into $\\mathbf{D}_w$',
+    total: '$9 + 6 + 9\\ (\\mathbf{T}_g) = 24$',
+    lead: true,
+    dwPat: 'full',
+    daPat: 'upper',
+  },
+  {
+    name: 'kalibr',
+    frame: '$\\{I\\} = \\{a\\}$',
+    dwLabel: 'Lower-tri ($6$)',
+    daLabel: 'Lower-tri ($6$)',
+    rot: 'Free ${}^{I}_{w}\\mathbf{R}$ ($3$)',
+    total: '$6 + 6 + 9 + 3 = 24$',
+    lead: false,
+    dwPat: 'lower',
+    daPat: 'lower',
+  },
+  {
+    name: 'rpng',
+    frame: '$\\{I\\} = \\{w\\}$',
+    dwLabel: 'Upper-tri ($6$)',
+    daLabel: 'Upper-tri ($6$)',
+    rot: 'Free ${}^{I}_{a}\\mathbf{R}$ ($3$)',
+    total: '$6 + 6 + 9 + 3 = 24$',
+    lead: false,
+    dwPat: 'upper',
+    daPat: 'upper',
+  },
+];
+
+const cells = (pat: string) => [
+  [0, 0], [0, 1], [0, 2],
+  [1, 0], [1, 1], [1, 2],
+  [2, 0], [2, 1], [2, 2],
+].map(([r, c]) => ({
+  r,
+  c,
+  on: pat === 'full' || (pat === 'upper' && c >= r) || (pat === 'lower' && c <= r),
+}));
+---
+<div class="mit not-content">
+  <figure class="mit-panel">
+    <div class="mit-head">Inverse correction flow (per sample)</div>
+    <div class="mit-pipe">
+      <div class="mit-row">
+        <div class="mit-box">
+          <span class="mit-tag">Raw accel</span>
+          <span class="mit-math" set:html={renderPlain('$\\mathbf{a}_m - \\mathbf{b}_a$')} />
+        </div>
+        <span class="mit-arr" aria-hidden="true">→</span>
+        <div class="mit-box mit-mvis">
+          <span class="mit-tag">Scale + align</span>
+          <span class="mit-math" set:html={renderPlain('${}^{I}_{a}\\mathbf{R}\\,\\mathbf{D}_a$')} />
+        </div>
+        <span class="mit-arr" aria-hidden="true">→</span>
+        <div class="mit-box mit-out">
+          <span class="mit-tag">Specific force</span>
+          <span class="mit-math" set:html={renderPlain('${}^{I}\\mathbf{a}$')} />
+        </div>
+      </div>
+      <div class="mit-feed" aria-hidden="true">
+        <span class="mit-feed-txt" set:html={renderPlain('feeds g-sensitivity $-\\mathbf{T}_g\\,{}^{I}\\mathbf{a}$ ↓')} />
+      </div>
+      <div class="mit-row">
+        <div class="mit-box">
+          <span class="mit-tag">Raw gyro</span>
+          <span class="mit-math" set:html={renderPlain('$\\boldsymbol{\\omega}_m - \\mathbf{b}_g - \\mathbf{T}_g\\,{}^{I}\\mathbf{a}$')} />
+        </div>
+        <span class="mit-arr" aria-hidden="true">→</span>
+        <div class="mit-box mit-mvis">
+          <span class="mit-tag">Scale + align</span>
+          <span class="mit-math" set:html={renderPlain('${}^{I}_{w}\\mathbf{R}\\,\\mathbf{D}_w$')} />
+        </div>
+        <span class="mit-arr" aria-hidden="true">→</span>
+        <div class="mit-box mit-out">
+          <span class="mit-tag">Angular rate</span>
+          <span class="mit-math" set:html={renderPlain('${}^{I}\\boldsymbol{\\omega}$')} />
+        </div>
+      </div>
+    </div>
+    <figcaption set:html={renderPlain(pipeCap)} />
+  </figure>
+
+  <figure class="mit-panel">
+    <div class="mit-head">Triad gauge &amp; matrix structure across the three conventions</div>
+    <div class="mit-convs">
+      {convs.map((cv) => (
+        <div class={cv.lead ? 'mit-cv mit-cv-lead' : 'mit-cv'}>
+          <div class="mit-cv-top">
+            <span class="mit-cv-name">{cv.name}</span>
+            <span class="mit-cv-frame" set:html={renderPlain(cv.frame)} />
+          </div>
+          <div class="mit-mats">
+            <div class="mit-mat-wrap">
+              <svg viewBox="0 0 42 42" class="mit-mat" aria-hidden="true">
+                {cells(cv.dwPat).map((k) => (
+                  <rect x={2 + k.c * 13} y={2 + k.r * 13} width="11" height="11" rx="2" class={k.on ? 'mit-on-w' : 'mit-off'} />
+                ))}
+              </svg>
+              <span class="mit-mat-cap" set:html={renderPlain('$\\mathbf{D}_w$')} />
+              <span class="mit-mat-sub" set:html={renderPlain(cv.dwLabel)} />
+            </div>
+            <div class="mit-mat-wrap">
+              <svg viewBox="0 0 42 42" class="mit-mat" aria-hidden="true">
+                {cells(cv.daPat).map((k) => (
+                  <rect x={2 + k.c * 13} y={2 + k.r * 13} width="11" height="11" rx="2" class={k.on ? 'mit-on-a' : 'mit-off'} />
+                ))}
+              </svg>
+              <span class="mit-mat-cap" set:html={renderPlain('$\\mathbf{D}_a$')} />
+              <span class="mit-mat-sub" set:html={renderPlain(cv.daLabel)} />
+            </div>
+          </div>
+          <span class="mit-cv-rot" set:html={renderPlain(cv.rot)} />
+          <span class="mit-cv-tot" set:html={renderPlain(cv.total)} />
+        </div>
+      ))}
+    </div>
+    <figcaption set:html={renderMath(convCap)} />
+  </figure>
+</div>
+
+<style>
+  .mit { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin: 1rem 0 1.4rem; }
+  .mit-panel { margin: 0; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+  .mit-head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rp-mut); }
+  .mit-panel figcaption { font-size: 0.82rem; line-height: 1.46; color: var(--sl-color-gray-2); }
+  .mit-pipe { display: flex; flex-direction: column; gap: 0.35rem; }
+  .mit-row { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .mit-box { flex: 1 1 6.5rem; min-width: 0; display: flex; flex-direction: column; gap: 0.08rem; padding: 0.45rem 0.6rem; border-radius: 0.5rem; border: 1px solid var(--rp-line); background: var(--sl-color-gray-6); }
+  .mit-mvis { border-color: var(--rp-mvis); background: color-mix(in srgb, var(--rp-mvis) 10%, var(--sl-color-bg)); }
+  .mit-out { border-color: var(--rp-basalt); background: color-mix(in srgb, var(--rp-basalt) 9%, var(--sl-color-bg)); }
+  .mit-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--rp-mut); }
+  .mit-math { font-size: 0.84rem; line-height: 1.5; color: var(--rp-ink); }
+  .mit-arr { color: var(--rp-mut); font-weight: 700; flex: none; }
+  .mit-feed { display: flex; justify-content: center; }
+  .mit-feed-txt { font-size: 0.76rem; color: var(--rp-kalibr); font-weight: 600; }
+  .mit-convs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  @media (max-width: 38rem) {
+    .mit-convs { grid-template-columns: 1fr; }
+    .mit-row { flex-direction: column; align-items: stretch; }
+    .mit-box { flex: none; }
+    .mit-arr { align-self: center; transform: rotate(90deg); }
+  }
+  .mit-cv { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.7rem 0.6rem; border: 1px solid var(--rp-line); border-radius: 0.55rem; background: var(--sl-color-gray-6); }
+  .mit-cv-lead { border-color: var(--rp-mvis); background: color-mix(in srgb, var(--rp-mvis) 8%, var(--sl-color-bg)); }
+  .mit-cv-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.2rem 0.45rem; }
+  .mit-cv-name { font-size: 0.86rem; font-weight: 700; color: var(--rp-ink); }
+  .mit-cv-frame { font-size: 0.76rem; color: var(--rp-mut); }
+  .mit-mats { display: flex; gap: 0.85rem; align-items: flex-start; margin: 0.1rem 0; }
+  .mit-mat-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.12rem; }
+  .mit-mat { width: 2.7rem; height: 2.7rem; display: block; }
+  .mit-on-w { fill: var(--rp-mvis); }
+  .mit-on-a { fill: var(--rp-basalt); }
+  .mit-off { fill: var(--sl-color-bg); stroke: var(--rp-line); stroke-width: 1; }
+  .mit-mat-cap { font-size: 0.78rem; color: var(--rp-ink); font-weight: 600; }
+  .mit-mat-sub { font-size: 0.7rem; color: var(--rp-mut); text-align: center; }
+  .mit-cv-rot { font-size: 0.77rem; color: var(--sl-color-gray-2); text-align: center; }
+  .mit-cv-tot { font-size: 0.73rem; color: var(--sl-color-accent-high); font-weight: 600; text-align: center; }
+</style>

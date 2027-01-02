@@ -1,137 +1,132 @@
 ---
 title: Camera–IMU calibration math
-description: The cost the camera–IMU solve minimises, the reprojection factor with time offset and rolling-shutter row time, and how each corner's pose comes from the IMU.
+description: "Joint spatiotemporal camera–IMU calibration formulated as a sparse factor graph: MAP cost, rolling-shutter reprojection with raw-IMU corner propagation, and discrete ACI3 preintegration."
 pageType: concept
 ---
 
-Use this page to see what the camera–IMU solve minimises and how a board corner
-ties the cameras to the IMU trajectory. The two IMU factors have their own pages:
+import MathCostOverview from '../../../components/MathCostOverview.astro';
+import MathCornerTimePose from '../../../components/MathCornerTimePose.astro';
+import MathReprojChain from '../../../components/MathReprojChain.astro';
+import MathParadigmCompare from '../../../components/MathParadigmCompare.astro';
 
-- **[Base IMU factor](/concepts/camera-imu-math/base-imu/):** links consecutive
-  states of the base IMU. Its intrinsics, biases and $t_{ga}$ sit inside it.
-- **[Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/):** each extra IMU
-  sees the same motion through its own extrinsic, time offset and intrinsics.
-
-A **factor** is one term of the cost. A **residual** is the error one factor
-measures. The **base IMU** is the first IMU in the config; its clock is the
-reference clock, and the trajectory is its pose over time. Symbols follow
+Calibrating a visual–inertial rig means solving for spatial extrinsics, clock
+offsets, rolling-shutter readout, camera lenses, and IMU intrinsics together in
+one consistent physical model. This three-part math reference presents the
+formulation of OpenMVIS, following [Yang, Geneva, and Huang (IJRR 2024)](/about/contributors/#citing-mvis)
+and [ACI2 (ICRA 2020)](/about/contributors/#citing-aci2). Symbols follow
 [Notation & glossary](/concepts/notation/).
 
-## The cost
+- **This page (Overview):** the joint MAP cost, the rolling-shutter reprojection
+  factor with raw-IMU pose propagation, and why MVIS uses discrete states with
+  ACI3 preintegration.
+- **[Base IMU factor](/concepts/camera-imu-math/base-imu/):** inverse IMU
+  intrinsic correction, ACI3 preintegration with first-order intrinsic and
+  $t_{ga}$ Jacobians, and the $15$-row inertial residual.
+- **[Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/):** rigid-body
+  pose mapping onto the shared base trajectory, lever-arm observability,
+  gyro-to-gyro initialisation, and gyro-only mode.
 
-The solve finds the one set of values that makes every measurement fit best,
-given the priors. It minimises:
+<span id="the-cost"></span>
+
+## 1. The joint calibration problem
+
+Choose one **base IMU** $\{I\}$ as both the trajectory body frame and the
+reference clock $t_I$, and place a stationary calibration board $\{B\}$ in a
+gravity-aligned global frame $\{G\}$. Because spatial extrinsics, clock shifts,
+and IMU scale errors all act through the same 6-DoF motion, solving them
+sequentially leaves errors in one block for another block to absorb.
+
+MVIS therefore stacks the discrete base-IMU trajectory states
+(${}^{G}_{I_k}\mathbf{T}$, ${}^{G}\mathbf{v}_{I_k}$, $\mathbf{b}_{g,k}$,
+$\mathbf{b}_{a,k}$), the stationary board pose ${}^{G}_{B}\mathbf{T}$ (plus
+optional board heights $h_m$), and all active camera and IMU calibration
+parameters into one state vector $\mathbf{x}$, and minimises the joint
+maximum-a-posteriori (MAP) cost:
 
 $$
 \min_{\mathbf{x}}\;
-\sum_{i,f}\rho\!\left(\big\|\mathbf{r}_{\text{cam}}^{i,f}\big\|^2_{\sigma_{px}}\right)
+\sum_{i,f}\big\|\mathbf{r}_{\text{cam}}^{i,f}\big\|^2_{\boldsymbol{\Sigma}_{\text{cam}}}
 +\sum_{k}\big\|\mathbf{r}_{\text{imu}}^{k}\big\|^2_{\mathbf{P}_k}
 +\sum_{j,k}\big\|\mathbf{r}_{\text{aux}}^{j,k}\big\|^2_{\mathbf{P}_{j,k}}
 +\sum_{p}\big\|\mathbf{r}_{\text{prior}}^{p}\big\|^2_{\boldsymbol{\Sigma}_p}
 $$
 
-- **$\mathbf{x}$:** everything solved: the IMU states, the board pose, and every
-  calibration value. The full list is on [Calibration graph](/concepts/calibration-graph/).
-- **$i, f$:** camera, frame. **$m$:** a board corner.
-- **$\mathbf{r}_{\text{cam}}^{i,f}$:** the residuals of all corners $m$ of frame $f$
-  in camera $i$, stacked into one vector (2 rows per corner).
-- **$k$:** an interval between two IMU states. **$j$:** an auxiliary IMU.
-- **$\rho$:** the Huber loss. It acts on a frame's stacked residual, not on single
-  corners: past a whitened norm of 2 (2 px at $\sigma_{px}$ = 1 px) the error grows
-  linearly instead of quadratically, so a frame with a large total error is
-  down-weighted as a whole (`solve.huber_px`, default 2.0).
-- **$\|\mathbf{r}\|^2_{\boldsymbol\Sigma} = \mathbf{r}^\top\boldsymbol\Sigma^{-1}\mathbf{r}$:**
-  the squared error weighted by its covariance. Pixels use $\sigma_{px}$ = 1 px
-  (`solve.sigma_px`). The IMU terms use $\mathbf{P}$, the covariance the
-  integration propagates from the IMU noise densities.
+<MathCostOverview />
 
-The solver is Levenberg–Marquardt (a damped Gauss–Newton method) with analytic
-Jacobians (the derivatives of each residual with respect to each variable).
+- **Indices:** $i$ indexes cameras, $f$ frames, $m$ board corners, $k$
+  base-IMU state intervals, and $j$ auxiliary IMUs.
+- **Weighting:** $\|\mathbf{r}\|^2_{\boldsymbol{\Sigma}} = \mathbf{r}^\top\boldsymbol{\Sigma}^{-1}\mathbf{r}$
+  weights visual residuals by the pixel measurement covariance
+  $\boldsymbol{\Sigma}_{\text{cam}}$, inertial residuals by the propagated
+  preintegration covariances $\mathbf{P}_k$ and $\mathbf{P}_{j,k}$, and prior
+  residuals by their prior covariances $\boldsymbol{\Sigma}_p$.
+- **Optimiser:** damped Gauss–Newton (Levenberg–Marquardt) with analytic
+  Jacobians for every variable block; see [Calibration graph](/concepts/calibration-graph/)
+  for the full variable inventory and solver stages.
 
-## The reprojection factor
+<span id="the-reprojection-factor"></span>
 
-The reprojection factor asks: given the current estimate, where should board
-corner $m$ appear in the image, and how far is that from where it was detected?
+## 2. The reprojection factor
 
-### When was the corner captured?
+The reprojection factor ties asynchronous camera observations to the discrete
+IMU trajectory in four steps: map each corner's timestamp onto the base-IMU
+clock, propagate the anchor IMU pose to that exact instant, project the board
+landmark into the image, and differentiate with respect to timing and geometry.
 
-A frame carries one stamp $t_C$ on the camera clock. Two things move the real
-capture time of each corner:
+### Corner capture time
 
-- **Time offset $t_{d,i}$:** the camera clock runs offset from the base-IMU clock.
-- **Rolling shutter:** a rolling-shutter camera exposes its rows one after
-  another. The whole frame takes the readout time $t_{r,i}$. A corner on row
-  $v_m$ of an image $H$ rows high is captured later than the first row.
+A frame carries one driver timestamp $t_C$ on the camera clock. Shifting onto
+the base-IMU clock by $t_{d,i}$ and accounting for line-by-line rolling-shutter
+readout $t_{r,i}$ across an image of height $H$ gives the capture instant of a
+corner detected on row $v_m$:
 
 $$
-t_m = t_C + t_{d,i} + \eta(v_m)\, t_{r,i},
-\qquad
-\eta(v_m) = \frac{v_m}{H}
+t_m = t_C + t_{d,i} + \eta(v_m)\, t_{r,i}
 $$
 
-$\eta(v)$ is the row factor of [Notation](/concepts/notation/). $\eta(v_m) = v_m/H$
-is for a stamp at the top row, the default. With `camera_input.rolling_mode: 1`
-(stamp at the middle row) $\eta(v_m) = v_m/H - 0.5$; with
-`camera_input.rolling_mode: 2` (stamp at the bottom row) $\eta(v_m) = v_m/H - 1$.
-The table is in [Camera model](/concepts/camera-model/#rolling-shutter). The readout $t_{r,i}$ is solved only for a
-rolling-shutter camera with `estimate.camera.tr: true` (off by default). Otherwise
-the camera is treated as global shutter and $t_{r,i}$ is held at 0.
+The row factor $\eta(v_m)$ depends on which row the frame timestamp marks
+(see [Camera model](/concepts/camera-model/#rolling-shutter)):
+$\eta(v_m) = v_m/H$ for top-row stamps, $v_m/H - 0.5$ for mid-row stamps, and
+$v_m/H - 1$ for bottom-row stamps. For global-shutter cameras, $t_{r,i} = 0$.
 
-### Where was the IMU at that time?
+<span id="where-was-the-imu-at-that-time"></span>
 
-The IMU states sit at discrete times $t_k$ (30 Hz by default, `solve.state_hz`).
-A corner's capture time $t_m$ almost never lands on one. MVIS gets the pose at
-$t_m$ from the IMU itself. This is `solve.vision_pose: imu`, the default.
+### Corner pose via raw-IMU propagation
 
-Take the state $k$ at or just before the frame (the **anchor**). Integrate the
-raw base-IMU samples from $t_k$ over the signed interval $\Delta_m = t_m - t_k$:
+Base-IMU states sit at discrete intervals (typically $30$ Hz), so $t_m$ almost
+never lands on a state timestamp—and on a rolling-shutter camera, every row in
+one frame queries a different $t_m$.
+
+Rather than interpolating linearly between two states—which introduces
+additional pose error under fast motion—MVIS propagates the nearest **anchor
+state** $k$ across the signed offset $\Delta t_m = t_m - t_k$ using the
+corrected high-rate base-IMU readings:
 
 $$
 {}^{G}_{I}\mathbf{R}(t_m) = {}^{G}_{I_k}\mathbf{R}\;\Delta\mathbf{R}_m
 $$
 
 $$
-{}^{G}\mathbf{p}_{I}(t_m) = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta_m
-+ \tfrac12\,{}^{G}\mathbf{g}\,\Delta_m^2 + {}^{G}_{I_k}\mathbf{R}\;\Delta\mathbf{p}_m
+{}^{G}\mathbf{p}_{I}(t_m) = {}^{G}\mathbf{p}_{I_k} + {}^{G}\mathbf{v}_{I_k}\,\Delta t_m
++ \tfrac12\,{}^{G}\mathbf{g}\,\Delta t_m^2 + {}^{G}_{I_k}\mathbf{R}\;\Delta\mathbf{p}_m
 $$
 
-- **$\Delta\mathbf{R}_m$, $\Delta\mathbf{p}_m$:** the rotation and position change
-  integrated from the IMU readings over $\Delta_m$, in the anchor's frame. They
-  use the **corrected** readings: current biases, $\mathbf{D}_w$, $\mathbf{D}_a$,
-  $\mathbf{T}_g$ and $t_{ga}$ (see [Base IMU factor](/concepts/camera-imu-math/base-imu/#corrected-readings)).
-- **${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top\ \mathrm{m/s^2}$:** gravity in the global frame,
-  which is gravity-aligned. $g$ comes from the config's `gravity:` or `site:`, and is
-  9.81 when neither is set (see [Local gravity](/reference/local-gravity/)).
-- **A negative $\Delta_m$** is integrated backwards in time. The window follows
-  the current $t_{d,i}$ and $t_{r,i}$, so it moves as they change.
+Here $\Delta\mathbf{R}_m$ and $\Delta\mathbf{p}_m$ integrate the same bias- and
+intrinsic-corrected base-IMU readings used in the
+[Base IMU factor](/concepts/camera-imu-math/base-imu/#corrected-readings)
+(integrating backwards when $\Delta t_m < 0$), and
+${}^{G}\mathbf{g} = [0,\ 0,\ -g]^\top\ \mathrm{m/s^2}$ is gravity in $\{G\}$
+([Local gravity](/reference/local-gravity/)).
 
-The corner pose therefore follows the measured motion between states (for
-example 200 Hz IMU samples between 30 Hz states). There is no interpolation
-error for the calibration values to absorb. The IMU velocity and intrinsics enter
-the reprojection factor too, so the gyro scale is fitted by the camera and the
-IMU terms together.
+<MathCornerTimePose />
 
-To save time the factor integrates once and corrects the result to first order
-as the estimate moves (`solve.vision_imu_linearized`, default on). It integrates
-again when a capture time has moved more than 1 ms.
+### Projection and residual
 
-:::note[The older model: interpolation]
-`solve.vision_pose: interp` places the corner on the straight path between the
-two neighbouring states. With $\lambda = (t_m - t_k)/(t_{k+1} - t_k)$:
-
-$$
-{}^{G}_{I}\mathbf{R}(t_m) = {}^{G}_{I_k}\mathbf{R}\,\mathrm{Exp}\!\big(\lambda\,\mathrm{Log}({}^{G}_{I_k}\mathbf{R}^\top\,{}^{G}_{I_{k+1}}\mathbf{R})\big),
-\qquad
-{}^{G}\mathbf{p}_{I}(t_m) = (1-\lambda)\,{}^{G}\mathbf{p}_{I_k} + \lambda\,{}^{G}\mathbf{p}_{I_{k+1}}
-$$
-
-Its error grows with angular acceleration times the state spacing squared. On
-fast motion the time offsets, gyro scale and lever arm absorb it.
-:::
-
-### Project and compare
-
-With the IMU pose at $t_m$, chain the transforms from the board to the camera:
+Chaining the stationary board pose, the IMU pose at $t_m$, and the camera
+extrinsic maps board corner ${}^{B}\mathbf{p}_m$ (with optional out-of-plane
+board warp height $h_m$ along $\mathbf{e}_z$; see
+[Why calibrate the board shape](/why/board-shape/)) into camera $\{C_i\}$ and
+onto the image plane:
 
 $$
 {}^{C_i}\mathbf{p}_m =
@@ -144,74 +139,75 @@ $$
 \Pi\big({}^{C_i}\mathbf{p}_m;\ \mathbf{f}_i,\ \mathbf{d}_i\big) - \mathbf{z}_{i,m}
 $$
 
-- **${}^{B}\mathbf{p}_m$:** the corner's position on the board, from the board
-  config.
-- **$h_m$:** the corner's height off the flat board, along the board normal
-  $\mathbf{e}_z$. It is 0 unless `estimate.board_points: true`
-  ([Why calibrate the board shape](/why/board-shape/)).
-- **${}^{G}_{B}\mathbf{T}$:** the board pose. The board stays still, so it is one
-  pose for the whole recording.
-- **$\Pi$:** the camera model, with intrinsics $\mathbf{f}_i$ and
-  distortion $\mathbf{d}_i$ ([Camera model](/concepts/camera-model/)).
-- **$\mathbf{z}_{i,m}$:** the detected pixel.
+<MathReprojChain />
 
-One factor holds all corners of one frame. It touches the anchor pose, the
-anchor velocity and biases, the board pose, the camera's calibration
-(${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, $\mathbf{f}_i$, $\mathbf{d}_i$),
-the IMU intrinsics, $t_{ga}$, and the board heights when they are solved.
+One factor bundles all corners of frame $f$ in camera $i$, connecting the
+anchor state, board pose, camera parameters (${}^{I}_{C_i}\mathbf{T}$,
+$t_{d,i}$, $t_{r,i}$, $\mathbf{f}_i$, $\mathbf{d}_i$), base-IMU intrinsics
+$\mathbf{x}_{in}$, $t_{ga}$, and board heights $h_m$.
 
-### How the time offsets get their gradient
+### Exact temporal derivatives
 
-The time offsets have a derivative because the pose depends on the capture time:
+Because $t_{d,i}$ and $t_{r,i}$ enter the residual only through the queried
+instant $t_m$, differentiating the rigid-body pose along the trajectory yields
+exact kinematic gradients:
 
 $$
-\frac{\partial\,{}^{G}_{I}\mathbf{T}(t_m)}{\partial t_{d,i}} \;\propto\;
-\begin{bmatrix} {}^{I}\boldsymbol{\omega}(t_m) \\ {}^{G}\mathbf{v}_{I}(t_m) \end{bmatrix},
+\frac{\partial\,{}^{G}_{I}\mathbf{R}(t_m)}{\partial t_{d,i}} = {}^{G}_{I}\mathbf{R}(t_m)\,\big({}^{I}\boldsymbol{\omega}(t_m)\big)^\wedge,
 \qquad
-\frac{\partial\,\mathbf{r}_{\text{cam}}}{\partial t_{r,i}} = \eta(v_m)\,\frac{\partial\,\mathbf{r}_{\text{cam}}}{\partial t_{d,i}}
+\frac{\partial\,{}^{G}\mathbf{p}_{I}(t_m)}{\partial t_{d,i}} = {}^{G}\mathbf{v}_{I}(t_m)
 $$
 
-So $t_{d,i}$ is seen only while the rig turns or moves, and $t_{r,i}$ only when
-corners on different rows move differently. [Observability](/concepts/observability/)
-works this through.
+$$
+\frac{\partial\,\mathbf{r}_{\text{cam}}^{i,f,m}}{\partial t_{r,i}} =
+\eta(v_m)\,\frac{\partial\,\mathbf{r}_{\text{cam}}^{i,f,m}}{\partial t_{d,i}}
+$$
 
-## Why calibration sits inside the factors
+Two observability consequences follow immediately:
 
-One could integrate the IMU with fixed values and correct the result later. The
-solver could not move those values then: the correction has no derivative with
-respect to them.
+- **Motion and speed reversals unlock $t_{d,i}$:** at rest, both derivatives
+  vanish; under constant velocity, a constant time shift mimics a fixed
+  extrinsic offset and becomes indistinguishable from ${}^{I}_{C_i}\mathbf{T}$.
+- **Row diversity separates $t_{r,i}$ from $t_{d,i}$:** if corners occupy only
+  a narrow horizontal band, $\eta(v_m)$ is nearly constant across the frame and
+  the $t_{r,i}$ and $t_{d,i}$ Jacobian columns become collinear (see
+  [Observability](/concepts/observability/) and
+  [Degeneracy](/concepts/degeneracy/)).
 
-MVIS puts every calibration value inside the residual instead:
+## 3. Why discrete states + ACI3 (and how factors couple)
 
-- the IMU intrinsics $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$ and the biases;
-- the extrinsics ${}^{I}_{C_i}\mathbf{T}$ and ${}^{I}_{I_{s_j}}\mathbf{T}$;
-- the time offsets $t_{d,i}$, $t_{d,j}$, $t_{ga}$ and the readout $t_{r,i}$.
+Continuous-time calibrators represent the rig trajectory with dense B-splines
+so any timestamp can be evaluated analytically, at the price of high knot
+density and a unary residual at every raw IMU message. MVIS keeps the graph
+sparse by pairing $30$ Hz discrete base-IMU states with **ACI3 preintegration**
+between states and short raw-IMU propagation to asynchronous corner times:
 
-Each then has a Jacobian, and the optimiser can move it. The price: the IMU
-integrals depend on the values being solved. The factors carry first-order
-corrections for small changes and integrate again when a value moves far.
+<MathParadigmCompare />
 
-## What each factor constrains
+Because every calibration parameter—extrinsics, timing offsets, camera lenses,
+IMU intrinsics, and $t_{ga}$—sits **inside** the residual definitions with
+analytic Jacobians, no single factor has to resolve the whole state alone:
 
-| Factor | Constrains directly | Constrains through the others |
+| Factor | Constrains directly | Constrains jointly through the graph |
 |---|---|---|
-| Reprojection | camera intrinsics, ${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, board pose and shape | the trajectory, and the gyro scale through the corner poses |
-| Base IMU | biases, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, $t_{ga}$ | metric trajectory, gravity direction |
-| Auxiliary IMU | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics and $t_{ga}$ | the base trajectory, through the shared motion |
+| Reprojection | $\mathbf{f}_i$, $\mathbf{d}_i$, ${}^{I}_{C_i}\mathbf{T}$, $t_{d,i}$, $t_{r,i}$, board pose & shape | trajectory poses, and gyro scale $\mathbf{D}_w$ via the corner IMU step |
+| [Base IMU](/concepts/camera-imu-math/base-imu/) | $\mathbf{b}_g$, $\mathbf{b}_a$, $\mathbf{D}_w$, $\mathbf{D}_a$, $\mathbf{T}_g$, $t_{ga}$ | metric trajectory evolution and gravity tilt |
+| [Auxiliary IMU](/concepts/camera-imu-math/aux-imu/) | ${}^{I}_{I_{s_j}}\mathbf{T}$, $t_{d,j}$, its own intrinsics & $t_{ga}$ | base trajectory states via rigid-body pose coupling |
 
-No single factor sees the whole state. Which values the data can fix depends on
-the motion: see [Observability](/concepts/observability/) and
-[Degeneracy](/concepts/degeneracy/).
+## 4. Practical takeaways
 
-## What this means for your recording and setup
+- **Turn and reverse briskly with the board in view:** changing angular and
+  linear velocity creates the entire Jacobian for $t_{d,i}$, lever arms, and
+  IMU intrinsics.
+- **Spread the board across all image rows:** rolling-shutter readout $t_{r,i}$
+  separates from $t_{d,i}$ only when $\eta(v_m)$ spans top to bottom during
+  rotations about the camera $x$ and $y$ axes.
+- **Seed with a clean camera-only prior:** locking outer-edge lens distortion
+  first ([step 3](/guides/camera-calibration/)) prevents lens–scale trade-offs
+  inside the joint solve.
+- **Put the cleanest camera first:** the first camera sets the $30$ Hz anchor
+  backbone, so a global-shutter, low-latency camera makes the strongest
+  reference ([step 4](/guides/camera-imu-calibration/)).
 
-- **Turn and move while the board is in view.** The time offsets and the readout
-  get their signal only from motion.
-- **Fill the image rows.** The readout is fitted from how the error changes from
-  the top row to the bottom row.
-- **Give the solve a good camera prior.** The camera intrinsics are refined here,
-  but they start from the camera-only result
-  ([step 3](/guides/camera-calibration/)).
-- **Use the cleanest camera as the first camera.** Its frames set the state times.
-  A global-shutter, low-latency camera is best
-  ([step 4](/guides/camera-imu-calibration/)).
+Next: [Base IMU factor](/concepts/camera-imu-math/base-imu/) details how MVIS
+corrects raw readings and builds the ACI3 preintegration residual.

@@ -1,0 +1,202 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const strideCap = 'Shared trajectory (stride-$3$ knots): three base-IMU intervals sit under one auxiliary factor; auxiliary knot poses are derived from the base states via ${}^{I}_{I_s}\\mathbf{T}$ and $\\delta t_{d,j} = t_{d,j} - \\bar{t}_{d,j}$, so only velocity and biases $(\\mathbf{v}_{I_s}, \\mathbf{b}_s)$ are added as variables.';
+const leverCap = 'Why the lever arm ${}^{I}\\mathbf{p}_{I_s}$ needs rotation: spinning the rigid body adds tangential $({}^{I}\\dot{\\boldsymbol{\\omega}})^\\wedge{}^{I}\\mathbf{p}_{I_s}$ and centripetal $(({}^{I}\\boldsymbol{\\omega})^\\wedge)^2{}^{I}\\mathbf{p}_{I_s}$ acceleration at $\\{I_s\\}$; under pure translation both vanish.';
+---
+<div class="mas not-content">
+  <figure class="mas-panel">
+    <div class="mas-head">1. Rigid-body pose map &amp; stride-3 factor</div>
+    <svg viewBox="0 0 320 202" role="img" aria-label="Two-lane diagram showing Base IMU I at 30 Hz with 3 intervals and optimised states T, v, b mapped via extrinsic and residual clock offset to each stacked Aux IMU j I_s lane at 10 Hz stride 3 with dashed derived poses and solid optimised v_s, b_s">
+      <defs>
+        <marker id="mas-arr-aux1" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mas-aux-fill" />
+        </marker>
+      </defs>
+
+      <!-- Top sensor lane: Base IMU {I} -->
+      <rect x="6" y="4" width="304" height="66" rx="8" class="mas-lane-base" />
+      <text x="15" y="17" class="mas-subhead-b">BASE IMU {'{I}'}</text>
+      <text x="301" y="17" text-anchor="end" class="mas-mut">30 Hz · 3 intervals</text>
+
+      <line x1="46" y1="49" x2="259" y2="49" class="mas-mvis" />
+      <!-- 3 small base IMU factor squares -->
+      <rect x="76.5" y="44" width="10" height="10" rx="2" class="mas-mvis-fill" />
+      <rect x="147.5" y="44" width="10" height="10" rx="2" class="mas-mvis-fill" />
+      <rect x="218.5" y="44" width="10" height="10" rx="2" class="mas-mvis-fill" />
+
+      <!-- Base states: solid = optimised (T, v, b) -->
+      <rect x="22" y="39" width="48" height="20" rx="10" class="mas-node-lead" />
+      <text x="46" y="52.5" text-anchor="middle" class="mas-lab">T, v, b</text>
+      <text x="46" y="33" text-anchor="middle" class="mas-lab-b">k</text>
+
+      <circle cx="117" cy="49" r="6" class="mas-state-mut" />
+      <text x="117" y="33" text-anchor="middle" class="mas-mut">k+1</text>
+
+      <circle cx="188" cy="49" r="6" class="mas-state-mut" />
+      <text x="188" y="33" text-anchor="middle" class="mas-mut">k+2</text>
+
+      <rect x="235" y="39" width="48" height="20" rx="10" class="mas-node-lead" />
+      <text x="259" y="52.5" text-anchor="middle" class="mas-lab">T, v, b</text>
+      <text x="259" y="33" text-anchor="middle" class="mas-lab-b">k+3</text>
+
+      <!-- Bridge between two different IMUs: rigid-body pose map -->
+      <line x1="46" y1="70" x2="52" y2="91" class="mas-aux-dash" marker-end="url(#mas-arr-aux1)" />
+      <line x1="259" y1="70" x2="264" y2="91" class="mas-aux-dash" marker-end="url(#mas-arr-aux1)" />
+      <text x="158" y="84" text-anchor="middle" class="mas-aux-txt">rigid-body map: extrinsic + δt<tspan font-size="7" dy="2">d,j</tspan></text>
+
+      <!-- Stacked back card indicating multiple auxiliary IMUs -->
+      <rect x="10" y="98" width="304" height="84" rx="8" class="mas-lane-aux-back" />
+      <!-- Bottom sensor lane: Aux IMU j {I_s} -->
+      <rect x="6" y="94" width="304" height="84" rx="8" class="mas-lane-aux" />
+      <text x="15" y="107" class="mas-subhead-aux">AUX IMU j {'{I'}<tspan font-size="6.8" dy="1.8">s</tspan><tspan dy="-1.8">{'}'}</tspan></text>
+      <text x="301" y="107" text-anchor="end" class="mas-mut">10 Hz · stride 3 · poses from {'{I}'}</text>
+
+      <!-- Dashed boxes: derived aux poses (NOT optimised variables) -->
+      <rect x="16" y="115" width="72" height="18" rx="5" class="mas-derived" />
+      <text x="52" y="127" text-anchor="middle" class="mas-aux-txt">derived pose</text>
+
+      <rect x="228" y="115" width="72" height="18" rx="5" class="mas-derived" />
+      <text x="264" y="127" text-anchor="middle" class="mas-aux-txt">derived pose</text>
+
+      <!-- Stride-3 Aux IMU factor connecting both knots -->
+      <line x1="52" y1="133" x2="52" y2="150" class="mas-aux" />
+      <line x1="264" y1="133" x2="264" y2="150" class="mas-aux" />
+      <line x1="52" y1="142" x2="264" y2="142" class="mas-aux" />
+      <rect x="102" y="131" width="112" height="22" rx="5" class="mas-box-aux" />
+      <text x="158" y="145.5" text-anchor="middle" class="mas-lab-b">1 Aux IMU factor</text>
+
+      <!-- Solid pills: optimised aux velocity & biases only -->
+      <rect x="27" y="150" width="50" height="20" rx="10" class="mas-node-aux" />
+      <text x="52" y="163.5" text-anchor="middle" class="mas-lab">v<tspan font-size="7" dy="2">s</tspan><tspan dy="-2">, b</tspan><tspan font-size="7" dy="2">s</tspan></text>
+
+      <rect x="239" y="150" width="50" height="20" rx="10" class="mas-node-aux" />
+      <text x="264" y="163.5" text-anchor="middle" class="mas-lab">v<tspan font-size="7" dy="2">s</tspan><tspan dy="-2">, b</tspan><tspan font-size="7" dy="2">s</tspan></text>
+
+      <!-- Crisp legend -->
+      <text x="160" y="196" text-anchor="middle" class="mas-mut">Solid: optimised state · Dashed: derived from Base {'{I}'}</text>
+    </svg>
+    <figcaption set:html={renderPlain(strideCap)} />
+  </figure>
+
+  <figure class="mas-panel">
+    <div class="mas-head">2. Rigid-body acceleration at the lever arm</div>
+    <svg viewBox="0 0 320 202" role="img" aria-label="Two-case diagram comparing pure translation where base IMU I and auxiliary IMU I_s feel the same acceleration a so lever arm p is unobservable, versus a rotating rig where I_s sweeps a circular arc and feels extra tangential and centripetal accelerations proportional to p">
+      <defs>
+        <marker id="mas-arr-mvis" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mas-mvis-fill" />
+        </marker>
+        <marker id="mas-arr-ink" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mas-dot" />
+        </marker>
+        <marker id="mas-arr-kal" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mas-kal-fill" />
+        </marker>
+        <marker id="mas-arr-aux2" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mas-aux-fill" />
+        </marker>
+      </defs>
+
+      <!-- Top strip: Pure translation (ω = 0) -->
+      <rect x="6" y="4" width="308" height="72" rx="8" class="mas-strip" />
+      <text x="15" y="17" class="mas-subhead">PURE TRANSLATION (ω = 0)</text>
+      <text x="305" y="17" text-anchor="end" class="mas-mut">p unobservable</text>
+
+      <!-- Rigid bar & identical acceleration vectors -->
+      <line x1="78" y1="56" x2="166" y2="56" class="mas-rod" />
+      <text x="122" y="69" text-anchor="middle" class="mas-mut">lever arm p</text>
+
+      <rect x="24" y="46" width="54" height="20" rx="10" class="mas-node-lead" />
+      <text x="51" y="59.5" text-anchor="middle" class="mas-lab">Base {'{I}'}</text>
+
+      <rect x="166" y="46" width="54" height="20" rx="10" class="mas-node-aux" />
+      <text x="193" y="59.5" text-anchor="middle" class="mas-lab">Aux {'{I'}<tspan font-size="7" dy="2">s</tspan><tspan dy="-2">{'}'}</tspan></text>
+
+      <line x1="51" y1="46" x2="51" y2="25" class="mas-mvis" marker-end="url(#mas-arr-mvis)" />
+      <text x="60" y="38" class="mas-acc">a</text>
+
+      <line x1="193" y1="46" x2="193" y2="25" class="mas-mvis" marker-end="url(#mas-arr-mvis)" />
+      <text x="202" y="38" class="mas-acc">a</text>
+
+      <text x="268" y="49" text-anchor="middle" class="mas-acc">identical a</text>
+      <text x="268" y="61" text-anchor="middle" class="mas-mut">p cancels out</text>
+
+      <!-- Bottom strip: Rotating rig -->
+      <rect x="6" y="82" width="308" height="116" rx="8" class="mas-strip" />
+      <text x="15" y="95" class="mas-subhead">ROTATING RIG</text>
+      <text x="305" y="95" text-anchor="end" class="mas-aux-txt">extra accel ∝ p (observable)</text>
+
+      <!-- Dashed circular arc centered at Base {I} (51, 158), radius 142, passing through Aux {I_s} (193, 158) -->
+      <path d="M190.4,185.1 A142,142 0 0,0 182.7,104.8" class="mas-arc" />
+
+      <!-- Rigid rod connecting Base {I} to Aux {I_s} -->
+      <line x1="78" y1="158" x2="166" y2="158" class="mas-rod" />
+
+      <!-- Lever arm dimension arrow below rod -->
+      <line x1="79" y1="176" x2="164" y2="176" class="mas-axis-thin" marker-end="url(#mas-arr-ink)" />
+      <text x="122" y="189" text-anchor="middle" class="mas-lab">lever arm p</text>
+
+      <!-- Base {I} & CCW rotation arc -->
+      <rect x="24" y="148" width="54" height="20" rx="10" class="mas-node-lead" />
+      <text x="51" y="161.5" text-anchor="middle" class="mas-lab">Base {'{I}'}</text>
+
+      <path d="M69,143 A23,23 0 0,0 33,143" class="mas-mvis" marker-end="url(#mas-arr-mvis)" />
+      <text x="51" y="126" text-anchor="middle" class="mas-acc">ω, ω&#x0307;</text>
+
+      <!-- Aux {I_s} -->
+      <rect x="166" y="148" width="54" height="20" rx="10" class="mas-node-aux" />
+      <text x="193" y="161.5" text-anchor="middle" class="mas-lab">Aux {'{I'}<tspan font-size="7" dy="2">s</tspan><tspan dy="-2">{'}'}</tspan></text>
+
+      <!-- Centripetal acceleration: radially inward from Aux {I_s} toward Base {I} -->
+      <line x1="166" y1="158" x2="112" y2="158" class="mas-aux" marker-end="url(#mas-arr-aux2)" />
+      <text x="135" y="135" text-anchor="middle" class="mas-aux-txt">centripetal</text>
+      <text x="135" y="147" text-anchor="middle" class="mas-aux-sub">ω × (ω × p)</text>
+
+      <!-- Tangential acceleration: tangent to circular arc, upward from Aux {I_s} -->
+      <line x1="193" y1="148" x2="193" y2="108" class="mas-kal" marker-end="url(#mas-arr-kal)" />
+      <text x="204" y="123" class="mas-kal-txt">tangential</text>
+      <text x="204" y="135" class="mas-kal-sub">ω&#x0307; × p</text>
+    </svg>
+    <figcaption set:html={renderPlain(leverCap)} />
+  </figure>
+</div>
+
+<style>
+  .mas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0 1.4rem; }
+  @media (max-width: 44rem) { .mas { grid-template-columns: 1fr; } }
+  .mas-panel { margin: 0; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .mas-head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rp-mut); }
+  .mas-panel svg { width: 100%; height: auto; display: block; font-family: inherit; }
+  .mas-panel figcaption { font-size: 0.82rem; line-height: 1.46; color: var(--sl-color-gray-2); margin-top: auto; }
+  .mas-mvis { fill: none; stroke: var(--rp-mvis); stroke-width: 1.8; }
+  .mas-mvis-fill { fill: var(--rp-mvis); }
+  .mas-aux { fill: none; stroke: var(--rp-basalt); stroke-width: 1.8; }
+  .mas-aux-dash { fill: none; stroke: var(--rp-basalt); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
+  .mas-aux-fill { fill: var(--rp-basalt); }
+  .mas-kal { fill: none; stroke: var(--rp-kalibr); stroke-width: 1.8; }
+  .mas-kal-fill { fill: var(--rp-kalibr); }
+  .mas-rod { stroke: var(--rp-line); stroke-width: 2.6; }
+  .mas-axis-thin { stroke: var(--rp-ink); stroke-width: 1.3; }
+  .mas-arc { fill: none; stroke: var(--rp-mut); stroke-width: 1.2; stroke-dasharray: 3.5 3; opacity: 0.75; }
+  .mas-dot { fill: var(--rp-ink); }
+  .mas-state-mut { fill: var(--sl-color-bg); stroke: var(--rp-line); stroke-width: 1.6; }
+  .mas-derived { fill: var(--sl-color-bg); stroke: var(--rp-basalt); stroke-width: 1.4; stroke-dasharray: 3.5 2.5; }
+  .mas-box-aux { fill: color-mix(in srgb, var(--rp-basalt) 13%, var(--sl-color-bg)); stroke: var(--rp-basalt); stroke-width: 1.6; }
+  .mas-strip { fill: color-mix(in srgb, var(--sl-color-gray-6) 55%, transparent); stroke: var(--rp-line); stroke-width: 1.1; }
+  .mas-lane-base { fill: color-mix(in srgb, var(--rp-mvis) 5%, var(--sl-color-bg)); stroke: color-mix(in srgb, var(--rp-mvis) 38%, var(--rp-line)); stroke-width: 1.1; }
+  .mas-lane-aux { fill: color-mix(in srgb, var(--rp-basalt) 5%, var(--sl-color-bg)); stroke: color-mix(in srgb, var(--rp-basalt) 42%, var(--rp-line)); stroke-width: 1.1; }
+  .mas-lane-aux-back { fill: color-mix(in srgb, var(--rp-basalt) 3%, var(--sl-color-bg)); stroke: color-mix(in srgb, var(--rp-basalt) 26%, var(--rp-line)); stroke-width: 1; }
+  .mas-node-lead { fill: color-mix(in srgb, var(--rp-mvis) 12%, var(--sl-color-bg)); stroke: var(--rp-mvis); stroke-width: 1.6; }
+  .mas-node-aux { fill: color-mix(in srgb, var(--rp-basalt) 12%, var(--sl-color-bg)); stroke: var(--rp-basalt); stroke-width: 1.6; }
+  .mas-subhead { font-size: 8.4px; fill: var(--rp-ink); font-weight: 700; letter-spacing: 0.03em; }
+  .mas-subhead-b { font-size: 8.6px; fill: var(--sl-color-accent); font-weight: 700; letter-spacing: 0.03em; }
+  .mas-subhead-aux { font-size: 8.6px; fill: var(--rp-basalt); font-weight: 700; letter-spacing: 0.03em; }
+  .mas-lab-b { font-size: 10.2px; fill: var(--rp-ink); font-weight: 700; }
+  .mas-lab { font-size: 9.4px; fill: var(--rp-ink); font-weight: 600; }
+  .mas-mut { font-size: 8.8px; fill: var(--rp-mut); }
+  .mas-acc { font-size: 9.6px; fill: var(--sl-color-accent); font-weight: 600; }
+  .mas-aux-txt { font-size: 9.2px; fill: var(--rp-basalt); font-weight: 600; }
+  .mas-aux-sub { font-size: 8.8px; fill: var(--rp-basalt); font-weight: 500; }
+  .mas-kal-txt { font-size: 9.4px; fill: var(--rp-kalibr); font-weight: 600; }
+  .mas-kal-sub { font-size: 8.8px; fill: var(--rp-kalibr); font-weight: 500; }
+</style>

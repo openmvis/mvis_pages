@@ -1,0 +1,191 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const timeCap = 'Step-by-step mapping onto the base-IMU clock: starting from raw stamp $t_C$, step 1 adds clock offset $t_{d,i}$ to align Row $0$, and step 2 adds row readout $\\eta(v_m)\\,t_{r,i}$ to reach corner capture time $t_m$.';
+const poseCap = 'Corner pose query: integrating corrected raw base-IMU samples from anchor state $t_k$ over $\\Delta t_m = t_m - t_k$ (blue) tracks curved motion, avoiding the linear-interpolation error (orange).';
+---
+<div class="mctp not-content">
+  <figure class="mctp-panel">
+    <div class="mctp-head">1. Corner capture time on the base-IMU clock</div>
+    <svg viewBox="0 0 340 226" role="img" aria-label="Diagram showing an image frame aligned with a rolling-shutter readout slope and a contiguous two-step additive chain stepping from raw stamp t_C by clock offset t_d,i and row readout to corner capture time t_m on the base-IMU clock">
+      <defs>
+        <marker id="mctp-arr-mvis" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mctp-mvis-fill" />
+        </marker>
+        <marker id="mctp-arr-ink" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+          <path d="M0.5,1.2 L6.8,4 L0.5,6.8 Z" class="mctp-dot" />
+        </marker>
+      </defs>
+
+      <!-- Top-left: Image frame (height H, highlighting Row v_m) -->
+      <text x="39" y="25" text-anchor="middle" class="mctp-lab-b">Image frame</text>
+      <rect x="14" y="31" width="50" height="72" rx="4" class="mctp-img" />
+      <g class="mctp-scan">
+        <line x1="15" y1="43" x2="63" y2="43" />
+        <line x1="15" y1="55" x2="63" y2="55" />
+        <line x1="15" y1="79" x2="63" y2="79" />
+        <line x1="15" y1="91" x2="63" y2="91" />
+      </g>
+      <rect x="15" y="63" width="48" height="9" class="mctp-row-hi" />
+      <circle cx="45" cy="67.5" r="2.8" class="mctp-mvis-fill" />
+      <text x="18" y="41" class="mctp-tiny">0</text>
+      <text x="18" y="70.5" class="mctp-tiny-b">v<tspan font-size="6" dy="1.5">m</tspan></text>
+      <text x="18" y="99" class="mctp-tiny">H</text>
+
+      <!-- Horizontal guide from image Row v_m straight to Row v_m on readout slope -->
+      <line x1="64" y1="67.5" x2="228" y2="67.5" class="mctp-dash" />
+
+      <!-- Full readout span bracket above rolling-shutter slope (Row 0 -> Row H) -->
+      <line x1="168" y1="25" x2="296" y2="25" class="mctp-span" />
+      <line x1="168" y1="21" x2="168" y2="29" class="mctp-span" />
+      <line x1="296" y1="21" x2="296" y2="29" class="mctp-span" />
+      <text x="232" y="19" text-anchor="middle" class="mctp-mut">frame readout t<tspan font-size="7" dy="2">r,i</tspan></text>
+
+      <!-- Rolling-shutter readout slope (Row 0 -> Row v_m -> Row H) -->
+      <polygon points="168,38 296,97 168,97" class="mctp-band-soft" />
+      <line x1="168" y1="38" x2="296" y2="97" class="mctp-slope" />
+      <circle cx="168" cy="38" r="2.8" class="mctp-mvis-hollow" />
+      <text x="162" y="41" text-anchor="end" class="mctp-tiny">Row 0</text>
+      <circle cx="232" cy="67.5" r="4.2" class="mctp-mvis-fill" />
+      <text x="241" y="64" class="mctp-tiny-b">Row v<tspan font-size="6" dy="1.5">m</tspan></text>
+      <circle cx="296" cy="97" r="2.8" class="mctp-dot-mut" />
+      <text x="302" y="100" class="mctp-tiny">Row H</text>
+
+      <!-- Vertical alignment guides down from readout slope to additive chain / axis -->
+      <line x1="168" y1="42" x2="168" y2="146" class="mctp-dash-mvis" />
+      <line x1="232" y1="72" x2="232" y2="146" class="mctp-dash-mvis" />
+      <line x1="296" y1="101" x2="296" y2="186" class="mctp-dash" />
+
+      <!-- Contiguous two-step additive chain: t_C -> t_C + t_{d,i} -> t_m -->
+      <rect x="86" y="114" width="166" height="49" rx="6" class="mctp-step-bg" />
+      <text x="131" y="126" text-anchor="middle" class="mctp-tiny">1. clock offset</text>
+      <text x="200" y="126" text-anchor="middle" class="mctp-tiny">2. row readout</text>
+
+      <circle cx="96" cy="150" r="3.4" class="mctp-dot" />
+      <line x1="101" y1="150" x2="162" y2="150" class="mctp-mvis" marker-end="url(#mctp-arr-mvis)" />
+      <text x="131" y="141" text-anchor="middle" class="mctp-acc">+ t<tspan font-size="6.8" dy="1.8">d,i</tspan></text>
+
+      <circle cx="168" cy="150" r="3.4" class="mctp-mvis-hollow" />
+      <line x1="173" y1="150" x2="226" y2="150" class="mctp-mvis" marker-end="url(#mctp-arr-mvis)" />
+      <text x="200" y="141" text-anchor="middle" class="mctp-acc">+ η(v<tspan font-size="6.6" dy="1.6">m</tspan><tspan dy="-1.6">) t</tspan><tspan font-size="6.6" dy="1.6">r,i</tspan></text>
+      <circle cx="232" cy="150" r="4.0" class="mctp-mvis-fill" />
+
+      <!-- Short clean drops from additive chain to Base-IMU time axis -->
+      <line x1="96" y1="154" x2="96" y2="186" class="mctp-dash" />
+      <line x1="168" y1="154" x2="168" y2="186" class="mctp-dash-mvis" />
+      <line x1="232" y1="154" x2="232" y2="186" class="mctp-dash-mvis" />
+
+      <!-- Single horizontal time axis: Base-IMU clock t_I -->
+      <text x="12" y="190" class="mctp-lab-b">Base-IMU t<tspan font-size="7" dy="2">I</tspan></text>
+      <line x1="78" y1="186" x2="326" y2="186" class="mctp-axis" marker-end="url(#mctp-arr-ink)" />
+      <circle cx="96" cy="186" r="3.0" class="mctp-dot" />
+      <circle cx="168" cy="186" r="3.2" class="mctp-mvis-hollow" />
+      <circle cx="232" cy="186" r="4.6" class="mctp-mvis-fill" />
+      <circle cx="296" cy="186" r="2.8" class="mctp-dot-mut" />
+
+      <text x="96" y="203" text-anchor="middle" class="mctp-lab">t<tspan font-size="7" dy="2">C</tspan></text>
+      <text x="96" y="216" text-anchor="middle" class="mctp-tiny">raw stamp</text>
+      <text x="168" y="203" text-anchor="middle" class="mctp-lab">t<tspan font-size="6.8" dy="2">C</tspan><tspan dy="-2"> + t</tspan><tspan font-size="6.8" dy="2">d,i</tspan></text>
+      <text x="168" y="216" text-anchor="middle" class="mctp-tiny">Row 0</text>
+      <text x="232" y="203" text-anchor="middle" class="mctp-acc">t<tspan font-size="7.2" dy="2">m</tspan></text>
+      <text x="232" y="216" text-anchor="middle" class="mctp-tiny-b">Row v<tspan font-size="6" dy="1.5">m</tspan></text>
+      <text x="296" y="203" text-anchor="middle" class="mctp-mut">Row H</text>
+      <text x="296" y="216" text-anchor="middle" class="mctp-tiny">frame end</text>
+    </svg>
+    <figcaption set:html={renderPlain(timeCap)} />
+  </figure>
+
+  <figure class="mctp-panel">
+    <div class="mctp-head">2. IMU pose propagation vs. linear interpolation</div>
+    <svg viewBox="0 0 340 226" role="img" aria-label="Diagram comparing high-rate raw-IMU propagation in blue from anchor state t_k over delta t_m against linear interpolation and its error in orange">
+      <defs>
+        <marker id="mctp-arr-step" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mctp-mvis-fill" />
+        </marker>
+        <marker id="mctp-arr-err" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="mctp-kal-fill" />
+        </marker>
+        <marker id="mctp-arr-ink2" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+          <path d="M0.5,1.2 L6.8,4 L0.5,6.8 Z" class="mctp-dot" />
+        </marker>
+      </defs>
+
+      <!-- Base-IMU time axis matching Panel 1 -->
+      <line x1="20" y1="186" x2="324" y2="186" class="mctp-axis" marker-end="url(#mctp-arr-ink2)" />
+      <text x="60" y="203" text-anchor="middle" class="mctp-lab">t<tspan font-size="7" dy="2">k</tspan></text>
+      <text x="60" y="216" text-anchor="middle" class="mctp-tiny">anchor</text>
+      <text x="195" y="203" text-anchor="middle" class="mctp-acc">t<tspan font-size="7.2" dy="2">m</tspan></text>
+      <text x="195" y="216" text-anchor="middle" class="mctp-tiny-b">corner time</text>
+      <text x="288" y="203" text-anchor="middle" class="mctp-lab">t<tspan font-size="7" dy="2">k+1</tspan></text>
+
+      <!-- Linear chord (orange) vs exact IMU propagation (blue) -->
+      <line x1="60" y1="128" x2="288" y2="102" class="mctp-interp" />
+      <path d="M60,128 C118,40 220,26 288,102" class="mctp-curve" />
+
+      <g class="mctp-imu-dot">
+        <circle cx="83" cy="99.5" r="2.8" />
+        <circle cx="108" cy="77.7" r="2.8" />
+        <circle cx="136" cy="62.5" r="2.8" />
+        <circle cx="165" cy="54.2" r="2.8" />
+      </g>
+
+      <!-- Double-headed vertical orange arrow marking exact interpolation error -->
+      <line x1="195" y1="60" x2="195" y2="106" class="mctp-err" marker-start="url(#mctp-arr-err)" marker-end="url(#mctp-arr-err)" />
+      <circle cx="195" cy="53" r="4.8" class="mctp-mvis-fill" />
+      <circle cx="195" cy="112.6" r="4.0" class="mctp-kal-fill" />
+
+      <circle cx="60" cy="128" r="7" class="mctp-state" />
+      <circle cx="288" cy="102" r="7" class="mctp-state" />
+
+      <line x1="60" y1="136" x2="60" y2="186" class="mctp-dash" />
+      <line x1="195" y1="118" x2="195" y2="186" class="mctp-dash-mvis" />
+      <line x1="288" y1="110" x2="288" y2="186" class="mctp-dash" />
+      <circle cx="195" cy="186" r="4.2" class="mctp-mvis-fill" />
+
+      <line x1="63" y1="166" x2="190" y2="166" class="mctp-mvis" marker-end="url(#mctp-arr-step)" />
+      <text x="127" y="158" text-anchor="middle" class="mctp-acc">Δt<tspan font-size="7" dy="2">m</tspan><tspan dy="-2"> = t</tspan><tspan font-size="7" dy="2">m</tspan><tspan dy="-2"> − t</tspan><tspan font-size="7" dy="2">k</tspan></text>
+
+      <text x="172" y="24" text-anchor="middle" class="mctp-acc">IMU propagation (follows raw samples)</text>
+      <text x="204" y="86" class="mctp-kal-txt">interp error</text>
+      <text x="126" y="135" text-anchor="middle" class="mctp-kal-txt">linear interpolation</text>
+    </svg>
+    <figcaption set:html={renderPlain(poseCap)} />
+  </figure>
+</div>
+
+<style>
+  .mctp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0 1.4rem; }
+  @media (max-width: 44rem) { .mctp { grid-template-columns: 1fr; } }
+  .mctp-panel { margin: 0; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .mctp-head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rp-mut); }
+  .mctp-panel svg { width: 100%; height: auto; display: block; font-family: inherit; }
+  .mctp-panel figcaption { font-size: 0.82rem; line-height: 1.46; color: var(--sl-color-gray-2); margin-top: auto; }
+  .mctp-mut { font-size: 8.8px; fill: var(--rp-mut); }
+  .mctp-tiny { font-size: 7.7px; fill: var(--rp-mut); }
+  .mctp-tiny-b { font-size: 8.1px; fill: var(--sl-color-accent); font-weight: 700; }
+  .mctp-lab { font-size: 9.6px; fill: var(--rp-ink); font-weight: 600; }
+  .mctp-lab-b { font-size: 9.8px; fill: var(--rp-ink); font-weight: 700; }
+  .mctp-acc { font-size: 9.4px; fill: var(--sl-color-accent); font-weight: 700; }
+  .mctp-kal-txt { font-size: 9.2px; fill: var(--rp-kalibr); font-weight: 600; }
+  .mctp-axis { stroke: var(--rp-ink); stroke-width: 1.3; fill: none; }
+  .mctp-dot { fill: var(--rp-ink); }
+  .mctp-dot-mut { fill: var(--rp-mut); }
+  .mctp-mvis { fill: none; stroke: var(--rp-mvis); stroke-width: 1.75; }
+  .mctp-span { fill: none; stroke: var(--rp-mvis); stroke-width: 1.15; opacity: 0.78; }
+  .mctp-mvis-fill { fill: var(--rp-mvis); }
+  .mctp-mvis-hollow { fill: var(--sl-color-bg); stroke: var(--rp-mvis); stroke-width: 1.8; }
+  .mctp-imu-dot { fill: var(--rp-mvis); stroke: var(--sl-color-bg); stroke-width: 1; }
+  .mctp-curve { fill: none; stroke: var(--rp-mvis); stroke-width: 2.2; }
+  .mctp-interp { stroke: var(--rp-kalibr); stroke-width: 1.6; stroke-dasharray: 4 3; fill: none; }
+  .mctp-kal-fill { fill: var(--rp-kalibr); }
+  .mctp-err { stroke: var(--rp-kalibr); stroke-width: 1.8; fill: none; }
+  .mctp-state { fill: var(--sl-color-bg); stroke: var(--rp-ink); stroke-width: 2; }
+  .mctp-dash { stroke: var(--rp-line); stroke-width: 1.05; stroke-dasharray: 3 2.5; fill: none; }
+  .mctp-dash-mvis { stroke: var(--rp-mvis); stroke-width: 1.15; stroke-dasharray: 3 2.5; fill: none; opacity: 0.85; }
+  .mctp-img { fill: var(--sl-color-gray-6); stroke: var(--rp-ink); stroke-width: 1.25; }
+  .mctp-scan { stroke: var(--rp-line); stroke-width: 0.85; opacity: 0.75; }
+  .mctp-row-hi { fill: color-mix(in srgb, var(--rp-mvis) 20%, transparent); }
+  .mctp-band-soft { fill: color-mix(in srgb, var(--rp-mvis) 9%, transparent); }
+  .mctp-step-bg { fill: color-mix(in srgb, var(--rp-mvis) 7%, var(--sl-color-bg)); stroke: var(--rp-line); stroke-width: 0.85; }
+  .mctp-slope { stroke: var(--rp-mvis); stroke-width: 2; stroke-linecap: round; fill: none; }
+</style>

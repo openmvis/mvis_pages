@@ -1,0 +1,112 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const aciCap = 'ACI3 preintegration compresses high-rate IMU samples between states $t_k$ and $t_{k+1}$ into one relative motion $(\\Delta\\mathbf{R}_k,\\,\\Delta\\mathbf{v}_k,\\,\\Delta\\mathbf{p}_k)$, covariance $\\mathbf{P}_k$, and analytic Jacobians so solver updates $\\delta\\boldsymbol{\\beta}$ apply to first order without re-integrating.';
+const tgaCap = 'Internal offset $t_{ga}$: accelerometer readings stamped at $t$ were sampled at $t - t_{ga}$, so gyro time $t$ reads $\\mathbf{a}_m(t + t_{ga}) \\approx \\mathbf{a}_m(t) + t_{ga}\\,\\dot{\\mathbf{a}}_m(t)$. Moving $t_{ga}$ past $3\\text{ ms}$ triggers clean re-integration.';
+---
+<div class="map not-content">
+  <figure class="map-panel">
+    <div class="map-head">1. ACI3 interval compression &amp; first-order update</div>
+    <svg viewBox="0 0 320 184" role="img" aria-label="Diagram showing high-rate IMU samples between t_k and t_k+1 compressed into a single ACI3 factor with first-order Jacobian updates">
+      <defs>
+        <marker id="map-arr-mvis" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="map-mvis-fill" />
+        </marker>
+      </defs>
+      <line x1="20" y1="52" x2="300" y2="52" class="map-axis" />
+      <g class="map-sample">
+        <line x1="60" y1="43" x2="60" y2="61" /><line x1="76" y1="43" x2="76" y2="61" />
+        <line x1="92" y1="43" x2="92" y2="61" /><line x1="108" y1="43" x2="108" y2="61" />
+        <line x1="124" y1="43" x2="124" y2="61" /><line x1="140" y1="43" x2="140" y2="61" />
+        <line x1="156" y1="43" x2="156" y2="61" /><line x1="172" y1="43" x2="172" y2="61" />
+        <line x1="188" y1="43" x2="188" y2="61" /><line x1="204" y1="43" x2="204" y2="61" />
+        <line x1="220" y1="43" x2="220" y2="61" /><line x1="236" y1="43" x2="236" y2="61" />
+        <line x1="252" y1="43" x2="252" y2="61" />
+      </g>
+      <circle cx="44" cy="52" r="9" class="map-state" />
+      <circle cx="276" cy="52" r="9" class="map-state" />
+      <text x="44" y="32" text-anchor="middle" class="map-lab-b">State k</text>
+      <text x="276" y="32" text-anchor="middle" class="map-lab-b">State k+1</text>
+      <text x="160" y="32" text-anchor="middle" class="map-mut">200–1000 Hz raw IMU samples</text>
+
+      <path d="M56,64 Q160,92 264,64" class="map-mvis" />
+      <rect x="64" y="86" width="192" height="40" rx="7" class="map-box-lead" />
+      <text x="160" y="102" text-anchor="middle" class="map-lab-b">Closed-form ACI3 factor</text>
+      <text x="160" y="119" text-anchor="middle" class="map-acc">rel. motion + cov P<tspan font-size="7.5" dy="2">k</tspan><tspan dy="-2"> + Jacobians</tspan></text>
+
+      <line x1="160" y1="126" x2="160" y2="148" class="map-mvis" marker-end="url(#map-arr-mvis)" />
+      <rect x="28" y="151" width="264" height="24" rx="6" class="map-box" />
+      <text x="160" y="167" text-anchor="middle" class="map-lab">Update biases, x<tspan font-size="7.5" dy="2">in</tspan><tspan dy="-2">, t</tspan><tspan font-size="7.5" dy="2">ga</tspan><tspan dy="-2"> via 1st-order Jacobians</tspan></text>
+    </svg>
+    <figcaption set:html={renderPlain(aciCap)} />
+  </figure>
+
+  <figure class="map-panel">
+    <div class="map-head">2. Gyro–accel offset &amp; 3 ms re-integration</div>
+    <svg viewBox="0 0 320 184" role="img" aria-label="Diagram showing accelerometer signal shifted by t_ga relative to gyro time and approximated by first-order slope between adjacent samples">
+      <defs>
+        <marker id="map-arr-kal" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path d="M0.5,1 L7.2,4 L0.5,7 Z" class="map-kal-fill" />
+        </marker>
+      </defs>
+      <line x1="28" y1="146" x2="298" y2="146" class="map-axis" />
+      <line x1="28" y1="22" x2="28" y2="146" class="map-axis" />
+      <text x="296" y="138" text-anchor="end" class="map-mut">gyro clock t</text>
+      <text x="34" y="30" class="map-mut">accel a<tspan font-size="7.5" dy="2">m</tspan></text>
+
+      <path d="M36,120 C82,118 112,88 154,68 C198,48 238,50 286,76" class="map-curve" />
+
+      <circle cx="116" cy="90" r="4" class="map-dot" />
+      <circle cx="176" cy="60" r="4" class="map-dot" />
+      <line x1="116" y1="90" x2="176" y2="60" class="map-slope" />
+      <circle cx="146" cy="75" r="4" class="map-state-sm" />
+
+      <circle cx="192" cy="52" r="4.5" class="map-kal-fill" />
+      <line x1="146" y1="75" x2="192" y2="52" class="map-kal" />
+
+      <line x1="146" y1="80" x2="146" y2="146" class="map-dash" />
+      <line x1="192" y1="57" x2="192" y2="146" class="map-dash-kal" />
+
+      <line x1="148" y1="130" x2="189" y2="130" class="map-kal" marker-end="url(#map-arr-kal)" />
+      <text x="169" y="124" text-anchor="middle" class="map-kal-txt">+ t<tspan font-size="7.5" dy="2">ga</tspan></text>
+
+      <text x="118" y="108" text-anchor="middle" class="map-mut">sample 0</text>
+      <text x="166" y="44" text-anchor="end" class="map-mut">sample 1</text>
+      <text x="146" y="162" text-anchor="middle" class="map-lab">midpoint</text>
+      <text x="192" y="162" text-anchor="middle" class="map-kal-txt">t + t<tspan font-size="7.5" dy="2">ga</tspan></text>
+      <text x="204" y="79" class="map-kal-txt">slope term</text>
+      <text x="204" y="95" class="map-mut">re-integrate if</text>
+      <text x="204" y="110" class="map-mut">|shift| &gt; 3 ms</text>
+    </svg>
+    <figcaption set:html={renderPlain(tgaCap)} />
+  </figure>
+</div>
+
+<style>
+  .map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0 1.4rem; }
+  @media (max-width: 44rem) { .map { grid-template-columns: 1fr; } }
+  .map-panel { margin: 0; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+  .map-head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rp-mut); }
+  .map-panel svg { width: 100%; height: auto; display: block; font-family: inherit; }
+  .map-panel figcaption { font-size: 0.82rem; line-height: 1.46; color: var(--sl-color-gray-2); margin-top: auto; }
+  .map-axis { stroke: var(--rp-ink); stroke-width: 1.3; }
+  .map-sample { stroke: var(--rp-mvis); stroke-width: 1.3; opacity: 0.7; }
+  .map-state { fill: var(--sl-color-bg); stroke: var(--rp-ink); stroke-width: 2; }
+  .map-state-sm { fill: var(--sl-color-bg); stroke: var(--rp-mvis); stroke-width: 1.8; }
+  .map-dot { fill: var(--rp-ink); }
+  .map-mvis { fill: none; stroke: var(--rp-mvis); stroke-width: 1.7; }
+  .map-mvis-fill { fill: var(--rp-mvis); }
+  .map-box { fill: var(--sl-color-gray-6); stroke: var(--rp-line); stroke-width: 1.2; }
+  .map-box-lead { fill: color-mix(in srgb, var(--rp-mvis) 11%, var(--sl-color-bg)); stroke: var(--rp-mvis); stroke-width: 1.6; }
+  .map-curve { fill: none; stroke: var(--rp-mvis); stroke-width: 2; }
+  .map-slope { stroke: var(--rp-ink); stroke-width: 1.4; stroke-dasharray: 3 2; }
+  .map-kal { fill: none; stroke: var(--rp-kalibr); stroke-width: 1.8; }
+  .map-kal-fill { fill: var(--rp-kalibr); }
+  .map-dash { stroke: var(--rp-line); stroke-width: 1.1; stroke-dasharray: 3 3; }
+  .map-dash-kal { stroke: var(--rp-kalibr); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .map-lab-b { font-size: 10.6px; fill: var(--rp-ink); font-weight: 700; }
+  .map-lab { font-size: 9.8px; fill: var(--rp-ink); font-weight: 600; }
+  .map-mut { font-size: 9.5px; fill: var(--rp-mut); }
+  .map-acc { font-size: 9.6px; fill: var(--sl-color-accent); font-weight: 600; }
+  .map-kal-txt { font-size: 9.8px; fill: var(--rp-kalibr); font-weight: 600; }
+</style>
