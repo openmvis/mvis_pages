@@ -348,9 +348,10 @@ the coded dot boards. All three may run partly off the image, so you can fill th
 whole in view.
 
 - **Boards compared:** on one wide-angle stereo camera, eleven boards, from AprilGrid and ChArUco to chessboard,
-  circle grids and coded dots, gave the same calibration within the take-to-take spread. On the 360° camera the
-  eight boards that work when partly in view lie together; the chessboard and the two circle grids read off,
-  because their points never reach the image edge. One take per board and camera; the hollow-coded boards are
+  circle grids and coded dots, gave nearly the same calibration: the left focal length within 0.2 % and the
+  baseline within 0.4 mm. On the 360° camera the eight boards that work when partly in view lie together; the
+  chessboard and the two circle grids read off. Those three are found only when the whole board is in view, so
+  their points never reach the image edge. One take per board and camera; the hollow-coded boards are
   not shown to be more accurate than the others. See [Boards compared](/benchmark/boards/).
 - **Extras:** `apriltag` for an AprilGrid, `aruco` for ChArUco; a chessboard
   needs none. Circle grids need MVIS 0.5.0 or later; coded dot boards need the next release.

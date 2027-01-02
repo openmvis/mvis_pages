@@ -31,20 +31,21 @@ BOARDS = (
 )
 _FIRST, _HOLLOW, _RETAKE = "board_comparison_20261228", "hollow_boards_20261231", "board_retakes_20270101"
 # The only folders ever read: per camera, board id -> (run folder under the results folder, recording date).
-# Boards of one camera with the same date are one session; a spread never crosses sessions.
+# Boards of one camera with the same date were recorded on the same day; a spread never crosses days, and a day
+# with one board has no spread and no mean line.
 # "repeats": another take of a board of that camera, for the page's text only: no table row, no figure mark, no spread.
 SETS = {
     "i9": {"camera": "stereo camera", "runs": {
-        **{b: (f"{_FIRST}/i9_main/{b}", "2026-12-28") for b in ("aprilgrid", "charuco", "chessboard", "dot", "dot_big", "coded12x7", "coded20x11")},
+        "coded12x7": (f"{_FIRST}/i9_main/coded12x7", "2026-12-28"),
         "hollow12x7": (f"{_HOLLOW}/h12x7", "2026-12-31"), "hollow15x8": (f"{_HOLLOW}/h15x8_r2", "2026-12-31"),
-        "hollow20x11": (f"{_HOLLOW}/h20x11", "2026-12-31"), "coded15x8": (f"{_RETAKE}/i9_coded15x8", "2027-01-01")},
+        "hollow20x11": (f"{_HOLLOW}/h20x11", "2026-12-31"),
+        **{b: (f"{_RETAKE}/i9_{b}", "2027-01-01") for b in ("aprilgrid", "charuco", "chessboard", "dot", "dot_big", "coded15x8", "coded20x11")}},
         "repeats": {"hollow12x7": ("hollow_board_20261230/a", "2026-12-30")}},
     "x6": {"camera": "360° camera", "runs": {
-        **{b: (f"{_FIRST}/x6_main/{b}", "2026-12-28") for b in ("charuco", "chessboard", "coded20x11")},
-        # the first four were recorded again: their first takes are not used
+        **{b: (f"{_FIRST}/x6_main/{b}", "2026-12-28") for b in ("charuco", "coded20x11")},
         **{b: (f"{_RETAKE}/x6_{b}", "2027-01-01") for b in ("aprilgrid", "dot", "dot_big", "coded12x7", "coded15x8")},
-        "hollow12x7": ("hollow_board_20261230/x6", "2026-12-30"), "hollow15x8": (f"{_HOLLOW}/x6r2_15x8", "2026-12-31"),
-        "hollow20x11": (f"{_HOLLOW}/x6r2_20x11", "2026-12-31")},
+        **{b: (f"{_RETAKE}/x6e_{b}", "2027-01-01") for b in ("chessboard", "hollow15x8", "hollow20x11")},
+        "hollow12x7": ("hollow_board_20261230/x6", "2026-12-30")},
         "repeats": {}},
 }
 REQUIRED = "i9"  # every board of this set must be solved, or nothing is written
@@ -142,7 +143,7 @@ def _value(row: dict, key: str, cam: int | None):
 
 
 def spread(rows: list[dict], key: str, cam: int | None = None) -> dict | None:
-    """min, max, range and n of one value over the solved rows given (one session); None with fewer than two.
+    """min, max, range and n of one value over the solved rows given (one recording day); None with fewer than two.
     The range is taken from the rounded ends, so the three published numbers agree."""
     xs = [_value(r, key, cam) for r in rows if r["status"] == "solved"]
     if len(xs) < 2:
@@ -155,12 +156,12 @@ def spread(rows: list[dict], key: str, cam: int | None = None) -> dict | None:
 def spreads(rows: list[dict]) -> dict:
     """Recording date -> the spread of every value over that date's solved rows; dates with fewer than two are left out."""
     out = {}
-    for date, session in by_date(rows).items():
-        solved = [r for r in session if r["status"] == "solved"]
+    for date, day in by_date(rows).items():
+        solved = [r for r in day if r["status"] == "solved"]
         if len(solved) < 2:
             continue
         n_cam = min(len(r["fx"]) for r in solved)
-        out[date] = {k: [spread(session, k, i) for i in range(n_cam)] if k in PER_CAM else spread(session, k)
+        out[date] = {k: [spread(day, k, i) for i in range(n_cam)] if k in PER_CAM else spread(day, k)
                      for k in DECIMALS if all(k in r for r in solved)}          # colour_mm: only with a third camera
     return out
 
