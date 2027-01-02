@@ -424,13 +424,19 @@ HEADER_PARTS = [("Demo and values", "glance"), ("Calibration process", "process"
 TRY_PART = ("Calibrate it yourself", "calibrate-it-yourself")   # last, only on pages with try_it; the key is also its anchor
 
 
+def header_sections(p: dict) -> list[tuple[str, str]]:
+    """(heading, part) of a datasheet page in page order. A page with the public YAML key ``highlight`` ({title, blocks},
+    blocks as in ``discussion``) has it as its own section after the demo."""
+    own = [(p["highlight"]["title"], "highlight")] if p.get("highlight") else []
+    return HEADER_PARTS[:1] + own + HEADER_PARTS[1:] + ([TRY_PART] if live_try(p) else [])
+
 
 def discussion_html(p: dict) -> str:
     """The page's own discussion blocks (public YAML key ``discussion``): a heading, paragraphs (`x` as code) and an optional table each.
-    Shown under the solved rig, the same on every tab."""
+    Shown under the solved rig (a ``highlight`` in its own section), the same on every tab."""
     out = ""
     for d in p.get("discussion", []):
-        out += f'<h3 class=rig-h>{e(d["title"])}</h3>' + "".join(f"<p>{ticks(x)}</p>" for x in d.get("text", []))
+        out += (f'<h3 class=rig-h>{e(d["title"])}</h3>' if d.get("title") else "") + "".join(f"<p>{ticks(x)}</p>" for x in d.get("text", []))
         if d.get("table"):
             t = d["table"]
             out += ("<div class=scroll><table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
@@ -449,6 +455,8 @@ def header_parts(slug: str, p: dict, vs: list, parts: dict) -> dict:
     parts["specifications"] = specs_html(p, vs[0])
     if live_try(p):
         parts[TRY_PART[1]] = try_box(p)
+    if p.get("highlight"):
+        parts["highlight"] = discussion_html({"discussion": p["highlight"]["blocks"]})
     band = re.search(r'<div class=band>.*</div>$', parts["glance"], re.S).group(0)
     tabs = re.search(r'<div class=vtabs.*?</div>', parts["lead"], re.S)
     parts["glance"] = (tabs.group(0) if tabs else "") + f'<p>{e(p["lead"])}</p>' + band + TILE_TERMS + f'<p class=sd-note>{e(p["limits"][0])}</p>'
