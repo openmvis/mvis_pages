@@ -1,0 +1,82 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const steps = [
+  {
+    frame: 'Board $\\{B\\}$',
+    sub: '${}^{B}\\mathbf{p}_m + h_m\\mathbf{e}_z$',
+    edge: '${}^{G}_{B}\\mathbf{T}$',
+    tone: 'base',
+  },
+  {
+    frame: 'Global $\\{G\\}$',
+    sub: 'Gravity-aligned world',
+    edge: '${}^{G}_{I}\\mathbf{T}(t_m)^{-1}$',
+    tone: 'base',
+  },
+  {
+    frame: 'Base IMU $\\{I\\}$',
+    sub: 'Anchor + IMU step at $t_m$',
+    edge: '${}^{I}_{C_i}\\mathbf{T}^{-1}$',
+    tone: 'lead',
+  },
+  {
+    frame: 'Camera $\\{C_i\\}$',
+    sub: '3D point ${}^{C_i}\\mathbf{p}_m$',
+    edge: '$\\Pi(\\cdot;\\,\\mathbf{f}_i,\\mathbf{d}_i)$',
+    tone: 'base',
+  },
+  {
+    frame: 'Image pixel',
+    sub: 'Residual vs. $\\mathbf{z}_{i,m}$',
+    edge: '',
+    tone: 'res',
+  },
+];
+
+const cap = 'Spatial transform chain for corner $m$ at capture time $t_m$: the board landmark passes from $\\{B\\}$ through $\\{G\\}$ and the IMU pose at $t_m$ into camera $\\{C_i\\}$, then projects onto the image plane to compare against the detected pixel $\\mathbf{z}_{i,m}$.';
+---
+<figure class="mrc not-content">
+  <div class="mrc-head">Projection chain inside the reprojection residual</div>
+  <div class="mrc-flow" role="list">
+    {steps.map((s, idx) => (
+      <>
+        <div class={`mrc-node mrc-${s.tone}`} role="listitem">
+          <span class="mrc-title" set:html={renderPlain(s.frame)} />
+          <span class="mrc-sub" set:html={renderPlain(s.sub)} />
+        </div>
+        {idx < steps.length - 1 && (
+          <div class="mrc-link" aria-hidden="true">
+            <span class="mrc-edge" set:html={renderPlain(s.edge)} />
+            <span class="mrc-arrow">→</span>
+          </div>
+        )}
+      </>
+    ))}
+  </div>
+  <figcaption set:html={renderPlain(cap)} />
+</figure>
+
+<style>
+  .mrc { margin: 1rem 0 1.4rem; padding: 0.85rem 0.95rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); }
+  .mrc-head { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rp-mut); margin-bottom: 0.6rem; }
+  .mrc-flow { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.25rem; }
+  .mrc-node { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.12rem; padding: 0.5rem 0.55rem; border-radius: 0.55rem; border: 1px solid var(--rp-line); background: var(--sl-color-gray-6); }
+  .mrc-lead { border-color: var(--rp-mvis); background: color-mix(in srgb, var(--rp-mvis) 11%, var(--sl-color-bg)); }
+  .mrc-res { border-color: var(--rp-kalibr); background: color-mix(in srgb, var(--rp-kalibr) 9%, var(--sl-color-bg)); }
+  .mrc-title { font-size: 0.82rem; font-weight: 700; color: var(--rp-ink); line-height: 1.25; }
+  .mrc-sub { font-size: 0.74rem; color: var(--sl-color-gray-2); line-height: 1.32; }
+  .mrc-link { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.02rem; padding: 0 0.05rem; color: var(--sl-color-accent); }
+  .mrc-edge { font-size: 0.72rem; color: var(--sl-color-accent-high); white-space: nowrap; }
+  .mrc-arrow { font-size: 0.9rem; line-height: 1; font-weight: 700; }
+  .mrc figcaption { margin-top: 0.65rem; font-size: 0.82rem; line-height: 1.46; color: var(--sl-color-gray-2); }
+  @media (max-width: 48rem) {
+    .mrc-flow { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+    .mrc-node { flex: none; padding: 0.55rem 0.65rem; }
+    .mrc-title { font-size: 0.86rem; }
+    .mrc-sub { font-size: 0.78rem; }
+    .mrc-edge { font-size: 0.76rem; }
+    .mrc-link { flex-direction: row; gap: 0.45rem; padding: 0.08rem 0; }
+    .mrc-arrow { transform: rotate(90deg); }
+  }
+</style>

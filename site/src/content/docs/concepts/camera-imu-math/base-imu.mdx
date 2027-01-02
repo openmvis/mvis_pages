@@ -1,26 +1,35 @@
 ---
 title: Base IMU factor
-description: The base-IMU preintegration factor, with gyro and accelerometer intrinsics, biases and the gyro-to-accel time offset t_ga inside the residual.
+description: Inverse IMU intrinsic correction, ACI3 closed-form preintegration with analytic intrinsic and t_ga Jacobians, the 15-row residual, and staged priors.
 pageType: concept
 ---
 
-Use this page to see how MVIS turns the base IMU's raw readings into a factor
-between two trajectory states, with the IMU's own errors solved inside it.
+import MathImuTriads from '../../../../components/MathImuTriads.astro';
+import MathAciPreint from '../../../../components/MathAciPreint.astro';
 
-- **Base IMU:** the first IMU in the config. Its clock is the reference clock and
-  its pose is the trajectory.
-- **State:** the IMU pose, velocity and biases at one time $t_k$. States sit at
-  `solve.state_hz` (30 Hz by default) on the first camera's frames.
-- **Preintegration:** the IMU readings between two states, combined into one
-  relative rotation, velocity change and position change.
+The **base IMU** anchors both the reference clock $t_I$ and the solved
+trajectory ${}^{G}_{I}\mathbf{T}(t)$. Every discrete trajectory state $k$
+(typically $30$ Hz) carries a $15$-DoF navigation state: pose
+${}^{G}_{I_k}\mathbf{T}$, velocity ${}^{G}\mathbf{v}_{I_k}$, and biases
+$(\mathbf{b}_{g,k}, \mathbf{b}_{a,k})$.
 
-Symbols follow [Notation & glossary](/concepts/notation/). The IMU conventions
-(`calyx`, `kalibr`, `rpng`) are on [IMU model](/concepts/imu-model/).
+This page explains how MVIS compresses hundreds of raw $200\text{–}1000$ Hz
+samples between consecutive states into one sparse **ACI3** factor while
+optimising the IMU's own scale, axis misalignment, g-sensitivity, biases, and
+internal gyro–accel delay $t_{ga}$. Symbols follow
+[Notation & glossary](/concepts/notation/); standalone correction snippets live
+on [IMU model](/concepts/imu-model/).
 
-## Corrected readings
+<span id="corrected-readings"></span>
 
-The gyroscope gives $\boldsymbol{\omega}_m$ and the accelerometer
-$\mathbf{a}_m$. MVIS corrects each reading before it integrates it:
+## 1. Inverse IMU correction and frame convention
+
+MEMS gyroscopes and accelerometers measure along slightly non-orthogonal
+internal triads $\{w\}$ and $\{a\}$ with per-axis scale errors, slowly drifting
+biases $(\mathbf{b}_g, \mathbf{b}_a)$, and linear-acceleration sensitivity
+$\mathbf{T}_g$ in the gyroscope. Rather than parameterising forward distortion
+matrices and inverting them at every raw sample inside the preintegrator, MVIS
+applies the exact **inverse correction model** directly before integrating:
 
 $$
 {}^{I}\mathbf{a} = {}^{I}_{a}\mathbf{R}\;\mathbf{D}_a\,\big(\mathbf{a}_m - \mathbf{b}_a\big)
@@ -30,175 +39,187 @@ $$
 {}^{I}\boldsymbol{\omega} = {}^{I}_{w}\mathbf{R}\;\mathbf{D}_w\,\big(\boldsymbol{\omega}_m - \mathbf{b}_g - \mathbf{T}_g\,{}^{I}\mathbf{a}\big)
 $$
 
-- **$\mathbf{D}_w$, $\mathbf{D}_a$:** correction matrices. Their diagonal fixes
-  the scale of each axis; the rest fixes misalignment (axes not quite at right
-  angles). They multiply the raw reading, so a diagonal of 0.998 means the raw
-  axis read 0.2 % high.
-- **$\mathbf{T}_g$:** g-sensitivity, the part of the gyro reading caused by
-  linear acceleration.
-- **$\mathbf{b}_g$, $\mathbf{b}_a$:** the biases, solved at every state.
-- **${}^{I}_{w}\mathbf{R}$, ${}^{I}_{a}\mathbf{R}$:** the gyro and accelerometer
-  triad rotations into the IMU frame. Each convention frees at most one of them:
+Accelerometer correction always runs first because the gyroscope g-sensitivity
+term $-\mathbf{T}_g\,{}^{I}\mathbf{a}$ acts on the corrected specific force.
 
-| Convention | $\mathbf{D}_w$ | $\mathbf{D}_a$ | Free rotation | $\{I\}$ is | Intrinsic parameters |
-|---|---|---|---|---|---|
-| `calyx` (default) | full 3×3 (9) | upper-triangular (6) | none; folded into $\mathbf{D}_w$ | the accel triad | 9 + 6 + 9 ($\mathbf{T}_g$) = 24 |
-| `kalibr` | lower-triangular (6) | lower-triangular (6) | ${}^{I}_{w}\mathbf{R}$ (3) | the accel triad | 6 + 6 + 9 + 3 = 24 |
-| `rpng` | upper-triangular (6) | upper-triangular (6) | ${}^{I}_{a}\mathbf{R}$ (3) | the gyro triad | 6 + 6 + 9 + 3 = 24 |
+Physically, only one $3$-DoF relative rotation exists between the gyroscope
+triad $\{w\}$ and the accelerometer triad $\{a\}$. Because rotating the body
+frame $\{I\}$ itself simply shifts all camera–IMU extrinsics identically,
+${}^{I}_{w}\mathbf{R}$ and ${}^{I}_{a}\mathbf{R}$ cannot both be free—each
+convention anchors $\{I\}$ to either $\{a\}$ or $\{w\}$:
 
-All three give the solver one 24-value intrinsics variable $\mathbf{x}_{in}$.
-It starts at identity (no correction).
+<MathImuTriads />
 
-An IMU slower than 200 Hz is first upsampled (cubic, the real samples kept)
-before integration (`solve.imu_min_rate_hz`).
+All three conventions (`calyx`, `kalibr`, `rpng`) represent the same $24$-DoF
+physical sensor and hand the optimiser a single $24$-element vector
+$\mathbf{x}_{in}$ initialised at identity (no correction). Under `calyx`
+(MVIS default), folding the triad rotation into a full $3\times 3$ matrix
+$\mathbf{D}_w$ eliminates rotation-manifold updates inside the solver and
+recovers ${}^{I}_{w}\mathbf{R}\,\mathbf{U}_w$ afterward via QR decomposition.
+Low-rate IMU streams are cubically upsampled (preserving original samples)
+before integration.
 
-## Preintegration
+## 2. ACI3 preintegration and $t_{ga}$
 
-Between two states at $t_k$ and $t_{k+1}$ ($\Delta t = t_{k+1} - t_k$), the
-corrected readings give the motion in the frame of the first state:
+A $60$ s capture at $500$ Hz contains $30\,000$ raw IMU messages. Preintegration
+compresses every interval $[t_k, t_{k+1}]$ ($\Delta t_k = t_{k+1} - t_k$) into
+one local relative motion expressed in frame $\{I_k\}$, completely independent
+of the global pose ${}^{G}_{I_k}\mathbf{T}$:
 
 $$
-\Delta\mathbf{R}_{k} = {}^{I_k}_{I_{k+1}}\mathbf{R},
-\qquad
-\Delta\mathbf{v}_{k} = \int_{t_k}^{t_{k+1}} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau,
-\qquad
-\Delta\mathbf{p}_{k} = \int_{t_k}^{t_{k+1}}\!\!\int_{t_k}^{s} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau\,ds
+\begin{aligned}
+\Delta\mathbf{R}_{k} &= {}^{I_k}_{I_{k+1}}\mathbf{R} \\
+\Delta\mathbf{v}_{k} &= \int_{t_k}^{t_{k+1}} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau \\
+\Delta\mathbf{p}_{k} &= \int_{t_k}^{t_{k+1}}\!\!\int_{t_k}^{s} {}^{I_k}_{I_\tau}\mathbf{R}\;{}^{I}\mathbf{a}_\tau\,d\tau\,ds
+\end{aligned}
 $$
 
-MVIS evaluates these with **ACI3**: analytic combined IMU integration
-([ACI2](/about/contributors/#citing-aci2), Yang et al., ICRA 2020) extended with the
-IMU intrinsics in the MVIS paper. Between two
-samples it takes the midpoint of the two corrected readings as constant and
-integrates the rotation and the rotated acceleration in closed form. The same
-pass gives:
+where ${}^{I_k}_{I_\tau}\mathbf{R}$ integrates the angular-rate kinematics
+${}^{I_k}_{I_\tau}\dot{\mathbf{R}} = {}^{I_k}_{I_\tau}\mathbf{R}\,\big({}^{I}\boldsymbol{\omega}_\tau\big)^\wedge$
+from ${}^{I_k}_{I_k}\mathbf{R} = \mathbf{I}$ (on $SO(3)$, non-commutativity
+prevents collapsing a general $3$D rotation into $\mathrm{Exp}(\int \boldsymbol{\omega}\,d\tau)$).
 
-- the Jacobians of $\Delta\mathbf{R}$, $\Delta\mathbf{v}$, $\Delta\mathbf{p}$
-  with respect to the biases, the 24 intrinsics and $t_{ga}$;
-- the 15×15 covariance $\mathbf{P}_k$, from the noise densities (`solve.sigma_g`,
-  `sigma_a`) and the bias random-walk densities (`sigma_bg`, `sigma_ba`).
+**ACI3** (*Analytic Combined IMU Integration with Intrinsics*;
+[ACI2, ICRA 2020](/about/contributors/#citing-aci2) extended in the
+[MVIS paper](/about/contributors/#citing-mvis)) is MVIS's upgraded
+preintegration scheme. Relative to standard IMU preintegration, it adds four
+improvements in a single forward pass:
 
-The integration runs once, at the biases and intrinsics of the start point.
-Small changes after that are applied through the Jacobians. A detection gap is
-bridged by one factor over the whole gap.
+- **Analytic integration of rotated specific force:** between adjacent samples,
+  ACI3 holds the midpoint readings constant while integrating $\exp(\boldsymbol{\omega}\tau)$
+  analytically inside the velocity and position integrals—avoiding
+  piecewise-constant-attitude drift under fast turns.
+- **Combined $15\times 15$ covariance $\mathbf{P}_k$:** navigation increments
+  and bias random walks ($\mathbf{n}_g, \mathbf{n}_a, \mathbf{n}_{bg}, \mathbf{n}_{ba}$)
+  are propagated jointly in one $15\times 15$ matrix, preserving
+  navigation–bias cross-correlations.
+- **First-order intrinsic and $t_{ga}$ Jacobians $(\mathbf{J}_R, \mathbf{J}_v, \mathbf{J}_p)$:**
+  updates to biases, all $24$ intrinsics $\mathbf{x}_{in}$, and $t_{ga}$ apply
+  analytically without re-integrating raw IMU messages on every iteration.
+- **Covariance correction on linearisation updates:** when linearisation points
+  shift, $\mathbf{P}_k$ is rotated alongside the mean correction rather than
+  held fixed.
 
-## The gyro-to-accel offset $t_{ga}$
+A visual detection gap is bridged cleanly by one factor spanning the gap.
 
-Many drivers publish gyro and accelerometer on one stamp, though the two were
-sampled at different instants. MVIS takes the stamp as gyro time. The
-accelerometer value that belongs to gyro time $t$ is the one stamped
-$t + t_{ga}$. Over one integration step from sample 0 to sample 1, to first order:
+<span id="the-gyro-to-accel-offset-t_ga"></span>
+
+### Internal gyro–accel offset $t_{ga}$
+
+Many drivers publish gyroscope and accelerometer readings under one shared
+timestamp even though the two internal channels were sampled at different rates
+or instants. Taking the shared stamp as gyro time $t$, an accelerometer reading
+stored at $t$ was sampled at $t - t_{ga}$, so gyro time $t$ corresponds to
+$\mathbf{a}_m(t + t_{ga})$. Over one step from sample $0$ to sample $1$
+(spacing $\Delta t_s$), a first-order expansion gives:
 
 $$
 \bar{\mathbf{a}}_m = \tfrac12\big(\mathbf{a}_{m,0} + \mathbf{a}_{m,1}\big) + t_{ga}\,\dot{\mathbf{a}}_m,
 \qquad
-\dot{\mathbf{a}}_m = \frac{\mathbf{a}_{m,1} - \mathbf{a}_{m,0}}{\delta t}
+\dot{\mathbf{a}}_m = \frac{\mathbf{a}_{m,1} - \mathbf{a}_{m,0}}{\Delta t_s}
 $$
 
-- **One more Jacobian column:** $\partial\bar{\mathbf{a}}_m/\partial t_{ga} = \dot{\mathbf{a}}_m$,
-  carried through $\mathbf{D}_a$ and, through $\mathbf{T}_g$, into the gyro.
-- **Re-integration:** after the first two iterations, when $t_{ga}$ has moved more
-  than 3 ms from the value the factors were integrated at, MVIS integrates that
-  IMU again with its accelerometer resampled at $t + t_{ga}$
-  (`solve.tga_relin_threshold_s`, default 0.003 s). The linear term then covers
-  only what is left.
-- **Prior:** a weak zero-mean prior, 10 ms (`solve.sigma_t_ga`).
+<MathAciPreint />
 
-`estimate_t_ga` is on by default in camera–IMU runs. What the offset is and when
-it matters: [Why calibrate $t_{ga}$](/why/tga/).
+- **Analytic column:** $\partial\bar{\mathbf{a}}_m / \partial t_{ga} = \dot{\mathbf{a}}_m$
+  propagates directly through $\mathbf{D}_a$ into $(\Delta\mathbf{v}_k, \Delta\mathbf{p}_k)$
+  and through $\mathbf{T}_g$ into the gyroscope.
+- **Automatic re-integration:** whenever $t_{ga}$ shifts far from the offset
+  used at integration (past $3$ ms), MVIS resamples the accelerometer stream at
+  $t + t_{ga}$ and re-integrates so the linear slope only ever handles a small
+  residual offset.
+- **Regularisation:** a weak zero-mean prior keeps $t_{ga}$ bounded when motion
+  lacks sharp acceleration changes. See [Why calibrate $t_{ga}$](/why/tga/) for
+  real-device measurements showing how unmodelled $t_{ga}$ leaks into camera
+  $t_{d,i}$.
 
-## The residual
+<span id="the-residual"></span>
 
-The factor links state $k$ (pose ${}^{G}_{I_k}\mathbf{T}$, velocity
-${}^{G}\mathbf{v}_{I_k}$, biases) to state $k+1$. It predicts the measured
-preintegration from the two states and compares.
+## 3. The 15-row residual and analytic Jacobians
 
-Write $\delta\boldsymbol{\beta}$ for the change since integration:
-$\delta\mathbf{b}_g$, $\delta\mathbf{b}_a$, $\delta\mathbf{x}_{in}$ and
-$\delta t_{ga}$. First-order corrections, built from the Jacobians above:
-
-$$
-\delta\boldsymbol\theta = \mathbf{J}_{R}\,\delta\boldsymbol\beta,
-\qquad
-\delta\mathbf{v} = \mathbf{J}_{v}\,\delta\boldsymbol\beta,
-\qquad
-\delta\mathbf{p} = \mathbf{J}_{p}\,\delta\boldsymbol\beta
-$$
-
-The 15 residual rows are:
+Let $\delta\boldsymbol{\beta}$ stack all parameter changes since integration
+($\delta\mathbf{b}_g$, $\delta\mathbf{b}_a$, $\delta\mathbf{x}_{in}$,
+$\delta t_{ga}$). First-order preintegration corrections are:
 
 $$
-\mathbf{r}_\theta = \mathrm{Log}\!\Big(\Delta\mathbf{R}_k^\top\;{}^{G}_{I_k}\mathbf{R}^\top\,{}^{G}_{I_{k+1}}\mathbf{R}\;\mathrm{Exp}(\delta\boldsymbol\theta)^\top\Big)
+\begin{aligned}
+\delta\boldsymbol{\theta} &= \mathbf{J}_{R}\,\delta\boldsymbol{\beta} \\
+\delta\mathbf{v} &= \mathbf{J}_{v}\,\delta\boldsymbol{\beta} \\
+\delta\mathbf{p} &= \mathbf{J}_{p}\,\delta\boldsymbol{\beta}
+\end{aligned}
 $$
 
+Comparing the two connected states $k$ and $k+1$ against the corrected
+preintegration yields $15$ residual rows:
+
 $$
-\mathbf{r}_p = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{p}_{I_{k+1}} - {}^{G}\mathbf{p}_{I_k} - {}^{G}\mathbf{v}_{I_k}\,\Delta t - \tfrac12\,{}^{G}\mathbf{g}\,\Delta t^2\Big) - \delta\mathbf{p} - \Delta\mathbf{p}_k
+\mathbf{r}_\theta = \mathrm{Log}\!\Big(\Delta\mathbf{R}_k^\top\;{}^{G}_{I_k}\mathbf{R}^\top\,{}^{G}_{I_{k+1}}\mathbf{R}\;\mathrm{Exp}(\delta\boldsymbol{\theta})^\top\Big)
 $$
 
 $$
-\mathbf{r}_v = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{v}_{I_{k+1}} - {}^{G}\mathbf{v}_{I_k} - {}^{G}\mathbf{g}\,\Delta t\Big) - \delta\mathbf{v} - \Delta\mathbf{v}_k
+\mathbf{r}_p = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{p}_{I_{k+1}} - {}^{G}\mathbf{p}_{I_k} - {}^{G}\mathbf{v}_{I_k}\,\Delta t_k - \tfrac12\,{}^{G}\mathbf{g}\,\Delta t_k^2\Big) - \delta\mathbf{p} - \Delta\mathbf{p}_k
+$$
+
+$$
+\mathbf{r}_v = {}^{G}_{I_k}\mathbf{R}^\top\Big({}^{G}\mathbf{v}_{I_{k+1}} - {}^{G}\mathbf{v}_{I_k} - {}^{G}\mathbf{g}\,\Delta t_k\Big) - \delta\mathbf{v} - \Delta\mathbf{v}_k
 $$
 
 $$
 \mathbf{r}_{b} = \begin{bmatrix}\mathbf{b}_{g,k+1} - \mathbf{b}_{g,k}\\ \mathbf{b}_{a,k+1} - \mathbf{b}_{a,k}\end{bmatrix}
 $$
 
-The cost is $\|\mathbf{r}\|^2_{\mathbf{P}_k}$ with
-$\mathbf{r} = [\mathbf{r}_\theta;\ \mathbf{r}_p;\ \mathbf{r}_v;\ \mathbf{r}_b]$.
+The factor adds $\|\mathbf{r}_{\text{imu}}^{k}\|^2_{\mathbf{P}_k}$ to the total cost with
+$\mathbf{r}_{\text{imu}}^{k} = [\mathbf{r}_\theta;\ \mathbf{r}_p;\ \mathbf{r}_v;\ \mathbf{r}_b]$.
+The bias random walk lives directly in
+$\mathbf{r}_b$, and $\mathbf{P}_k$ is rotated by $\delta\boldsymbol{\theta}$
+before whitening so the covariance matches the corrected orientation increment.
 
-- **Bias random walk:** $\mathbf{r}_b$ is the random-walk term. Biases may drift
-  between states, by as much as the random-walk densities allow. There is no
-  separate bias factor.
-- **No robust loss:** the IMU residual is plain least squares. Only the
-  reprojection factor uses Huber.
-- **The covariance follows the correction:** $\mathbf{P}_k$ is rotated by the
-  current $\delta\boldsymbol\theta$ before it weights the residual.
+Every Jacobian block is analytic and checked against finite differences:
 
-## Jacobians
-
-Every block is analytic and checked against finite differences in the test
-suite.
-
-| Variable | Rows it touches | Comes from |
+| Variable | Residual rows | Derivative source |
 |---|---|---|
-| pose $k$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the predicted relative motion, rotated into frame $k$ |
-| pose $k+1$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$ | the same, at the end point |
-| velocity $k$, $k+1$ | $\mathbf{r}_p$, $\mathbf{r}_v$ | ${}^{G}_{I_k}\mathbf{R}^\top$, times $\Delta t$ in $\mathbf{r}_p$ |
-| biases $k$ | all | the bias Jacobians of the integration; identity in $\mathbf{r}_b$ |
-| biases $k+1$ | $\mathbf{r}_b$ | identity |
-| intrinsics $\mathbf{x}_{in}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the intrinsic Jacobians of the integration |
-| $t_{ga}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | the $t_{ga}$ column of the integration |
+| Pose $k$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | predicted relative motion rotated into $\{I_k\}$ |
+| Pose $k+1$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$ | endpoint orientation and position in $\{I_k\}$ |
+| Velocities $k$, $k+1$ | $\mathbf{r}_p$, $\mathbf{r}_v$ | ${}^{G}_{I_k}\mathbf{R}^\top$ (scaled by $\Delta t_k$ in $\mathbf{r}_p$) |
+| Biases $k$ / $k+1$ | all / $\mathbf{r}_b$ | ACI3 bias Jacobians in $\mathbf{r}_\theta, \mathbf{r}_p, \mathbf{r}_v$; $-\mathbf{I}$ / $+\mathbf{I}$ in $\mathbf{r}_b$ |
+| Intrinsics $\mathbf{x}_{in}$, $t_{ga}$ | $\mathbf{r}_\theta$, $\mathbf{r}_p$, $\mathbf{r}_v$ | ACI3 intrinsic and $t_{ga}$ slope Jacobians |
 
-## Which intrinsics are solved
+The exact same corrected base-IMU stream also drives the corner propagation
+step inside the [reprojection factor](/concepts/camera-imu-math/#where-was-the-imu-at-that-time),
+so visual and inertial factors fit one unified sensor model.
 
-`estimate.imu.intrinsics` frees blocks of $\mathbf{x}_{in}$. A pinned block gets a
-very tight prior at its start value; a freed block gets a weak one, so a direction
-the motion does not excite stays near its start instead of drifting.
+<span id="which-intrinsics-are-solved"></span>
 
-| Setting | Free | Weak prior on the free terms |
+## 4. Staged intrinsic priors
+
+Intrinsic blocks of $\mathbf{x}_{in}$ can be selectively pinned or freed.
+Pinned blocks stay fixed at their nominal values, while freed blocks carry a
+weak zero-mean prior so any direction left unexcited by the motion stays
+bounded near identity—and flags itself through a wide posterior $1\sigma$:
+
+| Stage | Active blocks | Notes |
 |---|---|---|
-| `pinned` (or `false`) | nothing | — |
-| `dw_da` (default) | $\mathbf{D}_w$, $\mathbf{D}_a$ | 0.1 (`solve.sigma_dw_da`) |
-| `dw_da_r` | as `dw_da`, plus the free rotation (`kalibr`, `rpng`; same as `dw_da` under `calyx`, which has no separate rotation) | 0.1 (`solve.sigma_imu_R`) |
-| `full` (or `true`) | as `dw_da_r`, plus $\mathbf{T}_g$ | 0.05 (`solve.sigma_tg`) |
+| `pinned` | none | extrinsics, timing, and biases only |
+| `dw_da` | $\mathbf{D}_w$, $\mathbf{D}_a$ | default; under `calyx`, $\mathbf{D}_w$ already includes the triad rotation |
+| `dw_da_r` | $\mathbf{D}_w$, $\mathbf{D}_a$, triad rotation | frees ${}^{I}_{w}\mathbf{R}$ (`kalibr`) or ${}^{I}_{a}\mathbf{R}$ (`rpng`) |
+| `full` | $\mathbf{D}_w$, $\mathbf{D}_a$, triad rotation, $\mathbf{T}_g$ | adds $9$-DoF g-sensitivity |
 
-## The same model inside the reprojection factor
+See [Configuration](/reference/configuration/) for the corresponding YAML keys
+and prior standard deviations.
 
-The reprojection factor integrates the same corrected readings from an anchor
-state to each corner's capture time
-([Camera–IMU calibration math](/concepts/camera-imu-math/#where-was-the-imu-at-that-time)).
-So $\mathbf{D}_w$, $\mathbf{D}_a$, the biases and $t_{ga}$ are fitted by both
-factors, with one consistent model.
+## 5. Practical takeaways
 
-## What this means for your recording
+- **Rotate about all three axes:** column $n$ of $\mathbf{D}_w$ scales only
+  axis $n$ of angular velocity.
+- **Tilt every axis through gravity:** $1\,g \approx 9.8\ \mathrm{m/s^2}$
+  dominates hand-held linear acceleration, so sweeping all orientations
+  separates $\mathbf{D}_a$ from $\mathbf{b}_a$.
+- **Make brisk acceleration reversals:** $t_{ga}$ enters only via
+  $\dot{\mathbf{a}}_m$; smooth sweeps leave it loose.
+- **Keep $\mathbf{T}_g$ pinned for hand-held takes:** decoupling g-sensitivity
+  from gyro bias and scale requires strong linear acceleration simultaneous
+  with 3-axis rotation (see [Observability](/concepts/observability/) and
+  [Degeneracy](/concepts/degeneracy/)).
 
-- **Rotate about all three axes.** Each column of $\mathbf{D}_w$ needs rotation
-  about its axis.
-- **Point every axis at gravity at some time.** Gravity is the largest specific
-  force you have. Tilting the rig through many orientations separates
-  $\mathbf{D}_a$ from $\mathbf{b}_a$.
-- **Change the acceleration briskly.** $t_{ga}$ appears only through
-  $\dot{\mathbf{a}}_m$; smooth, steady motion leaves it loose.
-- **Leave $\mathbf{T}_g$ pinned** unless the motion has strong linear acceleration
-  while it rotates. Hand-held motion rarely does.
-
-More: [Observability](/concepts/observability/) and [Degeneracy](/concepts/degeneracy/).
+Next: [Auxiliary IMU factor](/concepts/camera-imu-math/aux-imu/) shows how
+additional IMUs attach rigidly to this base trajectory.

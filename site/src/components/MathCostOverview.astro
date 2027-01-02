@@ -1,0 +1,60 @@
+---
+import { renderPlain } from '../scripts/math.js';
+
+const terms = [
+  {
+    kicker: 'Visual factor',
+    title: 'Reprojection',
+    sym: '$\\|\\mathbf{r}_{\\text{cam}}^{i,f}\\|^2_{\\boldsymbol{\\Sigma}_{\\text{cam}}}$',
+    body: 'Ties all corners of frame $f$ in camera $i$ to the anchor IMU state, board pose, camera calibration, IMU intrinsics, and $t_{ga}$.',
+    tone: 'mvis',
+  },
+  {
+    kicker: 'Base inertial factor',
+    title: 'Base IMU',
+    sym: '$\\|\\mathbf{r}_{\\text{imu}}^{k}\\|^2_{\\mathbf{P}_k}$',
+    body: 'Links consecutive $30\\text{ Hz}$ base-IMU states through ACI3 preintegration, embedding $\\mathbf{x}_{in}$, biases, and $t_{ga}$ inside the residual.',
+    tone: 'mvis',
+  },
+  {
+    kicker: 'Auxiliary inertial factor',
+    title: 'Auxiliary IMU',
+    sym: '$\\|\\mathbf{r}_{\\text{aux}}^{j,k}\\|^2_{\\mathbf{P}_{j,k}}$',
+    body: 'Maps base-IMU poses rigidly to auxiliary IMU $j$ via ${}^{I}_{I_{s_j}}\\mathbf{T}$ and $t_{d,j}$, calibrating its own intrinsics and $t_{ga}$.',
+    tone: 'aux',
+  },
+  {
+    kicker: 'Gauge & Regularization',
+    title: 'Priors',
+    sym: '$\\|\\mathbf{r}_{\\text{prior}}^{p}\\|^2_{\\boldsymbol{\\Sigma}_p}$',
+    body: 'Fixes the $4$ unobservable global gauge DoFs and gently regularises weakly excited IMU intrinsics and $t_{ga}$ so nothing drifts.',
+    tone: 'mut',
+  },
+];
+---
+<div class="mco not-content" role="list">
+  {terms.map((t) => (
+    <div class={`mco-card mco-${t.tone}`} role="listitem">
+      <span class="mco-kicker">{t.kicker}</span>
+      <div class="mco-top">
+        <span class="mco-title">{t.title}</span>
+        <span class="mco-sym" set:html={renderPlain(t.sym)} />
+      </div>
+      <p class="mco-body" set:html={renderPlain(t.body)} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .mco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0 1.4rem; }
+  @media (max-width: 38rem) { .mco { grid-template-columns: 1fr; } }
+  .mco-card { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; padding: 0.85rem 0.95rem; border: 1px solid var(--rp-line); border-radius: 0.7rem; background: var(--sl-color-bg); }
+  .mco-mvis { border-top: 3px solid var(--rp-mvis); }
+  .mco-aux { border-top: 3px solid var(--rp-basalt); }
+  .mco-mut { border-top: 3px solid var(--sl-color-gray-4); }
+  .mco-kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--rp-mut); }
+  .mco-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.6rem; }
+  .mco-title { font-size: 0.98rem; font-weight: 700; color: var(--rp-ink); }
+  .mco-sym { font-size: 0.88rem; line-height: 1.5; color: var(--sl-color-accent-high); max-width: 100%; }
+  .mco-body { margin: 0.15rem 0 0; font-size: 0.84rem; line-height: 1.46; color: var(--sl-color-gray-2); }
+</style>
