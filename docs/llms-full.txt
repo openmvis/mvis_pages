@@ -7232,7 +7232,11 @@ mvis datasets download --dataset mvis_4imus_3cams_full # all 10 full recordings,
 
 hf download calibench-vi/datasets --repo-type dataset \
 
---include " virig-4imus-3cams/virig_*_lite.bag* " " virig-4imus-3cams/april.yaml " " virig-4imus-3cams/cam_imu_lite.yaml " \
+--include " virig-4imus-3cams/virig_*_lite.bag* " \
+
+--include " virig-4imus-3cams/april.yaml " \
+
+--include " virig-4imus-3cams/cam_imu_lite.yaml " \
 
 --local-dir ./calibench
 
@@ -7618,12 +7622,14 @@ mvis datasets does not fetch the _raw bags.
 
 hf download calibench-vi/datasets --repo-type dataset \
 
---include " virig-4imus-4cams/4imus_4cams_??_lite.bag* " " virig-4imus-4cams/april.yaml " \
+--include " virig-4imus-4cams/4imus_4cams_??_lite.bag* " \
+
+--include " virig-4imus-4cams/april.yaml " \
 
 --local-dir ./calibench
 
 For the full recordings use --include "virig-4imus-4cams/full/4imus_4cams_??.bag", and add
-"virig-4imus-4cams/full/*_raw.bag" for the raw ones; for the ROS 2 files, --include "virig-4imus-4cams/*_lite.mcap".
+--include "virig-4imus-4cams/full/*_raw.bag" for the raw ones; for the ROS 2 files, --include "virig-4imus-4cams/*_lite.mcap".
 
 ## The rig
 
@@ -7837,7 +7843,9 @@ mvis datasets download --dataset vi_sensor_rigs_5imus_full # all 7 full recordin
 
 hf download calibench-vi/datasets --repo-type dataset \
 
---include " virig-5imus-4cams/5imus_4cams_??_lite.bag* " " virig-5imus-4cams/april.yaml " \
+--include " virig-5imus-4cams/5imus_4cams_??_lite.bag* " \
+
+--include " virig-5imus-4cams/april.yaml " \
 
 --local-dir ./calibench
 
@@ -8093,7 +8101,9 @@ mvis datasets download --dataset looper_insight9 # all 10 hand-held recordings, 
 
 hf download calibench-vi/datasets --repo-type dataset \
 
---include " looper-insight9/looper_*.bag " " looper-insight9/april.yaml " \
+--include " looper-insight9/looper_*.bag " \
+
+--include " looper-insight9/april.yaml " \
 
 --local-dir ./calibench
 
@@ -8101,7 +8111,11 @@ hf download calibench-vi/datasets --repo-type dataset \
 
 hf download calibench-vi/community --repo-type dataset \
 
---include " looper-insight9/data/* " " looper-insight9/*.yaml " " looper-insight9/config/* " \
+--include " looper-insight9/data/* " \
+
+--include " looper-insight9/*.yaml " \
+
+--include " looper-insight9/config/* " \
 
 --local-dir ./calibench-community
 
