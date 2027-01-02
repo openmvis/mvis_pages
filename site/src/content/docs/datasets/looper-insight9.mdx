@@ -99,12 +99,15 @@ mvis datasets download --dataset looper_insight9        # all 10 hand-held recor
 
 # with the Hugging Face CLI: the 10 hand-held recordings and their board file
 hf download calibench-vi/datasets --repo-type dataset \
-  --include "looper-insight9/looper_*.bag" "looper-insight9/april.yaml" \
+  --include "looper-insight9/looper_*.bag" \
+  --include "looper-insight9/april.yaml" \
   --local-dir ./calibench
 
 # the robot-arm and chessboard recordings, their board files and configs
 hf download calibench-vi/community --repo-type dataset \
-  --include "looper-insight9/data/*" "looper-insight9/*.yaml" "looper-insight9/config/*" \
+  --include "looper-insight9/data/*" \
+  --include "looper-insight9/*.yaml" \
+  --include "looper-insight9/config/*" \
   --local-dir ./calibench-community
 ```
 
