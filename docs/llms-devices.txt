@@ -6195,6 +6195,37 @@ cam1 back lens lever arm 26.8 mm
 Reprojection is how far, in pixels, the detected corners lie from where the solve puts them. $t_d$ is the camera–IMU time offset, and the lever arm is the camera–IMU position offset.
 One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
 
+## Two accelerometer states
+
+The accelerometer of our X6 works in one of two states, and the IMU values solved in one state are not right for recordings made in the other. In state A $t_{ga}$, the gyro-to-accel time offset, is near 0.6 ms; in state B it is near 2.9 ms. Starting a recording from the phone app or with the button on the camera does not select the state: we tested this. We do not know what does.
+We recorded three boards in both states, with the same camera and firmware, and solved all six recordings with the same settings:
+Board | $t_{ga}$, A | $t_{ga}$, B | Scale, A | Scale, B | Noise, A | Noise, B |
+Chessboard | 0.57 | 2.92 | 0.992 | 0.997 | 1.9 | 0.17 |
+Hollow-coded 15×8 | 0.60 | 2.92 | 0.992 | 0.997 | 2.1 | 0.19 |
+Hollow-coded 20×11 | 0.58 | 2.93 | 0.992 | 0.998 | 2.6 | 0.22 |
+
+$t_{ga}$ is in ms. Scale is the mean accelerometer scale over the three axes. Noise is the accelerometer noise between 350 and 500 Hz, in $10^{-3}\ \mathrm{m/s^2/\sqrt{Hz}}$.
+Only the accelerometer changes. The camera time offsets are −8.44 to −8.30 ms in all six solves, and the gyroscope noise is in the same range in both states. Local gravity is 9.81 $\mathrm{m/s^2}$, and in their calmest second the recordings in state B read 9.80 to 9.81 and those in state A 9.86 to 9.87, about 0.6 % high. We think the camera filters the accelerometer in two different ways, but the maker has not confirmed it. The lower noise fits a stronger low-pass filter, and such a filter also delays the signal, which fits the larger $t_{ga}$.
+The six recordings of this table are not on the Hub yet.
+
+### The same two states in all our recordings
+
+We then sorted all 61 recordings we have of this camera by their raw IMU data alone, without a calibration. They fall into two groups with no overlap in the accelerometer. All of them have the same firmware, v1.3.59.
+| State A | State B |
+Recordings | 49 | 12 |
+Accelerometer noise, 350–500 Hz ($10^{-3}\ \mathrm{m/s^2/\sqrt{Hz}}$) | 1.0 to 25.8 | 0.14 to 0.24 |
+Reading in the calmest second ($\mathrm{m/s^2}$) | 9.86 to 9.91 | 9.80 to 9.82 |
+Of these, solved with a usable result | 35 | 9 |
+$t_{ga}$ in those solves (ms) | 0.49 to 0.61 | 2.91 to 2.96 |
+$t_{ga}$ in this page's public dataset (ms) | 0.55 to 0.58, 12 single-lens recordings | 2.93, 2 recordings with both lenses |
+
+The 12 recordings in state B come from four sessions on three days. Three of them have no usable calibration.
+In all, 17 of the 61 recordings have no usable calibration, so they are sorted by their accelerometer data alone. In every recording with a usable result, $t_{ga}$ matches the group.
+The public dataset holds both states, so you can check this yourself: compare $t_{ga}$ in the published results of front_01 and both_front_01.
+It is not the way the recording is started. The three pairs above suggested it: state A was started from the phone app and state B with the button on the camera. So we made nine short recordings in one sitting: six started with the button and three from the app, with the phone connected and not connected, before and after turning the camera off and on. All nine were in state A. The shake of a button press at the end of a recording points the same way: both ways of stopping appear in both states.
+What we do not know: what selects the state. It was the same through each sitting, and no setting stored in the video files separates the two groups. This is one camera with one firmware version; other units may differ.
+What to do: check the state of the calibration recording and of every recording you use it for, and do not mix IMU values from the two states. The accelerometer noise above 350 Hz shows the state without a calibration.
+
 ## Calibration process
 
 The path of the rig around the board, as MVIS solved it. To explore it:
@@ -6364,7 +6395,7 @@ $t_{ga}$ ms | +2.93 ± 0.01 |
 ## Limits
 
 - One unit, one board, one room, with no independent reference on this page. These values show what MVIS solved, not how close they are to the truth.
-- The gyro-to-accel offset $t_{ga}$ is 2.9 ms and the accelerometer scale 0.998 in these recordings of 2026-11-29. Recordings of the same unit one and two days earlier gave 0.6 ms and 0.993. In the 2026-11-29 files the accelerometer signal is low-pass filtered much more strongly: its noise above 300 Hz is over 100 times lower, while the gyroscope is unchanged. A stronger filter delays the accelerometer, which fits the larger offset. We do not know what switched the filter; firmware and recording mode were the same.
+- The accelerometer of this camera works in one of two states, and $t_{ga}$ differs by 2.3 ms between them: see Two accelerometer states. The two recordings on this page are in the state with $t_{ga}$ near 2.9 ms. Use these IMU values only for recordings in that state.
 - The rows under Stored in the video file by the camera are our reading of an undocumented record (a unified lens model; we give its focal length divided by 1 + $\xi$, at 1920 px). The maker has not published them and we may read them wrongly.
 - Intrinsics here are for the 1920 px mode; at 3840 px they are about twice as large.
 - The board is shown on a monitor, so its size on the screen scales every lever arm. The images are JPEG-compressed.
