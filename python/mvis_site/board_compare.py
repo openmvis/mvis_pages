@@ -44,9 +44,10 @@ SETS = {
     "x6": {"camera": "360° camera", "runs": {
         **{b: (f"{_FIRST}/x6_main/{b}", "2026-12-28") for b in ("charuco", "coded20x11")},
         **{b: (f"{_RETAKE}/x6_{b}", "2027-01-01") for b in ("aprilgrid", "dot", "dot_big", "coded12x7", "coded15x8")},
-        **{b: (f"{_RETAKE}/x6e_{b}", "2027-01-01") for b in ("chessboard", "hollow15x8", "hollow20x11")},
+        # one accelerometer state in every row; the takes of the day before, in the other state, are the repeats
+        **{b: (f"{_RETAKE}/x6app_{b}", "2027-01-02") for b in ("chessboard", "hollow15x8", "hollow20x11")},
         "hollow12x7": ("hollow_board_20261230/x6", "2026-12-30")},
-        "repeats": {}},
+        "repeats": {b: (f"{_RETAKE}/x6e_{b}", "2027-01-01") for b in ("chessboard", "hollow15x8", "hollow20x11")}},
 }
 REQUIRED = "i9"  # every board of this set must be solved, or nothing is written
 DECIMALS = {"fx": 2, "cx": 2, "cy": 2, "baseline_mm": 2, "colour_mm": 2, "t_ga_ms": 3, "td_ms": 3, "readout_ms": 2, "median_px": 3, "rms_px": 3, "cam_rms_px": 3}
